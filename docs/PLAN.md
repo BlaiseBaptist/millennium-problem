@@ -728,3 +728,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   every power of the spacing, uniformly in the sides. Also the step from absolute errors to `Twisted` for ℤ/2. This closes one of the two weak points of `ClassBridge` on paper. DP reports the other one closed in Lean too (additivity of the strip
   flux when lines cross slices, `FluxBridgeSlice.lean`, `exists_flux`), not yet read by me. Both land when DP's files are final.
 - AV next: `PowerRare` for the core of the bridge, then the same for general covers.
+- AS finished: `translation/Translation/BoxesWitness.lean` states the one-box theorem for the named published families; the published theorem is not a hypothesis there. Built and replayed on littlearch, standard axioms, same hash on both machines (26dd89f).
+- DP: the strip rule for ℤ/2 is in Lean (`class_of_good`, `sele_refl`, measurability; seven `FluxBridge*` files; statements read by me). Landing with `FluxRare`. Split of the general case: AV does signed cochains, slices and lifts, `PowerRare` and
+  the division with characters; DP does the signed strip rule on top of it; SK does the operator and the assembly.
+- New track CV (Opus, high; the slot of AS): prove `CoversAssumed`, the only classical assumption left in the main theorem. Files `MassGap/Covers*`.
