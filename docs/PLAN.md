@@ -542,3 +542,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - The proof uses the closeness to equilibrium only on average over the starting configuration. AV is told: an averaged criterion in total variation would be enough.
 - UV next: the one-number form. On a torus of time h and cross-section 2h, slices at distance h/2 independent up to about 0.014 should give the box test, with no other clause.
 - UB: reduced to a paper verdict, since SU(2) no longer needs a short-distance clause.
+
+- **RH: the roughness is now one explicit function** (`MassGap/RoughCore.lean`, `Roughness.md`). SU(2) follows from two inequalities about it, `Contracts` and `HealsUp` (`MassGap/Rough.lean`), and
+  nothing else beside the published theorem. A subtracted threshold cannot work: a seam lifts fields just below it by about log D, so the threshold must divide. This also rules out "action minus thermal mean".
+  Both inequalities are open. The most likely failure is a pattern at fixed physical scale, such as the abelian layer (AF is simulating it).

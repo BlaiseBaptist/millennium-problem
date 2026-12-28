@@ -106,6 +106,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
 | Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed | `MassGap/GradedFlux.lean:384` |
 | **Strong goal for SU(2), one open clause** | published; `GradedCondition` alone. No short-distance clause | `MassGap/UltraGraded.lean:165` |
+| **Strong goal for SU(2), two inequalities** | published; `Contracts` and `HealsUp` for one explicit roughness `rough q`, with compatible constants (`RoughCondition`) | `MassGap/Rough.lean`, `su2_massGapStrong_of_rough` |
 | `LocalDecay` for one published family, one sector, any group | published; `GradedCondition` alone | `MassGap/UltraGraded.lean:157` |
 | Thermal excess of one torus: `(1-η)² Z ≤ ‖T‖^(2h)` on the torus of side `2h` | two slices at distance `h` are independent up to `η` in total variation | `MassGap/UltraThermal.lean`, `partition_le_of_near_product` |
 | Strong goal for SU(2) | published; `OneBox`: on one torus of fixed physical side `4Q`, slice observables at distance `2Q` decorrelate with factor `η`, and the defect at time `Q` is at most `U`, with `η e^(3U) ≤ 2/10⁴`. Stronger than `SeedAlongCouplings` | `MassGap/RefereeDefect.lean:204` |
@@ -180,6 +181,9 @@ Notes:
 - **The graded criterion alone suffices for one sector.** It makes two opposite time slices nearly independent in total variation, and that bounds the trace of the transfer
   operator by its top eigenvalue. So `SlabGrowth`, `SmoothInBoxes` and `HalfDefect` are no longer needed for SU(2). `GradedCondition` is still **open**, and it contains the
   long-distance problem (`MassGap/Ultra.md`, section 6).
+- `RoughCondition` names the roughness: a maximum over scales and boxes of the cost of the field at that scale, divided by the size of typical fluctuations, to a power `q`
+  (`MassGap/Roughness.md`). It is bounded on flat fields and large on `-1` sheets and defect lines (proved). Both inequalities are **open**, and `HealsUp` needs the mean action per
+  site to fall like `1/log D`. There is no simulation of this roughness yet.
 - `HalfDefect` replaces `SlabGrowth` when there is one sector. It compares two partition functions at one coupling: no words, no fixed boundary links.
   Two hypercubic tori suffice (`MassGap/Ultra.lean:202`). **Open**, and it does not follow from the published statement (`MassGap/Ultra.md`).
 - `OneBox` and `HalfDecay` speak only about expectations and partition functions on tori: no fixed boundary links, so the doubt about rough boundaries does not
