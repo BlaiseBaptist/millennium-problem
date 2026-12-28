@@ -293,3 +293,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   is open, and nothing else. `strongGoal_of_openSeed_or_openDecay` does the same for all connected simple groups. Axioms:
   `propext`, `Classical.choice`, `Quot.sound`. Definitions compared: 440 constants, 0 different. Our modules were replayed in
   the kernel; the replay of the 9,997 published modules is still running (800 passed, none failed). The mass gap is not proved.
+
+- **RT (referee) finished (25 declarations): the one-inequality theorems have no fault for δ > 0 and M ≥ 5.** False on paper for
+  δ ≤ 0; probably false for M ≤ 1 at L₀ = 8. They ask for more than T3, since every tuned weight must pass. Notes corrected.
+- NB, interim: **at b = 3 the step inequality holds clearly in the crossover** (proxy from the gradient-flow coupling, 18⁴ against 6⁴,
+  all six steps from κ = 3.15 to 1.64, 12σ or more). 24⁴ against 8⁴ is running.
+- Track TN (Opus 5.6, medium) runs the same test on a fully tuned orbit.
+- Running: NB, WC, SD, CR, FB, KL, TN (all Opus 5.6).
