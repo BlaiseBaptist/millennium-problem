@@ -33,15 +33,18 @@ It asks for a gap and for **one local vacuum**. Several local vacua fail, althou
 
 **Does it ask for confinement?** That depends on the centre. Assume a gap, and let `Λ` be the group of light fluxes (magnetic, electric). It is a Lagrangian subgroup of `A × Â`. The test for `B` passes on large boxes exactly when `Λ ∩ (B × B^⊥) = 0`. All of the following is [paper].
 
+**Corrected after the second reading (`LocalClauseReferee.md`):** the table assumes that the centre names all light torus states, exactly one for each flux in `Λ`, and that the group is simply connected. A phase with a gap and extra topological order fails for every `B`.
+Groups that are not simply connected can fail even with a centre of squarefree order (example: `SU(6)/Z3`).
+
 | Centre | Result |
 |---|---|
-| prime order: SU(2), SU(3), SU(p), Sp(n), E6, E7 | one of the two alternatives always passes. The clause does not ask for confinement |
-| cyclic of squarefree order; `Z2 × Z2` (Spin(4n)) | some `B` always passes. `TwoSeed` alone may not be enough |
+| prime order: SU(2), SU(3), SU(p), Sp(n), E6, E7 | one of the two alternatives passes, under this assumption. The clause does not ask for confinement |
+| cyclic of squarefree order; `Z2 × Z2` (Spin(4n)) | some `B` passes, under this assumption. `TwoSeed` alone may not be enough |
 | centre with an element of order `p²`: SU(4), SU(8), SU(9), Spin(4n+2) | a partly confined pattern, such as `Z2 × Z2` inside `Z4 × Z4`, fails for every `B`. The clause still excludes such patterns |
 
 The last row corrects the plan I had, which said that a cyclic centre of prime power order is never a problem. So the main theorem **does not** fully reach "never asks for confinement" for all groups. It does for the first two rows.
 
-**Groups that are not simply connected.** The disjunction in the main theorem is weaker than each part. I did not analyse which phases it still excludes.
+**Groups that are not simply connected.** The disjunction in the main theorem is weaker than each part. It still excludes some phases that confine only in part (`LocalClauseReferee.md`, section 4).
 
 **Finite centre.** `A` is finite by hypothesis, and it need not be the whole centre. That a simple group has a finite centre is not proved here. The theorems do not need it. The table does, since it takes `A` to be the whole centre.
 

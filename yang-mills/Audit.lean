@@ -291,6 +291,12 @@ import MassGap
 #print axioms YangMills.LocalClause.massGapStrongFor_of_two
 #print axioms YangMills.LocalClause.SU2_massGapStrong_of_two
 #print axioms YangMills.LocalClause.yangMillsMassGapStrong_of_twist_or_neutral
+#print axioms YangMills.LocalClause.Referee.twistSeed_of_boxTest
+#print axioms YangMills.LocalClause.Referee.subsingleton_kernel
+#print axioms YangMills.LocalClause.Referee.twistSeed_of_classSeed
+#print axioms YangMills.LocalClause.Referee.new_of_old
+#print axioms YangMills.LocalClause.Referee.yangMillsMassGapStrong_split
+#print axioms YangMills.LocalClause.Referee.no_box_of_massless
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
