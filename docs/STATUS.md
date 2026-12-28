@@ -61,9 +61,10 @@ older clause and has no results written).
 **Why it might hold.** It is weaker in content than decay to the squared mean, which flux sectors can spoil. It is expected of a
 theory with a gap (paper judgement). No refutation is known.
 
-**Why doubt it.** It is a form of the gap itself. No plausible finite-size criterion implies it at present: the proof from
-`RuleGradedCore` is vacuous, and the one from `LabelledCore` uses a clause expected to be false. `LocalDecay` is not proved to
-imply it.
+**Why doubt it.** It is a form of the gap itself. For SO(3) and the other groups with a double cover by SU(2), it follows from
+`FluxPaths` (`MassGap/OneCellGap.lean`), an open clause that compares only allowed configurations differing in one cell. That clause
+avoids the known obstruction, but only a trivial model is proved to satisfy it. The proof from `RuleGradedCore` is vacuous, and the
+one from `LabelledCore` uses a clause expected to be false. `LocalDecay` is not proved to imply `PairDecay`.
 
 **Checks passed.** It implies the goal for one group (Lean, `Strong.Realizes.withMassGap_of_pairDecay`). It has had no
 dedicated second reading or negative control that we found.
@@ -103,11 +104,16 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **CAP** (computer-assisted proof through the crossover): hopeless with known methods. It would need a certified error of about
   `7 * 10^-6` per site for one coarse step, for every coarse field, about 31 times; cost is exponential in the variables.
 
+- **UB** (short-distance half plus a coarse start, `MassGap/SplitStart.md`): the implication is proved. The published construction does not supply
+  its hypotheses, because it has hypercubic tori only and no expansion with two slabs held.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **DP, AV:** a usable finite clause for groups that are not simply connected (each flux class lifted to SU(2); or comparing only
   boundaries that differ in one cell).
 - **SK:** does a gap imply `FiniteCriterion`? If not, what is the weakest finite clause that it does imply?
-- **RF:** the finite criterion up to gauge transformations.
-- **UB:** an alternative split into a short-distance half and a fixed finite lattice.
+- **RF:** a second reading of `FluxPaths`. Finished before that: `FiniteCriterionGauge`, a form up to gauge that `FiniteCriterion` implies and
+  that still gives the goal for SU(2) (`MassGap/FiniteGaugeCriterion.lean`).
+- **PD:** a second reading of `PairDecay`.
+- **LT:** recent outside work on the long-distance problem.
 - **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.

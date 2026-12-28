@@ -642,3 +642,23 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **ST: status page** `docs/STATUS.md`, read by me. Its list of outdated lines in RESULTS.md is applied: the two current clauses now come first under "Open", and clauses expected to be false are marked.
 - Track PD (Opus 5.6) takes the slot: second reading and negative control for `PairDecay`, the clause the non-simply-connected groups rest on. It has had neither.
 - Running: DP, AV, CP, SK, RF, UB, PD (all Opus 5.6).
+
+- **AV: a clause for groups with flux that the regluing argument does not touch** (`MassGap/OneCell*.lean`, `OneCell.md`; statements read by me). It compares only allowed configurations that differ in one cell, joined after an update by a
+  random path of allowed one-cell changes. A class indicator does not change along such a path. Lean: it gives `PairDecay` and the goal for SO(3) and every group with a double cover by SU(2), with the labels proved.
+  For general covers the labels are part of the clause. **Open:** the contraction (`StepsDown`) and a gluing estimate (`Joins`, with a density bound). Nothing shows yet that the Wilson family satisfies it, and
+  the only model proved to satisfy it is trivial.
+- AV next: the same on one finite torus with fixed constants, and a positive control with real contraction.
+
+- **RF: the finite criterion up to gauge works, with the same numbers** (`MassGap/FiniteGauge*.lean`, `FiniteGauge.md`; statements read by me). `FiniteCriterionGauge` follows from `FiniteCriterion` and gives the seed and the SU(2) goal.
+  Testing the two slices with gauge invariant functions only is equivalent to testing with all functions, with the same number. Boundary cells may now be changed one at a time, and only the two ends must be typical.
+  The gain is in the shape of a proof; the infrared problem is unchanged. For ℤ₂ at large β the new criterion fails too, as it should.
+  Missing for a proof: an estimate for each step at interpolated fields, which are not typical, so no probability bound helps.
+- RF next: hostile second reading of the one-cell clause for flux groups (`FluxPaths`).
+- Running: DP, AV, CP, SK, RF, UB, PD (all Opus 5.6).
+
+- One-cell clause landed (`d5b2197`). The gauge version and Split + Start are queued behind it.
+- **UB: Split + Start gives SU(2) in Lean, but the published construction cannot supply it as hoped** (`MassGap/SplitStart.lean`, `SplitStart.md`; statements read by me). `OneSlab` lives on a torus 2Q × (4Q)³ and the
+  construction has hypercubic tori only. On hypercubic tori the chain works too, but `Start` is then a gap at fixed spacing for every large period, not a statement about one finite lattice. The estimates in the source
+  do not give `Split` either: a new expansion with two slabs held is needed (7,000 to 21,000 lines, a guess). Not funded. The best SU(2) clause stays `FiniteCriterion`.
+- Track LT (Opus 5.6) takes the slot: what others published from September to December 2026 that bears on the infrared, judged with our kill tests.
+- Running: DP, AV, CP, SK, RF, PD, LT (all Opus 5.6).
