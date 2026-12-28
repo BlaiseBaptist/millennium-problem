@@ -24,14 +24,14 @@ T3 does not give T2.
 
 **The main lattice result**
 - For SU(2) and `0 ≤ β ≤ 16/25`, one `m > 0` is a gap of the transfer operator on every periodic slice
-  `(ℤ/n)³`: `TrackBK/Seed.lean:90`. Earlier ranges: `β ≤ 9/20` (`TrackSD/Seed.lean:91`), `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
+  `(ℤ/n)³`: `TrackMM/SeedM.lean:64`. Earlier ranges: `β ≤ 11/20` (`TrackBK/Seed.lean:90`), `β ≤ 9/20` (`TrackSD/Seed.lean:91`), `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
   (`TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
 - **The decimation step inequality at weak coupling, for boundedly many steps.** For SU(2) in four dimensions, scale factor 2 or 3,
   every `L₀ ≥ 8` and every `K`: for all large `β` and all `n, m ≤ K`, the defect of `f_n` on the box `b^(m+1) L₀` is strictly
   below that of `f_(n+1)` on `b^m L₀` (`TrackWC/Main.lean:115`, `:121`). The bound may also grow with `β`, extremely slowly: `K = ⌊log log β / 500⌋`,
   for even `L₀ ≥ 8` (`TrackWC/Growth.lean`). T3 needs `n, m` up to order `β`, so this does not reach the correlation length and
   says nothing about confinement.
-- The seed behind it: `TrackBK/Seed.lean:73`. Earlier: `TrackSD/Seed.lean:74`, `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`.
+- The seed behind it: `TrackMM/SeedM.lean:47`. Earlier: `TrackBK/Seed.lean:73`, `TrackSD/Seed.lean:74`, `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`.
 - A seed for every gauge group when `β < artanh(1/12) ≈ 0.0835`: `TrackC/StrongCoupling.lean:69`.
 - Its partition function is the usual SU(2) one: `TrackBJ/Match.lean:83`.
 
