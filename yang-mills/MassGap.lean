@@ -120,4 +120,10 @@ import MassGap.FreeFieldEnergy
 import MassGap.GradedFluxMix
 import MassGap.GradedFluxCore
 import MassGap.GradedFlux
+import MassGap.FluxCoverLocal
+import MassGap.FluxCoverFill
+import MassGap.FluxCoverCochain
+import MassGap.FluxCoverGroup
+import MassGap.FluxCoverFlux
+import MassGap.FluxCoverSO3
 import MassGap.Main
