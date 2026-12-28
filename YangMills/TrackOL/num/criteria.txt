@@ -1,0 +1,25 @@
+Track OL. Written after smoke tests at N = 4 only (U(1) beta 2; SU(2) beta 100; Higgs beta 2.6 kappa 1.5), before every run below.
+
+Quantity. g = slow covariant curl (momentum 2 pi/N, links flowed to radius N/4, frame = three lowest modes of the adjoint Laplacian of the flowed links).
+K1 = (tree response)^2 / (Var g * beta * flat) = exact smallest cost, in units of the flat cost, of a vector field with mean response equal to tree level.
+Kp = same with the mean response of the plain covariant shift. Colour direction 3 = the costliest one, chosen on half of the waves and measured on the other half.
+Three directions are sorted the same way in both theories, without using the Higgs field.
+
+A  pure SU(2), beta 2.6 and 3.0, direction 3: BOUNDED if K1(12)/K1(4) <= 1.25 and all K1 <= 1.5. GROWS if K1(12)/K1(4) >= 1.5. Between: undecided.
+B  Higgs, beta 2.6, kappa 1.5, direction 3: GROWS if K1(12)/K1(4) >= 2 and K1(12)/K1(8) >= 1.4.
+C  U(1), beta 2.0: BOUNDED if all K1 <= 1.1.
+SEPARATES if A bounded and B grows. If A and B agree, the lens is dead.
+D  tau_int <= 1.5 measurements for the slow variance, else errors are enlarged by sqrt(2 tau).
+E  explicit trial lifts (5 types, coefficients fitted on half of the chains, measured on the other half), SU(2) beta 2.4 and 2.6, N = 8:
+   GOOD if K1 <= 1.25 times the exact smallest cost; else no explicit good lift is found.
+F  expected drop of K1 from asymptotic freedom, 4 -> 12: 0.3715 ln 3 / beta = 0.16 at 2.6, 0.14 at 3.0 (one loop, not a criterion).
+
+Added after 10 of the 22 runs of run.sh (N = 4 and 6), before any run of the mode "four" except the control at beta 100, N = 4 (R4 = 1.005(9), 1 expected):
+G  part (iii), only if A and B separate. R4 = cost of the second-order term forced by duality, in units of the sum of the disconnected terms, axis momenta 1..N/4.
+   EXCESS if R4(shells 1..3, N = 12) >= 1.2 and R4 rises with the number of shells. NONE FORCED if R4 <= 1.1. This is a lower bound, so "none forced" does not prove (iii).
+
+Added after the N = 4 and N = 6 runs, before any run of the mode "five":
+H  paper claim: for the bare (unflowed) slow curl with local frames the variance is at least c(beta) * flat in EVERY theory, because single links keep a finite conditional variance.
+   Then part (i) with mean response holds in the Higgs phase too, and the growth seen there must stop at a level that depends on beta and kappa only.
+   CONFIRMED if, for the Higgs theory, K1 with local frames (a = vec U_01, b = vec U_23, a x b at the same site) changes by <= 10% from N = 6 to 12 and stays bounded; the same for SU(2).
+   Also printed: K1 across phi with the Laplacian frames at flow times 0, t0/4, t0, N = 6, 8, 12, 16.
