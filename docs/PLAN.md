@@ -415,3 +415,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Next gates: `cost_near` and `cost_cauchy`, which the source does not state, and the path letters (SL); one pairing for all fields and states (CO).
 - Unchanged: the finished route gives SU(2) only if the box passes at some large physical size in the continuum limit, which is open.
 - Running: NB, TN, CO, SL, DP, FX, HT (all Opus 5.6).
+
+- **NB: the b = 3 numbers at the tightest step (n = 19, κ = 2.25) are confirmed on littlearch** with new seeds: s = -0.288(15) at N = 6 and -0.196(10) at N = 8
+  (plaquette flow), against -0.287(10) and -0.203(8) on bigarch. The other five b = 3 steps and the b = 2 defects have still run on bigarch only.
+  The margin shrinks with N; N = 10 (30⁴) is running, then the direct b = 3 defects.
