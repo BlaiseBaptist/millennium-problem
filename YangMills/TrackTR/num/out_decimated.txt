@@ -1,0 +1,27 @@
+# O4 m par=1 L=4 eta=3.0e-3 chi=110 tols=2e-2 irreps=8 tail=3.0e-10
+L=  4 D=0.113262 certified [0.103876, 0.122623] half-width 9.37e-3 | lnZ(Lx2L)=[-10.8723506,-10.8676777] mass=1.41265 (rep 65) mL=5.65 fin 80.6s total 126.7s
+# O4 m par=1.2 L=4 eta=3.0e-3 chi=110 tols=2e-2 irreps=9 tail=7.3e-11
+L=  4 D=0.379767 certified [0.355912, 0.403058] half-width 2.36e-2 | lnZ(Lx2L)=[-16.3751173,-16.3635057] mass=1.03779 (rep 65) mL=4.15 fin 77.4s total 112.7s
+# O4 m par=1.3 L=4 eta=3.0e-3 chi=110 tols=2e-2 irreps=9 tail=2.6e-10
+L=  4 D=0.617927 certified [0.582403, 0.651446] half-width 3.45e-2 | lnZ(Lx2L)=[-19.0881946,-19.0714835] mass=0.87728 (rep 65) mL=3.51 fin 65.9s total 97.7s
+# O4 m par=1.35 L=4 eta=3.0e-3 chi=110 tols=2e-2 irreps=9 tail=4.8e-10
+L=  4 D=0.765879 certified [0.717384, 0.810869] half-width 4.67e-2 | lnZ(Lx2L)=[-20.4028279,-20.3804019] mass=0.80336 (rep 65) mL=3.21 fin 65.8s total 97.5s
+# O4 m par=1.4 L=4 eta=3.0e-3 chi=110 tols=2e-2 irreps=9 tail=8.5e-10
+L=  4 D=0.931210 certified [0.867131, 0.989453] half-width 6.12e-2 | lnZ(Lx2L)=[-21.6797804,-21.6507577] mass=0.73369 (rep 65) mL=2.93 fin 67.9s total 101.6s
+# O4 w par=0.8 L=4 eta=1.0e-3 chi=110 tols=2e-2 irreps=10 tail=3.1e-10
+L=  4 D=0.135846 certified [0.125654, 0.145975] half-width 1.02e-2 | lnZ(Lx2L)=[-12.0381134,-12.0330571] mass=1.35819 (rep 65) mL=5.43 fin 87.3s total 134.9s
+# O4 w par=0.8 L=8 eta=2.0e-2 chi=110 tols=5e-2 irreps=10 tail=3.1e-10
+L=  8 D=0.001177 certified [0.000000, 0.051545] half-width 5.04e-2 | lnZ(Lx2L)=[-48.4256178,-48.4004340] mass=1.29487 (rep 65) mL=10.36 fin 0.0s total 0.4s
+# O4 w par=1 L=4 eta=1.0e-3 chi=110 tols=2e-2 irreps=11 tail=1.4e-10
+L=  4 D=0.361773 certified [0.334137, 0.388628] half-width 2.72e-2 | lnZ(Lx2L)=[-16.8638732,-16.8504750] mass=1.05453 (rep 65) mL=4.22 fin 75.4s total 117.1s
+# O4 w par=1 L=8 eta=2.0e-2 chi=110 tols=5e-2 irreps=11 tail=1.4e-10
+L=  8 D=0.010539 certified [0.000000, 0.070675] half-width 6.02e-2 | lnZ(Lx2L)=[-68.1828778,-68.1528115] mass=0.99637 (rep 65) mL=7.97 fin 0.7s total 2.2s
+beta=1 T=4 slice 4x4x4 area 32: S2 = 0.123(0.061)  per area 0.0039(0.0019)
+beta=1.6 T=4 slice 4x4x4 area 32: S2 = 1.610(0.071)  per area 0.0503(0.0022)
+beta=2 T=4 slice 4x4x4 area 32: S2 = 6.320(0.080)  per area 0.1975(0.0025)
+beta=2 T=6 slice 4x4x4 area 32: S2 = 6.313(0.102)  per area 0.1973(0.0032)
+beta=2 T=4 slice 4x6x6 area 72: S2 = 14.495(0.187)  per area 0.2013(0.0026)
+beta=2 T=6 slice 6x6x6 area 72: S2 = 13.864(0.237)  per area 0.1925(0.0033)
+beta=2.3 T=6 slice 6x6x6 area 72: S2 = 39.470(0.318)  per area 0.5482(0.0044)
+
+[exited with code 0]

@@ -1,0 +1,36 @@
+# Z2 w par=0.3 L=8 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L=  8 D=0.025680 certified [0.021256, 0.030091] half-width 4.42e-3 | lnZ(Lx2L)=[-25.5144804,-25.5122749] mass=0.68116 (rep 1) mL=5.45 fin 0.0s total 0
+# time: products 0.0s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.3 L=16 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 16 D=0.000217 certified [0.000000, 0.006328] half-width 6.11e-3 | lnZ(Lx2L)=[-102.1095409,-102.1064856] mass=0.65639 (rep 1) mL=10.50 fin 0.0s tota
+# time: products 0.0s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.3 L=32 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 32 D=0.000000 certified [0.000000, 0.008200] half-width 8.20e-3 | lnZ(Lx2L)=[-408.4381539,-408.4340542] mass=0.67703 (rep 1) mL=21.66 fin 0.0s tota
+# time: products 0.0s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.42 L=8 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L=  8 D=0.706866 certified [0.702114, 0.711245] half-width 4.57e-3 | lnZ(Lx2L)=[-38.0165331,-38.0143451] mass=0.11672 (rep 1) mL=0.93 fin 0.0s total 0
+# time: products 0.1s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.42 L=16 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 16 D=0.516401 certified [0.506680, 0.525743] half-width 9.53e-3 | lnZ(Lx2L)=[-153.8022378,-153.7975709] mass=0.09884 (rep 1) mL=1.58 fin 0.1s total
+# time: products 0.1s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.42 L=32 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 32 D=0.194363 certified [0.182145, 0.206413] half-width 1.21e-2 | lnZ(Lx2L)=[-616.3609546,-616.3549309] mass=0.09354 (rep 1) mL=2.99 fin 0.2s total
+# time: products 0.4s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.440687 L=8 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L=  8 D=0.790946 certified [0.786024, 0.795439] half-width 4.71e-3 | lnZ(Lx2L)=[-39.3174409,-39.3151964] mass=0.05413 (rep 1) mL=0.43 fin 0.0s total 0
+# time: products 0.0s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.440687 L=16 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 16 D=0.786408 certified [0.776159, 0.796035] half-width 9.94e-3 | lnZ(Lx2L)=[-159.4191375,-159.4143307] mass=0.02690 (rep 1) mL=0.43 fin 0.1s total
+# time: products 0.1s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.440687 L=32 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 32 D=0.785337 certified [0.772564, 0.797418] half-width 1.24e-2 | lnZ(Lx2L)=[-639.8160858,-639.8100521] mass=0.01343 (rep 1) mL=0.43 fin 0.3s total
+# time: products 0.6s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.5 L=8 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L=  8 D=0.714694 certified [0.710805, 0.718276] half-width 3.74e-3 | lnZ(Lx2L)=[-41.5175674,-41.5157777] mass=0.00268 (rep 1) mL=0.02 fin 0.0s total 0
+# time: products 0.0s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.5 L=16 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 16 D=0.694293 certified [0.687054, 0.701127] half-width 7.04e-3 | lnZ(Lx2L)=[-168.1926101,-168.1891981] mass=0.00005 (rep 1) mL=0.00 fin 0.0s total
+# time: products 0.0s recoupling 0.0s eigen 0.0s
+# Z2 w par=0.5 L=32 eta=1.0e-2 chi=60 tols=1e-3 irreps=2 tail=0.0e0
+L= 32 D=0.693149 certified [0.684088, 0.701798] half-width 8.85e-3 | lnZ(Lx2L)=[-674.8516633,-674.8473437] mass=0.00000 (rep 1) mL=0.00 fin 0.0s total
+# time: products 0.1s recoupling 0.0s eigen 0.0s

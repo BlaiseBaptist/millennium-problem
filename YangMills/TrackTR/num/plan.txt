@@ -1,0 +1,35 @@
+TRACK TR: PLAN AND CRITERIA. Written before any run.
+
+Object. D(L) = 2 log Z(L x 2L) - log Z(2L x 2L), periodic. With T the transfer matrix on a ring of 2L sites and rho = T^L/tr T^L: D = -log tr rho^2.
+Models: O(4) (SU(2) chiral), O(3), O(2), Ising. Weight exp(beta s.s'); decimated weights for task 3.
+
+Method. Tile tensors, legs labelled by irreducible representations, only reduced tensors stored (6j symbols). Tiles are doubled in height, then in width, in turn.
+Each doubled leg is cut to a subspace P. Three kinds of error, all kept:
+ (1) cut of a leg: chessboard estimate (reflection positivity). N(t) = Z(torus of reflected copies of t)^(1/V) is a seminorm, N <= Hilbert-Schmidt norm. On a torus of
+     n x m tiles, |Z - Z(cut)| <= (tr w^n)^m - a^(nm), w = [[a,b],[b,c]], a = N(PtP), b = |PtQ|_HS, c = |QtQ|_HS. n, m even.
+ (2) factorizations and rounding: HS norm of the remainder, first order, by the triangle inequality for N.
+ (3) cut of the character expansion at the start: explicit tail.
+Rounding: standard forward bounds (gamma_n) for my own matrix product, carried as an HS error with every tensor. Eigenvectors are not trusted: only checked a posteriori.
+
+"Certified" = enclosure from (1)-(3). Pass criteria:
+ A. Task 1 success at a coupling: certified upper end of D(L) below the 2D threshold (to be derived, on paper and in Lean) at some L. Width of the enclosure <= 0.05; aim 0.01.
+ B. Controls. Ising: the exact value (Kaufman) must lie in every enclosure; D(L) must stay above the threshold at K > K_c. O(2) above its transition (beta >= 1.2): must not pass at any L tried.
+    O(4), O(3): exact small tori (independent method) inside the enclosure. Any exact value outside an enclosure voids the method until explained.
+ C. Task 2: least number of multiplets chi (per leg) and time such that the certified width/2 is <= 0.01, at fixed L/xi, for at least 3 values of xi. Fit log chi against log xi and against (log xi)^2 or
+    power law; with only 3 or 4 points the choice between laws is reported as undecided unless one misses by more than 20 percent.
+ D. Task 3: step certified if the upper end of D(f,2L) is below the larger of delta and the lower end of D(g,L), with both sides above delta = 0.0385 (otherwise it is trivial, and is reported as trivial).
+ E. Task 4: "dead" if the lower estimate of memory exceeds 10^18 bytes; "possible" if below 10^15.
+Pilot: at most 30 minutes; if xi = 2 is out of reach, tasks 2 and 4 only.
+Mon Dec 28 12:36:32 EST 2026
+
+ADDENDUM (13:25, after the pilot, before the runs it describes).
+Pilot verdict: xi = 2.4 is in reach, so Task 1 goes on. 2D threshold: D(L) <= log(5/4) = 0.2231 (Lean, Certificate.lean).
+The bound of a cut was sharpened twice during the pilot (pairs of tiles; exact torus norm for the first discarded states). Criteria unchanged.
+Task 4 measurement. S2 = -ln tr rho_A^2 for 4D SU(2) Wilson, A = all links of half the slice (a slab), two replicas, thermodynamic integration in the mixing lambda
+(8 Gauss points). A capture of weight 1-e needs rank >= (1-e)^2 exp(S2). S2 per unit area is accepted if two transverse sizes agree within 10 percent.
+Check of the code: at small beta, S2 against the leading strong-coupling order; and lambda = 0 gives twice the single-replica plaquette.
+
+ADDENDUM 2 (Dec 28, 15:00, after the runs). Outcome against the criteria.
+A: the threshold part is met; the width part (enclosure <= 0.05) is met at no coupling that is reported as a pass. B: met. C: a certified error of 0.01 was not reached; the law comes from the
+measured spectra, extrapolated beyond 300 multiplets. D: met. E: dead.
+Memory: seven or more runs passed the 6 GB cap for a time (highest single peak 11.2 GB) before the guard was right. Freed blocks were kept by the allocator; fixed by mapping large blocks directly.

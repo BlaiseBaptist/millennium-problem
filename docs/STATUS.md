@@ -161,8 +161,11 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
   The slack needed grows with the box size and these boxes do not bound it. SU(N) for `N ≥ 6` and the other groups are untested through the crossover; a first-order bulk transition there could defeat the step.
   Correction: the older theorem for all groups also asked groups that are not simply connected for a second open statement (`LocalDecay`). `yangMillsMassGapStrong_of_tunedSteps` (`MassGap/TunedCover.lean`, Lean) replaces it by the same step on the covering group plus one new first step, which is untested.
 
+- **TR** (tensor renormalization with error bounds, `docs/tracks/TR.md`): works in 2D, dead in 4D near `β = 2`. In the 2D O(4) model the box test passes up to correlation length about 2.4, and the untuned step from side 4 to 8 holds for every `β` in [1.2, 1.325] (computed in double precision with rounding bounds derived by hand; not interval arithmetic, not checked by Lean).
+  That `D(L) ≤ 0.223` at one `L` gives a gap on all rings of `2^(k+1) L` sites is Lean (`uniform_gap_of_certificate`, `YangMills/TrackTR/Certificate.lean`); that the spin models fit its structure is paper. In 4D the cheapest known scheme misses by about 23 powers of ten in memory (estimate).
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes), **RS** (precise test in 2D spin models, with O(2) as control).
-- Others: **TR** (certified tensor renormalization through the crossover of the 2D O(4) model, and its price in 4D), **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card), **MR** (Monte Carlo on a graphics card: how large is the remainder of the true blocked SU(2) action, and does the block step contract? This decides whether a computer-assisted proof has a design).
+- Others: **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card), **MR** (Monte Carlo on a graphics card: how large is the remainder of the true blocked SU(2) action, and does the block step contract? This decides whether a computer-assisted proof has a design).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

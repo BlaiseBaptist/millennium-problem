@@ -1,0 +1,64 @@
+  lambda 0.0199: dlnZ/dlambda = -44.974(0.186)  plaquette 0.24292
+  lambda 0.1017: dlnZ/dlambda = -37.117(0.203)  plaquette 0.24315
+  lambda 0.2372: dlnZ/dlambda = -24.426(0.165)  plaquette 0.24317
+  lambda 0.4083: dlnZ/dlambda = -8.673(0.177)  plaquette 0.24321
+  lambda 0.5917: dlnZ/dlambda = 8.388(0.165)  plaquette 0.24303
+  lambda 0.7628: dlnZ/dlambda = 24.201(0.091)  plaquette 0.24315
+  lambda 0.8983: dlnZ/dlambda = 36.995(0.122)  plaquette 0.24308
+  lambda 0.9801: dlnZ/dlambda = 44.523(0.197)  plaquette 0.24314
+beta=1 T=4 slice 4x4x4 area 32: S2 = 0.123(0.061)  per area 0.0039(0.0019)
+  lambda 0.0199: dlnZ/dlambda = -114.376(0.163)  plaquette 0.38762
+  lambda 0.1017: dlnZ/dlambda = -94.264(0.187)  plaquette 0.38708
+  lambda 0.2372: dlnZ/dlambda = -62.435(0.189)  plaquette 0.38671
+  lambda 0.4083: dlnZ/dlambda = -22.590(0.164)  plaquette 0.38632
+  lambda 0.5917: dlnZ/dlambda = 19.503(0.229)  plaquette 0.38673
+  lambda 0.7628: dlnZ/dlambda = 59.267(0.170)  plaquette 0.38654
+  lambda 0.8983: dlnZ/dlambda = 90.943(0.157)  plaquette 0.38657
+  lambda 0.9801: dlnZ/dlambda = 110.747(0.202)  plaquette 0.38666
+beta=1.6 T=4 slice 4x4x4 area 32: S2 = 1.610(0.071)  per area 0.0503(0.0022)
+  lambda 0.0199: dlnZ/dlambda = -184.667(0.191)  plaquette 0.50100
+  lambda 0.1017: dlnZ/dlambda = -153.087(0.253)  plaquette 0.50016
+  lambda 0.2372: dlnZ/dlambda = -101.604(0.232)  plaquette 0.49818
+  lambda 0.4083: dlnZ/dlambda = -38.941(0.189)  plaquette 0.49684
+  lambda 0.5917: dlnZ/dlambda = 26.738(0.202)  plaquette 0.49609
+  lambda 0.7628: dlnZ/dlambda = 89.163(0.210)  plaquette 0.49615
+  lambda 0.8983: dlnZ/dlambda = 139.897(0.195)  plaquette 0.49665
+  lambda 0.9801: dlnZ/dlambda = 171.065(0.190)  plaquette 0.49681
+beta=2 T=4 slice 4x4x4 area 32: S2 = 6.320(0.080)  per area 0.1975(0.0025)
+  lambda 0.0199: dlnZ/dlambda = -184.740(0.288)  plaquette 0.50125
+  lambda 0.1017: dlnZ/dlambda = -153.480(0.246)  plaquette 0.50025
+  lambda 0.2372: dlnZ/dlambda = -101.863(0.367)  plaquette 0.49952
+  lambda 0.4083: dlnZ/dlambda = -39.004(0.274)  plaquette 0.49855
+  lambda 0.5917: dlnZ/dlambda = 27.253(0.204)  plaquette 0.49810
+  lambda 0.7628: dlnZ/dlambda = 89.149(0.231)  plaquette 0.49801
+  lambda 0.8983: dlnZ/dlambda = 139.961(0.235)  plaquette 0.49848
+  lambda 0.9801: dlnZ/dlambda = 171.222(0.314)  plaquette 0.49873
+beta=2 T=6 slice 4x4x4 area 32: S2 = 6.313(0.102)  per area 0.1973(0.0032)
+  lambda 0.0199: dlnZ/dlambda = -416.235(0.476)  plaquette 0.50098
+  lambda 0.1017: dlnZ/dlambda = -343.837(0.553)  plaquette 0.49997
+  lambda 0.2372: dlnZ/dlambda = -229.350(0.471)  plaquette 0.49853
+  lambda 0.4083: dlnZ/dlambda = -87.999(0.426)  plaquette 0.49679
+  lambda 0.5917: dlnZ/dlambda = 60.428(0.482)  plaquette 0.49647
+  lambda 0.7628: dlnZ/dlambda = 199.607(0.535)  plaquette 0.49601
+  lambda 0.8983: dlnZ/dlambda = 314.598(0.522)  plaquette 0.49669
+  lambda 0.9801: dlnZ/dlambda = 385.037(0.618)  plaquette 0.49707
+beta=2 T=4 slice 4x6x6 area 72: S2 = 14.495(0.187)  per area 0.2013(0.0026)
+  lambda 0.0199: dlnZ/dlambda = -623.496(0.622)  plaquette 0.50105
+  lambda 0.1017: dlnZ/dlambda = -514.638(0.579)  plaquette 0.50031
+  lambda 0.2372: dlnZ/dlambda = -338.756(0.549)  plaquette 0.49932
+  lambda 0.4083: dlnZ/dlambda = -124.774(0.482)  plaquette 0.49869
+  lambda 0.5917: dlnZ/dlambda = 98.317(0.670)  plaquette 0.49835
+  lambda 0.7628: dlnZ/dlambda = 312.241(0.829)  plaquette 0.49821
+  lambda 0.8983: dlnZ/dlambda = 484.926(0.519)  plaquette 0.49897
+  lambda 0.9801: dlnZ/dlambda = 591.821(0.561)  plaquette 0.49952
+beta=2 T=6 slice 6x6x6 area 72: S2 = 13.864(0.237)  per area 0.1925(0.0033)
+  lambda 0.0199: dlnZ/dlambda = -865.023(1.103)  plaquette 0.60285
+  lambda 0.1017: dlnZ/dlambda = -725.455(0.924)  plaquette 0.60138
+  lambda 0.2372: dlnZ/dlambda = -491.821(0.783)  plaquette 0.59941
+  lambda 0.4083: dlnZ/dlambda = -195.087(0.757)  plaquette 0.59703
+  lambda 0.5917: dlnZ/dlambda = 114.286(0.910)  plaquette 0.59601
+  lambda 0.7628: dlnZ/dlambda = 410.800(0.727)  plaquette 0.59573
+  lambda 0.8983: dlnZ/dlambda = 649.808(0.891)  plaquette 0.59646
+  lambda 0.9801: dlnZ/dlambda = 791.966(1.116)  plaquette 0.59737
+beta=2.3 T=6 slice 6x6x6 area 72: S2 = 39.470(0.318)  per area 0.5482(0.0044)
+END

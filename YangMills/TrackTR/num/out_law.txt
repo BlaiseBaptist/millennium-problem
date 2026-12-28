@@ -1,0 +1,196 @@
+# O4 w par=1.2 L=8 eta=1.0e-1 chi=60 tols=1e-1 irreps=11 tail=9.9e-10
+step  1 h leg=2 chi=33 full=331 chis=8 theta=6.53e-5 err=4.6e-11 0.1s  S=2.789
+     theta(chi): 10:3.0e-3 20:3.1e-4 30:9.3e-5 40:1.9e-5 60:3.1e-6 80:4.3e-7 100:1.2e-7 150:7.0e-9 200:4.3e-10 300:9.4e-12
+     factorization: N(delta)<=8.61e-6; asymmetry HS 1.61e-8 S4 3.93e-9; entries 1.5e5; 10 Gflop/s
+step  2 w leg=2 chi=17 full=115 chis=91 theta=1.78e-4 err=8.0e-11 0.1s  S=2.150
+     theta(chi): 10:1.0e-3 20:6.5e-5 30:1.5e-5 40:2.0e-6 60:1.9e-7 80:1.6e-8 100:1.7e-9 150:2.9e-11 200:9.9e-13 300:2.1e-15
+     factorization: N(delta)<=4.48e-5; asymmetry HS 1.41e-6 S4 2.80e-7; entries 3.4e5; 13 Gflop/s
+step  3 h leg=4 chi=26 full=154 chis=61 theta=7.58e-4 err=5.9e-11 0.2s  S=2.663
+     theta(chi): 10:3.5e-3 20:1.5e-3 30:4.9e-4 40:2.8e-4 60:1.0e-4 80:4.6e-5 100:2.6e-5 150:7.2e-6 200:3.3e-6 300:7.8e-7
+     factorization: N(delta)<=1.49e-4; asymmetry HS 4.16e-6 S4 1.42e-6; entries 1.8e5; 16 Gflop/s
+step  4 h leg=8 chi=31 full=169 chis=106 theta=3.21e-3 err=6.1e-11 0.1s  S=3.420
+     theta(chi): 10:1.0e-2 20:4.2e-3 30:2.6e-3 40:1.7e-3 60:8.6e-4 80:5.2e-4 100:3.4e-4 150:1.6e-4 200:8.8e-5 300:3.4e-5
+     factorization: N(delta)<=5.81e-4; asymmetry HS 4.04e-5 S4 1.43e-5; entries 2.4e5; 17 Gflop/s
+     final product: 6.73e5 entries
+     share per unit of theta(chi): 1: 638.7  2: 254.9  3: 137.4  4: 82.2
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 4.2e-2+2.2e-3  2: 4.5e-2+6.4e-3  3: 1.0e-1+9.6e-3  4: 2.4e-1+2.0e-2
+L=  8 D=0.061841 certified [0.000000, 0.558567] half-width 4.98e-1 | lnZ(Lx2L)=[-87.8632594,-87.6149226] mass=0.75049 (rep 65) mL=6.00 fin 0.0s total 0.5s
+# time: products 0.2s recoupling 0.2s eigen 0.1s
+# O4 w par=1.6 L=16 eta=1.0e-1 chi=60 tols=1e-1 irreps=12 tail=1.5e-9
+step  1 h leg=2 chi=60 full=827 chis=11 theta=1.73e-5 err=1.9e-10 0.2s  S=3.434
+     theta(chi): 10:6.5e-3 20:1.0e-3 30:2.9e-4 40:8.9e-5 60:1.7e-5 80:3.5e-6 100:1.2e-6 150:9.6e-8 200:9.6e-9 300:3.5e-10
+     factorization: N(delta)<=1.67e-7; asymmetry HS 2.45e-11 S4 4.99e-12; entries 8.1e5; 20 Gflop/s
+step  2 w leg=2 chi=39 full=440 chis=210 theta=1.78e-5 err=7.0e-10 0.7s  S=2.808
+     theta(chi): 10:3.0e-3 20:3.0e-4 30:6.3e-5 40:1.5e-5 60:2.1e-6 80:2.9e-7 100:7.8e-8 150:2.9e-9 200:1.8e-10 300:1.4e-12
+     factorization: N(delta)<=3.27e-6; asymmetry HS 1.37e-7 S4 2.21e-8; entries 8.0e6; 33 Gflop/s
+step  3 h leg=4 chi=60 full=519 chis=185 theta=4.51e-4 err=5.9e-10 4.5s  S=3.771
+     theta(chi): 10:1.0e-2 20:3.2e-3 30:1.5e-3 40:9.5e-4 60:4.3e-4 80:2.2e-4 100:1.4e-4 150:5.2e-5 200:2.5e-5 300:8.5e-6
+     factorization: N(delta)<=7.35e-6; asymmetry HS 1.27e-6 S4 3.79e-7; entries 6.5e6; 40 Gflop/s
+step  4 w leg=4 chi=49 full=413 chis=673 theta=2.35e-4 err=8.2e-10 9.6s  S=3.334
+     theta(chi): 10:6.0e-3 20:1.5e-3 30:5.7e-4 40:3.4e-4 60:1.0e-4 80:4.6e-5 100:2.7e-5 150:6.2e-6 200:2.3e-6 300:5.1e-7
+     factorization: N(delta)<=2.44e-5; asymmetry HS 4.60e-6 S4 6.95e-7; entries 9.2e6; 36 Gflop/s
+step  5 h leg=8 chi=54 full=426 chis=550 theta=9.14e-4 err=5.5e-10 11.6s  S=3.803
+     theta(chi): 10:8.9e-3 20:4.3e-3 30:1.7e-3 40:1.2e-3 60:5.9e-4 80:2.8e-4 100:2.0e-4 150:7.7e-5 200:3.9e-5 300:1.4e-5
+     factorization: N(delta)<=7.86e-5; asymmetry HS 1.79e-5 S4 4.08e-6; entries 7.2e6; 36 Gflop/s
+step  6 h leg=16 chi=48 full=309 chis=395 theta=3.71e-3 err=4.0e-10 6.3s  S=4.496
+     theta(chi): 10:1.4e-2 20:7.3e-3 30:4.6e-3 40:3.1e-3 60:1.8e-3 80:1.2e-3 100:8.5e-4 150:4.3e-4 200:2.6e-4 300:1.2e-4
+     factorization: N(delta)<=2.94e-4; asymmetry HS 5.94e-5 S4 1.49e-5; entries 5.2e6; 36 Gflop/s
+     final product: 5.01e6 entries
+     share per unit of theta(chi): 1: 5281.1  2: 2310.8  3: 1496.6  4: 674.7  5: 367.7  6: 218.1
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 9.1e-2+2.2e-4  2: 4.1e-2+2.7e-3  3: 6.6e-1+3.0e-3  4: 1.6e-1+5.4e-3  5: 3.2e-1+8.6e-3  6: 7.0e-1+1.6e-2
+L= 16 D=0.070232 certified [0.000000, 2.049739] half-width 1.98e0 | lnZ(Lx2L)=[-494.7102698,-493.7205440] mass=0.36078 (rep 65) mL=5.77 fin 0.6s total 35.5s
+# time: products 26.7s recoupling 4.3s eigen 4.3s
+# O4 w par=1.95 L=32 eta=1.0e-1 chi=60 tols=2e-1 irreps=13 tail=1.2e-9
+step  1 h leg=2 chi=60 full=889 chis=12 theta=4.43e-5 err=2.4e-10 0.3s  S=3.847
+     theta(chi): 10:8.0e-3 20:1.6e-3 30:5.2e-4 40:2.0e-4 60:4.4e-5 80:1.1e-5 100:4.3e-6 150:4.4e-7 200:6.0e-8 300:3.1e-9
+     factorization: N(delta)<=1.39e-7; asymmetry HS 7.20e-12 S4 1.46e-12; entries 1.0e6; 19 Gflop/s
+step  2 w leg=2 chi=60 full=885 chis=292 theta=6.29e-6 err=1.9e-9 1.7s  S=3.223
+     theta(chi): 10:3.8e-3 20:5.1e-4 30:1.3e-4 40:4.1e-5 60:6.2e-6 80:1.1e-6 100:3.5e-7 150:1.7e-8 200:1.5e-9 300:2.3e-11
+     factorization: N(delta)<=4.81e-7; asymmetry HS 2.95e-8 S4 3.43e-9; entries 2.3e7; 37 Gflop/s
+step  3 h leg=4 chi=60 full=576 chis=1227 theta=7.69e-4 err=8.7e-10 56.4s  S=4.426
+     theta(chi): 10:1.3e-2 20:4.5e-3 30:2.3e-3 40:1.5e-3 60:7.3e-4 80:4.2e-4 100:2.7e-4 150:1.1e-4 200:5.7e-5 300:2.2e-5
+     factorization: N(delta)<=8.16e-7; asymmetry HS 6.34e-8 S4 9.27e-9; entries 1.7e7; 33 Gflop/s
+step  4 w leg=4 chi=60 full=587 chis=1375 theta=2.41e-4 err=1.8e-9 47.5s  S=3.962
+     theta(chi): 10:1.0e-2 20:2.7e-3 30:1.2e-3 40:6.4e-4 60:2.3e-4 80:1.1e-4 100:6.3e-5 150:1.8e-5 200:7.6e-6 300:1.9e-6
+     factorization: N(delta)<=3.30e-6; asymmetry HS 6.65e-7 S4 8.26e-8; entries 1.5e7; 35 Gflop/s
+step  5 h leg=8 chi=60 full=528 chis=1665 theta=1.58e-3 err=9.4e-10 48.7s  S=4.866
+     theta(chi): 10:1.7e-2 20:7.0e-3 30:3.9e-3 40:2.6e-3 60:1.4e-3 80:8.2e-4 100:5.7e-4 150:2.6e-4 200:1.4e-4 300:5.9e-5
+     factorization: N(delta)<=1.05e-5; asymmetry HS 1.55e-6 S4 2.09e-7; entries 1.5e7; 36 Gflop/s
+step  6 w leg=8 chi=60 full=510 chis=1177 theta=8.73e-4 err=1.4e-9 38.7s  S=4.412
+     theta(chi): 10:1.4e-2 20:4.9e-3 30:2.4e-3 40:1.6e-3 60:7.0e-4 80:3.5e-4 100:2.3e-4 150:7.2e-5 200:3.5e-5 300:1.0e-5
+     factorization: N(delta)<=3.76e-5; asymmetry HS 9.58e-6 S4 1.17e-6; entries 1.4e7; 36 Gflop/s
+step  7 h leg=16 chi=60 full=513 chis=889 theta=2.74e-3 err=9.2e-10 30.5s  S=4.917
+     theta(chi): 10:1.7e-2 20:7.9e-3 30:4.4e-3 40:3.3e-3 60:1.8e-3 80:1.0e-3 100:7.2e-4 150:3.2e-4 200:1.8e-4 300:7.2e-5
+     factorization: N(delta)<=1.26e-4; asymmetry HS 2.84e-5 S4 4.63e-6; entries 1.4e7; 36 Gflop/s
+step  8 h leg=32 chi=60 full=458 chis=469 theta=8.57e-3 err=6.0e-10 18.7s  S=5.550
+     theta(chi): 10:1.8e-2 20:1.1e-2 30:7.1e-3 40:5.2e-3 60:3.4e-3 80:2.3e-3 100:1.7e-3 150:9.0e-4 200:5.8e-4 300:2.9e-4
+     factorization: N(delta)<=5.19e-4; asymmetry HS 9.50e-5 S4 1.71e-5; entries 1.4e7; 36 Gflop/s
+     final product: 1.44e7 entries
+     share per unit of theta(chi): 1: 35006.7  2: 16752.7  3: 12799.1  4: 6306.8  5: 4200.2  6: 1901.6  7: 1059.7  8: 628.0
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 1.5e0+9.1e-4  2: 1.1e-1+2.1e-3  3: 9.4e0+1.7e-3  4: 1.5e0+4.2e-3  5: 6.1e0+6.8e-3  6: 1.6e0+1.4e-2  7: 2.6e0+2.2e-2  8: 4.2e0+4.7e-2
+L= 32 D=0.126372 certified [0.000000, 23.976883] half-width 2.39e1 | lnZ(Lx2L)=[-2384.5172164,-2372.5920983] mass=0.15763 (rep 65) mL=5.04 fin 2.6s total 252.9s
+# time: products 208.8s recoupling 28.8s eigen 13.8s
+# O3 w par=1 L=8 eta=1.0e-1 chi=60 tols=1e-1 irreps=10 tail=1.4e-9
+step  1 h leg=2 chi=24 full=122 chis=8 theta=6.71e-5 err=1.0e-11 0.1s  S=2.290
+     theta(chi): 10:2.0e-3 20:1.3e-4 30:1.3e-5 40:2.8e-6 60:1.5e-7 80:7.3e-9 100:6.9e-10 150:5.2e-12 200:8.1e-14 300:1.6e-16
+     factorization: N(delta)<=3.36e-6; asymmetry HS 3.03e-9 S4 9.66e-10; entries 1.0e5; 12 Gflop/s
+step  2 w leg=2 chi=14 full=56 chis=51 theta=1.46e-4 err=2.0e-11 0.0s  S=1.818
+     theta(chi): 10:6.4e-4 20:2.3e-5 30:1.2e-6 40:1.5e-7 60:3.0e-9 80:8.4e-11 100:9.7e-13 150:1.2e-15 200:9.2e-18 300:2.6e-21
+     factorization: N(delta)<=5.57e-5; asymmetry HS 1.80e-6 S4 5.35e-7; entries 2.3e5; 18 Gflop/s
+step  3 h leg=4 chi=22 full=80 chis=38 theta=8.16e-4 err=2.3e-11 0.1s  S=2.347
+     theta(chi): 10:3.8e-3 20:1.1e-3 30:4.1e-4 40:1.9e-4 60:5.8e-5 80:2.6e-5 100:1.0e-5 150:2.7e-6 200:8.1e-7 300:1.5e-7
+     factorization: N(delta)<=2.05e-4; asymmetry HS 6.04e-6 S4 2.55e-6; entries 1.6e5; 21 Gflop/s
+step  4 h leg=8 chi=33 full=117 chis=73 theta=3.09e-3 err=3.2e-11 0.1s  S=3.168
+     theta(chi): 10:1.2e-2 20:4.9e-3 30:2.8e-3 40:1.9e-3 60:8.8e-4 80:5.1e-4 100:3.5e-4 150:1.4e-4 200:6.8e-5 300:2.3e-5
+     factorization: N(delta)<=6.53e-4; asymmetry HS 6.21e-5 S4 2.29e-5; entries 3.7e5; 23 Gflop/s
+     final product: 1.94e6 entries
+     share per unit of theta(chi): 1: 534.7  2: 229.7  3: 127.0  4: 79.4
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 3.6e-2+7.9e-4  2: 3.3e-2+7.4e-3  3: 1.0e-1+1.3e-2  4: 2.3e-1+2.1e-2
+L=  8 D=0.141760 certified [0.000000, 0.615796] half-width 4.77e-1 | lnZ(Lx2L)=[-77.0534636,-76.8165141] mass=0.59315 (rep 128) mL=4.75 fin 0.2s total 0.6s
+# time: products 0.3s recoupling 0.2s eigen 0.1s
+# O3 w par=1.2 L=16 eta=1.0e-1 chi=60 tols=1e-1 irreps=11 tail=4.7e-10
+step  1 h leg=2 chi=43 full=259 chis=9 theta=5.88e-6 err=2.2e-11 0.3s  S=2.581
+     theta(chi): 10:3.3e-3 20:2.7e-4 30:3.6e-5 40:8.5e-6 60:6.0e-7 80:4.1e-8 100:4.7e-9 150:6.0e-11 200:1.2e-12 300:3.4e-15
+     factorization: N(delta)<=1.38e-6; asymmetry HS 3.96e-9 S4 1.19e-9; entries 4.9e5; 27 Gflop/s
+step  2 w leg=2 chi=27 full=139 chis=99 theta=1.60e-5 err=8.2e-11 0.3s  S=2.123
+     theta(chi): 10:1.2e-3 20:5.7e-5 30:5.4e-6 40:9.9e-7 60:4.0e-8 80:1.5e-9 100:6.3e-11 150:2.0e-13 200:1.3e-15 300:5.1e-19
+     factorization: N(delta)<=6.21e-6; asymmetry HS 7.17e-8 S4 2.02e-8; entries 3.3e6; 30 Gflop/s
+step  3 h leg=4 chi=60 full=268 chis=83 theta=1.51e-4 err=1.7e-10 2.8s  S=2.875
+     theta(chi): 10:6.7e-3 20:1.9e-3 30:8.6e-4 40:4.5e-4 60:1.5e-4 80:7.4e-5 100:3.5e-5 150:1.1e-5 200:3.8e-6 300:9.1e-7
+     factorization: N(delta)<=1.15e-5; asymmetry HS 4.50e-7 S4 1.36e-7; entries 5.4e6; 34 Gflop/s
+step  4 w leg=4 chi=34 full=154 chis=342 theta=2.34e-4 err=3.2e-10 8.0s  S=2.564
+     theta(chi): 10:4.2e-3 20:7.7e-4 30:2.9e-4 40:1.3e-4 60:2.9e-5 80:1.3e-5 100:4.3e-6 150:9.2e-7 200:2.1e-7 300:2.7e-8
+     factorization: N(delta)<=3.64e-5; asymmetry HS 5.10e-6 S4 1.09e-6; entries 8.2e6; 35 Gflop/s
+step  5 h leg=8 chi=38 full=156 chis=256 theta=8.62e-4 err=2.7e-10 10.1s  S=2.963
+     theta(chi): 10:7.7e-3 20:2.5e-3 30:1.2e-3 40:6.7e-4 60:2.6e-4 80:1.4e-4 100:7.3e-5 150:2.7e-5 200:1.1e-5 300:3.4e-6
+     factorization: N(delta)<=1.04e-4; asymmetry HS 1.33e-5 S4 3.30e-6; entries 3.1e6; 35 Gflop/s
+step  6 h leg=16 chi=40 full=152 chis=191 theta=3.32e-3 err=1.3e-10 3.1s  S=3.570
+     theta(chi): 10:1.4e-2 20:6.8e-3 30:3.7e-3 40:2.4e-3 60:1.2e-3 80:7.7e-4 100:5.2e-4 150:2.1e-4 200:1.2e-4 300:4.5e-5
+     factorization: N(delta)<=4.52e-4; asymmetry HS 1.05e-4 S4 3.17e-5; entries 3.4e6; 35 Gflop/s
+     final product: 4.62e6 entries
+     share per unit of theta(chi): 1: 3073.7  2: 1404.7  3: 866.7  4: 404.6  5: 218.6  6: 127.9
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 1.8e-2+1.5e-3  2: 2.2e-2+3.9e-3  3: 1.3e-1+3.5e-3  4: 9.4e-2+6.2e-3  5: 1.8e-1+8.6e-3  6: 3.9e-1+2.0e-2
+L= 16 D=0.079173 certified [0.000000, 0.983977] half-width 9.07e-1 | lnZ(Lx2L)=[-379.3167078,-378.8643418] mass=0.33334 (rep 128) mL=5.33 fin 0.9s total 27.5s
+# time: products 21.5s recoupling 2.3s eigen 3.8s
+# O3 w par=1.38 L=32 eta=1.0e-1 chi=60 tols=2e-1 irreps=11 tail=2.1e-9
+step  1 h leg=2 chi=60 full=418 chis=11 theta=1.59e-6 err=3.8e-11 0.3s  S=2.787
+     theta(chi): 10:4.5e-3 20:4.4e-4 30:7.0e-5 40:1.9e-5 60:1.6e-6 80:1.3e-7 100:1.8e-8 150:3.2e-10 200:8.3e-12 300:3.4e-14
+     factorization: N(delta)<=5.84e-8; asymmetry HS 2.69e-11 S4 7.40e-12; entries 1.2e6; 24 Gflop/s
+step  2 w leg=2 chi=42 full=258 chis=152 theta=1.81e-6 err=2.2e-10 1.7s  S=2.334
+     theta(chi): 10:1.8e-3 20:1.0e-4 30:1.2e-5 40:2.6e-6 60:1.3e-7 80:6.9e-9 100:5.9e-10 150:3.3e-12 200:3.9e-14 300:8.9e-18
+     factorization: N(delta)<=7.49e-7; asymmetry HS 7.85e-9 S4 1.42e-9; entries 1.9e7; 36 Gflop/s
+step  3 h leg=4 chi=60 full=286 chis=136 theta=2.53e-4 err=3.8e-10 19.6s  S=3.213
+     theta(chi): 10:9.6e-3 20:2.7e-3 30:1.2e-3 40:6.6e-4 60:2.5e-4 80:1.2e-4 100:6.6e-5 150:2.1e-5 200:8.3e-6 300:2.2e-6
+     factorization: N(delta)<=1.78e-6; asymmetry HS 7.33e-8 S4 2.05e-8; entries 1.4e7; 38 Gflop/s
+step  4 w leg=4 chi=60 full=294 chis=593 theta=6.59e-5 err=7.0e-10 49.3s  S=2.909
+     theta(chi): 10:6.2e-3 20:1.3e-3 30:4.9e-4 40:2.3e-4 60:6.4e-5 80:2.5e-5 100:1.1e-5 150:2.3e-6 200:6.2e-7 300:1.0e-7
+     factorization: N(delta)<=5.27e-6; asymmetry HS 9.99e-7 S4 1.70e-7; entries 2.7e7; 39 Gflop/s
+step  5 h leg=8 chi=60 full=264 chis=697 theta=6.30e-4 err=5.0e-10 100.8s  S=3.583
+     theta(chi): 10:1.3e-2 20:4.6e-3 30:2.4e-3 40:1.5e-3 60:6.0e-4 80:3.5e-4 100:2.0e-4 150:8.0e-5 200:3.7e-5 300:1.2e-5
+     factorization: N(delta)<=1.48e-5; asymmetry HS 2.69e-6 S4 5.55e-7; entries 2.6e7; 38 Gflop/s
+step  6 w leg=8 chi=60 full=264 chis=616 theta=3.31e-4 err=7.8e-10 96.1s  S=3.305
+     theta(chi): 10:1.0e-2 20:3.0e-3 30:1.5e-3 40:8.6e-4 60:2.7e-4 80:1.3e-4 100:6.9e-5 150:2.0e-5 200:7.2e-6 300:1.6e-6
+     factorization: N(delta)<=5.38e-5; asymmetry HS 1.68e-5 S4 3.36e-6; entries 2.5e7; 37 Gflop/s
+step  7 h leg=16 chi=60 full=264 chis=491 theta=1.35e-3 err=5.0e-10 75.4s  S=3.680
+     theta(chi): 10:1.4e-2 20:5.3e-3 30:3.1e-3 40:1.9e-3 60:9.7e-4 80:5.1e-4 100:3.1e-4 150:1.3e-4 200:6.2e-5 300:2.1e-5
+     factorization: N(delta)<=1.74e-4; asymmetry HS 3.30e-5 S4 7.56e-6; entries 2.5e7; 37 Gflop/s
+step  8 h leg=32 chi=58 full=238 chis=306 theta=4.82e-3 err=4.7e-10 50.3s  S=4.215
+     theta(chi): 10:1.8e-2 20:9.7e-3 30:5.7e-3 40:4.1e-3 60:2.3e-3 80:1.5e-3 100:1.1e-3 150:5.2e-4 200:3.0e-4 300:1.3e-4
+     factorization: N(delta)<=6.95e-4; asymmetry HS 1.22e-4 S4 3.61e-5; entries 2.3e7; 38 Gflop/s
+     final product: 2.14e7 entries
+     share per unit of theta(chi): 1: 16110.6  2: 7784.7  3: 5291.4  4: 2634.5  5: 1615.9  6: 764.4  7: 411.9  8: 236.1
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 2.6e-2+2.8e-4  2: 1.4e-2+2.2e-3  3: 1.3e0+2.5e-3  4: 1.7e-1+4.5e-3  5: 9.9e-1+6.3e-3  6: 2.5e-1+1.3e-2  7: 5.4e-1+2.0e-2  8: 1.0e0+4.1e-2
+L= 32 D=0.069379 certified [0.000000, 4.416293] half-width 4.35e0 | lnZ(Lx2L)=[-1732.7398797,-1730.5664901] mass=0.17016 (rep 128) mL=5.45 fin 8.0s total 424.0s
+# time: products 370.9s recoupling 19.6s eigen 42.0s
+# O4 w par=2.2 L=64 eta=2.0e-1 chi=60 tols=4e-1 irreps=14 tail=4.4e-10
+step  1 h leg=2 chi=60 full=947 chis=14 theta=7.15e-5 err=2.9e-10 0.4s  S=4.085
+     theta(chi): 10:9.2e-3 20:2.0e-3 30:7.1e-4 40:2.9e-4 60:7.1e-5 80:2.0e-5 100:8.0e-6 150:9.6e-7 200:1.6e-7 300:1.0e-8
+     factorization: N(delta)<=9.61e-9; asymmetry HS 2.74e-14 S4 1.05e-13; entries 1.2e6; 24 Gflop/s
+step  2 w leg=2 chi=60 full=947 chis=389 theta=1.08e-5 err=2.5e-9 2.6s  S=3.459
+     theta(chi): 10:4.9e-3 20:7.2e-4 30:1.7e-4 40:6.4e-5 60:1.1e-5 80:2.3e-6 100:6.8e-7 150:4.5e-8 200:5.0e-9 300:1.1e-10
+     factorization: N(delta)<=7.60e-8; asymmetry HS 5.51e-9 S4 9.93e-10; entries 2.5e7; 37 Gflop/s
+step  3 h leg=4 chi=60 full=632 chis=2868 theta=9.47e-4 err=1.1e-9 114.9s  S=4.766
+     theta(chi): 10:1.3e-2 20:5.3e-3 30:2.7e-3 40:1.8e-3 60:8.9e-4 80:5.3e-4 100:3.5e-4 150:1.5e-4 200:8.2e-5 300:3.3e-5
+     factorization: N(delta)<=1.31e-7; asymmetry HS 1.36e-9 S4 1.94e-10; entries 1.9e7; 38 Gflop/s
+step  4 w leg=4 chi=60 full=644 chis=2453 theta=3.37e-4 err=2.5e-9 84.0s  S=4.279
+     theta(chi): 10:1.1e-2 20:3.1e-3 30:1.5e-3 40:8.2e-4 60:3.3e-4 80:1.6e-4 100:9.1e-5 150:3.0e-5 200:1.3e-5 300:3.4e-6
+     factorization: N(delta)<=4.94e-7; asymmetry HS 8.36e-8 S4 8.87e-9; entries 1.6e7; 38 Gflop/s
+step  5 h leg=8 chi=60 full=600 chis=3704 theta=2.11e-3 err=1.3e-9 104.5s  S=5.356
+     theta(chi): 10:1.8e-2 20:8.2e-3 30:4.9e-3 40:3.3e-3 60:1.8e-3 80:1.2e-3 100:8.0e-4 150:3.8e-4 200:2.2e-4 300:9.8e-5
+     factorization: N(delta)<=1.49e-6; asymmetry HS 1.93e-7 S4 2.29e-8; entries 1.6e7; 39 Gflop/s
+step  6 w leg=8 chi=60 full=580 chis=2332 theta=1.08e-3 err=2.2e-9 67.9s  S=4.853
+     theta(chi): 10:1.7e-2 20:6.3e-3 30:3.4e-3 40:2.1e-3 60:9.8e-4 80:5.5e-4 100:3.3e-4 150:1.2e-4 200:5.9e-5 300:1.9e-5
+     factorization: N(delta)<=5.48e-6; asymmetry HS 1.60e-6 S4 1.82e-7; entries 1.5e7; 40 Gflop/s
+step  7 h leg=16 chi=60 full=515 chis=2029 theta=3.50e-3 err=1.2e-9 60.7s  S=5.649
+     theta(chi): 10:2.0e-2 20:1.0e-2 30:6.4e-3 40:4.6e-3 60:2.7e-3 80:1.7e-3 100:1.2e-3 150:6.0e-4 200:3.6e-4 300:1.6e-4
+     factorization: N(delta)<=1.87e-5; asymmetry HS 3.86e-6 S4 5.07e-7; entries 1.4e7; 39 Gflop/s
+step  8 w leg=16 chi=60 full=510 chis=1144 theta=2.32e-3 err=1.5e-9 36.2s  S=5.092
+     theta(chi): 10:1.9e-2 20:8.0e-3 30:4.5e-3 40:3.1e-3 60:1.5e-3 80:8.2e-4 100:5.5e-4 150:1.9e-4 200:9.6e-5 300:3.0e-5
+     factorization: N(delta)<=7.30e-5; asymmetry HS 2.25e-5 S4 2.44e-6; entries 1.4e7; 39 Gflop/s
+step  9 h leg=32 chi=60 full=503 chis=778 theta=6.37e-3 err=9.5e-10 23.9s  S=5.509
+     theta(chi): 10:2.0e-2 20:9.9e-3 30:6.3e-3 40:4.9e-3 60:2.7e-3 80:1.6e-3 100:1.2e-3 150:5.3e-4 200:3.0e-4 300:1.2e-4
+     factorization: N(delta)<=2.57e-4; asymmetry HS 6.36e-5 S4 9.24e-6; entries 1.3e7; 39 Gflop/s
+step 10 h leg=64 chi=51 full=402 chis=336 theta=2.57e-2 err=5.5e-10 10.5s  S=5.938
+     theta(chi): 10:2.1e-2 20:1.2e-2 30:8.2e-3 40:6.4e-3 60:4.2e-3 80:2.8e-3 100:2.0e-3 150:1.1e-3 200:6.7e-4 300:3.4e-4
+     factorization: N(delta)<=1.02e-3; asymmetry HS 2.48e-4 S4 4.52e-5; entries 9.7e6; 39 Gflop/s
+     final product: 6.89e6 entries
+     share per unit of theta(chi): 1: 185826.8  2: 92836.3  3: 76827.0  4: 39988.5  5: 30200.2  6: 14392.0  7: 9327.4  8: 3938.1  9: 2132.7  10: 1175.1
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 1.3e1+2.9e-4  2: 1.0e0+1.5e-3  3: 6.9e1+1.3e-3  4: 1.3e1+3.1e-3  5: 5.6e1+4.8e-3  6: 1.5e1+1.0e-2  7: 2.7e1+1.8e-2  8: 8.3e0+3.7e-2  9: 1.1e1+6.4e-2  10: 2.1e1+1.3e-1
+L= 64 D=0.098587 certified [0.000000, 175.546679] half-width 1.75e2 | lnZ(Lx2L)=[-10483.8788007,-10396.1550473] mass=0.08045 (rep 65) mL=5.15 fin 1.0s total 516.3s
+# time: products 428.2s recoupling 65.6s eigen 16.8s
+# O3 w par=1.52 L=64 eta=2.0e-1 chi=60 tols=4e-1 irreps=12 tail=3.7e-10
+step  1 h leg=2 chi=60 full=422 chis=12 theta=2.92e-6 err=4.4e-11 0.5s  S=2.920
+     theta(chi): 10:5.5e-3 20:6.1e-4 30:1.1e-4 40:3.1e-5 60:2.9e-6 80:2.9e-7 100:4.3e-8 150:9.0e-10 200:2.9e-11 300:1.5e-13
+     factorization: N(delta)<=1.66e-8; asymmetry HS 1.93e-12 S4 6.08e-13; entries 1.3e6; 33 Gflop/s
+step  2 w leg=2 chi=57 full=395 chis=180 theta=3.14e-7 err=3.4e-10 3.3s  S=2.468
+     theta(chi): 10:2.3e-3 20:1.5e-4 30:2.1e-5 40:4.4e-6 60:2.4e-7 80:1.7e-8 100:1.7e-9 150:1.1e-11 200:1.6e-13 300:6.4e-17
+     factorization: N(delta)<=1.23e-7; asymmetry HS 1.06e-8 S4 2.46e-9; entries 3.7e7; 39 Gflop/s
+step  3 h leg=4 chi=60 full=290 chis=474 theta=3.30e-4 err=4.8e-10 82.0s  S=3.408
+     theta(chi): 10:1.1e-2 20:3.0e-3 30:1.4e-3 40:8.4e-4 60:3.3e-4 80:1.6e-4 100:8.9e-5 150:3.0e-5 200:1.2e-5 300:3.4e-6
+     factorization: N(delta)<=2.20e-7; asymmetry HS 4.42e-8 S4 9.87e-9; entries 2.7e7; 40 Gflop/s
+step  4 w leg=4 chi=60 full=310 chis=918 theta=9.14e-5 err=9.5e-10 123.4s  S=3.104
+     theta(chi): 10:7.3e-3 20:1.5e-3 30:6.2e-4 40:3.0e-4 60:9.1e-5 80:3.7e-5 100:1.6e-5 150:3.6e-6 200:1.1e-6 300:1.8e-7
+     factorization: N(delta)<=8.01e-7; asymmetry HS 1.28e-7 S4 1.90e-8; entries 2.7e7; 39 Gflop/s
+step  5 h leg=8 chi=60 full=274 chis=1466 theta=9.02e-4 err=5.5e-10 187.8s  S=3.904
+     theta(chi): 10:1.7e-2 20:5.9e-3 30:3.2e-3 40:1.9e-3 60:8.6e-4 80:5.0e-4 100:3.0e-4 150:1.2e-4 200:5.9e-5 300:2.0e-5
+     factorization: N(delta)<=2.18e-6; asymmetry HS 2.38e-7 S4 3.94e-8; entries 2.6e7; 39 Gflop/s

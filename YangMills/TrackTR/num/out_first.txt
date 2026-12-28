@@ -1,0 +1,251 @@
+## 13:12 load 20 threads 1: o4 w 1.0 8 1e-2 110 5e-2
+# O4 w par=1 L=8 eta=1.0e-2 chi=110 tols=5e-2 irreps=11 tail=1.4e-10
+step  1 h leg=2 chi=39 full=442 chis=8 theta=6.02e-6 err=6.8e-11 0.1s  S=2.369
+     theta(chi): 10:1.6e-3 20:1.2e-4 30:3.9e-5 40:5.2e-6 60:8.8e-7 80:9.2e-8 100:2.3e-8 150:1.1e-9 200:4.7e-11 300:7.2e-13
+     factorization: N(delta)<=2.52e-6; asymmetry HS 5.96e-9 S4 1.39e-9; entries 2.4e5; 13 Gflop/s
+step  2 w leg=2 chi=20 full=172 chis=98 theta=2.14e-5 err=1.3e-10 0.1s  S=1.739
+     theta(chi): 10:4.6e-4 20:2.0e-5 30:5.6e-6 40:4.9e-7 60:6.0e-8 80:3.8e-9 100:3.0e-10 150:5.9e-12 200:1.6e-13 300:1.2e-16
+     factorization: N(delta)<=1.85e-5; asymmetry HS 6.82e-7 S4 1.76e-7; entries 7.7e5; 18 Gflop/s
+step  3 h leg=4 chi=46 full=288 chis=66 theta=8.25e-5 err=1.2e-10 0.4s  S=2.041
+     theta(chi): 10:1.8e-3 20:6.6e-4 30:2.2e-4 40:1.0e-4 60:3.3e-5 80:1.6e-5 100:7.4e-6 150:1.9e-6 200:7.8e-7 300:1.8e-7
+     factorization: N(delta)<=6.82e-5; asymmetry HS 2.58e-7 S4 6.43e-8; entries 8.2e5; 24 Gflop/s
+step  4 h leg=8 chi=81 full=511 chis=143 theta=3.20e-4 err=2.4e-10 0.9s  S=2.520
+     theta(chi): 10:5.8e-3 20:2.1e-3 30:1.2e-3 40:7.7e-4 60:4.1e-4 80:2.6e-4 100:1.6e-4 150:6.9e-5 200:4.0e-5 300:1.6e-5
+     factorization: N(delta)<=3.44e-4; asymmetry HS 1.03e-4 S4 7.82e-5; entries 2.6e6; 30 Gflop/s
+     final product: 3.82e7 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 2.6e-3+5.5e-4  2: 3.7e-3+2.2e-3  3: 7.3e-3+3.6e-3  4: 1.5e-2+1.1e-2
+L=  8 D=0.010553 certified [0.000000, 0.074603] half-width 6.41e-2 | lnZ(Lx2L)=[-68.1834962,-68.1514741] mass=0.99634 (rep 65) mL=7.97 fin 7.8s total 9.3s
+# time: products 8.2s recoupling 0.6s eigen 0.3s
+        9.36 real         9.08 user         0.14 sys
+          1350762496  maximum resident set size
+## 13:12 load 19 threads 2: o4 w 1.2 8 1e-2 110 5e-2
+# O4 w par=1.2 L=8 eta=1.0e-2 chi=110 tols=5e-2 irreps=11 tail=9.9e-10
+step  1 h leg=2 chi=52 full=670 chis=9 theta=6.28e-6 err=1.0e-10 0.1s  S=2.789
+     theta(chi): 10:3.0e-3 20:3.1e-4 30:9.3e-5 40:1.9e-5 60:3.1e-6 80:4.3e-7 100:1.2e-7 150:7.0e-9 200:4.3e-10 300:9.4e-12
+     factorization: N(delta)<=1.05e-6; asymmetry HS 1.05e-9 S4 2.26e-10; entries 5.1e5; 39 Gflop/s
+step  2 w leg=2 chi=28 full=276 chis=125 theta=2.19e-5 err=2.5e-10 0.2s  S=2.151
+     theta(chi): 10:1.0e-3 20:6.7e-5 30:1.6e-5 40:2.3e-6 60:2.6e-7 80:2.4e-8 100:3.4e-9 150:8.9e-11 200:3.4e-12 300:6.3e-15
+     factorization: N(delta)<=2.15e-5; asymmetry HS 1.41e-6 S4 2.93e-7; entries 3.0e6; 46 Gflop/s
+step  3 h leg=4 chi=70 full=576 chis=90 theta=8.69e-5 err=3.3e-10 1.0s  S=2.676
+     theta(chi): 10:3.5e-3 20:1.5e-3 30:4.9e-4 40:2.9e-4 60:1.1e-4 80:4.9e-5 100:3.0e-5 150:8.5e-6 200:3.9e-6 300:1.0e-6
+     factorization: N(delta)<=5.91e-5; asymmetry HS 1.93e-6 S4 4.78e-7; entries 4.4e6; 57 Gflop/s
+step  4 h leg=8 chi=110 full=740 chis=277 theta=5.20e-4 err=3.4e-10 4.1s  S=3.536
+     theta(chi): 10:1.0e-2 20:4.3e-3 30:2.8e-3 40:1.9e-3 60:1.0e-3 80:6.7e-4 100:4.7e-4 150:2.5e-4 200:1.5e-4 300:7.3e-5
+     factorization: N(delta)<=2.18e-4; asymmetry HS 3.52e-5 S4 1.60e-5; entries 9.9e6; 65 Gflop/s
+     final product: 1.36e8 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 4.0e-3+2.7e-4  2: 5.6e-3+3.1e-3  3: 1.2e-2+3.8e-3  4: 4.2e-2+7.8e-3
+L=  8 D=0.062673 certified [0.000000, 0.156149] half-width 9.37e-2 | lnZ(Lx2L)=[-87.8510354,-87.8043089] mass=0.75010 (rep 65) mL=6.00 fin 26.7s total 32.5s
+# time: products 29.5s recoupling 1.2s eigen 0.8s
+       32.57 real        61.49 user         0.59 sys
+          4079828992  maximum resident set size
+## 13:13 load 16 threads 2: o2 w 1.2 4 1e-2 60 5e-2
+# O2 w par=1.2 L=4 eta=1.0e-2 chi=60 tols=5e-2 irreps=11 tail=1.4e-10
+step  1 h leg=2 chi=22 full=39 chis=7 theta=7.13e-5 err=2.0e-12 0.0s  S=2.022
+     theta(chi): 10:4.3e-3 20:2.1e-4 30:1.0e-5 40:6.8e-7 60:5.3e-9 80:7.1e-11 100:1.2e-12 150:8.9e-17 200:5.8e-23
+     factorization: N(delta)<=9.77e-5; asymmetry HS 3.98e-6 S4 1.81e-6; entries 1.4e4; 1 Gflop/s
+step  2 h leg=4 chi=60 full=105 chis=31 theta=2.15e-3 err=9.7e-12 0.0s  S=3.366
+     theta(chi): 10:2.8e-2 20:1.2e-2 30:6.6e-3 40:4.2e-3 60:1.9e-3 80:1.1e-3 100:6.2e-4 150:2.2e-4 200:8.9e-5 300:2.2e-5
+     factorization: N(delta)<=6.12e-4; asymmetry HS 8.14e-6 S4 3.88e-6; entries 1.0e5; 12 Gflop/s
+     final product: 5.38e6 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 1.1e-2+6.2e-3  2: 2.7e-1+2.2e-2
+L=  4 D=1.786207 certified [1.453416, 2.065075] half-width 3.06e-1 | lnZ(Lx2L)=[-20.4666653,-20.3279146] mass=0.10186 (rep 2) mL=0.41 fin 0.3s total 0.3s
+# time: products 0.3s recoupling 0.0s eigen 0.0s
+        0.34 real         0.62 user         0.01 sys
+           157859840  maximum resident set size
+## 13:13 load 16 threads 2: o2 w 1.2 8 2e-2 80 5e-2
+# O2 w par=1.2 L=8 eta=2.0e-2 chi=80 tols=5e-2 irreps=11 tail=1.4e-10
+step  1 h leg=2 chi=29 full=53 chis=9 theta=1.31e-5 err=2.6e-12 0.0s  S=2.022
+     theta(chi): 10:4.3e-3 20:2.1e-4 30:1.0e-5 40:6.8e-7 60:5.3e-9 80:7.1e-11 100:1.2e-12 150:8.9e-17 200:5.8e-23
+     factorization: N(delta)<=1.77e-6; asymmetry HS 8.07e-9 S4 3.64e-9; entries 2.5e4; 7 Gflop/s
+step  2 w leg=2 chi=20 full=35 chis=46 theta=4.04e-5 err=6.0e-12 0.0s  S=1.740
+     theta(chi): 10:1.5e-3 20:3.7e-5 30:1.0e-6 40:3.2e-8 60:9.1e-11 80:1.2e-13 100:3.1e-16 150:1.7e-20 200:6.1e-30
+     factorization: N(delta)<=4.11e-5; asymmetry HS 5.70e-6 S4 2.01e-6; entries 1.2e5; 16 Gflop/s
+step  3 h leg=4 chi=51 full=89 chis=38 theta=1.54e-4 err=1.5e-11 0.0s  S=2.371
+     theta(chi): 10:9.4e-3 20:1.9e-3 30:7.2e-4 40:3.3e-4 60:8.3e-5 80:3.1e-5 100:1.3e-5 150:2.4e-6 200:5.6e-7 300:5.9e-8
+     factorization: N(delta)<=1.02e-4; asymmetry HS 9.41e-6 S4 3.72e-6; entries 3.9e5; 33 Gflop/s
+step  4 h leg=8 chi=80 full=140 chis=127 theta=1.73e-3 err=5.3e-11 0.2s  S=3.515
+     theta(chi): 10:3.0e-2 20:1.2e-2 30:6.8e-3 40:4.6e-3 60:2.3e-3 80:1.5e-3 100:1.0e-3 150:4.7e-4 200:2.6e-4 300:1.0e-4
+     factorization: N(delta)<=3.30e-4; asymmetry HS 3.29e-5 S4 1.10e-5; entries 9.7e5; 50 Gflop/s
+     final product: 1.65e7 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 8.6e-3+4.5e-4  2: 1.3e-2+6.3e-3  3: 3.2e-2+7.8e-3  4: 2.7e-1+1.4e-2
+L=  8 D=1.723595 certified [1.345247, 2.046456] half-width 3.51e-1 | lnZ(Lx2L)=[-86.5923156,-86.4314331] mass=0.04871 (rep 2) mL=0.39 fin 1.7s total 2.0s
+# time: products 1.7s recoupling 0.1s eigen 0.1s
+        2.02 real         3.69 user         0.06 sys
+           614039552  maximum resident set size
+## 13:13 load 16 threads 2: o2 w 1.2 16 5e-2 90 1e-1
+# O2 w par=1.2 L=16 eta=5.0e-2 chi=90 tols=1e-1 irreps=11 tail=1.4e-10
+step  1 h leg=2 chi=33 full=61 chis=9 theta=2.97e-6 err=2.9e-12 0.0s  S=2.022
+     theta(chi): 10:4.3e-3 20:2.1e-4 30:1.0e-5 40:6.8e-7 60:5.3e-9 80:7.1e-11 100:1.2e-12 150:8.9e-17 200:5.8e-23
+     factorization: N(delta)<=1.77e-6; asymmetry HS 1.60e-8 S4 7.12e-9; entries 3.2e4; 10 Gflop/s
+step  2 w leg=2 chi=23 full=41 chis=55 theta=7.19e-6 err=7.3e-12 0.0s  S=1.740
+     theta(chi): 10:1.5e-3 20:3.8e-5 30:1.1e-6 40:3.7e-8 60:1.2e-10 80:2.3e-13 100:4.0e-16 150:1.7e-20 200:2.6e-30
+     factorization: N(delta)<=8.86e-6; asymmetry HS 3.90e-7 S4 1.63e-7; entries 2.0e5; 21 Gflop/s
+step  3 h leg=4 chi=79 full=139 chis=50 theta=3.50e-5 err=2.6e-11 0.1s  S=2.371
+     theta(chi): 10:9.4e-3 20:1.9e-3 30:7.2e-4 40:3.3e-4 60:8.4e-5 80:3.2e-5 100:1.3e-5 150:2.5e-6 200:6.1e-7 300:6.9e-8
+     factorization: N(delta)<=2.03e-5; asymmetry HS 1.45e-6 S4 5.50e-7; entries 1.2e6; 63 Gflop/s
+step  4 w leg=4 chi=40 full=69 chis=235 theta=1.16e-4 err=4.7e-11 0.4s  S=2.191
+     theta(chi): 10:6.0e-3 20:9.2e-4 30:2.4e-4 40:1.0e-4 60:1.9e-5 80:5.1e-6 100:1.9e-6 150:1.9e-7 200:2.8e-8 300:1.3e-9
+     factorization: N(delta)<=5.32e-5; asymmetry HS 7.92e-6 S4 2.03e-6; entries 3.6e6; 61 Gflop/s
+step  5 h leg=8 chi=60 full=105 chis=176 theta=4.43e-4 err=1.0e-10 1.5s  S=2.778
+     theta(chi): 10:1.7e-2 20:4.6e-3 30:2.0e-3 40:1.0e-3 60:3.7e-4 80:1.7e-4 100:9.0e-5 150:2.5e-5 200:1.0e-5 300:2.3e-6
+     factorization: N(delta)<=1.45e-4; asymmetry HS 1.98e-5 S4 5.23e-6; entries 2.2e6; 62 Gflop/s
+step  6 h leg=16 chi=90 full=157 chis=201 theta=2.45e-3 err=9.8e-11 1.3s  S=3.820
+     theta(chi): 10:3.6e-2 20:1.6e-2 30:9.6e-3 40:6.6e-3 60:3.5e-3 80:2.2e-3 100:1.5e-3 150:6.6e-4 200:3.7e-4 300:1.4e-4
+     factorization: N(delta)<=5.04e-4; asymmetry HS 1.04e-4 S4 2.93e-5; entries 4.9e6; 63 Gflop/s
+     final product: 2.59e7 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 7.9e-3+1.8e-3  2: 9.8e-3+5.3e-3  3: 3.1e-2+6.2e-3  4: 5.4e-2+9.3e-3  5: 1.3e-1+1.3e-2  6: 5.2e-1+2.6e-2
+L= 16 D=1.705595 certified [0.856564, 2.445022] half-width 7.94e-1 | lnZ(Lx2L)=[-350.9759992,-350.6072755] mass=0.02410 (rep 2) mL=0.39 fin 3.4s total 7.1s
+# time: products 5.7s recoupling 0.5s eigen 0.7s
+        7.15 real        12.96 user         0.16 sys
+          1296285696  maximum resident set size
+## 13:13 load 15 threads 2: o4 w 1.3 8 8e-3 150 5e-2
+# O4 w par=1.3 L=8 eta=8.0e-3 chi=150 tols=5e-2 irreps=11 tail=2.4e-9
+step  1 h leg=2 chi=60 full=794 chis=9 theta=5.26e-6 err=1.2e-10 0.1s  S=2.972
+     theta(chi): 10:3.9e-3 20:4.6e-4 30:1.3e-4 40:3.0e-5 60:5.2e-6 80:8.0e-7 100:2.3e-7 150:1.5e-8 200:1.1e-9 300:2.7e-11
+     factorization: N(delta)<=1.91e-6; asymmetry HS 5.16e-9 S4 1.14e-9; entries 6.9e5; 38 Gflop/s
+step  2 w leg=2 chi=33 full=331 chis=141 theta=1.91e-5 err=3.5e-10 0.3s  S=2.337
+     theta(chi): 10:1.4e-3 20:1.1e-4 30:2.4e-5 40:4.1e-6 60:5.0e-7 80:5.3e-8 100:9.8e-9 150:3.0e-10 200:1.3e-11 300:4.3e-14
+     factorization: N(delta)<=1.87e-5; asymmetry HS 6.64e-7 S4 1.17e-7; entries 5.6e6; 50 Gflop/s
+step  3 h leg=4 chi=92 full=780 chis=101 theta=7.10e-5 err=5.7e-10 2.2s  S=2.982
+     theta(chi): 10:4.7e-3 20:2.0e-3 30:7.0e-4 40:4.3e-4 60:1.8e-4 80:7.7e-5 100:4.9e-5 150:1.5e-5 200:7.2e-6 300:2.0e-6
+     factorization: N(delta)<=4.83e-5; asymmetry HS 2.73e-6 S4 7.86e-7; entries 1.1e7; 64 Gflop/s
+step  4 h leg=8 chi=150 full=1114 chis=375 theta=5.37e-4 err=5.7e-10 17.2s  S=4.061
+     theta(chi): 10:1.2e-2 20:5.7e-3 30:3.8e-3 40:2.6e-3 60:1.5e-3 80:9.7e-4 100:7.2e-4 150:4.1e-4 200:2.5e-4 300:1.3e-4
+     factorization: N(delta)<=1.96e-4; asymmetry HS 1.54e-5 S4 5.34e-6; entries 2.7e7; 69 Gflop/s
+     final product: 5.01e8 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 4.1e-3+5.2e-4  2: 6.0e-3+3.0e-3  3: 1.2e-2+3.5e-3  4: 6.0e-2+7.5e-3
+L=  8 D=0.133677 certified [0.021942, 0.244294] half-width 1.11e-1 | lnZ(Lx2L)=[-97.3351748,-97.2798889] mass=0.64298 (rep 65) mL=5.14 fin 177.0s total 197.9s
+# time: products 188.7s recoupling 3.7s eigen 2.6s
+      198.03 real       375.60 user         2.65 sys
+         12972982272  maximum resident set size
+## 13:16 load 14 threads 2: o3 w 0.8 8 2e-2 110 5e-2
+# O3 w par=0.8 L=8 eta=2.0e-2 chi=110 tols=5e-2 irreps=10 tail=1.6e-10
+step  1 h leg=2 chi=26 full=136 chis=7 theta=1.33e-5 err=9.2e-12 0.1s  S=1.909
+     theta(chi): 10:9.8e-4 20:4.1e-5 30:2.8e-6 40:5.9e-7 60:2.1e-8 80:7.3e-10 100:4.8e-11 150:2.0e-13 200:2.3e-15 300:3.3e-18
+     factorization: N(delta)<=7.77e-6; asymmetry HS 4.12e-8 S4 1.39e-8; entries 1.3e5; 28 Gflop/s
+step  2 w leg=2 chi=15 full=63 chis=51 theta=3.44e-5 err=2.0e-11 0.0s  S=1.428
+     theta(chi): 10:2.6e-4 20:6.1e-6 30:2.4e-7 40:2.5e-8 60:3.8e-10 80:5.9e-12 100:3.9e-14 150:4.0e-17 200:1.2e-19 300:5.2e-24
+     factorization: N(delta)<=2.97e-5; asymmetry HS 5.66e-7 S4 1.79e-7; entries 3.3e5; 37 Gflop/s
+step  3 h leg=4 chi=29 full=115 chis=38 theta=1.60e-4 err=3.2e-11 0.1s  S=1.715
+     theta(chi): 10:1.6e-3 20:4.4e-4 30:1.3e-4 40:5.0e-5 60:1.5e-5 80:5.7e-6 100:2.1e-6 150:4.5e-7 200:1.2e-7 300:1.9e-8
+     factorization: N(delta)<=1.14e-4; asymmetry HS 5.83e-6 S4 2.65e-6; entries 3.6e5; 47 Gflop/s
+step  4 h leg=8 chi=47 full=169 chis=87 theta=5.81e-4 err=5.8e-11 0.2s  S=2.172
+     theta(chi): 10:6.1e-3 20:2.0e-3 30:1.1e-3 40:6.4e-4 60:3.2e-4 80:1.6e-4 100:1.0e-4 150:4.2e-5 200:2.1e-5 300:6.9e-6
+     factorization: N(delta)<=3.37e-4; asymmetry HS 2.29e-5 S4 1.49e-5; entries 8.9e5; 56 Gflop/s
+     final product: 8.26e6 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 4.8e-3+1.6e-3  2: 5.1e-3+3.2e-3  3: 1.2e-2+5.7e-3  4: 2.4e-2+8.8e-3
+L=  8 D=0.015972 certified [0.000000, 0.100781] half-width 8.48e-2 | lnZ(Lx2L)=[-57.2691519,-57.2267506] mass=0.89995 (rep 128) mL=7.20 fin 0.8s total 1.2s
+# time: products 0.9s recoupling 0.1s eigen 0.1s
+        1.16 real         2.07 user         0.04 sys
+           558743552  maximum resident set size
+## 13:16 load 14 threads 2: o4 w 1.5 16 1.5e-2 130 1e-1
+# O4 w par=1.5 L=16 eta=1.5e-2 chi=130 tols=1e-1 irreps=12 tail=7.3e-10
+step  1 h leg=2 chi=97 full=1720 chis=10 theta=9.18e-7 err=3.4e-10 0.1s  S=3.294
+     theta(chi): 10:5.6e-3 20:8.1e-4 30:2.3e-4 40:6.5e-5 60:1.2e-5 80:2.3e-6 100:7.0e-7 150:5.6e-8 200:5.0e-9 300:1.6e-10
+     factorization: N(delta)<=7.41e-7; asymmetry HS 3.51e-9 S4 6.82e-10; entries 2.9e6; 47 Gflop/s
+step  2 w leg=2 chi=53 full=706 chis=252 theta=3.04e-6 err=1.3e-9 2.0s  S=2.665
+     theta(chi): 10:2.4e-3 20:2.2e-4 30:4.9e-5 40:1.1e-5 60:1.4e-6 80:1.9e-7 100:4.9e-8 150:2.2e-9 200:1.3e-10 300:1.6e-12
+     factorization: N(delta)<=2.85e-6; asymmetry HS 1.20e-7 S4 1.87e-8; entries 4.9e7; 68 Gflop/s
+step  3 h leg=4 chi=130 full=1282 chis=195 theta=5.97e-5 err=1.0e-9 33.0s  S=3.535
+     theta(chi): 10:8.1e-3 20:2.9e-3 30:1.2e-3 40:7.7e-4 60:3.5e-4 80:1.6e-4 100:1.1e-4 150:3.7e-5 200:1.8e-5 300:5.9e-6
+     factorization: N(delta)<=7.11e-6; asymmetry HS 2.39e-7 S4 5.29e-8; entries 6.4e7; 74 Gflop/s
+step  4 w leg=4 chi=83 full=837 chis=1001 theta=4.21e-5 err=2.4e-9 116.4s  S=3.124
+     theta(chi): 10:5.0e-3 20:1.2e-3 30:4.4e-4 40:2.7e-4 60:8.6e-5 80:3.6e-5 100:2.3e-5 150:4.9e-6 200:2.0e-6 300:4.5e-7
+     factorization: N(delta)<=2.43e-5; asymmetry HS 4.20e-6 S4 5.84e-7; entries 1.3e8; 73 Gflop/s
+step  5 h leg=8 chi=108 full=962 chis=677 theta=1.63e-4 err=1.6e-9 217.7s  S=3.465
+     theta(chi): 10:6.7e-3 20:3.2e-3 30:1.2e-3 40:8.6e-4 60:4.2e-4 80:2.0e-4 100:1.3e-4 150:5.4e-5 200:2.9e-5 300:1.0e-5
+     factorization: N(delta)<=6.13e-5; asymmetry HS 1.63e-5 S4 3.78e-6; entries 8.9e7; 72 Gflop/s
+step  6 h leg=16 chi=130 full=1001 chis=603 theta=7.20e-4 err=1.2e-9 162.8s  S=4.004
+     theta(chi): 10:1.1e-2 20:5.5e-3 30:3.4e-3 40:2.2e-3 60:1.2e-3 80:8.3e-4 100:5.8e-4 150:3.0e-4 200:1.9e-4 300:8.8e-5
+     factorization: N(delta)<=2.61e-4; asymmetry HS 6.74e-5 S4 1.62e-5; entries 1.2e8; 71 Gflop/s
+     final product: 2.76e8 entries per matrix
+     shares of the error of ln Z(2L x 2L), cut + factorization: 1: 4.1e-3+9.4e-4  2: 5.8e-3+2.2e-3  3: 6.9e-2+2.5e-3  4: 2.2e-2+4.8e-3  5: 4.4e-2+5.9e-3  6: 1.1e-1+1.3e-2
+L= 16 D=0.023616 certified [0.000000, 0.335156] half-width 3.12e-1 | lnZ(Lx2L)=[-461.4228435,-461.2670809] mass=0.43673 (rep 65) mL=6.99 fin 93.4s total 659.9s
+# time: products 551.8s recoupling 29.0s eigen 77.7s
+      659.97 real      1204.15 user        10.48 sys
+         11002511360  maximum resident set size
+## END
+## 13:30 load 14 threads 2: o4 w 1.6 16 1.2e-2 135 1e-1
+# O4 w par=1.6 L=16 eta=1.2e-2 chi=135 tols=1e-1 irreps=12 tail=1.5e-9
+     theta parts: value 1.30e-9 error of rho 1.19e-13 rounding 8.35e-14 eta 1.36e-12
+     Q1: |X|^2 2.32e-5  N(pair) 7.54e-8  Q2 6.36e-9
+step  1 h leg=2 chi=108 full=2011 chis=11 theta=8.17e-8 err=4.4e-10 32.4s  S=3.434
+     theta(chi): 10:6.5e-3 20:1.0e-3 30:2.9e-4 40:8.9e-5 60:1.7e-5 80:3.5e-6 100:1.2e-6 150:9.6e-8 200:9.6e-9 300:3.5e-10
+     factorization: N(delta)<=1.67e-7; asymmetry HS 2.20e-10 S4 4.19e-11; entries 3.7e6; 70 Gflop/s
+     theta parts: value 1.85e-9 error of rho 1.03e-13 rounding 2.71e-14 eta 7.44e-13
+     Q1: |X|^2 5.13e-5  N(pair) 7.91e-7  Q2 4.69e-8
+step  2 w leg=2 chi=59 full=823 chis=284 theta=8.38e-7 err=2.0e-9 9.4s  S=2.808
+     theta(chi): 10:3.0e-3 20:3.0e-4 30:6.4e-5 40:1.6e-5 60:2.2e-6 80:3.3e-7 100:9.2e-8 150:4.4e-9 200:2.8e-10 300:4.7e-12
+     factorization: N(delta)<=3.48e-6; asymmetry HS 6.64e-8 S4 1.04e-8; entries 7.5e7; 69 Gflop/s
+     theta parts: value 1.73e-6 error of rho 1.18e-7 rounding 4.81e-9 eta 1.45e-10
+     Q1: |X|^2 2.08e-3  N(pair) 1.04e-5  Q2 1.43e-5
+step  3 h leg=4 chi=135 full=1343 chis=216 theta=2.47e-5 err=1.5e-9 151.7s  S=3.774
+     theta(chi): 10:1.0e-2 20:3.2e-3 30:1.5e-3 40:9.5e-4 60:4.3e-4 80:2.2e-4 100:1.4e-4 150:5.3e-5 200:2.5e-5 300:8.7e-6
+     factorization: N(delta)<=6.89e-6; asymmetry HS 1.70e-7 S4 2.82e-8; entries 8.6e7; 69 Gflop/s
+     theta parts: value 2.10e-7 error of rho 2.80e-13 rounding 2.20e-13 eta 3.40e-11
+     Q1: |X|^2 7.01e-4  N(pair) 8.36e-6  Q2 5.95e-6
+step  4 w leg=4 chi=108 full=1121 chis=1109 theta=1.43e-5 err=3.4e-9 416.8s  S=3.360
+     theta(chi): 10:6.2e-3 20:1.6e-3 30:6.1e-4 40:3.7e-4 60:1.2e-4 80:5.5e-5 100:3.3e-5 150:8.3e-6 200:3.3e-6 300:7.7e-7
+     factorization: N(delta)<=2.27e-5; asymmetry HS 4.78e-6 S4 6.17e-7; entries 2.6e8; 72 Gflop/s
+     theta parts: value 2.61e-6 error of rho 2.58e-7 rounding 3.52e-9 eta 2.18e-10
+     Q1: |X|^2 3.60e-3  N(pair) 2.33e-5  Q2 5.84e-5
+step  5 h leg=8 chi=135 full=1226 chis=837 theta=8.18e-5 err=2.4e-9 855.4s  S=3.842
+     theta(chi): 10:9.0e-3 20:4.4e-3 30:1.8e-3 40:1.3e-3 60:6.3e-4 80:3.2e-4 100:2.2e-4 150:9.4e-5 200:5.2e-5 300:2.0e-5
+     factorization: N(delta)<=5.51e-5; asymmetry HS 1.67e-5 S4 3.76e-6; entries 2.5e8; 75 Gflop/s
+     theta parts: value 2.28e-5 error of rho 2.20e-7 rounding 3.01e-9 eta 2.29e-10
+## 14:12 load 12 threads 2: o4 w 1.5 16 1.2e-2 125 5e-2
+# O4 w par=1.5 L=16 eta=1.2e-2 chi=125 tols=5e-2 irreps=12 tail=7.3e-10
+     theta parts: value 6.41e-10 error of rho 1.32e-13 rounding 9.78e-14 eta 1.39e-12
+     Q1: |X|^2 2.22e-5  N(pair) 7.64e-8  Q2 2.83e-9
+step  1 h leg=2 chi=100 full=1735 chis=11 theta=7.92e-8 err=3.7e-10 27.8s  S=3.294
+     theta(chi): 10:5.6e-3 20:8.1e-4 30:2.3e-4 40:6.5e-5 60:1.2e-5 80:2.3e-6 100:7.0e-7 150:5.6e-8 200:5.0e-9 300:1.6e-10
+     factorization: N(delta)<=9.34e-8; asymmetry HS 6.54e-11 S4 1.25e-11; entries 3.0e6; 71 Gflop/s; peak 4.0 GB
+     theta parts: value 8.73e-10 error of rho 1.07e-13 rounding 3.40e-14 eta 7.63e-13
+     Q1: |X|^2 4.53e-5  N(pair) 8.56e-7  Q2 1.58e-8
+step  2 w leg=2 chi=55 full=759 chis=279 theta=8.72e-7 err=8.9e-10 7.3s  S=2.665
+     theta(chi): 10:2.4e-3 20:2.2e-4 30:4.9e-5 40:1.1e-5 60:1.4e-6 80:1.9e-7 100:4.9e-8 150:2.2e-9 200:1.3e-10 300:1.6e-12
+     factorization: N(delta)<=1.52e-6; asymmetry HS 1.74e-8 S4 2.43e-9; entries 5.4e7; 71 Gflop/s; peak 4.6 GB
+     theta parts: value 1.30e-6 error of rho 1.20e-7 rounding 6.25e-9 eta 1.25e-10
+     Q1: |X|^2 1.85e-3  N(pair) 1.05e-5  Q2 9.08e-6
+step  3 h leg=4 chi=125 full=1207 chis=222 theta=1.96e-5 err=9.0e-10 107.2s  S=3.535
+     theta(chi): 10:8.1e-3 20:2.9e-3 30:1.2e-3 40:7.7e-4 60:3.5e-4 80:1.6e-4 100:1.1e-4 150:3.7e-5 200:1.8e-5 300:5.9e-6
+STOPPED at step: peak memory 7.94 GB is over the cap
+      151.76 real       285.19 user         2.31 sys
+          7935344640  maximum resident set size
+## 14:14 load 9 threads 3: o3 w 1.0 8 1e-2 130 5e-2
+# O3 w par=1 L=8 eta=1.0e-2 chi=130 tols=5e-2 irreps=10 tail=1.4e-9
+     theta parts: value 3.49e-9 error of rho 4.98e-14 rounding 8.11e-14 eta 6.26e-13
+     Q1: |X|^2 5.10e-5  N(pair) 1.18e-6  Q2 1.39e-8
+step  1 h leg=2 chi=35 full=207 chis=8 theta=1.19e-6 err=1.7e-11 0.2s  S=2.290
+     theta(chi): 10:2.0e-3 20:1.3e-4 30:1.3e-5 40:2.8e-6 60:1.5e-7 80:7.3e-9 100:6.9e-10 150:5.2e-12 200:8.1e-14 300:1.6e-16
+     factorization: N(delta)<=3.36e-6; asymmetry HS 1.89e-8 S4 5.67e-9; entries 2.7e5; 94 Gflop/s; peak 0.3 GB
+     theta parts: value 9.65e-9 error of rho 6.91e-14 rounding 3.74e-14 eta 3.74e-13
+     Q1: |X|^2 1.35e-4  N(pair) 9.80e-6  Q2 2.03e-7
+step  2 w leg=2 chi=21 full=103 chis=66 theta=1.00e-5 err=4.5e-11 0.1s  S=1.818
+     theta(chi): 10:6.4e-4 20:2.3e-5 30:1.6e-6 40:2.5e-7 60:7.3e-9 80:1.8e-10 100:4.0e-12 150:8.5e-15 200:3.1e-17 300:4.4e-21
+     factorization: N(delta)<=2.65e-5; asymmetry HS 3.48e-6 S4 1.19e-6; entries 1.3e6; 89 Gflop/s; peak 0.3 GB
+     theta parts: value 1.94e-6 error of rho 1.13e-13 rounding 5.04e-13 eta 1.52e-11
+     Q1: |X|^2 8.61e-4  N(pair) 1.89e-5  Q2 9.80e-6
+step  3 h leg=4 chi=57 full=257 chis=51 theta=2.87e-5 err=1.3e-10 2.0s  S=2.353
+     theta(chi): 10:3.9e-3 20:1.1e-3 30:4.2e-4 40:2.0e-4 60:6.0e-5 80:2.8e-5 100:1.1e-5 150:3.3e-6 200:1.1e-6 300:2.1e-7
+     factorization: N(delta)<=7.52e-5; asymmetry HS 2.48e-6 S4 7.83e-7; entries 3.0e6; 106 Gflop/s; peak 1.1 GB
+     theta parts: value 2.13e-5 error of rho 1.45e-13 rounding 1.50e-12 eta 9.15e-11
+     Q1: |X|^2 5.24e-3  N(pair) 7.11e-5  Q2 1.08e-4
+step  4 h leg=8 chi=130 full=538 chis=175 theta=1.79e-4 err=4.0e-10 172.6s  S=3.255
+     theta(chi): 10:1.2e-2 20:5.1e-3 30:3.0e-3 40:2.1e-3 60:1.1e-3 80:6.7e-4 100:4.8e-4 150:2.3e-4 200:1.4e-4 300:6.0e-5
+STOPPED at step: peak memory 11.17 GB is over the cap
+      175.44 real       507.55 user         1.89 sys
+         11173953536  maximum resident set size
+## 14:17 load 9 threads 3: o3 w 1.2 16 1e-2 140 5e-2
+# O3 w par=1.2 L=16 eta=1.0e-2 chi=140 tols=5e-2 irreps=11 tail=4.7e-10
+     theta parts: value 1.02e-10 error of rho 4.49e-14 rounding 9.18e-14 eta 1.29e-12
+     Q1: |X|^2 6.30e-6  N(pair) 8.21e-8  Q2 3.80e-10
+step  1 h leg=2 chi=60 full=414 chis=10 theta=8.24e-8 err=3.6e-11 3.5s  S=2.581
+     theta(chi): 10:3.3e-3 20:2.7e-4 30:3.6e-5 40:8.5e-6 60:6.0e-7 80:4.1e-8 100:4.7e-9 150:6.0e-11 200:1.2e-12 300:3.4e-15
+     factorization: N(delta)<=1.56e-7; asymmetry HS 3.00e-10 S4 8.24e-11; entries 1.2e6; 110 Gflop/s; peak 1.3 GB
+     theta parts: value 3.02e-10 error of rho 1.09e-13 rounding 3.79e-14 eta 7.75e-13
+     Q1: |X|^2 1.74e-5  N(pair) 8.22e-7  Q2 4.93e-9
+step  2 w leg=2 chi=36 full=214 chis=125 theta=8.27e-7 err=1.6e-10 1.3s  S=2.123
+     theta(chi): 10:1.2e-3 20:5.7e-5 30:5.5e-6 40:1.0e-6 60:4.4e-8 80:1.8e-9 100:1.2e-10 150:4.7e-13 200:4.0e-15 300:1.5e-18
+     factorization: N(delta)<=2.20e-6; asymmetry HS 1.57e-7 S4 3.99e-8; entries 1.4e7; 109 Gflop/s; peak 1.7 GB
+     theta parts: value 1.97e-7 error of rho 2.37e-13 rounding 1.33e-12 eta 1.10e-10
