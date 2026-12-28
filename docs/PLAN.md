@@ -448,3 +448,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   would be between -0.07 and +0.02, so its sign rests on the expected 1/N² form. At c = 0.25 the plaquette fit is poor and is not used.
   The direct b = 3 defects are running.
 - HT: part A showed that a pin can also push the layer away from the pinned axis, so its criterion now uses the size of the influence (changed before B and C ran).
+
+- **RQ on `ExcursionCondition`: no refutation, not vacuous (Lean), but the proposed roughness fails.** Resampling can multiply the action at a seam by a factor above 1,
+  so an exponential h cannot heal; h may grow at most like a power of the action. With the threshold R^48 the allowed action is then about A^48 times
+  typical. A sparse network of -1 walls also escapes the proposed h; a sup over smaller cubes should see it.
+- Undecided: whether a constant abelian field on a face orders its layer within the allowed range (layer coupling about 3 to 7). Track AF (Opus 5.6, medium)
+  simulates it to the referee's specification. DP works on a graded form without the hard level K.
+- Running: NB, TN, FX, HT, DP, SB, AF (all Opus 5.6).

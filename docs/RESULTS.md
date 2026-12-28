@@ -150,7 +150,8 @@ Notes:
   hypotheses may be impossible to meet. `ExcursionCondition` below is the repair.
 - `ExcursionCondition` asks for contraction only when a roughness `h` is at most `K`, and that roughness heals on average. `K` must be at least
   `healing R δ c₀ · B`, which grows like `R^48`. **It is open whether any `R` and `K` meet both demands for SU(2)**: a strong constant field on a face
-  may still order the layer behind it. It holds at strong coupling (`MassGap/Excursion.lean:254`).
+  may still order the layer behind it. The referee found no refutation for every `h`, but the `h` first proposed probably
+  fails (`MassGap/RefereeExcursion.md`), and some configuration below `K` always exists (`RefereeExcursion.lean:260`). It holds at strong coupling (`MassGap/Excursion.lean:254`).
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the
