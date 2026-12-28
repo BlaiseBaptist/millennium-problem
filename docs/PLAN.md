@@ -183,3 +183,12 @@ names a mechanism that has not already failed. The bar for "proved" does not mov
 
 Standing order from Blaise: start no new Fable agents. Use Opus 5.6 at medium or high (hard work included)
 and Sonnet 5.6 at low.
+
+Standing order from Blaise: commit each finished, audited track and push it (`yang-mills-lean`,
+`yang-mills-continuum`). Announcing a proof still needs `./check.sh --final` to pass.
+
+- PF finished (293 declarations): **the curvature route is dead as proposed.** With frozen links there is no
+  uniform constant at weak coupling (`TrackPF/Conditional.lean:240`, β ≥ 27/2). Don't refund it without a
+  separate argument for strong coupling at a physical scale.
+- Slot refilled: RB (Opus 5.6, high), one reference box along the construction's couplings.
+- Running: BD, TR, GU, OS, RB (Opus 5.6); FA (Fable 5.2, finishing).
