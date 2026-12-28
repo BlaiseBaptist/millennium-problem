@@ -797,3 +797,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **SI finished: a clean negative.** 177,976 inequalities tried on the exact hierarchical recursion, tubes and small tori. The only kind that separates and says something about descent is the known one: each doubling shifts the coupling by a fixed amount (NFP of BH). Small systems cannot decide it: U(1) passes up to the step L = 4 to 8 through lattice effects,
   and a working U(1) control needs a 64⁴ torus (`docs/tracks/SI.md`).
 - New track **DS** (Opus, high) in its slot: the dual spin-foam form, where the numbers of the Wilson weight stand in the open. First question: are the weights nonnegative?
+- **LS finished** (`docs/tracks/LS.md`): nothing new that touches the clause. One 2D result for a locally Z2-invariant observable (RP^2 models, not refereed) was passed to LA.
+- New track **GF** (Opus, high): the gradient flow of the Wilson action used for a proof. At flow time 0 the dissipation is an exact number of the one-plaquette weight.

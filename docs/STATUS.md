@@ -133,5 +133,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - Seven infrared tracks, all long shots: **DS** (dual spin-foam form), **OL** (best lift for the rotation inequality of RM), **LA** (ladder of models from the 2D O(n) proof), **PB** (weights with small extra loops), **PP** (positive weight plus asymptotic freedom, the one
-  combination no kill test covers), **AD** (twist costs in 3D, not the 4D clause), **LS** (newest literature).
+  combination no kill test covers), **AD** (twist costs in 3D, not the 4D clause), **GF** (exact identities of the gradient flow).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). There is no surviving idea for the infrared clause yet.
