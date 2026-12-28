@@ -36,4 +36,7 @@ import MassGap
 #print axioms YangMills.YangMillsMassGapStrong.weaken
 #print axioms YangMills.yangMillsMassGapStrong_of_inputs
 #print axioms YangMills.UpstreamFullExistence.partial
+#print axioms YangMills.yangMillsMassGapStrong_of_localDecay
+#print axioms YangMills.yangMillsMassGapStrong_of_seed_or_localDecay
+#print axioms YangMills.su2_massGapStrong
 #print axioms YangMills.existenceAndMassGap

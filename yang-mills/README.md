@@ -35,13 +35,13 @@ that this counterexample is blocked; it does not prove that no other defect rema
 
 ## What is left
 
-`yangMillsMassGap_of_seed_or_localDecay` ([OtherGroups.lean](MassGap/OtherGroups.lean)) proves
-the second goal from three hypotheses. None is proved here. For the present goal the reduction is
-`yangMillsMassGapStrong_of_inputs`; the version with the hypotheses below is in progress.
+`yangMillsMassGapStrong_of_seed_or_localDecay` ([StrongAssembly.lean](MassGap/StrongAssembly.lean))
+proves the goal from three hypotheses. None is proved here. [StrongAssembly.md](MassGap/StrongAssembly.md)
+writes the theorem out in plain words.
 
 | Hypothesis | What it says | State |
 |---|---|---|
-| `published` (`UpstreamExistence`) | The published existence theorem, restated in our definitions ([Existence.lean](MassGap/Existence.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
+| `existence` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
 | `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
 | `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate | **Open** |
 
@@ -49,8 +49,7 @@ An earlier version, `yangMillsMassGap_of_seed`, asks for a gap of the whole tran
 groups such as `SO(3)`. That is expected to be **false** because of magnetic flux sectors
 ([OtherGroups.md](MassGap/OtherGroups.md)), so that version should not be used for them.
 
-For SU(2) alone, `su2_massGap` ([AssemblySU2.lean](MassGap/AssemblySU2.lean)) needs only the
-first two.
+For SU(2) alone, `su2_massGapStrong` in the same file needs only the first two.
 
 The step from the lattice to the continuum, `BoxTransferWithLaws`, is proved
 (`boxTransferWithLaws` in [AssemblyAll.lean](MassGap/AssemblyAll.lean)): its lattice half

@@ -63,4 +63,5 @@ import MassGap.GoalStrongSanity
 import MassGap.Winding
 import MassGap.WindingCheck
 import MassGap.WindingSource
+import MassGap.StrongAssembly
 import MassGap.Main
