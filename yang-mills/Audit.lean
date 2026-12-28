@@ -15,6 +15,11 @@ import MassGap
 #print axioms YangMills.Ultra.halfDefect_of_cubes
 #print axioms YangMills.Ultra.localDecay_of_halfDefect
 #print axioms YangMills.Ultra.su2_massGapStrong_of_graded_defect
+#print axioms YangMills.RefereeDefect.defectAt_le_of_sliceDecay
+#print axioms YangMills.RefereeDefect.defectAt_le_of_long
+#print axioms YangMills.RefereeDefect.seedAlongCouplings_of_oneBox
+#print axioms YangMills.RefereeDefect.su2_massGapStrong_of_oneBox
+#print axioms YangMills.RefereeDefect.localDecay_of_halfDecay
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

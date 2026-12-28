@@ -130,4 +130,5 @@ import MassGap.RefereeGraded
 import MassGap.UltraCore
 import MassGap.UltraSlice
 import MassGap.Ultra
+import MassGap.RefereeDefect
 import MassGap.Main
