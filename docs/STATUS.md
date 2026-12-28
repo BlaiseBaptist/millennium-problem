@@ -154,8 +154,11 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **CB** (certified computation beyond `β = 16/25`, `docs/tracks/CB.md`): no extension. No route compared has a method that reaches `β = 0.9`. Estimates that hold for every boundary field cannot pass about 0.94 (paper, with a critical coupling from memory), so a proof further up must average over the boundary.
   Kept: which finite certificates would give the gap in every volume (`uniform_gap_of_box`, `uniform_gap_of_bracket4`, `uniform_gap_of_pressure`, `YangMills/TrackCB/Certificate.lean`, Lean); none is supplied.
 
+- **S3** (the step in 3D SU(2), `docs/tracks/S3.md`): dead as a rehearsal. The untuned step is false there (computed, repeated with new seeds; one loop on paper agrees). With tuning slack `M = 1` nothing refuted it, but some points are undecided. The finite part left over is far beyond certified computation: more than 40 powers of ten too large at `κ = 4.8` (estimate).
+  Box and width shrink together, so a weak-coupling theorem for boxes `L ≤ ε κ` covers no step of an orbit that ends in a seed (`no_step_covered`, `YangMills/TrackS3/Line.lean`, Lean; about sequences of numbers only).
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- On the step inequality: **NM** (attempt to refute it on larger boxes), **S3** (the step in three dimensions, where fewer steps are at strong coupling), **RS** (precise test in 2D spin models, with O(2) as control).
+- On the step inequality: **NM** (attempt to refute it on larger boxes), **RS** (precise test in 2D spin models, with O(2) as control).
 - Others: **TR** (certified tensor renormalization through the crossover of the 2D O(4) model, and its price in 4D), **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card), **MR** (Monte Carlo on a graphics card: how large is the remainder of the true blocked SU(2) action, and does the block step contract? This decides whether a computer-assisted proof has a design), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

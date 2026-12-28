@@ -1,0 +1,17 @@
+Track S3, criteria. Written before any Monte Carlo run (the one-loop numbers of oneloop3.rs were already known).
+
+Weights: one curve F_kappa (kappa = curvature of -log f at 1): the decimation orbit of a Wilson weight started at large beta, stopped at width kappa.
+D(kappa, L) = 2 log Z(L x (2L)^2) - log Z((2L)^3) for F_kappa, by integration of dD/ds along the curve from f = 1 (D = 0).
+Steps tested, b = 2: plain (f^2)^(*4); tuned with target Pot(k') = Pot(k) - log 2, Pot k = log k + M log(k/(1+k)), M = 1 and 2.
+
+T1. SU(2) box step, L = 2, 3, 4 (6, 8 if time allows), kappa between 1 and 8.
+    diff = D(kappa, 2L) - D(kappa', L), right side replaced by max(.., 0.05).
+    Refuted at a point: diff > 3 sigma and diff > 0.03. Supported: diff < -2 sigma. Else undecided.
+T2. SU(2) flow coupling, as in TN.md, N = 8 against 16, c = 0.3: s = [ln(N u(k',N)) - ln(2N u(k,2N))]/slope, wanted s <= 0.
+    One loop predicts s = +0.56/kappa (plain), -(M - 0.06)/kappa (tuned).
+    Refuted: s > 3 sigma for plaquette and clover, and s - sys - 2 sigma > 0 (sys = half their difference, or change to N = 6 against 12).
+    Supported: s + sys + 2 sigma < 0. Power: 2 sigma + sys below |prediction|.
+T3. U(1), the same boxes, schedules and code. The control works if diff > 5 sigma and diff > 0.1 at some kappa in [1, 4].
+    "The test separates" = at the same (kappa, L, M) U(1) is refuted and SU(2) supported.
+    If U(1) is nowhere refuted for L <= 8, or SU(2) fails where U(1) fails for every M: the idea is dead.
+Checks: U(1) at kappa >= 3 against log(2 pi kappa) + H(L) + flux sums (no monopoles); SU(2) plaquette of the Wilson weight on a box against heat-bath values.
