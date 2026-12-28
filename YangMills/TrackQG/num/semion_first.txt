@@ -1,0 +1,5 @@
+B1 support [0, 1] none
+B1 support [-1, 0] none
+B1 support [-1, 0, 1] none
+B1 FAIL
+uv run -q --with numpy --with scipy python semion.py  0.21s user 0.06s system 53% cpu 0.504 total

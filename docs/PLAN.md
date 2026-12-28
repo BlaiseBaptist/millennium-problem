@@ -810,4 +810,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **Change of priority.** The step inequality (`TunedStep`; or `StepTo` with b = 3) was never refuted: numerics support it, U(1) does not contradict it, and with the published theorem it gives SU(2). It is at least as hard as the seed, but it has parts that can be proved. New tracks:
   **VL** (extend the weak-coupling theorem to boxes of side a power of β), **FK** (reduce the clause to one ultraviolet statement plus finitely many inequalities on finite lattices), **NM** (try to refute the step on larger boxes, on littlearch), **LC** (a clause that asks only for a local gap),
   **MM** (extend the proved range beyond 11/20), **QG** (SU(2) at a root of unity, gapped at both ends).
+- **FK finished: the finite check exists and is mostly a restatement.** Given one ultraviolet statement (U), at a fixed number of cells and with any vanishing error, the SU(2) seed is equivalent to one strict inequality for one Wilson weight on one box (`seed_iff_check`, Lean). Track RB had it along the published couplings. The box has about 3·10⁶ variables at β = 2.5,
+  and (U) is far from proved there; no certified method comes near. The decimation steps are not needed for it.
+- **QG finished: dead.** SU(2) at a root of unity has a gap at both ends, but the braiding adds a θ term, and the ends are different phases (paper). Rule: a gap at both ends of a path means nothing unless both ends respond alike to 't Hooft flux.
+- New tracks (Opus, high): **VC** the ultraviolet half (U), or a way around the vacuum constant through blocked fields; **SP** the step inequality one direction at a time, and as a statement about the purity of the slice state.
 

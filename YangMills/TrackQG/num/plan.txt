@@ -1,0 +1,17 @@
+Track QG, criteria fixed before the first run (2026-12-28).
+A oneplaq.py: SU(2)_k on one plaquette with one link (genus 1). x = pi/(k+2), b = 4/g^2, K = g^2/(4x^2),
+  H = K sum_l (1 - W_l/d) + b sum_p (1 - W_p/d), d = 2 cos x.
+  A1 S diag(W_l) S = W_p, error < 1e-12.   A2 spectrum(K,b) = spectrum(b,K), error < 1e-10 relative.
+  A3 at fixed g^2 the lowest levels tend to those of SU(2) (large k) as k grows.
+B semion.py: k = 1 (the 3D semion model with an electric term) on the torus 2^3, from the operators themselves:
+  W_l = Z_l, W_p = phase X_{dp} Z_{M(p)}, with M local, found by linear algebra mod 2.
+  Twist m = -1 on one stack of plaquettes. e = parity of the strings through a plane.
+  B1 a local commuting M exists with prod over a plane of W_p = (-1)^e.
+  B2 E0(e,m;K,b) = E0(e+m,m;b,K), error < 1e-8.
+  B3 for m != 0: ground sector e = 0 for b < K, e = m for b > K, equal at b = K.
+  If B2 or B3 fails, the claim of a forced crossing for odd k is withdrawn.
+Added after the first run. B1 failed as written: no translation-invariant M with support in {-1,0,1}^3 exists
+  (output semion_first.txt). The known local form has phases i^n on the legs, which are not of the form Z_M.
+  B1': the loops on the surface of the thickened lattice are fixed by their commutators and relations
+  (W_p commute; cube products 1; plane products (-1)^e). Solve for M on the torus 2^3 without asking for locality.
+  So B tests the sector argument, not the local form. B2 and B3 unchanged.
