@@ -751,3 +751,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - RF: **form C survives the hostile reading.** For a trivial kernel `ClassSeed` is equivalent to the old box test and to `OnePair` (`classSeed_iff_onePair`, Lean). So the two open clauses are one clause. Warnings that go into the docstrings: a cover hidden in `∃ κ` is still an assumption; the clause asks for one
   vacuum, and for confinement if the covering group has a centre; the bridge needs realizing families (even periods).
 - Aim (form D): every group with its simply connected cover, one clause `ClassSeed` for all, covers proved. Missing for it: Weyl's theorem (CV) and the assembly of `ClassBridge` (SK).
+- Landed: the matrix form of finite covers (`PeterWeyl*`).
+- **SK: `ClassBridge κ C` is proved in Lean for every finite central cover** (`classBridge`, `MassGap/BridgeOperatorProof.lean:116`; it assumes only `WilsonRegularity` and even periods, which every realizing family has). The statement is word for word the clause of the main theorem (read by me).
+  `yangMillsMassGapStrong_of_two_boxes` has no `bridge` any more. Queued to land after `UnivCover`.
+- FC now builds form D as the main theorem: every group with its simply connected cover, one open clause `ClassSeed`.
+- New track TW (Opus, high): a box test that does not ask for confinement, `MassGap/Neutral*` (idea 3 of `docs/tracks/LT.md`).
