@@ -59,6 +59,11 @@ import MassGap
 #print axioms YangMills.UltraSlab.su2_massGapStrong_of_dominated
 #print axioms YangMills.UltraSlab.yangMillsMassGapStrong_of_dominated_or_localDecay
 #print axioms YangMills.UltraSlab.massGapStrongFor_of_graded_only
+#print axioms YangMills.GradedAll.yangMillsMassGapStrong_of_graded
+#print axioms YangMills.FluxCover.SUn.quotientCover
+#print axioms YangMills.FluxCover.SUn.Zd.fluxCover
+#print axioms YangMills.FluxCover.SUn.Zd.isSimple
+#print axioms YangMills.FluxCover.SUn.Zd.card_kernel
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

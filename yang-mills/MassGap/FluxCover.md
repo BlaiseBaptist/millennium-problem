@@ -21,6 +21,10 @@ The mass gap is not proved: `GradedCore` and `CoreGrowth` are **open** for every
 | `FluxCoverSUFill.lean` | `fill_G`: Lipschitz maps from the boundary of a cube of dimension at most 3 to `SU(N)` extend continuously |
 | `FluxCoverSU.lean` | `cubeExt_SU`, `PSU.fluxCover`, `PSU.ruleReached`: `SU(N)/Z_N`, nothing assumed; `isConnected`: a group with a `FluxCover` is connected |
 | `FluxCoverSUSimple.lean` | `SU.isSimple`, `PSU.isSimple`, `PSU.massGapStrongFor_of_graded` |
+| `FluxCoverSUQuot.lean` | `quotientCover`: every continuous quotient of `SU(N)` with scalar kernel, in any matrix form, has a `FluxCover`; `SO3_isSUQuotient` |
+| `FluxCoverSUZd.lean` | `Zd m d`: `SU(N)/Z_d` as a gauge group, simple, with a proved cover; the kernel has `d` elements if `d` divides `N` |
+| `GradedAll.lean` | `yangMillsMassGapStrong_of_graded`: the strong goal for all connected simple groups |
+| `../translation/Translation/GradedAllWitness.lean` | the same for the named published families, with no published hypothesis |
 | `../translation/Translation/GradedWitness.lean` | the strong goal for the published family from `GradedCore` and `CoreGrowth` alone |
 
 ## Assumed
@@ -75,5 +79,5 @@ rest lies in the smaller group. This uses `CubeExt` directly and not `SphereExt`
 
 ## Still to do
 
-The quotients of `SU(N)` by smaller central subgroups, `SU(N)` itself with `Z = 0`, and the other simple groups. `GradedCore` and `CoreGrowth` are
-**open** for every group.
+The covers of the groups that are neither simply connected nor quotients of `SU(N)` are **assumed** (`GradedAll.CoversAssumed`): the types B, C, D, E₆ and E₇.
+`GradedCondition` (simply connected groups), `GradedCore` and `CoreGrowth` (the others) are **open**.
