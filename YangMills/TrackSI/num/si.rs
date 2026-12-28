@@ -1,0 +1,103 @@
+// Track SI: exact platforms H (hierarchical recursion) and S (tube), reads T (csv of tori.rs), then the search fixed in plan.txt.
+use std::f64::consts::PI; use std::sync::Arc; use std::thread;
+#[derive(Clone,Copy,PartialEq,Debug)] enum G{Su2,U1,Z2} #[derive(Clone,Copy,PartialEq,Debug)] enum W{Wil,Hk,Nl(i32)}
+#[derive(Clone)] struct P{th:&'static str,set:usize,b:f64,n:usize,x:Vec<f64>,e:Vec<f64>} // set 0 train, 1 test
+const M:usize=256; const N:usize=120;
+struct Tab{s:Vec<Vec<f64>>,c:Vec<Vec<f64>>}
+fn tab()->Tab{let f=|g:fn(f64)->f64|(0..=N).map(|n|(0..=M).map(|k|g(n as f64*k as f64*PI/M as f64)).collect()).collect();Tab{s:f(f64::sin),c:f(f64::cos)}}
+fn t(k:usize)->f64{(k as f64*PI/M as f64).cos()}
+// normalized character coefficients (c_0=1) of a class function given on the grid
+fn coef(z:&Tab,g:G,f:&[f64])->Vec<f64>{ match g{ G::Su2=>{let a:Vec<f64>=(1..=N).map(|n|(1..M).map(|k|z.s[1][k]*z.s[n][k]*f[k]).sum::<f64>()/n as f64).collect(); a.iter().map(|x|x/a[0]).collect()}
+  G::U1=>{let a:Vec<f64>=(0..=N).map(|n|(0..=M).map(|k|z.c[n][k]*f[k]*if k==0||k==M{0.5}else{1.0}).sum::<f64>()).collect(); a.iter().map(|x|x/a[0]).collect()} G::Z2=>vec![1.0,(f[0]-f[M])/(f[0]+f[M])]}}
+fn func(z:&Tab,g:G,c:&[f64])->Vec<f64>{ let mut f:Vec<f64>=(0..=M).map(|k|match g{G::Su2=>if k==0||k==M{(1..=c.len()).map(|n|(n*n) as f64*c[n-1]*if k==M&&n%2==0{-1.0}else{1.0}).sum()}else{(1..=c.len()).map(|n|n as f64*c[n-1]*z.s[n][k]).sum::<f64>()/z.s[1][k]},
+   G::U1=>1.0+2.0*(1..c.len()).map(|n|c[n]*z.c[n][k]).sum::<f64>(),G::Z2=>1.0+c[1]*t(k)}).collect(); let m=f.iter().cloned().fold(0.0,f64::max); for v in f.iter_mut(){*v=(*v/m).max(0.0);} f}
+fn weight(z:&Tab,g:G,w:W,b:f64)->Vec<f64>{match w{W::Wil=>(0..=M).map(|k|(b*(t(k)-1.0)).exp()).collect(),W::Nl(p)=>(0..=M).map(|k|(b*((0.5*(1.0+t(k))).powi(p)-1.0)).exp()).collect(),
+  W::Hk=>{let c:Vec<f64>=(0..N).map(|i|if g==G::Su2{(-(((i+1)*(i+1)-1) as f64)/(2.0*b)).exp()}else{(-((i*i) as f64)/(2.0*b)).exp()}).collect();func(z,g,&c)}}}
+fn zz(g:G,c:&[f64],a:i32,tw:bool)->f64{c.iter().enumerate().map(|(i,x)|x.powi(a)*if g==G::U1&&i>0{2.0}else{1.0}*if tw&&i%2==1{-1.0}else{1.0}).sum()}
+fn mean(g:G,z:&Tab,f:&[f64],o:&dyn Fn(f64)->f64)->f64{let(mut a,mut b)=(0.0,0.0);for k in 0..=M{let h=match g{G::Su2=>z.s[1][k].powi(2),G::U1=>if k==0||k==M{0.5}else{1.0},G::Z2=>if k==0||k==M{1.0}else{0.0}};a+=h*f[k]*o(t(k));b+=h*f[k];}a/b}
+const E0:f64=1e-6; fn nl(x:f64)->f64{-(x.max(1e-300)).ln()+E0}
+fn hier(z:&Tab,g:G,w:W,d:u32,bl:i32,b:f64,nmax:usize,sw:usize)->Vec<Vec<f64>>{ // rows D1 D2 drop E1 E2 F A C beta D3 W1
+  let run=|b:f64|{let mut f=weight(z,g,w,b);let mut o=vec![];for st in 0..nmax+3{let d=if st>=sw{5}else{d};let c=coef(z,g,&f);let v={let m=mean(g,z,&f,&|t|t);mean(g,z,&f,&|t|t*t)-m*m};
+     o.push((2.0*zz(g,&c,1,false).ln()-zz(g,&c,2,false).ln(),-(zz(g,&c,1,true).max(1e-14)/zz(g,&c,1,false)).ln(),c[1],if g==G::Su2{c[2]}else{mean(g,z,&f,&|t|(4.0*t*t-1.0)/3.0)},v));
+     let fp:Vec<f64>=f.iter().map(|x|x.powi(bl.pow(d-2))).collect();let c:Vec<f64>=coef(z,g,&fp).iter().map(|x|x.max(0.0).powi(bl*bl)).collect();f=func(z,g,&c);}o};
+  let(o,p,m)=(run(b),run(b*1.02),run(b*0.98)); (0..=nmax).map(|n|{let e=|n:usize|(p[n].0-m[n].0)/0.04;vec![o[n].0,o[n+1].0,o[n].0-o[n+1].0,e(n),e(n+1),nl(o[n].2),nl(o[n].3),b*b*o[n].4+E0,b,o[n+2].0,o[n].1+E0]}).collect()}
+type Mx=Vec<Vec<f64>>; fn mm(a:&Mx,b:&Mx)->Mx{let n=a.len();let mut c=vec![vec![0.0;n];n];for i in 0..n{for k in 0..n{let x=a[i][k];for j in 0..n{c[i][j]+=x*b[k][j];}}}c}
+fn tr(a:&Mx)->f64{(0..a.len()).map(|i|a[i][i]).sum()}
+fn eig(a:&Mx)->Vec<f64>{let n=a.len();let mut a=a.clone();for _ in 0..14{for p in 0..n{for q in p+1..n{if a[p][q].abs()<1e-15{continue}let th=(a[q][q]-a[p][p])/(2.0*a[p][q]);let t=th.signum()/(th.abs()+(1.0+th*th).sqrt());let t=if th==0.0{1.0}else{t};let c=1.0/(1.0+t*t).sqrt();let s=t*c;
+   for k in 0..n{let(x,y)=(a[k][p],a[k][q]);a[k][p]=c*x-s*y;a[k][q]=s*x+c*y;}for k in 0..n{let(x,y)=(a[p][k],a[q][k]);a[p][k]=c*x-s*y;a[q][k]=s*x+c*y;}}}}(0..n).map(|i|a[i][i]).collect()}
+fn tube(z:&Tab,g:G,w:W,sp:i32,b:f64)->Vec<f64>{ // sectors: sin (SU(2) and odd U(1)), cos (even U(1)); Z2 as 2x2
+  let k0=if g==G::Z2{2}else{44}; let mk=|b:f64|->(Vec<Mx>,Vec<Mx>,Vec<Mx>,f64){let f=weight(z,g,w,b);let c=coef(z,g,&f);let h:Vec<f64>=f.iter().map(|x|x.powf(0.5*sp as f64)).collect();
+    let el=|sin:bool,i:usize,j:usize,v:&dyn Fn(usize)->f64|->f64{if g==G::Z2{return 0.5*(v(0)+v(M)*if (i+j)%2==1{-1.0}else{1.0})} if sin{(1..M).map(|k|z.s[i+1][k]*z.s[j+1][k]*v(k)).sum::<f64>()*2.0/M as f64}else{let q=|i:usize|if i==0{0.5f64.sqrt()}else{1.0};(0..=M).map(|k|z.c[i][k]*z.c[j][k]*v(k)*if k==0||k==M{0.5}else{1.0}).sum::<f64>()*2.0/M as f64*q(i)*q(j)}};
+    let secs:Vec<bool>=match g{G::Su2=>vec![true],G::U1=>vec![true,false],G::Z2=>vec![false]}; let(mut ts,mut o1,mut o2)=(vec![],vec![],vec![]);
+    for s in secs{let ch=|i:usize|->f64{match g{G::Su2=>c[i],G::U1=>if s{c[i+1]}else{c[i]},G::Z2=>c[i]}}; let bm:Mx=(0..k0).map(|i|(0..k0).map(|j|el(s,i,j,&|k|h[k])).collect()).collect(); let cb:Mx=(0..k0).map(|i|bm[i].iter().map(|x|x*ch(i).max(0.0).powi(4)).collect()).collect(); ts.push(mm(&bm,&cb));
+      o1.push((0..k0).map(|i|(0..k0).map(|j|el(s,i,j,&|k|t(k))).collect()).collect()); o2.push((0..k0).map(|i|(0..k0).map(|j|el(s,i,j,&|k|(4.0*t(k)*t(k)-1.0)/3.0)).collect()).collect());}
+    let a0=match g{G::Su2=>(1..M).map(|k|z.s[1][k].powi(2)*f[k]).sum::<f64>()*2.0/M as f64,G::U1=>(0..=M).map(|k|f[k]*if k==0||k==M{0.5}else{1.0}).sum::<f64>()/M as f64,G::Z2=>0.5*(f[0]+f[M])}; (ts,o1,o2,4.0*a0.ln())};
+  let lz=|b:f64|{let(ts,_,_,n)=mk(b);let t2:Vec<Mx>=ts.iter().map(|t|mm(t,t)).collect();let s=|v:&Vec<Mx>|v.iter().map(tr).sum::<f64>();let(a,q,r)=(s(&ts),s(&t2),t2.iter().map(|t|tr(&mm(t,t))).sum::<f64>());(a.ln()+n,q.ln()+2.0*n,r.ln()+4.0*n)};
+  let(o,p,m)=(lz(b),lz(b*1.02),lz(b*0.98)); let(ts,o1,o2,_)=mk(b); let t2:Vec<Mx>=ts.iter().map(|t|mm(t,t)).collect(); let z2:f64=t2.iter().map(tr).sum(); let ob=|o:&Vec<Mx>|(0..o.len()).map(|i|tr(&mm(&o[i],&t2[i]))).sum::<f64>()/z2;
+  let mut ev:Vec<f64>=ts.iter().flat_map(|t|eig(t)).collect(); ev.sort_by(|a,b|b.partial_cmp(a).unwrap()); let r=if g==G::Z2{1.0}else{(ev[0]/ev[2]).ln()/(ev[0]/ev[1]).ln()};
+  let d=|l:(f64,f64,f64)|(2.0*l.0-l.1,2.0*l.1-l.2); let(x,y,w2)=(d(o),d(p),d(m)); vec![x.0,x.1,x.0-x.1,(y.0-w2.0)/0.04,(y.1-w2.1)/0.04,nl(ob(&o1)),nl(ob(&o2)),((p.1-2.0*o.1+m.1)/0.0004/10.0).max(0.0)+E0,b,r]}
+// ---------- search
+struct Y{v:Vec<Vec<f64>>,e:Vec<Vec<f64>>} // columns of y per point
+fn ys(p:&[P],nf:usize)->Y{ let mut v=vec![];let mut e=vec![]; for q in p{let mut a=q.x.clone();let mut b=q.e.clone();for i in 0..nf{if i!=2{let x=q.x[i].max(E0);a.push(x.ln());b.push((q.e[i]/x).min(9.0));}}v.push(a);e.push(b);}Y{v,e}}
+struct Data{p:Vec<P>,y:Y,good:[Vec<usize>;2],bad:[Vec<usize>;2],pg:[Vec<usize>;2],pb:[Vec<usize>;2],nf:usize,names:Vec<String>,sig:f64,win:f64,sys:bool}
+#[derive(Clone)] enum C{L(Vec<(usize,f64)>),Mo(Vec<(usize,f64)>)}
+impl Data{
+ fn val(&self,c:&C,i:usize)->(f64,f64){match c{C::L(t)=>(t.iter().map(|&(k,a)|a*self.y.v[i][k]).sum(),if self.sig>0.0{t.iter().map(|&(k,a)|(a*self.y.e[i][k]).powi(2)).sum::<f64>().sqrt()*self.sig}else{0.0}),
+   C::Mo(t)=>{let q:f64=t.iter().map(|&(k,a)|a*self.y.v[i][k]).sum::<f64>().exp();let d=self.p[i].x[2];(d*q,if self.sig>0.0{let r:f64=t.iter().map(|&(k,a)|(a*self.y.e[i][k]).powi(2)).sum::<f64>();self.sig*q*((self.p[i].e[2]).powi(2)+d*d*r).sqrt()}else{0.0})}}}
+ fn sep(&self,c:&C,g:&[Vec<usize>;2],b:&[Vec<usize>;2])->Option<(f64,f64,bool)>{ let(mut lo,mut hi,mut mn,mut mx)=(1e300f64,-1e300f64,1e300f64,-1e300f64);
+   for &i in &g[0]{let(v,e)=self.val(c,i);lo=lo.min(v-e);mn=mn.min(v);mx=mx.max(v);if hi>lo{return None}} for &i in &b[0]{let(v,e)=self.val(c,i);hi=hi.max(v+e);mn=mn.min(v);mx=mx.max(v);if hi>=lo{return None}}
+   let m=(lo-hi)/(mx-mn); if !(m>=0.05){return None} let c0=0.5*(lo+hi); let ok=g[1].iter().all(|&i|self.val(c,i).0>=c0)&&b[1].iter().all(|&i|self.val(c,i).0<c0); Some((c0,m,ok))}
+ fn nm(&self,c:&C)->String{let f=|t:&Vec<(usize,f64)>|t.iter().map(|&(k,a)|format!("{:+.3}*{}",a,self.names[k])).collect::<Vec<_>>().join(" ");match c{C::L(t)=>f(t),C::Mo(t)=>format!("drop*exp({})",f(t))}}
+ fn trivial(&self,c:&C)->bool{let o=|k:usize|if k<self.nf{k}else if k-self.nf<2{k-self.nf}else{k-self.nf+1};match c{C::Mo(_)=>true,C::L(t)=>{let u:Vec<usize>=t.iter().map(|x|o(x.0)).collect();let sc=[0usize,1,9].iter().filter(|s|(**s!=9||self.sys)&&u.contains(s)).count();u.contains(&2)||sc>=2}}}
+ fn kills(&self,c:&C,c0:f64)->[bool;5]{ // true = test passed: U1^3, Z2, 5D (where drop<=0) rejected; nonlinear without descent rejected; implication to descent
+   let all=|th:&str,f:&dyn Fn(&P)->bool|(0..self.p.len()).filter(|&i|self.p[i].th==th&&f(&self.p[i])).all(|i|self.val(c,i).0<c0);
+   let m=(0..self.p.len()).all(|i|{let q=&self.p[i];q.th=="swap"||q.th=="u1^3r"||q.x[0]<0.058||q.x[0]>self.win||q.x[2]>=0.005||self.val(c,i).0<c0});
+   [all("u1^3",&|_|true),all("z2",&|_|true),all("5d",&|q|q.x[2]<=0.0),all("nl",&|q|q.x[2]<=0.005&&q.x[0]>=0.058),m]}}
+fn gilbert(g:&[Vec<f64>],b:&[Vec<f64>])->Option<Vec<f64>>{let k=g[0].len();let dt=|a:&[f64],b:&[f64]|a.iter().zip(b).map(|(x,y)|x*y).sum::<f64>();let mut w:Vec<f64>=(0..k).map(|j|g[0][j]-b[0][j]).collect();
+  for it in 0..600{let i=g.iter().min_by(|a,b|dt(a,&w).partial_cmp(&dt(b,&w)).unwrap()).unwrap();let j=b.iter().max_by(|a,c|dt(a,&w).partial_cmp(&dt(c,&w)).unwrap()).unwrap();let s:Vec<f64>=(0..k).map(|q|i[q]-j[q]).collect();
+   let(ww,ws,ss)=(dt(&w,&w),dt(&w,&s),dt(&s,&s));if ww<1e-8{return None} if ws>0.0&&(ww-ws<0.02*ww||it==599){return Some(w)} let l=((ww-ws)/(ww-2.0*ws+ss)).clamp(0.0,1.0);for q in 0..k{w[q]+=l*(s[q]-w[q]);}} None}
+fn search(tag:&str,d:Data)->Vec<(String,f64)>{ let d=Arc::new(d);let ny=d.names.len(); let co=[1.0,-1.0,2.0,-2.0]; let mut cs:Vec<C>=vec![];
+  for i in 0..ny{for s in [1.0,-1.0]{cs.push(C::L(vec![(i,s)]));} for j in i+1..ny{for a in co{for b in co{if (a as f64).abs()==2.0&&(b as f64).abs()==2.0{continue}cs.push(C::L(vec![(i,a),(j,b)]));}} for k in j+1..ny{for a in co{for b in co{for c in co{if a.abs()==2.0&&b.abs()==2.0&&c.abs()==2.0{continue}cs.push(C::L(vec![(i,a),(j,b),(k,c)]));}}}}}}
+  let nl0=cs.len(); cs.push(C::Mo(vec![])); for i in d.nf..ny{for a in co{cs.push(C::Mo(vec![(i,a)]));for j in i+1..ny{for b in co{cs.push(C::Mo(vec![(i,a),(j,b)]));}}}} let nm=cs.len()-nl0; let cs=Arc::new(cs);
+  let mut hs=vec![];for th in 0..10{let(d,cs)=(d.clone(),cs.clone());hs.push(thread::spawn(move||{let mut o=vec![];for q in (th..cs.len()).step_by(10){let a=d.sep(&cs[q],&d.good,&d.bad);let b=d.sep(&cs[q],&d.pg,&d.pb);if a.is_some()||b.is_some(){o.push((q,a,b));}}o}));}
+  let r:Vec<_>=hs.into_iter().flat_map(|h|h.join().unwrap()).collect();
+  println!("\n== {tag}: points good {}+{} bad {}+{}; features {}; tried: L {nl0}, M {nm}",d.good[0].len(),d.good[1].len(),d.bad[0].len(),d.bad[1].len(),d.nf);
+  let mut fin:Vec<(C,f64,f64,[bool;5],bool)>=vec![]; for cl in 0..2{let f=|q:usize|(q>=nl0)==(cl==1);let tr=r.iter().filter(|x|f(x.0)&&x.1.is_some()).count();let ho:Vec<_>=r.iter().filter(|x|f(x.0)&&x.1.map_or(false,|y|y.2)).collect();let pt=r.iter().filter(|x|f(x.0)&&x.2.is_some()).count();let ph=r.iter().filter(|x|f(x.0)&&x.2.map_or(false,|y|y.2)).count();
+    println!("class {}: separates on training {tr}, held out {}; placebo {pt}, held out {ph}",["L","M"][cl],ho.len()); for x in ho{let c=cs[x.0].clone();let y=x.1.unwrap();let k=d.kills(&c,y.0);let t=d.trivial(&c);fin.push((c,y.0,y.1,k,t));}}
+  // class R
+  let std:Vec<(f64,f64)>=(0..ny).map(|j|{let v:Vec<f64>=d.good.iter().chain(d.bad.iter()).flatten().map(|&i|d.y.v[i][j]).collect();let m=v.iter().sum::<f64>()/v.len() as f64;(m,(v.iter().map(|x|(x-m).powi(2)).sum::<f64>()/v.len() as f64).sqrt().max(1e-9))}).collect(); let std=Arc::new(std);
+  let mut tr=vec![];for i in 0..ny{for j in i+1..ny{for k in j+1..ny{tr.push([i,j,k]);}}} let tr=Arc::new(tr); let mut hs=vec![]; for th in 0..10{let(d,tr,std)=(d.clone(),tr.clone(),std.clone());hs.push(thread::spawn(move||{let mut o=(vec![],0,0);for q in (th..tr.len()).step_by(10){for pl in 0..2{let(g,b)=if pl==0{(&d.good,&d.bad)}else{(&d.pg,&d.pb)};if g[0].is_empty()||b[0].is_empty(){continue}
+     let f=|v:&Vec<usize>|v.iter().map(|&i|tr[q].iter().map(|&j|(d.y.v[i][j]-std[j].0)/std[j].1).collect::<Vec<f64>>()).collect::<Vec<_>>(); if let Some(w)=gilbert(&f(&g[0]),&f(&b[0])){let c=C::L((0..3).map(|k|(tr[q][k],w[k]/std[tr[q][k]].1)).collect());if let Some(y)=d.sep(&c,g,b){if pl==0{o.0.push((c,y))}else{o.1+=1;if y.2{o.2+=1}}}}}}o}));}
+  let mut rr=vec![];let(mut p1,mut p2)=(0,0);for h in hs{let o=h.join().unwrap();rr.extend(o.0);p1+=o.1;p2+=o.2;} println!("class R: triples tried {}; separates on training {}, held out {}; placebo {p1}, held out {p2}",tr.len(),rr.len(),rr.iter().filter(|x|(x.1).2).count());
+  for (c,y) in rr{if y.2{let k=d.kills(&c,y.0);let t=d.trivial(&c);fin.push((c,y.0,y.1,k,t));}}
+  let ct=|f:&dyn Fn(&(C,f64,f64,[bool;5],bool))->bool|fin.iter().filter(|x|f(x)).count();
+  println!("held-out separators {}: reject U1^3 {}, Z2 {}, 5D {}, nonlinear {}; imply descent {}; all of these {}; and not descent in other words {}",fin.len(),ct(&|x|x.3[0]),ct(&|x|x.3[1]),ct(&|x|x.3[2]),ct(&|x|x.3[3]),ct(&|x|x.3[4]),ct(&|x|x.3.iter().all(|y|*y)),ct(&|x|x.3.iter().all(|y|*y)&&!x.4));
+  println!("not descent in other words {}: of these reject U1^3 {}, Z2 {}, 5D {}, imply descent {}",ct(&|x|!x.4),ct(&|x|!x.4&&x.3[0]),ct(&|x|!x.4&&x.3[1]),ct(&|x|!x.4&&x.3[2]),ct(&|x|!x.4&&x.3[4]));
+  for th in ["su2w","su2h","u1","5d","nl","z2","loop16","loop4","loop1"]{let v:Vec<(f64,f64)>=d.p.iter().filter(|q|q.th==th&&q.x[3].abs()>1e-3).map(|q|(q.x[2]*q.x[8]/q.x[3],q.b)).collect();if v.is_empty(){continue}let lo=v.iter().cloned().fold((1e9,0.0),|a,b|if b.0<a.0{b}else{a});let hi=v.iter().cloned().fold((-1e9,0.0),|a,b|if b.0>a.0{b}else{a});println!("shift drop*beta/E1  {th}: min {:.4} at beta {:.2}, max {:.4} at beta {:.2}",lo.0,lo.1,hi.0,hi.1);}
+  let r2=|c:&C,c0:f64|->[bool;2]{let a=|th:&str,f:&dyn Fn(&P)->bool|(0..d.p.len()).filter(|&i|d.p[i].th==th&&f(&d.p[i])).all(|i|d.val(c,i).0<c0);[a("swap",&|q|q.x[2]<=0.0),a("u1^3r",&|_|true)]};
+  let al:Vec<_>=fin.iter().filter(|x|x.3.iter().all(|y|*y)).collect(); println!("added after the first run, on the {} that pass all: reject swap {}, product loop {}, both {}; both and not descent in other words {}",al.len(),al.iter().filter(|x|r2(&x.0,x.1)[0]).count(),al.iter().filter(|x|r2(&x.0,x.1)[1]).count(),al.iter().filter(|x|r2(&x.0,x.1)==[true;2]).count(),al.iter().filter(|x|r2(&x.0,x.1)==[true;2]&&!x.4).count());
+  if tag=="H"{for x in al.iter().filter(|x|r2(&x.0,x.1)==[true;2]){println!("  both  {} >= {:.4}  margin {:.3} trivial {}",d.nm(&x.0),x.1,x.2,x.4);}}
+  if tag=="H"{for x in al.iter().filter(|x|!x.4){println!("  pass  {} >= {:.4} swap {} loop {}",d.nm(&x.0),x.1,r2(&x.0,x.1)[0],r2(&x.0,x.1)[1]);}}
+  let names:Vec<(String,f64)>=fin.iter().map(|x|(d.nm(&x.0),x.1)).collect();
+  fin.sort_by(|a,b|{let k=|x:&(C,f64,f64,[bool;5],bool)|(x.3.iter().filter(|y|**y).count() as f64)+x.2.min(0.99);k(b).partial_cmp(&k(a)).unwrap()}); for x in fin.iter().filter(|x|!x.4).take(8){println!("  new   {} >= {:.4}  margin {:.3} {:?}",d.nm(&x.0),x.1,x.2,x.3);} for x in fin.iter().filter(|x|x.4).take(6){println!("  triv  {} >= {:.4}  margin {:.3} {:?}",d.nm(&x.0),x.1,x.2,x.3);} names }
+fn mkdata(p:Vec<P>,nf:usize,ex:&[&str],sig:f64,win:f64,sys:bool)->Data{ let mut names:Vec<String>=["D1","D2","drop","E1","E2","F","A","C","beta"].iter().chain(ex).map(|s|s.to_string()).collect(); let l:Vec<String>=(0..nf).filter(|i|*i!=2).map(|i|format!("log {}",names[i])).collect(); names.extend(l);
+  let ix=|f:&dyn Fn(&P)->bool|{let g=|s:usize|(0..p.len()).filter(|&i|p[i].set==s&&f(&p[i])).collect::<Vec<_>>();[g(0),g(1)]}; let good=ix(&|q|(q.th=="su2w"||q.th=="su2h")&&q.x[0]>=0.058); let bad=ix(&|q|q.th=="u1"||q.th=="loop16"); 
+  let al=|t:&str|{let v:Vec<usize>=(0..p.len()).filter(|&i|p[i].th==t&&p[i].x[0]>=0.058).collect();[v.iter().step_by(2).cloned().collect::<Vec<_>>(),v.iter().skip(1).step_by(2).cloned().collect()]}; let pg=al("su2w");let pb=al("su2h"); let y=ys(&p,nf); Data{good,bad,pg,pb,y,p,nf,names,sig,win,sys}}
+fn cube(p:&P)->P{let mut q=p.clone();q.th="u1^3";for i in 0..5{q.x[i]*=3.0;q.e[i]*=3f64.sqrt();}q}
+fn cube2(p:&P)->P{let mut q=cube(p);q.th="u1^3r";for i in 5..8{q.x[i]*=3.0;}q}
+fn main(){ let z=Arc::new(tab()); let bs:Vec<f64>=(0..16).map(|i|24f64.powf(i as f64/15.0)).collect(); let k=[1usize,2,3,5,8,13,21,34];
+  let mut jobs:Vec<(&'static str,G,W,u32,i32,usize)>=vec![]; for (w,bl,s) in [(W::Wil,2,0),(W::Hk,3,0),(W::Wil,3,1),(W::Hk,2,1)]{jobs.push((if w==W::Wil{"su2w"}else{"su2h"},G::Su2,w,4,bl,s));jobs.push(("u1",G::U1,w,4,bl,s));} jobs.push(("5d",G::Su2,W::Wil,5,2,2));jobs.push(("nl",G::Su2,W::Nl(32),4,2,2));jobs.push(("z2",G::Z2,W::Wil,4,2,2));
+  let hs:Vec<_>=jobs.into_iter().map(|(th,g,w,d,bl,s)|{let(z,bs)=(z.clone(),bs.clone());thread::spawn(move||{let mut o=vec![];for &b in &bs{if (g!=G::Su2||d==5)&&b<2.0{continue}let nmax=if d==5{4}else{40};for (n,x) in hier(&z,g,w,d,bl,b,nmax,999).into_iter().enumerate(){if n==0||(g!=G::Su2&&!k.contains(&n)){continue}if g==G::Su2&&x[0]<0.058{continue}let m=x.len();o.push(P{th,set:s,b,n,x,e:vec![0.0;m]});}}o})}).collect(); let mut p:Vec<P>=hs.into_iter().flat_map(|h|h.join().unwrap()).collect();
+  println!("H sample: theory beta n | D1 D2 drop E1 E2 F A C beta D3 W1"); for q in &p{if (q.n==1||q.n==8)&&((q.b-24.0).abs()<1e-6||(q.b-bs[8]).abs()<1e-6){println!("{} set{} {:.2} {} | {}",q.th,q.set,q.b,q.n,q.x.iter().map(|x|format!("{:.4}",x)).collect::<Vec<_>>().join(" "));}}
+  let c:Vec<P>=p.iter().filter(|q|q.th=="u1").flat_map(|q|vec![cube(q),cube2(q)]).collect();p.extend(c);
+  let hs:Vec<_>=[(W::Wil,1usize),(W::Wil,3),(W::Wil,8),(W::Hk,1),(W::Hk,3),(W::Hk,8)].into_iter()
+   .map(|(w,n):(W,usize)|{let(z,bs)=(z.clone(),bs.clone());thread::spawn(move||bs.iter().filter_map(|&b|{let x=hier(&*z,G::Su2,w,4,2,b,n,n)[n].clone();if x[0]<0.058{None}else{let m=x.len();Some(P{th:"swap",set:2,b,n,x,e:vec![0.0;m]})}}).collect::<Vec<_>>())}).collect(); for h in hs{p.extend(h.join().unwrap());}
+  println!("swap points {}, with drop<=0: {}",p.iter().filter(|q|q.th=="swap").count(),p.iter().filter(|q|q.th=="swap"&&q.x[2]<=0.0).count()); let keep=search("H",mkdata(p,11,&["D3","W1"],0.0,1.5,true));
+  let mut p:Vec<P>=vec![]; for (th,g,w,sp) in [("su2w",G::Su2,W::Wil,1),("su2h",G::Su2,W::Hk,1),("u1",G::U1,W::Wil,1),("u1",G::U1,W::Hk,1),("5d",G::Su2,W::Wil,2),("nl",G::Su2,W::Nl(32),1),("z2",G::Z2,W::Wil,1)]{for (i,&b) in bs.iter().enumerate(){if g!=G::Su2&&b<2.0{continue}let x=tube(&z,g,w,sp,b);let m=x.len();p.push(P{th,set:i%2,b,n:0,x,e:vec![0.0;m]});}}
+  println!("\nS sample: theory beta | D1 D2 drop E1 E2 F A C beta R"); for q in &p{if (q.b-24.0).abs()<1e-6||(q.b-bs[6]).abs()<1e-6{println!("{} {:.2} | {}",q.th,q.b,q.x.iter().map(|x|format!("{:.4}",x)).collect::<Vec<_>>().join(" "));}}
+  let c:Vec<P>=p.iter().filter(|q|q.th=="u1").map(cube).collect();p.extend(c); search("S",mkdata(p,10,&["R"],0.0,1.5,false));
+  let mut p:Vec<P>=vec![]; for (f,th) in [("su2","su2w"),("hk","su2h"),("u1","u1"),("loop16","loop16"),("loop4","loop4"),("loop1","loop1"),("su2_5d","5d")]{let s=std::fs::read_to_string(format!("{f}.csv")).unwrap();for (i,l) in s.lines().enumerate(){let v:Vec<f64>=l.split(',').skip(1).map(|x|x.parse().unwrap()).collect();if v[0]<1.6-1e-9{continue}
+     let(d1,e1,x1,y1,d2,e2,x2,y2,pl,ad,c)=(v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[8],v[9],v[10],v[11]);let x=vec![d1,d2,d1-d2,x1,x2,nl(pl),nl(ad),c,v[0]];let(f0,a0)=(x[5],x[6]);p.push(P{th,set:i%2,b:v[0],n:0,x,e:vec![e1,e2,(e1*e1+e2*e2).sqrt(),y1,y2,0.003*f0,0.003*a0,0.03*c,0.0]});}}
+  for b in [2.0,4.0]{let l=3.0*2f64.ln();p.push(P{th:"z2",set:0,b,n:0,x:vec![l,l,0.0,E0,E0,E0,E0,E0,b],e:vec![0.0;9]});} // exact large-beta value
+  let u=p.iter().filter(|q|q.th.starts_with("su2")).map(|q|q.x[0]).fold(0.0,f64::max); println!("\nT: good points with drop<=0: {} of {}",p.iter().filter(|q|q.th.starts_with("su2")&&q.x[2]<=0.0).count(),p.iter().filter(|q|q.th.starts_with("su2")).count());
+  let c:Vec<P>=p.iter().filter(|q|q.th=="u1").map(cube).collect();p.extend(c); let kt=search("T",mkdata(p,9,&[],2.0,u,false)); let ht:std::collections::HashSet<String>=kt.into_iter().map(|x|x.0).collect(); let bo:Vec<_>=keep.iter().filter(|x|ht.contains(&x.0)).collect(); println!("\nsame discrete inequality (own constant) separates in H and T: {}; without beta, C, F, A: {}",bo.len(),bo.iter().filter(|x|!["beta","C","F","A"].iter().any(|k|x.0.contains(k))).count()); for x in bo.iter().take(6){println!("  {}",x.0);} }

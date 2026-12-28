@@ -1,0 +1,11 @@
+L=0.5 C=5.6630  D(beta=4)=10.499
+L=1 C=7.6650  D(beta=4)=12.501
+L=2 C=5.3453  D(beta=4)=10.182
+L=4 C=4.2537  D(beta=4)=9.090
+L=8 C=4.0754  D(beta=4)=8.912
+L=16 C=4.0356  D(beta=4)=8.872
+L=0.5 -> 1: U(1) drop -2.0021, coupling shift / beta -1.3347, below 0.0568 for beta < inf
+L=1 -> 2: U(1) drop 2.3197, coupling shift / beta 1.5465, below 0.0568 for beta < 0.0
+L=2 -> 4: U(1) drop 1.0916, coupling shift / beta 0.7277, below 0.0568 for beta < 0.1
+L=4 -> 8: U(1) drop 0.1783, coupling shift / beta 0.1188, below 0.0568 for beta < 0.5
+L=8 -> 16: U(1) drop 0.0398, coupling shift / beta 0.0265, below 0.0568 for beta < 2.1

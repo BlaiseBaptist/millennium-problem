@@ -1,0 +1,8 @@
+su2 sweeps 16000: 56 s
+hk sweeps 14000: 60 s
+u1 sweeps 16000: 48 s
+loop16 sweeps 9000: 30 s
+loop4 sweeps 8000: 28 s
+loop1 sweeps 8000: 32 s
+nl8 sweeps 8000: 22 s
+su2_5d sweeps 1200: 13 s
