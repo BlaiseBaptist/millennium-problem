@@ -82,4 +82,8 @@ import MassGap
 #print axioms YangMills.LocalBox.slabGrowth_of_smooth
 #print axioms YangMills.LocalBox.localDecay_of_graded_slabs
 #print axioms YangMills.LocalBox.su2_massGapStrong_of_graded_slabs
+#print axioms YangMills.FluxReach.ruleReached
+#print axioms YangMills.FluxReach.SO3_ruleReached
+#print axioms YangMills.FluxReach.powerRare_fluxCoreBy
+#print axioms YangMills.FluxReach.SO3_massGapStrong
 #print axioms YangMills.existenceAndMassGap
