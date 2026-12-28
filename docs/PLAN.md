@@ -706,3 +706,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   relative weight of the flux classes, and gluing stays global. Kept: a model with two classes and real contraction that satisfies the abstract clause (`OneCellFiniteControl.lean`); its spins are independent, so it says little.
 - AV next: the analytic half of `ClassBridge`, rarity of long monopole lines on tori with unequal sides. DP does the topology of the strips.
 - Running: DP, AV, CP, SK, RM, LT, IK (all Opus 5.6).
+
+- **SK: one box for every group** (`MassGap/CoverSeed*.lean`, `CoverSeed.md`; statements read by me). `yangMillsMassGapStrong_of_boxes`: the whole strong goal from the published theorem with `PowerInsertions`, the classical covers (assumed),
+  `OnePair` for simply connected groups (open), and for the others `ClassSeed` (open) and `ClassBridge` (structure, not proved). None of the constants depends on the kernel. For kernels larger than ℤ/2 signs must become characters, all multiples of a
+  flux are needed, and the rule for a strip must be odd under reflection. It becomes the main theorem on the status page after a hostile reading (RF, running).
+- IK, interim: the negative tests still reject false proofs; our own theorems are being compiled in the sandbox.
+- Running: DP, AV, CP, RF, RM, LT, IK (all Opus 5.6).
