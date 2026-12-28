@@ -86,6 +86,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/StepLossTuned.lean:101` |
 | Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
 | Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
+| Strong goal for SU(2) | published; `ExcursionCondition` and `SmoothInBoxes` for each published family, one sector | `MassGap/Excursion.lean`, `su2_massGapStrong_of_excursion` |
 
 ### Strong goal for all connected simple groups
 
@@ -146,7 +147,10 @@ Notes:
 - **`BoxCriterion` is probably false as stated for SU(2), and `CoreBox` is doubtful.** The referee's draft (track RQ) finds that both ask for
   contraction under every boundary, however improbable, and that a rough boundary can order the layer behind a face at weak
   coupling. This rests on a paper argument and a small simulation, not a proof. The implications stay proved, but their
-  hypotheses may be impossible to meet. A repair is being looked for.
+  hypotheses may be impossible to meet. `ExcursionCondition` below is the repair.
+- `ExcursionCondition` asks for contraction only when a roughness `h` is at most `K`, and that roughness heals on average. `K` must be at least
+  `healing R δ c₀ · B`, which grows like `R^48`. **It is open whether any `R` and `K` meet both demands for SU(2)**: a strong constant field on a face
+  may still order the layer behind it. It holds at strong coupling (`MassGap/Excursion.lean:254`).
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the

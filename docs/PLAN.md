@@ -425,3 +425,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   state. That this breaks `step_copy` is a paper step, and assumes that the averaged part is not zero.
 - Possible repair: add up the labels at each address after every step. It works only if the couplings do not notice, that is, if the output totals, `delta` and
   the vacuum constant depend on input totals only. **New gate:** CO checks this on paper against the source first. If it fails, the route stops.
+
+- **DP finished: a finite-box criterion that allows rough boundaries is proved to give `LocalDecay`** (5 files, 211 declarations; `MassGap/Excursion.lean:73`, `:105`).
+  Contraction is asked only below a roughness level K, and roughness must heal on average. U(1) fails it, as it should. Open for SU(2), and
+  the two demands pull against each other: K must exceed about R^48 times the typical roughness, yet stay below the level at which a face orders.
+- RQ referees it, first the constant abelian field on a face. HT's results on healing and on moderate roughness feed into this.
+- Running: NB, TN, CO, SL, FX, HT, RQ (all Opus 5.6).
