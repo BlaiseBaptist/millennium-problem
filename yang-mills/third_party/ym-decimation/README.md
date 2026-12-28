@@ -9,5 +9,8 @@ Our own code (same author), from the project `millennium-problem`, branch `yang-
   `TrackME/Orbit.lean` and `TrackSF/Flow.lean`. Its header lists the one change: `defect G β L` is written out as
   `E8.seed0 (R5.FwG G β) L`, because `YangMills/Target.lean` and `MassGap/AssemblySU2.lean` declare the same names.
 
+Added later, from the same branch: `YangMills/TrackLB/Margin.lean` (unchanged) and `YangMills/TrackOS/Loss.lean`
+(an excerpt), with checksums in `SHA256SUMS-LB`; `YangMills/TrackTD/`, with checksums in `SHA256SUMS-TD`.
+
 It uses `YangMillsMassGap` from `third_party/ym-corridor`, which is identical in both projects.
 `SHA256SUMS` covers the Lean files.

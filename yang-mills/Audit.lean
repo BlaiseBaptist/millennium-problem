@@ -42,4 +42,8 @@ import MassGap
 #print axioms YangMills.su2_massGap_of_oneStep
 #print axioms YangMills.su2_massGapStrong_of_tunedStepAlong
 #print axioms YangMills.yangMillsMassGapStrong_of_tunedStepAlong
+#print axioms YangMills.su2_massGapStrong_of_stepLoss
+#print axioms YangMills.su2_massGapStrong_of_stepLossAlong
+#print axioms YangMills.su2_massGapStrong_of_stepLoss_three
+#print axioms YangMills.su2_massGapStrong_of_tunedLossAlong
 #print axioms YangMills.existenceAndMassGap

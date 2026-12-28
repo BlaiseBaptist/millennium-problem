@@ -73,4 +73,6 @@ import MassGap.LocalityWinding
 import MassGap.RefereeDecimation
 import MassGap.TunedAlong
 import MassGap.TunedAlongGroups
+import MassGap.StepLoss
+import MassGap.StepLossTuned
 import MassGap.Main
