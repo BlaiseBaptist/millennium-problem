@@ -769,3 +769,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Two short infrared tracks with lenses that no earlier track used, both told to stop at the first fatal kill test: **EN** (Opus, high): information in space, edge modes, approximate Markov properties; **AN** (Opus, high): exact identities from the trace anomaly.
 - Landed: the threshold no-go (f8b77af).
 - **AN finished: dead.** Exact action identities plus one sign do not exclude a plateau (`docs/tracks/AN.md`, `YangMills/TrackAN/Drop.lean`; the no-go model `MassGap/AnomalyModel.lean` is landing). What is left of the idea is the step inequality of Tracks OS and TD.
+- Landed: the no-go model of AN (0986f29).
+- AS, part 2: nanoda, unchanged, accepts `yangMillsMassGapStrong_of_box`, `classBridge`, `exists_simplyConnected_cover` and `classSeed_iff_onePair` at 4cac0b8 (log read by me). Part 1, `BoxesWitness` against the published proof, is running again after a script error.
+- **EN finished: dead**, with a sharper kill test in Lean: SU(2) with an adjoint Higgs field at large hopping has the U(1) defect on every fixed box (`docs/tracks/EN.md`, `YangMills/TrackEN/`).

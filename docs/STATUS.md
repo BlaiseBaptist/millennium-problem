@@ -112,6 +112,10 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **AN** (exact identities from the trace anomaly, `docs/tracks/AN.md`): dead. The identity splits the drop of the defect into coupling shift times action excess, and a sign on the excess does not bound the shift. U(1)
   has a plateau with a positive excess (paper). A one-parameter model with all these properties never decays (`identity_and_sign_not_enough`, `MassGap/AnomalyModel.lean`).
 
+- **EN** (entropy and information in space, `docs/tracks/EN.md`): dead. SU(2) with an adjoint Higgs field is itself a pure SU(2) gauge theory with one extra loop at each site, and on a fixed box its defect tends to the U(1) defect
+  as the hopping grows (`su2_defect_tendsto`, `higgs_fails`, `YangMills/TrackEN/HiggsGauge.lean`). So no inequality that holds for every SU(2) theory on every graph can give the clause; a proof must name the step where these
+  loops are excluded.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **TW:** a box test that does not ask for confinement.
