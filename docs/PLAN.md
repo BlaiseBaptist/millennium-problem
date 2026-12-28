@@ -212,3 +212,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 
 - **Goal changed, approved by Blaise:** `existenceAndMassGap` now states `YangMillsMassGapStrong`. The former
   goal follows from it. The coupling's drift with the volume stays as in the published theorem.
+
+- **SF finished (97 declarations): `SharpFlow` is proved** for every A > 4 (`TrackSF/Flow.lean:136`); on paper 4 is
+  optimal. T3 now follows from `OneStep` and `TwoSpacing` alone (`TrackSF/Flow.lean:156`). Both are open.
+- Slot refilled: TS (Opus 5.6, high) examines, weakens or refutes `TwoSpacing`.
