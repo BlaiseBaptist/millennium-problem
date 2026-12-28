@@ -1,0 +1,19 @@
+b 2 kappa* 3 beta   8: stop  20, width there 2.7673, before 3.0229; orb there 4.383; orb <= kappa* at 29, true width there 4.0e-1
+b 2 kappa* 2 beta   8: stop  23, width there 1.9967, before 2.2543; orb there 3.900; orb <= kappa* at 37, true width there 0.0e0
+b 2 kappa* 3 beta  16: stop  51, width there 2.9750, before 3.2302; orb there 5.652; orb <= kappa* at 68, true width there 0.0e0
+b 2 kappa* 2 beta  16: stop  55, width there 1.9483, before 2.2060; orb there 4.954; orb <= kappa* at 76, true width there 0.0e0
+b 2 kappa* 3 beta  32: stop 115, width there 2.9274, before 3.1827; orb there 6.827; orb <= kappa* at 138, true width there 0.0e0
+b 2 kappa* 2 beta  32: stop 119, width there 1.9001, before 2.1581; orb there 6.090; orb <= kappa* at 146, true width there 0.0e0
+b 2 kappa* 3 beta  64: stop 243, width there 2.8799, before 3.1353; orb there 8.058; orb <= kappa* at 273, true width there 0.0e0
+b 2 kappa* 2 beta  64: stop 247, width there 1.8522, before 2.1103; orb there 7.289; orb <= kappa* at 280, true width there 0.0e0
+b 3 kappa* 3 beta   8: stop  17, width there 2.8476, before 3.1471; orb there 3.840; orb <= kappa* at 21, true width there 1.6e0
+b 3 kappa* 2 beta   8: stop  20, width there 1.9468, before 2.2476; orb there 3.176; orb <= kappa* at 26, true width there 1.1e-1
+b 3 kappa* 3 beta  16: stop  44, width there 2.8239, before 3.1234; orb there 4.491; orb <= kappa* at 51, true width there 7.1e-1
+b 3 kappa* 2 beta  16: stop  47, width there 1.9230, before 2.2238; orb there 3.801; orb <= kappa* at 56, true width there 0.0e0
+b 3 kappa* 3 beta  32: stop  98, width there 2.8003, before 3.0999; orb there 5.166; orb <= kappa* at 108, true width there 4.8e-7
+b 3 kappa* 2 beta  32: stop 101, width there 1.8993, before 2.2002; orb there 4.454; orb <= kappa* at 113, true width there 0.0e0
+b 3 kappa* 3 beta  64: stop 206, width there 2.7769, before 3.0764; orb there 5.860; orb <= kappa* at 219, true width there 0.0e0
+b 3 kappa* 2 beta  64: stop 209, width there 1.8757, before 2.1767; orb there 5.130; orb <= kappa* at 224, true width there 0.0e0
+beta 4 step 4, beta 8.04814 step 20: widths 2.8161425 2.8161425, sup |log f - log g| 2.2e-4
+beta 8 step 20, beta 16.04715 step 52: widths 2.7673042 2.7673042, sup |log f - log g| 4.5e-11
+beta 16 step 51, beta 32.04667 step 115: widths 2.9749599 2.9749599, sup |log f - log g| 4.8e-11

@@ -300,3 +300,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   all six steps from κ = 3.15 to 1.64, 12σ or more). 24⁴ against 8⁴ is running.
 - Track TN (Opus 5.6, medium) runs the same test on a fully tuned orbit.
 - Running: NB, WC, SD, CR, FB, KL, TN (all Opus 5.6).
+
+- **CR finished (146 declarations): the split is proved** (`TrackCR/Split.lean:236`): T3 from `Carry`, `LimitGap` and `TwoSpacing`.
+  Compactness removes the uniformity from the crossover. It does not make the problem easier in kind: `Carry` is still a uniform
+  infrared statement (`diag_iff`), and `LimitGap` is a gap at intermediate coupling (Wilson β about 3.3), beyond proved ranges.
+- Assessment: every reduction ends at the same uniform infrared statement. Track NW (Opus 5.6, high) looks for a new
+  mechanism, with the dead ends and kill tests as constraints.
+- Running: NB, WC, SD, FB, KL, TN, NW (all Opus 5.6).
