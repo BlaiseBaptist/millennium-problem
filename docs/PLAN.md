@@ -772,3 +772,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Landed: the no-go model of AN (0986f29).
 - AS, part 2: nanoda, unchanged, accepts `yangMillsMassGapStrong_of_box`, `classBridge`, `exists_simplyConnected_cover` and `classSeed_iff_onePair` at 4cac0b8 (log read by me). Part 1, `BoxesWitness` against the published proof, is running again after a script error.
 - **EN finished: dead**, with a sharper kill test in Lean: SU(2) with an adjoint Higgs field at large hopping has the U(1) defect on every fixed box (`docs/tracks/EN.md`, `YangMills/TrackEN/`).
+- **TW finished: the box test does not have to ask for confinement.** `ClassNeutralSeed` takes the classes in any subgroup `B` of the fluxes; it follows from `ClassSeed` (`B = 0`) and still gives the whole goal (`yangMillsMassGapStrong_of_neutral`, Lean, for some finite cover of each group; generalized by me from the
+  universal cover). Several equal vacua and an impure neutral sector fail for every `B` (`copies_fail`, `neutral_le`). It does not make the infrared step easier. Landed (93f7395); RF reads the clause with hostile eyes before it is adopted as the main form.

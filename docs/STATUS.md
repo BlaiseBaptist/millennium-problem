@@ -28,6 +28,11 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 Conclusion: `YangMillsMassGapStrong`. Nothing else is assumed. A version for the named published families uses the compiled published proof, so
 that only clause 2 is left (`translation/Translation/BoxesWitness.lean`; not yet compiled against that proof in its present form).
 
+**A weaker form of clause 2** (`MassGap/NeutralCover.lean`, `yangMillsMassGapStrong_of_neutral`): for some finite cover `κ`, `ClassNeutralSeed κ C`. It is the same inequality for **some** subgroup `B` of the fluxes, with
+the sum of the classes in `B` in place of the class zero and `|A/B|` in place of `|A|`. `ClassSeed` is the case `B = 0`, so the theorem above is a special case (`yangMillsMassGapStrong_of_box'`). This form does not ask for
+confinement: equal energies in all electric sectors pass with `B = A` (`neutralSeed_free`, Lean). It is still **open** and still contains the whole infrared problem; if SO(3) confines, only `B = 0` can pass on large boxes.
+A hostile reading of it is running.
+
 Two earlier hypotheses are now theorems in Lean:
 
 - **`ClassBridge`** (`BridgeOp.classBridge`, `MassGap/BridgeOperatorProof.lean`): each flux class comes from a positive operator in every direction, up to very rare
@@ -118,5 +123,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- **TW:** a box test that does not ask for confinement.
-- **AS:** the new main theorem for the named published families, compiled against the published proof, and a check of it with `nanoda`.
+- **RF:** hostile reading of `ClassNeutralSeed`, the box test that does not ask for confinement.
+- **AS:** the main theorem for the named published families, compiled against the published proof (running on littlearch). The check with `nanoda` is done: it accepts the main theorem and three others at 4cac0b8, unchanged.
