@@ -395,3 +395,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   Not continued: the method ends near 0.6 and the gain does not bear on the continuum.
 - FX resumes with `RuleReached` for SO(3): configurations only, and RQ's draft found nothing against it.
 - Running: NB, TN, CO, SL, RQ, DP, FX (all Opus 5.6).
+
+- **The kernel replay of the published proof passed**: all 9,997 modules that the theorem imports, 500 of 500 parts, no failure, sources
+  unchanged. The publication has 37,657 Lean files; the others are not used by the theorem and were not checked. With the build, the statement
+  and axiom checks and the plug-in, `published` now counts as checked by us, trusting Lean and Mathlib. The mass gap itself is not proved.
+- **RQ finished:** verdict as in its draft; `MassGap/RefereeBox.lean` landed. `BoxCondition` for SU(2) is probably false (not proved).
+- Track HT (Opus 5.6, medium) tests numerically whether rough boundaries heal, for DP's repair.

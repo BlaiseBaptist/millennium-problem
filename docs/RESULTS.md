@@ -68,7 +68,9 @@ T3 does not give T2.
 - Euclidean correlations are matrix elements of `exp(-sH)`: `MassGap/SpectrumM.lean:293`.
 - The box test there is `D ≤ 0.058` here: `MassGap/AssemblySU2.lean:45`.
 - The published statement implies our restatements of it: `translation/Translation/Basic.lean:182`,
-  `Full.lean:254`. The published proof is still being built and is **not verified by us**.
+  `Full.lean:254`. **We rebuilt the published proof and Lean's kernel accepts it**: same statement as published, three standard axioms,
+  all 9,997 modules it imports from the publication replayed with `leanchecker`. Mathlib and Lean itself are trusted. It gives existence, not a
+  gap. Details: `translation/README.md`.
 
 ## 2. Conditional
 
@@ -218,7 +220,7 @@ Links and status: `docs/tracks/CA.md`.
 - On the continuum side, `docs/PLAN.md` records audits of the transfer, spectrum, assembly, existence and
   strong-goal files. The reference-box (95 declarations), `SO(3)` (34), `StrongAssembly` (10) and `Winding`
   (215) files passed the same audit. The translation was built and its axioms printed on another machine
-  by the script in `translation/`, against the published statement with its proof left out.
+  by the script in `translation/`, first with the published proof left out and then with the real one.
 - The cited statements were reread for this update. Nothing was built.
 - Tracks BB, BC, BG, OS, TD, NB, WC and IP are partial or in progress. This file cites results from OS, TD
   and WC; it uses nothing from the others.
