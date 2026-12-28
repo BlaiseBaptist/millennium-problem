@@ -527,3 +527,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **IK: an independent checker (nanoda 0.4.33) accepts the published proof**, all 184,936 declarations with their Mathlib part, after a change in the order of two comparisons. I read the change:
   it does not alter what counts as equal. `full.sh run` could reuse an old list of accepted declarations; fixed, and the chain is being run again from an empty start before this is recorded elsewhere.
 - Track AV (Opus 5.6, high): can the sup over boundaries be replaced by an average under the Gibbs measure?
+
+- **FX: the flux result holds for every group with a `FluxCover`** (`MassGap/FluxCoverMain.lean:348`), and so does the reduction to `GradedCore` and `CoreGrowth` (`FluxCoverGraded.lean:49`),
+  also for the named published family (`translation/Translation/GradedWitness.lean`). The cover is proved for SO(3) and assumed for the others, now in textbook form (`TextbookCover`).
+- FX next: SU(3)/Z3 as a second proved case, and the references for the general case.
+
+- **IK finished and rerun by me from an empty start:** nanoda accepts all 184,936 declarations behind the published theorem, the export has the same checksum, the statement matches `Challenge`.
