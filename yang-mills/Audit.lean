@@ -90,6 +90,10 @@ import MassGap
 #print axioms YangMills.FiniteReferee.boxIndep_of_tiny
 #print axioms YangMills.FiniteReferee.not_blocksGood_of_correlated
 #print axioms YangMills.FiniteReferee.not_blocksGood_Z2
+#print axioms YangMills.Certificate.dominated_of_certificate
+#print axioms YangMills.Certificate.Dom.tilted
+#print axioms YangMills.Certificate.indep_tilted
+#print axioms YangMills.Certificate.DomUpTo.step
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
