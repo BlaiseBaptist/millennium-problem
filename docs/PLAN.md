@@ -520,3 +520,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   - The side-3 pin does respond (the layer avoids the axis). At β from 2.5 to 4 the full pattern shows no order.
 - RQ next: referee `HalfDefect`, and look for the weakest infrared statement that suffices beside it.
 - Running: AF, FX, IK, UV, RH, DP, RQ (all Opus 5.6).
+
+- **RQ: `HalfDefect` passes the referee, and a condition without boundaries is proved sufficient** (`MassGap/RefereeDefect.lean`). `OneBox` (:175): one torus of fixed physical size, one decay
+  number for slice observables, one defect bound. It gives the strong goal for SU(2) from the published theorem (:204). It is stronger than `SeedAlongCouplings`, so this is a gain in method only:
+  the ultraviolet bound may be large, and rough boundaries do not matter. No method for the decay is known. `HalfDecay` (:219) needs no defect clause and works for any group.
+- **IK: an independent checker (nanoda 0.4.33) accepts the published proof**, all 184,936 declarations with their Mathlib part, after a change in the order of two comparisons. I read the change:
+  it does not alter what counts as equal. `full.sh run` could reuse an old list of accepted declarations; fixed, and the chain is being run again from an empty start before this is recorded elsewhere.
+- Track AV (Opus 5.6, high): can the sup over boundaries be replaced by an average under the Gibbs measure?
