@@ -224,6 +224,14 @@ import MassGap
 #print axioms YangMills.exists_compact_univCover
 #print axioms YangMills.exists_univCover_image
 #print axioms YangMills.exists_compact_univCover_image
+#print axioms YangMills.BridgeOp.exists_twist_family
+#print axioms YangMills.BridgeOp.exists_box_family
+#print axioms YangMills.BridgeOp.hasSum_block_box
+#print axioms YangMills.BridgeOp.isOpen_classSet
+#print axioms YangMills.BridgeOp.classZ_perm
+#print axioms YangMills.BridgeOp.classBridge_of_strips
+#print axioms YangMills.BridgeOp.classBridge
+#print axioms YangMills.BridgeOp.yangMillsMassGapStrong_of_two_boxes
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

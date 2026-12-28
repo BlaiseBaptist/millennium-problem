@@ -237,4 +237,9 @@ import MassGap.PeterWeylMatrix
 import MassGap.PeterWeylCover
 import MassGap.UnivCover
 import MassGap.UnivCoverGauge
+import MassGap.BridgeOperatorTrace
+import MassGap.BridgeOperatorBox
+import MassGap.BridgeOperatorClass
+import MassGap.BridgeOperator
+import MassGap.BridgeOperatorProof
 import MassGap.Main
