@@ -116,4 +116,5 @@ import MassGap.FluxReachCount
 import MassGap.FluxReachRef
 import MassGap.FluxReachMain
 import MassGap.FluxReachRare
+import MassGap.FreeFieldEnergy
 import MassGap.Main
