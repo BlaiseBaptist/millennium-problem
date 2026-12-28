@@ -1,0 +1,44 @@
+(a) stacked copies: ratio D(L)D(4L)/D(2L)^2 of D = D_b1 + D_b2
+ b1 0.5 b2 1.2
+   L    4  copy1 0.4214  copy2 1.0102  stack 0.9875
+   L    8  copy1 0.1399  copy2 0.9881  stack 1.1095  FAILS
+   L   16  copy1 0.0214  copy2 0.9756  stack 1.0313  FAILS
+   L   32  copy1 0.0155  copy2 0.9563  stack 0.9583
+   L   64  copy1 0.0000  copy2 0.9133  stack 0.9133
+   L  128  copy1 NaN  copy2 0.7970  stack 0.7970
+   L  256  copy1 NaN  copy2 0.5165  stack 0.5165
+ b1 0.8 b2 1.2
+   L    4  copy1 0.9589  copy2 1.0102  stack 0.9916
+   L    8  copy1 0.8602  copy2 0.9881  stack 0.9472
+   L   16  copy1 0.6427  copy2 0.9756  stack 0.9023
+   L   32  copy1 0.3068  copy2 0.9563  stack 0.9563
+   L   64  copy1 0.0876  copy2 0.9133  stack 1.0494  FAILS
+   L  128  copy1 0.0090  copy2 0.7970  stack 0.8264
+   L  256  copy1 0.0000  copy2 0.5165  stack 0.5168
+ b1 0.8 b2 1.4
+   L    4  copy1 0.9589  copy2 1.0138  stack 0.9957
+   L    8  copy1 0.8602  copy2 0.9956  stack 0.9569
+   L   16  copy1 0.6427  copy2 0.9891  stack 0.9249
+   L   32  copy1 0.3068  copy2 0.9826  stack 0.9955
+   L   64  copy1 0.0876  copy2 0.9720  stack 1.0999  FAILS
+   L  128  copy1 0.0090  copy2 0.9507  stack 0.9784
+   L  256  copy1 0.0000  copy2 0.8996  stack 0.9000
+(b) smallest L from which the ratio stays <= 1, and L^2 * second difference before that
+   beta 0.6: fails last at L = 0
+   beta 0.7: fails last at L = 0
+   beta 0.8: fails last at L = 2
+   beta 0.9: fails last at L = 3
+   beta 1.0: fails last at L = 3
+   beta 1.1: fails last at L = 4
+   beta 1.2: fails last at L = 5
+   beta 1.3: fails last at L = 5
+   beta 1.4: fails last at L = 6
+(c) step function: D(2L) against D(L) at fixed u, is u -> D(2L)/D(L) increasing in u (N = inf, beta 1.2, L 64..)
+   u 0.97145 ratio 0.86026
+   u 0.89618 ratio 0.82307
+   u 0.83569 ratio 0.78570
+   u 0.73762 ratio 0.70796
+   u 0.65661 ratio 0.62620
+   u 0.52221 ratio 0.46288
+   u 0.41117 ratio 0.32344
+   u 0.24172 ratio 0.14756

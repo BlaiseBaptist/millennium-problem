@@ -331,3 +331,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   is known for the influence condition at weak coupling.
 - Track FX (Opus 5.6, medium) tries to prove the sector clause for SO(3)-type groups, so that only finite-box conditions remain.
 - Running: NB, WC, TN, NW, CO, BK, FX (all Opus 5.6).
+
+- **NW finished (17 declarations): no new mechanism found.** One statement survives, without a proof route: scale concavity,
+  D(L)·D(4L) ≤ D(2L)² above the threshold. New kill tests: very nonlinear plaquette weights are reported to have first-order
+  transitions (van Enter-Shlosman), so an argument for all weights with positive characters is wrong; and two decoupled
+  theories stacked together break concavity but keep the gap. No more people on it.

@@ -1,0 +1,53 @@
+2D gauge: max over A of D(A)D(4A)... in units of area doubling: ratio D(A)D(16A)/D(4A)^2 (side doubling = area x4)
+  su2: worst ratio 0.990527729 at A=1.000e-6
+  u1: worst ratio 0.990558524 at A=1.000e-6
+2D O(N=inf): xi, then L, D/N, ratio D(L)D(4L)/D(2L)^2
+ beta 0.5 xi 4.17
+   L     1 L/xi 0.2399 D 1.11955859 ratio 0.792753
+   L     2 L/xi 0.4797 D 0.94734173 ratio 0.772660
+   L     4 L/xi 0.9594 D 0.63548370 ratio 0.421386
+   L     8 L/xi 1.9189 D 0.32937482 ratio 0.139877
+   L    16 L/xi 3.8378 D 0.07193773 ratio 0.021398
+   L    32 L/xi 7.6755 D 0.00219770 ratio 0.015494
+   L    64 L/xi 15.3510 D 0.00000144 ratio 0.000000
+   L   128 L/xi 30.7020 D 0.00000000 ratio NaN
+   L   256 L/xi 61.4041 D 0.00000000 ratio NaN
+ beta 0.8 xi 26.96
+   L     1 L/xi 0.0371 D 1.37687781 ratio 0.895775
+   L     2 L/xi 0.0742 D 1.27826466 ratio 1.019797
+   L     4 L/xi 0.1484 D 1.06302947 ratio 0.958878
+   L     8 L/xi 0.2967 D 0.90153706 ratio 0.860236
+   L    16 L/xi 0.5934 D 0.73313703 ratio 0.642671
+   L    32 L/xi 1.1868 D 0.51286680 ratio 0.306834
+   L    64 L/xi 2.3736 D 0.23057537 ratio 0.087606
+   L   128 L/xi 4.7473 D 0.03180718 ratio 0.008997
+   L   256 L/xi 9.4946 D 0.00038439 ratio 0.000000
+ beta 1 xi 94.67
+   L     1 L/xi 0.0106 D 1.49739234 ratio 0.913007
+   L     2 L/xi 0.0211 D 1.42141715 ratio 1.037576
+   L     4 L/xi 0.0423 D 1.23191788 ratio 0.999710
+   L     8 L/xi 0.0845 D 1.10780154 ratio 0.965523
+   L    16 L/xi 0.1690 D 0.99590069 ratio 0.925796
+   L    32 L/xi 0.3380 D 0.86443554 ratio 0.829125
+   L    64 L/xi 0.6760 D 0.69464758 ratio 0.580897
+   L   128 L/xi 1.3521 D 0.46282454 ratio 0.252787
+   L   256 L/xi 2.7041 D 0.17912957 ratio 0.063495
+ beta 1.2 xi 332.61
+   L     1 L/xi 0.0030 D 1.59490796 ratio 0.921936
+   L     2 L/xi 0.0060 D 1.53327002 ratio 1.042154
+   L     4 L/xi 0.0120 D 1.35894610 ratio 1.010222
+   L     8 L/xi 0.0241 D 1.25521421 ratio 0.988142
+   L    16 L/xi 0.0481 D 1.17125128 ratio 0.975585
+   L    32 L/xi 0.0962 D 1.07994506 ratio 0.956341
+   L    64 L/xi 0.1924 D 0.97144518 ratio 0.913335
+   L   128 L/xi 0.3848 D 0.83569466 ratio 0.796993
+   L   256 L/xi 0.7697 D 0.65660920 ratio 0.516514
+4D fixed box, beta->inf: sign of C(L)+C(4L)-2C(2L); positive means concavity fails there
+   L   1 -12.965370
+   L   2 +3.684364
+   L   3 +4.762840
+   L   4 +2.740008
+   L   6 +0.884667
+   L   8 +0.415448
+   L  12 +0.165649
+   L  16 +0.090229
