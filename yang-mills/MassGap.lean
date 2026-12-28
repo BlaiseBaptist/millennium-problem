@@ -187,4 +187,7 @@ import MassGap.FiniteReferee
 import MassGap.FiniteRefereeControl
 import MassGap.Certificate
 import MassGap.FiniteAll
+import MassGap.OneCell
+import MassGap.OneCellBlock
+import MassGap.OneCellGap
 import MassGap.Main

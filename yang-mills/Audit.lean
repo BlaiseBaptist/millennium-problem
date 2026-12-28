@@ -96,6 +96,14 @@ import MassGap
 #print axioms YangMills.Certificate.DomUpTo.step
 #print axioms YangMills.FiniteAll.massGapStrongFor_of_clauses
 #print axioms YangMills.FiniteAll.yangMillsMassGapStrong_of_finite_or_pairDecay
+#print axioms YangMills.OneCell.path_osc
+#print axioms YangMills.OneCell.steps_tied
+#print axioms YangMills.OneCell.block_tv_of_paths
+#print axioms YangMills.OneCell.pairDecay_of_paths
+#print axioms YangMills.OneCell.exists_fluxLabels
+#print axioms YangMills.OneCell.massGapStrongFor_of_paths
+#print axioms YangMills.OneCell.SO3_massGapStrong_of_paths
+#print axioms YangMills.OneCell.yangMillsMassGapStrong_of_paths
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
