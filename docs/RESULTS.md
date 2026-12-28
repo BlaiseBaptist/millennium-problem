@@ -78,6 +78,8 @@ OpenAI-YM-20261104, restated in our definitions.
 | T3 | `UV` and `Descent` | `TrackBH/Ladder.lean:135` |
 | T3 | `TwoSpacing`, and one box at one coupling with defect plus error `≤ 0.0385` | `TrackME/Reference.lean:47` |
 | T3 | `OneStep δ L₀ A` and `TwoSpacing C α b K`, with `δ ≤ 0.02`, `L₀ ≥ 8`, `C ≥ 0`, `K, b > 0`, `A > 4`, `A log 2 < (1+α/4) c₀`, `c₀ = 3π²/11` | `TrackSF/Flow.lean:156` |
+| T3 | `StepLoss b δ L₀ A J` (the step inequality with a bounded total loss) and `TwoSpacing C α b' K`, with `b ≥ 2`, `L₀ ≥ 8`, `δ ≤ 0.02`, any `J`, and the rate conditions on `A` | `TrackOS/Loss.lean:59` |
+| T3 | the step inequality at scale factor 3 (`StepTo 3`), and `TwoSpacing` with `α ≥ 1.6` | `TrackOS/Boxes.lean:108` |
 | T3 | `TunedStep k₀ M δ L₀` alone, with `M > 0`, `L₀ ≥ 8`, `δ ≤ 0.0385` | `TrackTD/Main.lean:248` |
 | T2 | `TwistOnset` and `NeutralGap`, with small enough constants | `TrackBF/VortexDouble.lean:240` |
 | T2 | complex zeros of `Z` stay away from each real interval | `TrackY/Propagation.lean:174` |
@@ -116,6 +118,8 @@ Notes:
 - T2 and T3 for SU(2), and the seed at any `β > 2/5` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
+- `StepLoss` (`TrackOS/Loss.lean:23`). Indirect numerics indicate that `OneStep` is **false** at `L₀ = 8`, `δ = 0.02`,
+  `A > 4`; this is not proved. Larger `L₀` and the bounded-loss form are not contradicted (`docs/tracks/OS.md`).
 - `UV`, `Descent` (`TrackBH/Ladder.lean:40`, `:35`), `TwistOnset`, `NeutralGap`
   (`TrackBF/VortexDouble.lean:174`, `:178`), `SplitH2` (`TrackBI/UV.lean:53`).
 - `SeedAlongCouplings` (`MassGap/AssemblyGap.lean:77`): boxes of bounded physical size pass at the
