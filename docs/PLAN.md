@@ -580,3 +580,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   boundaries are rare is proved for every group (`AveragedCoreSet.lean:54`), and the bound on the mean roughness is no longer assumed. A dense sheet of `-1` plaquettes is not calm (:386).
   Still inside the clause: smooth strong fields between the lattice and the physical scale, fields at the physical scale, flat holonomies. **Open.**
 - AV next: the same for the flux sectors, so that every group gets the calm form.
+
+- **SK (sceptic): strong obstruction to the clause as stated, and a repair** (`MassGap/Sceptic.md`). The criteria see improbability only cell by cell (Lean). A cell is one unit of the published family, and nothing
+  ties that unit to the correlation length. If it is much shorter, abelian layers should order at typical cost per cell, and then `GradedCondition` is false (`Sceptic.lean`, from the hypothesis `LayerOrder`;
+  that the layers order is only a paper sketch). Repair: cells of any fixed number of units, `AnyUnit` (`ScepticUnit.lean`), which still gives SU(2). **Main form of the clause from now on.**
+  For now this needs 2ℓ to divide the periods. SK next: remove that, and do the same for the other groups. UV keeps the cell size free. AF also measures the action per cell and noise.
+- Running: AF, UV, DP, AV, CP, SK, IR (all Opus 5.6).
