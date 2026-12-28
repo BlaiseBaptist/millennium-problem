@@ -248,6 +248,8 @@ Notes:
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
 - `StepLoss` (`TrackOS/Loss.lean:23`). Indirect numerics indicate that `OneStep` is **false** at `L₀ = 8`, `δ = 0.02`,
   `A > 4`; this is not proved. Larger `L₀` and the bounded-loss form are not contradicted (`docs/tracks/OS.md`).
+- Strong abelian layers behind a fixed face, numerically (`docs/tracks/AF.md`): they order from β = 3.02(3) for the strongest field, and later for smoother ones. Thermal noise on the face destroys the order at β = 3.4 and 4.
+  At β = 6 the order survives but one cell does not steer it. Evidence from one noise sample, not proof.
 - The step at scale factor 3, numerically (`docs/tracks/NB.md`): it holds at all six crossover steps on 18⁴ and 24⁴. At the tightest one the logarithmic margin is
   -0.17 on 30⁴ and about -0.10 to -0.13 in the limit if lattice errors fall as 1/N², as expected; with 1/N its sign would be open. Evidence, not proof.
 - `Carry` (`TrackCR/Split.lean:45`), `LimitGap` (`TrackCR/Stop.lean:139`). The split removes the uniformity from the

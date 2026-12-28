@@ -1,0 +1,116 @@
+q3 metro th=2 beta=4 T=2 meas=4000 seed=77
+q3 metro th=0 beta=8 T=2 meas=4000 seed=78
+q3 run th=4 beta=3.0 L=16 both=1 phi=0.6 therm=100 meas=400 seed=31
+q3 run th=4 beta=3.1 L=16 both=1 phi=0.6 therm=100 meas=400 seed=32
+q3 run th=4 beta=3.2 L=16 both=1 phi=0.6 therm=100 meas=400 seed=33
+q3 run th=4 beta=3.4 L=16 both=1 phi=0.6 therm=100 meas=300 seed=34
+q3 run th=4 beta=3.1 L=32 both=1 phi=0.6 therm=100 meas=140 seed=41
+q3 run th=4 beta=3.2 L=32 both=1 phi=0.6 therm=100 meas=140 seed=42
+q3 run th=3 beta=5 L=16 both=1 phi=0.6 therm=200 meas=400 seed=35
+q3 run th=3 beta=5.5 L=16 both=1 phi=0.6 therm=200 meas=400 seed=36
+q3 run th=3 beta=6 L=16 both=1 phi=0.6 therm=200 meas=400 seed=37
+q3 run th=2 beta=8 L=16 both=1 phi=0.6 therm=200 meas=400 seed=38
+q3 run th=2 beta=14 L=16 both=1 phi=0.6 therm=200 meas=400 seed=39
+q3 run th=1 beta=14 L=16 both=1 phi=0.6 therm=200 meas=400 seed=40
+q3 run th=4 beta=3.0 L=32 both=1 phi=0.6 therm=100 meas=140 seed=43
+q3 run th=3 beta=6 L=32 both=1 phi=0.6 therm=100 meas=140 seed=44
+q4 run th=4 beta=3.2 L=16 both=1 phi=0.6 mp=1 therm=60 meas=300 seed=51
+q4 run th=4 beta=3.2 L=16 both=1 phi=0.6 mp=1 dchi=1.5707963 therm=60 meas=300 seed=52
+q4 run th=4 beta=3.2 L=16 both=1 phi=0.6 mp=1 dchi=3.1415927 therm=60 meas=300 seed=53
+q4 run th=4 beta=3.0 L=16 both=1 phi=0.6 mp=1 therm=60 meas=300 seed=54
+q4 run th=4 beta=3.1 L=16 both=1 phi=0.6 mp=1 therm=60 meas=300 seed=55
+q4 run th=4 beta=3.2 L=48 both=1 phi=0.6 mp=1 therm=60 meas=80 seed=56
+q4 run th=4 beta=3.1 L=48 both=1 phi=0.6 mp=1 therm=80 meas=100 seed=57
+q4 run th=3 beta=8 L=32 both=1 phi=0.6 mp=1 therm=100 meas=140 seed=58
+q4 run th=2 beta=14 L=32 both=1 phi=0.6 mp=1 therm=100 meas=140 seed=59
+q4 run th=4 beta=3.2 L=32 both=1 phi=0.6 mp=1 therm=60 meas=100 seed=60
+q4 run th=4 beta=3.1 L=32 both=1 phi=0.6 mp=1 therm=60 meas=100 seed=61
+q5 run th=3 beta=5 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=71
+q5 run th=2 beta=8 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=72
+q5 run th=3 beta=4 L=32 both=1 phi=0.6 mp=1 therm=50 meas=120 seed=73
+q5 run th=2 beta=6 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=74
+q5 run th=1 beta=10 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=75
+q5 run th=1 beta=20 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=76
+q5 run th=3 beta=4.5 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=77
+q5 run th=2 beta=10 L=32 both=1 phi=0.6 mp=1 therm=50 meas=180 seed=78
+q6 run th=4 beta=3.05 L=32 both=1 phi=0.6 mp=1 therm=80 meas=150 seed=81
+q6 run th=4 beta=3.1 L=32 therm=150 meas=100 seed=82
+q6 run th=4 beta=3.0 L=32 therm=150 meas=100 seed=83
+q6 run th=4 beta=3.1 L=32 T=16 both=1 phi=0.6 mp=1 therm=60 meas=80 seed=84
+q7 run th=3 beta=4 L=32 both=1 phi=0.6 mp=1 therm=0 meas=190 gap=8 seed=91
+q7 run th=3 beta=5 L=32 both=1 phi=0.6 mp=1 therm=0 meas=190 gap=8 seed=92
+q7 run th=2 beta=6 L=32 both=1 phi=0.6 mp=1 therm=0 meas=190 gap=8 seed=93
+q7 run th=2 beta=8 L=32 both=1 phi=0.6 mp=1 therm=0 meas=190 gap=8 seed=94
+q8 run th=4 beta=3.05 L=48 both=1 phi=0.6 mp=1 therm=60 meas=80 seed=101
+q8 run th=4 beta=3.0 L=48 both=1 phi=0.6 mp=1 therm=60 meas=80 seed=102
+q8 run th=3 beta=6 L=32 both=1 phi=0.6 mp=1 therm=0 meas=190 gap=8 seed=104
+q8 run th=2 beta=10 L=32 both=1 phi=0.6 mp=1 therm=0 meas=190 gap=8 seed=105
+q9 run th=4 beta=3.4 L=16 both=1 phi=0.6 mp=1 noise=1 dchi=3.1415927 therm=60 meas=200 seed=121
+q9 run th=4 beta=4 L=16 both=1 phi=0.6 mp=1 noise=1 dchi=0 therm=60 meas=200 seed=121
+q9 run th=4 beta=4 L=16 both=1 phi=0.6 mp=1 noise=1 dchi=3.1415927 therm=60 meas=200 seed=121
+q9 run th=4 beta=6 L=16 both=1 phi=0.6 mp=1 noise=1 dchi=0 therm=60 meas=200 seed=121
+q9 run th=4 beta=6 L=16 both=1 phi=0.6 mp=1 noise=1 dchi=3.1415927 therm=60 meas=200 seed=121
+q9 run th=4 beta=3.4 L=16 both=1 phi=0.6 mp=1 noise=2 dchi=3.1415927 therm=60 meas=200 seed=122
+q9 run th=4 beta=4 L=16 both=1 phi=0.6 mp=1 noise=2 dchi=0 therm=60 meas=200 seed=122
+q9 run th=4 beta=4 L=16 both=1 phi=0.6 mp=1 noise=2 dchi=3.1415927 therm=60 meas=200 seed=122
+q9 run th=4 beta=6 L=16 both=1 phi=0.6 mp=1 noise=2 dchi=0 therm=60 meas=200 seed=122
+q9 run th=4 beta=6 L=16 both=1 phi=0.6 mp=1 noise=2 dchi=3.1415927 therm=60 meas=200 seed=122
+q9 act th=0 L=16 seed=5
+q9 act th=4 L=16 seed=5
+q9 act th=3 L=16 seed=5
+q9 act th=2 L=16 seed=5
+q9 act th=1 L=16 seed=5
+q9 run th=4 beta=4 L=32 both=1 phi=0.6 mp=1 noise=2 dchi=0 therm=60 meas=90 seed=132
+q9 run th=4 beta=4 L=32 both=1 phi=0.6 mp=1 noise=2 dchi=3.1415927 therm=60 meas=90 seed=132
+q9 run th=4 beta=4 L=32 both=1 phi=0.6 mp=1 noise=1 dchi=0 therm=60 meas=90 seed=131
+q9 run th=4 beta=4 L=32 both=1 phi=0.6 mp=1 noise=1 dchi=3.1415927 therm=60 meas=90 seed=131
+q9 run th=4 beta=6 L=32 both=1 phi=0.6 mp=1 noise=2 dchi=0 therm=60 meas=90 seed=132
+q9 run th=4 beta=6 L=32 both=1 phi=0.6 mp=1 noise=2 dchi=3.1415927 therm=60 meas=90 seed=132
+q9 run th=4 beta=6 L=32 both=1 phi=0.6 mp=1 noise=1 dchi=0 therm=60 meas=90 seed=131
+q9 run th=4 beta=6 L=32 both=1 phi=0.6 mp=1 noise=1 dchi=3.1415927 therm=60 meas=90 seed=131
+scan1 run th=1 beta=4 L=16 therm=200 meas=300
+scan1 run th=2 beta=4 L=16 therm=200 meas=300
+scan1 run th=3 beta=4 L=16 therm=200 meas=300
+scan1 run th=4 beta=4 L=16 therm=200 meas=300
+scan1 run th=1 beta=6 L=16 therm=200 meas=300
+scan1 run th=2 beta=6 L=16 therm=200 meas=300
+scan1 run th=3 beta=6 L=16 therm=200 meas=300
+scan1 run th=4 beta=6 L=16 therm=200 meas=300
+scan1 run th=1 beta=8 L=16 therm=200 meas=300
+scan1 run th=2 beta=8 L=16 therm=200 meas=300
+scan1 run th=3 beta=8 L=16 therm=200 meas=300
+scan1 run th=4 beta=8 L=16 therm=200 meas=300
+scan1 run th=1 beta=3 L=16 therm=200 meas=300
+scan1 run th=2 beta=3 L=16 therm=200 meas=300
+scan1 run th=3 beta=3 L=16 therm=200 meas=300
+scan1 run th=4 beta=3 L=16 therm=200 meas=300
+scan1 run th=1 beta=5 L=16 therm=200 meas=300
+scan1 run th=2 beta=5 L=16 therm=200 meas=300
+scan1 run th=3 beta=5 L=16 therm=200 meas=300
+scan1 run th=4 beta=5 L=16 therm=200 meas=300
+scan1 run th=1 beta=10 L=16 therm=200 meas=300
+scan1 run th=2 beta=10 L=16 therm=200 meas=300
+scan1 run th=3 beta=10 L=16 therm=200 meas=300
+scan1 run th=4 beta=10 L=16 therm=200 meas=300
+scan1 run th=0 beta=4 L=16 therm=200 meas=300
+scan1 run th=0 beta=10 L=16 therm=200 meas=300
+scan2 run th=4 beta=3.4 therm=200 L=16 meas=300 seed=21
+scan2 run th=4 beta=3.8 therm=200 L=16 meas=300 seed=21
+scan2 run th=1 beta=4 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=2 beta=4 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=3 beta=4 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=1 beta=5 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=2 beta=5 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=3 beta=5 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=1 beta=6 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=2 beta=6 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=3 beta=6 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=4 beta=3.2 therm=200 L=16 meas=300 seed=21
+scan2 run th=4 beta=3.6 therm=200 L=16 meas=300 seed=21
+scan2 run th=1 beta=3 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=2 beta=3 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=3 beta=3 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=1 beta=8 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=2 beta=8 therm=0 both=1 L=16 meas=300 seed=21
+scan2 run th=3 beta=8 therm=0 both=1 L=16 meas=300 seed=21
+# q8: the last two jobs (seeds 104, 105) were cancelled. n1, n2: th=4 beta=3.4 L=16 both=1 phi=0.6 mp=1 noise=1|2 therm=60 meas=200 seed=111|112

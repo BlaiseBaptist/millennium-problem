@@ -618,3 +618,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   field meets it, with cells of 15 correlation lengths and R = 220 (the reason in `Finite.md` was wrong and is corrected). A steering pattern breaks it only if patterns of range r have probability of order r^-12 or more.
   Warning for any proof: changing boundary cells one by one gives wild gauge fields in between, so the clause should be stated up to gauge.
 - RF next: a form of the criterion that compares boundaries up to gauge transformations (weaker, and what a proof would give).
+
+- **AF finished: the strong abelian layer orders, but thermal noise stops it from steering** (`docs/tracks/AF.md`; all 89 table lines and the noise table recomputed from the raw data by me). At θ = π/2, the most
+  lattice-like field, the layer orders from β = 3.02(3), just inside the "between" range of the fixed criterion. For smoother fields only ranges were found (about 5 for 3π/8, 8 to 14 for π/4, above 10 for π/8); by the
+  strict criterion they are undecided. With thermal noise on the face the order is destroyed at β = 3.4 and 4. At 6 it survives, but the noise holds it and one cell does not steer it at L = 32.
+  This weakens the sceptic's attack: its step 6 (one patch steers the layer) fails in the noisy runs. One noise sample, short runs, so it is weak evidence. It says nothing about units much shorter than
+  the correlation length, which the free cell size avoids.
+- Track AS (Sonnet 5.6, low) takes the slot: assemble the best honest theorem for all groups (finite criterion for simply connected groups, `PairDecay` for the others), also for the named families.
+- Running: DP, AV, CP, SK, CAP, RF (Opus 5.6), AS (Sonnet 5.6).
