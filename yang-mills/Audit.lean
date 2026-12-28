@@ -207,6 +207,13 @@ import MassGap
 #print axioms YangMills.FluxRare.Lift.lines_big
 #print axioms YangMills.FluxRare.Lift.class_iff_period
 #print axioms YangMills.FluxRare.Lift.mem_class_iff
+#print axioms YangMills.BridgeSigned.measurableSet_classSet
+#print axioms YangMills.BridgeSigned.sele_refl
+#print axioms YangMills.BridgeSigned.measurableSet_smag
+#print axioms YangMills.BridgeSigned.measurableSet_sele
+#print axioms YangMills.BridgeSigned.measurableSet_sameMag
+#print axioms YangMills.BridgeSigned.class_of_good
+#print axioms YangMills.BridgeSigned.good_subset_sameMag
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

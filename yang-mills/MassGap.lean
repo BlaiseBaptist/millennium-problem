@@ -230,4 +230,5 @@ import MassGap.FluxRareMoreDivide
 import MassGap.FluxRareMoreCochain
 import MassGap.FluxRareMoreSlice
 import MassGap.FluxRareMoreCover
+import MassGap.FluxBridgeSigned
 import MassGap.Main

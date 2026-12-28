@@ -1,8 +1,8 @@
 # The proof of `ClassBridge`
 
-Final: `FluxBridgeCochain.lean`, `FluxBridgeTame.lean`, `FluxBridgeGood.lean`, `FluxBridgeSlice.lean`, `FluxBridgeLift.lean`, `FluxBridgeTrace.lean`, `FluxBridgeStep.lean`. I will not change them again.
+Final: `FluxBridgeCochain.lean`, `FluxBridgeTame.lean`, `FluxBridgeGood.lean`, `FluxBridgeSlice.lean`, `FluxBridgeLift.lean`, `FluxBridgeTrace.lean`, `FluxBridgeStep.lean`, `FluxBridgeSigned.lean`. I will not change them again.
 
-**Work in progress. The mass gap is not proved.** Labels: [Lean] checked, [paper] argued here, not formalized.
+**The mass gap is not proved.** Labels: [Lean] checked, [paper] argued here, not formalized.
 
 ## A. The strip rule: what this part delivers
 
@@ -50,8 +50,22 @@ theorem measurable_lnk : Measurable fun U => lnk a U s
 
 For `PowerRare` take `a = timeAxis` and the cube.
 
-**General coefficients.** The same names in new files, with values in `κ.Z`. Two changes: `sele_refl` has a minus sign, and `flx φ {a, a.succAbove k}` becomes `φ (a, k)` for `a < k` and `- φ (k, a)` for `k < a`.
-The magnetic flux through the plane without `i` keeps the order of the axes.
+**General coefficients** [Lean]. File `FluxBridgeSigned.lean`, namespace `YangMills.BridgeSigned`, for `κ : YangMills.FluxCover g`, `CoverSeed.classSet` and values in `κ.Z`. No `sorry`, standard axioms, no hypothesis left open.
+It rests on `FluxRareMoreCochain.lean`, `FluxRareMoreSlice.lean` and `FluxRareMoreCover.lean` (`FluxRare.Lift.mem_class_iff`) by the other agent. `Sc`, `Tc`, `slc`, `lnk`, `Good` are those above.
+
+```lean
+def smag (κ) (ρ : ℕ) (A : Sc g m) : Fin 3 → κ.Z
+def sele (κ) (ρ ρ' : ℕ) (A : Sc g m) (W : Tc g m) (B : Sc g m) : Fin 3 → κ.Z
+theorem sele_refl : sele κ ρ ρ' B (fun y => (W y)⁻¹) A = - sele κ ρ ρ' A W B      -- for ALL A W B
+theorem measurableSet_smag, measurableSet_sele, measurableSet_classSet, measurableSet_sameMag      -- as above
+def cut (κ) : ℝ      theorem cut_pos : 0 < cut κ
+theorem class_of_good   -- as above, with  ∑ s, sele κ ρ₂ (ρ₃+1+ρ₂) (slc a U s) (lnk a U s) (slc a U (s+1)) k = ts a {k} • flx φ {a, a.succAbove k}
+theorem good_subset_sameMag : {U | Good (cut κ) ρ₁ ρ₂ ρ₃ r ρ₅ U} ⊆ SameMag κ ρ₂ a L
+theorem ts_one : (a < a.succAbove k → ts a {k} = 1) ∧ (a.succAbove k < a → ts a {k} = -1)
+```
+
+`flx` is `FluxRare.Lift.flx`, `ts` is `FluxRare.Signed.ts`. For `a = timeAxis` every other axis comes before `a`, so every sign is `-1`.
+The covers `DoubleCover` (ℤ/2) and `FluxCover` have different types, so the two files do not replace each other.
 
 **Operator lemmas that exist already** [Lean], `FluxBridgeTrace.lean`, namespace `YangMills.FluxBridge`, on `RTorus n S`, real observables `f : SConfigG G S × TConfigG G S × SConfigG G S → ℝ` with `|f| ≤ 1`:
 
@@ -142,5 +156,6 @@ theorem twisted_of_abs {Z : (Directions → ZMod 2) → (Axis → ℕ) → ℝ} 
 - `FluxBridgeTrace.lean`: see section A.
 
 - `FluxBridgeStep.lean`: see section A.
+- `FluxBridgeSigned.lean`: see section A.
 
-In work: general coefficients, in new files.
+My half is finished. `ClassBridge` itself is **not proved** yet: the operator part and the assembly are in work in `BridgeOperator*.lean`.
