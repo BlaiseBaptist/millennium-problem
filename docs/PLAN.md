@@ -320,3 +320,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - TN: the tuned-orbit test is running on bigarch, criterion fixed beforehand.
 - Track BK (Opus 5.6, medium) studies a computer-certified finite-block criterion for couplings beyond 0.5.
 - Running: NB, WC, FB, TN, NW, CO, BK (all Opus 5.6).
+
+- **WC finished its first part (914 declarations): the step inequality is proved for SU(2) in 4D at weak coupling for bounded n and m**,
+  strict, no open hypothesis (`TrackWC/Main.lean:115` for b = 2, `:121` for b = 3, `L₀ ≥ 8`). The threshold in β depends on the bound.
+  U(1) is expected to satisfy the same, so it carries no confinement. WC continues with explicit errors, to let the bound grow with β.
+- Running: NB, WC, FB, TN, NW, CO, BK (all Opus 5.6).
