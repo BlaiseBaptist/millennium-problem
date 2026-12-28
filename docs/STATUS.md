@@ -19,43 +19,25 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 
 ## 2. The current main theorem
 
-`yangMillsMassGapStrong_of_boxes` (`MassGap/CoverSeedAll.lean:21`): the whole goal from one box of fixed physical size for each group. Hypotheses:
+`yangMillsMassGapStrong_of_box` (`MassGap/CoverSeedMain.lean:56`): the whole goal from one box of fixed physical size for each group. Hypotheses:
 
 1. The published existence theorem together with its property `PowerInsertions` (`PublishedWithPowers`), restated by hand in our definitions.
-2. **Assumed, classical.** A finite cover for each group that is neither simply connected nor a quotient of some SU(N) (`CoversAssumed`).
-   Two tracks are proving it.
-3. **Open.** `OnePair C Q 0.01 0.001` at some physical size `Q`, for every simply connected simple group.
-4. **Open.** `ClassSeed` for every other connected simple group.
-5. **Not proved.** `ClassBridge` for the same groups: structure of the theory, no gap in it. Two of its three parts are in Lean for ℤ/2: the strip rule
-   (`class_of_good`, `MassGap/FluxBridgeStep.lean`) and the rarity of long monopole lines (`good_rare`, `MassGap/FluxRare.lean`). The operator, the
-   assembly and general kernels are in work.
+2. **Open.** `ClassSeed κ C` for a simply connected cover `κ` of each connected simple group, for every lattice family `C` that realizes the published
+   statement and has `PowerInsertions`.
 
-Clauses 3 to 5 are asked of every lattice family that realizes the published statement and has `PowerInsertions`. Conclusion:
-`YangMillsMassGapStrong`. A hostile second reading refuted none of them, alone or together (`MassGap/CoverSeedReferee.md`).
+Conclusion: `YangMillsMassGapStrong`. Nothing else is assumed. A version for the named published families uses the compiled published proof, so
+that only clause 2 is left (`translation/Translation/BoxesWitness.lean`; not yet compiled against that proof in its present form).
 
-An older form needs no covers and no `ClassBridge` (`yangMillsMassGapStrong_of_onePair_or_pairDecay`, `MassGap/OnePairAll.lean`), but its clause for
-the groups that are not simply connected, `PairDecayAlong`, is the gap itself.
+Two earlier hypotheses are now theorems in Lean:
 
-## 3. The two open clauses
+- **`ClassBridge`** (`BridgeOp.classBridge`, `MassGap/BridgeOperatorProof.lean`): each flux class comes from a positive operator in every direction, up to very rare
+  long monopole lines. For every finite central cover.
+- **The covers** (`Covers.exists_simplyConnected_cover`, `MassGap/CoversFundamental.lean:25`): every connected simple group has a finite central cover by a simply
+  connected matrix group. This includes Weyl's theorem that the fundamental group is finite, without the classification.
 
-### `OnePair` (simply connected groups; `MassGap/ConversePair.lean`)
+## 3. The open clause
 
-**Says.** Take the torus of the box test: time length `2Q`, cross-section `(4Q)^3` in physical units. Hold the first time slice fixed. For all
-large `p` and infinitely many `N`: any two choices of that slice, outside a set of probability at most 0.001, give laws of the opposite slice
-that differ by at most 0.01 (means of functions bounded by 1).
-
-**Why it might hold.** With a gap, opposite slices of a large enough box should be nearly independent. It is equivalent, in Lean, to the seed of
-the box test (`seedAlongCouplings_iff_onePair`), so it is the weakest clause that acts through the seed.
-
-**Why doubt it.** It contains the whole infrared problem, and nothing proves it at weak coupling. It also asks for more than a gap: one vacuum, and
-confinement if the group has a centre (paper).
-
-**Sufficient for it: `FiniteCriterion`** (`MassGap/FiniteCriterion.lean:214`): on one torus, blocks of radius `R` cells contract between any two
-boundaries outside an event of fixed small probability (about `10^-22` at `delta = 1/2`). It can hold (massive free field, on paper), and it
-fails for Z2 at large coupling, as it should. But it is **stronger than a gap**: a spin model with exactly independent cells at distance 3 fails
-its block condition for every `R` and `delta` (`independent_not_blocksGood`, Lean). Whether SU(2) meets it is open.
-
-### `ClassSeed` (groups that are not simply connected; `MassGap/CoverSeedGap.lean`)
+### `ClassSeed` (every group; `MassGap/CoverSeedGap.lean`)
 
 **Says.** Write `A` for the kernel of the cover and `Z0(T; S)` for the partition function of the class without flux on a torus of time length `T`
 and cross-section `S^3`. For all large `p` and infinitely many `N` there is a size `L`, between one and `K` physical units, with
@@ -64,11 +46,18 @@ and cross-section `S^3`. For all large `p` and infinitely many `N` there is a si
 **Why it might hold.** The left side is 0 if one state dominates, for every `A` (`seed_const`, Lean). A theory with a gap, one vacuum and a string
 tension should pass on a large enough box (paper).
 
-**Why doubt it.** It contains the infrared problem, and it asks for confinement: equal energies in all electric sectors give `3 log |A|` and fail
-(`not_seed_free`, Lean).
+**Why doubt it.** It contains the whole infrared problem, and nothing proves it at weak coupling. It asks for more than a gap: one vacuum, and confinement if the
+covering group has a centre. Equal energies in all electric sectors give `3 log |A|` and fail (`not_seed_free`, Lean).
 
-**It needs `ClassBridge`**, a structural statement: each flux class comes from a positive operator in every direction, up to very rare long monopole
-lines. The whole is argued on paper; for ℤ/2 the strip rule and the rarity of long lines are proved in Lean. Two hostile readings found no error (`MassGap/FluxSeedReferee.md`, `MassGap/CoverSeedReferee.md`).
+**For simply connected groups it is `OnePair`** (`classSeed_iff_onePair`, `MassGap/UniformReferee.lean`). `OnePair C Q 0.01 0.001` (`MassGap/ConversePair.lean`): take the torus with time
+length `2Q` and cross-section `(4Q)^3` in physical units and hold the first time slice fixed. Any two choices of that slice, outside a set of probability at most 0.001, give laws
+of the opposite slice that differ by at most 0.01.
+
+**Sufficient for it: `FiniteCriterion`** (`MassGap/FiniteCriterion.lean:214`): blocks of radius `R` cells contract between any two boundaries outside an event of fixed small
+probability. It is **stronger than a gap**: a spin model with exactly independent cells at distance 3 fails its block condition for every `R` and
+`delta` (`independent_not_blocksGood`, Lean). A simulation could not decide whether SU(2) meets it (`docs/tracks/CP.md`).
+
+**Hostile readings** found no refutation (`MassGap/CoverSeedReferee.md`, `MassGap/UniformReferee.md`).
 
 **What it replaces.** `PairDecayAlong` (`MassGap/PairReferee.lean`) holds for a published family exactly if every sequence of volumes has a
 refinement with a published limit in which every phase has a gap (`Strong.Realizes.pairDecayAlong_iff`, Lean). So it reduces nothing. The routes
@@ -113,12 +102,14 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **UB** (short-distance half plus a coarse start, `MassGap/SplitStart.md`): the implication is proved. The published construction does not supply
   its hypotheses, because it has hypercubic tori only and no expansion with two slabs held.
 
+- **RM** (rotation mechanism behind the 2026 proof of decay in the 2D O(n) model, `docs/tracks/RM.md`): no version tried works in 4D. A fixed colour frame is ruled out in Lean
+  (`score_sq_ge`, `YangMills/TrackRM/Contact.lean`); frames that follow the field fail numerically. SU(2) with one adjoint Higgs field has every property the 2D proof uses and should have a massless
+  photon phase (paper), so a 4D proof needs an input that fails there. No general no-go is proved.
+
+- **TH** (a larger number in place of 0.05, `MassGap/Threshold.md`): at most about 0.166 with the properties the argument uses, and 0.19 is excluded in Lean (`descent_false`,
+  `MassGap/ThresholdLimit.lean`): a massless free field has all these properties, passes at 0.19 and never decays. So the number stays.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- **DP, AV, SK:** a Lean proof of `ClassBridge`: the topology of the strips between slices, the rarity of long monopole lines, and the operator.
-- **AS:** the main theorem for the named published families, without the existence hypothesis.
-- **IK:** a check of the headline theorems by an independent kernel.
-- **SK:** the one-box reduction for every group that is not simply connected.
-- **AV:** the analytic half of `ClassBridge`: long monopole lines are rare on tori with unequal sides. The path route of `FluxPaths` is closed.
-- **RM:** the mechanism behind the 2026 proof of decay in the 2D O(n) model, tried on SU(2) in 4D (`docs/tracks/LT.md`, section 3).
-- **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.
+- **TW:** a box test that does not ask for confinement.
+- **AS:** the new main theorem for the named published families, compiled against the published proof, and a check of it with `nanoda`.
