@@ -372,3 +372,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **FX, second part: `PowerRare` is proved for the published families** (`MassGap/FluxSectorsRare.lean:314`), by chessboard estimates with the
   entropy included, and SO(3) is now a real gauge group in Lean, simple, connected and doubly covered by SU(2). Open for SO(3): the two
   finite-box clauses, `RuleReached` (weaker with a core of small fields) and `PowerInsertions` (true for the published family on paper).
+- **bigarch is out of use.** It reset itself at 04:31 with an uncorrected CPU error (core 5) while NB and TN used all 12 threads. Both
+  tracks move: NB to littlearch, TN to the Mac. Numbers measured on bigarch count as provisional until points are repeated elsewhere;
+  this includes the b = 3 results of NB. No Lean result depends on that machine.
