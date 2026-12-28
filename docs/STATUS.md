@@ -19,22 +19,20 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 
 ## 2. The current main theorem
 
-`yangMillsMassGapStrong_of_box` (`MassGap/CoverSeedMain.lean:56`): the whole goal from one box of fixed physical size for each group. Hypotheses:
+`YangMills.LocalClause.Referee.yangMillsMassGapStrong_split` (`MassGap/LocalClauseReferee.lean`): the whole goal from one box of fixed physical size for each group. Hypotheses:
 
-1. The published existence theorem together with its property `PowerInsertions` (`PublishedWithPowers`), restated by hand in our definitions.
-2. **Open.** `ClassSeed κ C` for a simply connected cover `κ` of each connected simple group, for every lattice family `C` that realizes the published
-   statement and has `PowerInsertions`.
+1. The published existence theorem (`UpstreamFullExistence`), restated by hand in our definitions. For groups that are not simply connected, also the property `PowerInsertions` of the published families.
+2. **Open.** For each simply connected group: `TwistSeed Z C` for every family `C` that realizes the published statement and some group `Z` in the centre.
+3. **Open.** For each other connected simple group: `TwistSeed Z C`, or `ClassNeutralSeed κ C` for some finite cover `κ`.
 
-Conclusion: `YangMillsMassGapStrong`. Nothing else is assumed. A version for the named published families uses the compiled published proof, so
-that only clause 2 is left (`translation/Translation/BoxesWitness.lean`; compiled against that proof and replayed with `leanchecker`).
+Conclusion: `YangMillsMassGapStrong`. Nothing else is assumed.
 
-**A slightly more general form of clause 2** (`MassGap/NeutralCover.lean:177`, `yangMillsMassGapStrong_of_neutral`): for some finite cover `κ`, `ClassNeutralSeed κ C`, the same inequality for some subgroup `B` of the fluxes, with
-`|A/B|` in place of `|A|`. `ClassSeed` is the case `B = 0`; `B = A` is the plain box test of the group (`top_iff_boxTest`, Lean). In content it is `ClassSeed` with **any** finite cover instead of the simply connected one. So confinement
-is not asked of groups that are not simply connected, such as SO(3). **For SU(2), SU(3) and every simply connected group nothing changes** (`trivial_iff_boxTest`, `MassGap/NeutralReferee.lean`): there the clause still asks for
-confinement. It is **open** and still contains the whole infrared problem.
+- **`TwistSeed`** (`MassGap/LocalClauseMain.lean`): the box test `2 log X(2L; 4L) - log X(4L; 4L) <= 0.05` on one box of bounded physical size, for large `p` and infinitely many `N`, where `X` is the partition function averaged over the twists by some subgroup `B` of the centre. `B = 0` is the old test on the periodic partition function.
+- **`ClassNeutralSeed`** (`MassGap/NeutralCover.lean`): the same inequality for the fluxes of a finite cover. `ClassSeed` below is one case.
+- **The older theorem** `yangMillsMassGapStrong_of_box` (`MassGap/CoverSeedMain.lean:56`), with `ClassSeed` for a simply connected cover, follows: its clause implies the new one for every group (`new_of_old`, Lean). Its version for the named published families has clause 2 only (`translation/Translation/BoxesWitness.lean`; compiled against the published proof and replayed with `leanchecker`). The same for the new theorem is in work (track AS).
 
-**A weaker clause for groups with a centre** (`MassGap/LocalClauseMain.lean`, `yangMillsMassGapStrong_of_twist_or_neutral`; being read by a referee): for each family, `ClassNeutralSeed` for some finite cover **or** `TwistSeed`, the same box test for the partition function averaged over the twists by some subgroup of the centre. `TwistSeed` needs no `PowerInsertions` and no cover.
-For SU(2) and SU(3) it no longer asks for confinement (paper); for centres such as that of SU(4) it still excludes some partly confined phases (paper). It is **open** and the infrared problem is unchanged. If SU(2) confines, only the old alternative can pass on a large box (paper).
+**Does it ask for confinement?** Not for SU(2) and SU(3), if the centre fluxes account for all light states of the torus (paper). A phase with a gap and further hidden order still fails, and so do some phases that confine only in part, for SU(4) or SU(6)/Z3 (paper; `MassGap/LocalClauseReferee.md`).
+**It is open and contains the whole infrared problem.** If SU(2) confines, only `B = 0`, the old test, can pass on a large box (paper, `docs/tracks/TZ.md`).
 
 Two earlier hypotheses are now theorems in Lean:
 
@@ -151,5 +149,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes), **IS** (can it be proved in a spin model that has correlation inequalities?), **RS** (precise test in 2D spin models, with O(2) as control), **LN** (can it be proved in the large-N limit of 2D O(N), which is solvable and asymptotically free?).
-- Others: **RF** (hostile reading of the weaker clause of section 2), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
+- Others: **AS** (the new main theorem on top of the compiled published proof, and an independent kernel check), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
