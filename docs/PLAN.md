@@ -779,3 +779,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - The kill list is split. *Must fail every gap test:* massless photon, several local vacua, coexistence. *Must fail only confinement tests:* Z2 at β ≥ 1 and other gapped phases without confinement.
 - Landed: the corrected box test and its second reading (d0a85cc).
 - **AS finished: the main theorem for the named published families compiles against the published proof and is replayed by `leanchecker`** (0ee6984; log and hashes checked by me). Its only hypothesis is `ClassSeed`.
+- Blaise: keep searching, with a new attack. Orbit-space curvature and small twisted boxes were considered and not started: `docs/tracks/ME.md` had already closed both (5D; adjoint matter in the conformal window). Four tracks started (Opus, high): **WG** witnesses for the gap, **CL** compactness and rigidity,
+  **SI** computer search for a separating inequality, **FR** fresh mechanisms before reading the old list.
