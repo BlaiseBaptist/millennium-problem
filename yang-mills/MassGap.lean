@@ -211,4 +211,7 @@ import MassGap.PairRefereeControl
 import MassGap.PairRefereePositive
 import MassGap.FluxSeedReferee
 import MassGap.OneCellFiniteControl
+import MassGap.CoverSeedTwist
+import MassGap.CoverSeedGap
+import MassGap.CoverSeedAll
 import MassGap.Main

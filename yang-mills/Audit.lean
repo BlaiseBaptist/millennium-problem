@@ -152,6 +152,11 @@ import MassGap
 #print axioms YangMills.OneCell.Control.joins_class
 #print axioms YangMills.OneCell.Control.any_share
 #print axioms YangMills.OneCell.Control.steps_example
+#print axioms YangMills.CoverSeed.Twisted.all_close
+#print axioms YangMills.CoverSeed.pairDecay_of_box
+#print axioms YangMills.CoverSeed.massGapStrongFor_of_seed
+#print axioms YangMills.CoverSeed.PSU_massGapStrong_of_seed
+#print axioms YangMills.CoverSeed.yangMillsMassGapStrong_of_boxes
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
