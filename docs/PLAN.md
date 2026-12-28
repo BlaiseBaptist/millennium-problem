@@ -442,3 +442,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 
 - SL wrapped up: `cost_near` is proved (`translation/locality/StepCost.lean:452`, `:516`, replayed). `cost_cauchy` has a plan on paper only; path letters not started.
   What a restart needs is in `MassGap/LocalityStep.md`, "Where it stopped". No agent works on this route now.
+
+- **NB: b = 3 at the tightest step, N = 10: s = -0.168(8) (plaquette), -0.172(9) (clover)** at c = 0.3, all data; littlearch alone -0.167(12), -0.171(11). The predicted
+  value was -0.16. Limit N → ∞ from N = 6, 8, 10 with errors falling as 1/N²: about -0.10 to -0.13 (c from 0.30 to 0.40, statistical errors only). With 1/N the limit
+  would be between -0.07 and +0.02, so its sign rests on the expected 1/N² form. At c = 0.25 the plaquette fit is poor and is not used.
+  The direct b = 3 defects are running.
+- HT: part A showed that a pin can also push the layer away from the pinned axis, so its criterion now uses the size of the influence (changed before B and C ran).
