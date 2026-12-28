@@ -155,10 +155,26 @@ reading of compiled files. Details and scripts: [independent/](independent/READM
 | `Translation/GradedAllWitness.lean` | The strong goal for all connected simple groups from the open graded clauses about one named family per group, with covers assumed outside the quotients of `SU(N)`. Needs the built proof. See `MassGap/GradedAll.lean` |
 | `Translation/AnyUnitWitness.lean` | The same with cells of any size (`FreeUnit`), for named families. The clause for groups that are not simply connected is expected to be false. Needs the built proof. See `MassGap/AnyUnit.md` |
 | `Translation/FiniteAllWitness.lean` | The strong goal for all connected simple groups, for named families: `FiniteCriterion` for simply connected groups and `PairDecay` for the others, both open. No published hypothesis, no assumed covers. Needs the built proof. See `MassGap/FiniteAll.lean` |
-| `Translation/BoxesWitness.lean` | **Current main form.** The strong goal for all connected simple groups from one open clause about each named family: `ClassSeed` for a simply connected cover. No published hypothesis, no assumed covers. Needs the built proof. See `MassGap/CoverSeedMain.lean` |
+| `Translation/BoxesWitness.lean` | The earlier main form. The strong goal for all connected simple groups from one open clause about each named family: `ClassSeed` for a simply connected cover. No published hypothesis, no assumed covers. Needs the built proof. See `MassGap/CoverSeedMain.lean` |
+| `Translation/TwistWitness.lean` | **Current main form.** The strong goal for all connected simple groups for named families, with only open seeds left: `TwistSeed` for simply connected groups, `TwistSeed` or `ClassNeutralSeed` for the others, `TwoSeed` for `SU(2)`. No published hypothesis. Needs the built proof. Checked at `6cad50f`, below |
 | `independent/` | The check with `nanoda` |
 | `PlugIn.lean` | The results applied to `YangMills.jointExistence` |
 | `Compare.lean` | The comparison of definitions |
 | `shims/`, `lakefile.toml` | Used in the copy only |
 
 `Translation/*.lean` name published definitions (Apache-2.0) and copy no published proofs.
+
+## `TwistWitness.lean` at `6cad50f`
+
+Compiled against the compiled published proof in the sandbox on `littlearch`, then replayed. **The mass gap is not proved**: every seed is open.
+
+* Build (147 modules) exit 0; `leanchecker MassGap.LocalClauseReferee` exit 0; `leanchecker Translation.TwistWitness` exit 0.
+* `yangMillsMassGapStrong_of_twist` and `SU2.massGapStrong_of_two` (namespace `YangMills.PublishedInsertions`): axioms `propext`,
+  `Classical.choice`, `Quot.sound`.
+* SHA-256, sources as compiled:
+
+```
+86840bfe104091da98c2e961dfbaf69ca09695ff199f641d15afd63b1e787954  Translation/TwistWitness.lean
+06d186c02617810cc8e8e496c15dcbc0b1a1fef94b818d495766d9d451a2013c  MassGap/LocalClauseReferee.lean
+228077b41d79460304d48d95bb6da27a9ec6a4ec97c3a9ce2e922209bbe4a57b  MassGap/LocalClauseMain.lean
+```

@@ -119,3 +119,37 @@ ab7af9cda387d3ed74f6ac0585db867fbda09811d13a6d325779881a8b3e5f0d  out/own_iff.nd
 Checked on 2026-12-28 with Lean's own kernel, not with nanoda: `MassGap.CoverSeedMain` and `Translation.BoxesWitness` were compiled against the translated published proof and replayed with `leanchecker`, both with exit code 0.
 `YangMills.PublishedInsertions.yangMillsMassGapStrong_of_box` and its SU(2) and SO(3) versions use only `propext`, `Classical.choice`, `Quot.sound`. The only hypothesis left is `seed`, which is **open**.
 SHA-256: `Translation/BoxesWitness.lean` `a79569b62e1c0950220fa8fbd47fd10d1fc2b560001b43ef987932884642c4a8`, `MassGap/CoverSeedMain.lean` `de750b34417d4fcb240e6ee708f1204afb57f1b01da1ecb6fb403599b46d6d0e`.
+
+## Commit `6cad50f`: the box test with light centre fluxes
+
+Checked on 2026-12-28: commit `6cad50fdeb7d43c63cf3d54ba532bfbda9abe5cf`, same tools. **Both were accepted by nanoda 0.4.33 with its
+checking code unchanged**; `order.py` was not needed. No declaration was rejected or left out, and the axioms are exactly `propext`,
+`Classical.choice`, `Quot.sound`.
+
+**This does not prove the mass gap.** `seed` and `seed'` are **open**.
+
+| Theorem | Declarations | Verdict | Check |
+|---|---|---|---|
+| `YangMills.LocalClause.Referee.yangMillsMassGapStrong_split` | 79,417 | accepted | 82 s |
+| `YangMills.LocalClause.SU2_massGapStrong_of_two` | 76,839 | accepted | 79 s |
+
+Both statements, as nanoda prints them, were read against the source by eye and agree. The first: from `UpstreamFullExistence`,
+`powers` (for groups that are not simply connected), `seed` (simply connected: `TwistSeed` for some centre) and `seed'` (the others:
+`TwistSeed` or `ClassNeutralSeed`) follows `YangMillsMassGapStrong`. The second: `Strong.Realizes B C` and `TwoSeed centreSU2 C` give
+`YangMillsMassGapStrongFor Sanity.SU2`.
+
+Controls: `tests.sh` passed, and the goal with `sorry` was refused for the axiom `sorryAx`. The extra control of the earlier runs,
+a proof attached to another statement inside one of these exports, was not run.
+
+The list was `split MassGap.LocalClauseReferee …` and `two MassGap.LocalClauseMain …` with the two theorems above, given to
+`own.sh` as `own3.txt` (not kept in the repository).
+
+A first run was stopped by the watchdog during the build (91 °C) while another job used six threads. The second run, with one thread,
+resumed that build and passed: 245 modules, 29 minutes, CPU peak 95 °C without two readings a minute apart above 90 °C.
+
+SHA-256 of the exports (deleted after the check), in the order of the table:
+
+```
+f5de39766bb0a3c7879bb8d628ff4862e9845016a97af4beffadf198ab1f80b0  out/own_split.ndjson
+6efa1ede7feb7b68eaf044ec114afa7c90756442c6e9a4ae5b947bc119c545ae  out/own_two.ndjson
+```
