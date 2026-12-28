@@ -548,3 +548,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   Both inequalities are open. The most likely failure is a pattern at fixed physical scale, such as the abelian layer (AF is simulating it).
 - Track CP (Opus 5.6, medium): first direct simulation of the contraction clause: couple two copies with different typical boundaries and count the cells that disagree.
 - Running: AF, FX, UV, DP, AV, UB, CP (all Opus 5.6).
+
+- **UB finished (paper only): the bound at one fixed size is out of reach for now** (one-step lemma for every coarse field, 5,000 to 15,000 lines, not found in the literature). By-product, checked by me:
+  on one torus of side 2h, `defectAt h` is exactly the least log B with (joint law of two opposite slices) ≤ B · (product of two laws). So the box test is one number on one hypercubic torus. UV formalizes it.
+- Track SK (Opus 5.6, high): an independent sceptic tries to refute `GradedCondition` and `RoughCondition`, since SU(2) now rests on them alone.
+- Running: AF, FX, UV, DP, AV, CP, SK (all Opus 5.6).
