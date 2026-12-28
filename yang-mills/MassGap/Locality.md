@@ -11,6 +11,7 @@ The mass gap is not proved, and neither is `cost_local`.
 
 **Update:** the identity `copy` is now proved for a torus and its covers, given matching incoming activities. See
 [LocalityCopy.md](LocalityCopy.md), which also corrects the plan: the comparison would hold only from a non-explicit spacing on.
+`step_local` must be restated and needs four lemmas more than the eight below: [LocalityStep.md](LocalityStep.md).
 
 ## Proved
 
