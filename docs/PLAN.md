@@ -613,3 +613,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - DP now: repair for flux groups, by lifting each flux class to SU(2) with a fixed background of signs, or by comparing pairs that differ in one cell only.
 - AV next: a clause for flux groups that compares only pairs differing in one cell. SK next: is the finite criterion implied by the gap, or stronger in a dangerous way? If so, find the weakest box criterion that is implied.
 - Running: AF, DP, AV, CP, SK, CAP, RF (all Opus 5.6).
+
+- **RF: the finite criterion passes a second reading** (`MassGap/FiniteReferee.md`). Quantifiers and constants are right. Lean: it holds at tiny coupling for every group and fails for ℤ₂ at large β. On paper the massive free
+  field meets it, with cells of 15 correlation lengths and R = 220 (the reason in `Finite.md` was wrong and is corrected). A steering pattern breaks it only if patterns of range r have probability of order r^-12 or more.
+  Warning for any proof: changing boundary cells one by one gives wild gauge fields in between, so the clause should be stated up to gauge.
+- RF next: a form of the criterion that compares boundaries up to gauge transformations (weaker, and what a proof would give).
