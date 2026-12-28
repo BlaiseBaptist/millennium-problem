@@ -142,10 +142,11 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **What survives: the step inequality** (`TunedStep`, `docs/tracks/TD.md`, `RT.md`, `TN.md`; or scale factor 3, `NB.md`). It is open and at least as hard as the seed. Numerics support it at the sizes measured, and for SU(2) it gives the goal with the published theorem alone (`su2_massGapStrong_of_tunedStepAlong`, Lean).
   Proved so far: weak coupling, boxes up to a power of `log β` (`docs/tracks/WC.md`). Boxes up to a small power of `β` follow from one open one-loop law, `ValleyLaw` (`step_power_two`, `step_power_three`, Lean; `docs/tracks/VL.md`). Both ranges are far below the correlation length.
 
+- **TZ** (the step inequality for the sum over centre twists, `docs/tracks/TZ.md`): dead. At strong coupling all twisted functions are equal, so that defect ends at `3 log 2` and the chain cannot pass (`chain_end_X`, Lean). So the second alternative of `MassGap/LocalClause.md` can only be met by a proof that gives a gap **without** confinement.
 - **OL, SP** (the cost of the best lift; the step one direction at a time, or through purity): dead, see `docs/tracks/`. OL's cost separates pure SU(2) from the Higgs theory (computed, `N ≤ 12`), but to prove that at all scales is again infrared control, and it would concern flux only.
 
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- On the step inequality: **NM** (attempt to refute it on larger boxes), **IS** (can it be proved in a spin model that has correlation inequalities?), **RS** (precise test in 2D spin models, with O(2) as control), **TZ** (the same inequality for the sum over centre twists).
+- On the step inequality: **NM** (attempt to refute it on larger boxes), **IS** (can it be proved in a spin model that has correlation inequalities?), **RS** (precise test in 2D spin models, with O(2) as control), **LN** (can it be proved in the large-N limit of 2D O(N), which is solvable and asymptotically free?).
 - Others: **LC** (a clause for SU(2) that does not ask for confinement: main step proved, three structural pieces missing, `MassGap/LocalClause.md`), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
