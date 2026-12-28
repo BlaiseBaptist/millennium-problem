@@ -190,4 +190,10 @@ import MassGap.FiniteAll
 import MassGap.OneCell
 import MassGap.OneCellBlock
 import MassGap.OneCellGap
+import MassGap.FiniteGauge
+import MassGap.FiniteGaugeSlab
+import MassGap.FiniteGaugeCriterion
+import MassGap.FiniteGaugePath
+import MassGap.FiniteGaugeBulk
+import MassGap.FiniteGaugeControl
 import MassGap.Main

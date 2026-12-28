@@ -104,6 +104,12 @@ import MassGap
 #print axioms YangMills.OneCell.massGapStrongFor_of_paths
 #print axioms YangMills.OneCell.SO3_massGapStrong_of_paths
 #print axioms YangMills.OneCell.yangMillsMassGapStrong_of_paths
+#print axioms YangMills.FiniteGauge.boxIndep_iff_inv
+#print axioms YangMills.FiniteGauge.finiteCriterionGauge_of_finiteCriterion
+#print axioms YangMills.FiniteGauge.su2_massGapStrong_of_finiteCriterionGauge
+#print axioms YangMills.FiniteGauge.contractsUpTo_of_paths
+#print axioms YangMills.FiniteGauge.coupling_of_moved
+#print axioms YangMills.FiniteGauge.not_blocksGoodGauge_Z2
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
