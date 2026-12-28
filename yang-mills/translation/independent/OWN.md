@@ -63,7 +63,7 @@ another job used five cores; the watchdog reads the limit once a minute and neve
 
 | File | Content |
 |---|---|
-| `own.txt` | The theorems: short name, module, full name |
+| `own.txt`, `own2.txt` | The theorems of each commit: short name, module, full name |
 | `own.sh` | The whole run |
 | `own-build.py` | Compiles our modules inside the sandbox |
 | `own-box.sh` | The sandbox without the published build, which has modules with the same names as ours |
@@ -79,3 +79,43 @@ SHA-256 of the exports (deleted after the check), in the order of the table:
 145add542254a1662fa84dd2fc1215980e0f7ef5c1e6992b9616c9dc83bbdc88  out/own_graded.ndjson
 8fe5d6badb579a6c013c8c399e77b275f14a69cbc0f0153ba5688b24b7129349  out/own_planted.ndjson
 ```
+
+## Commit `4cac0b8`: the one-box theorem
+
+Checked on 2026-12-28: commit `4cac0b8`, same tools and controls. **All four were accepted by nanoda 0.4.33 with its checking code
+unchanged**; `order.py` was not needed. In each case no declaration was rejected or left out, and the axioms are exactly `propext`,
+`Classical.choice`, `Quot.sound`.
+
+**This does not prove the mass gap.** `seed`, the hypothesis of the first theorem, is **open**.
+
+| Theorem | Declarations | Verdict | Check |
+|---|---|---|---|
+| `YangMills.CoverSeed.yangMillsMassGapStrong_of_box` | 78,932 | accepted | 20 s |
+| `YangMills.BridgeOp.classBridge` | 60,254 | accepted | 10 s |
+| `YangMills.Covers.exists_simplyConnected_cover` | 56,150 | accepted | 8 s |
+| `YangMills.CoverSeed.Uniform.classSeed_iff_onePair` | 61,086 | accepted | 13 s |
+
+The statement of the first theorem, as nanoda prints it, was read against `MassGap/CoverSeedMain.lean` by eye and agrees: `published :
+PublishedWithPowers`; `seed`, which for every simple connected `g` and all `B`, `C` with `Strong.Realizes B C` and `PowerInsertions C`
+gives a `FiniteCover` `κ` of `g` with `SimplyConnectedSpace κ.H.image` and `ClassSeed κ C`; conclusion `YangMillsMassGapStrong`.
+
+Controls: `tests.sh` passed; the proof of `classSeed_iff_onePair` attached to the statement of `propext` was rejected (that declaration,
+the other 61,085 accepted); the goal with `sorry` was refused for the axiom `sorryAx`.
+
+The list is `own2.txt`. To run it, follow "Run it again" with `4cac0b8` in place of `533fd46` and `own.sh 3 own2.txt`. The run compiled
+227 modules and took 11 minutes; the CPU peaked at 88 °C and at least 24 GB of memory stayed available.
+
+SHA-256 of the exports (deleted after the check), in the order of the table:
+
+```
+f89add69e37317575c1374e8066af491c5e361d9d9048b926cd6db051d3d5914  out/own_main.ndjson
+3e2acb58857a10fb0b328597d26b027b757049d57a6622b4c4d0bdb90cd5f520  out/own_bridge.ndjson
+e53d1b7cbfd4313c7a80cbd45dc2a0e25e391e9a5101553b19324164a7a530c6  out/own_cover.ndjson
+ab7af9cda387d3ed74f6ac0585db867fbda09811d13a6d325779881a8b3e5f0d  out/own_iff.ndjson
+```
+
+## `BoxesWitness` at `4cac0b8`, against the published proof
+
+Checked on 2026-12-28 with Lean's own kernel, not with nanoda: `MassGap.CoverSeedMain` and `Translation.BoxesWitness` were compiled against the translated published proof and replayed with `leanchecker`, both with exit code 0.
+`YangMills.PublishedInsertions.yangMillsMassGapStrong_of_box` and its SU(2) and SO(3) versions use only `propext`, `Classical.choice`, `Quot.sound`. The only hypothesis left is `seed`, which is **open**.
+SHA-256: `Translation/BoxesWitness.lean` `a79569b62e1c0950220fa8fbd47fd10d1fc2b560001b43ef987932884642c4a8`, `MassGap/CoverSeedMain.lean` `de750b34417d4fcb240e6ee708f1204afb57f1b01da1ecb6fb403599b46d6d0e`.

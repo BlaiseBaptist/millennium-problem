@@ -1,7 +1,7 @@
 #!/bin/bash
-# own.sh THREADS   checks the theorems of own.txt; needs tools.sh done and our source in ~/agent-work/ym-kernel/own-src
+# own.sh THREADS [LIST]   checks the theorems of LIST (default own.txt); needs tools.sh done and our source in ~/agent-work/ym-kernel/own-src
 # (git archive COMMIT yang-mills). Start it with systemd-run --user, see OWN.md. The result is out/own.log.
-K=$HOME/agent-work/ym-kernel; S=$K/scripts; T=$1; cd $K; rm -f out/own.end; exec > out/own.log 2>&1
+K=$HOME/agent-work/ym-kernel; S=$K/scripts; T=$1; L=$S/${2:-own.txt}; cd $K; rm -f out/own.end; exec > out/own.log 2>&1
 say() { echo "$(date +%T) $*"; }
 finish() { say "$1; $(cat out/own.peak)"; echo "$1" > out/own.end; kill $W; exit; }
 watch() { local hot=0 i=0 max=0 low=99999999 t m d
@@ -17,7 +17,7 @@ export1() { nice -19 $S/own-box.sh 1 bash -c '/tools/lean4export "$1" -- "$2" > 
 # a run that needs too much memory or 10 minutes is ended, without a verdict
 run() { rm -f out/own_$1.done; ( ulimit -v 22000000; DRIVER=$3 timeout 600 $S/check.sh own_$1 $T $2 ); }
 say "negative tests"; $S/tests.sh > out/own-tests.log 2>&1; grep -E "^==|TESTS" out/own-tests.log; grep -q "TESTS OK" out/own-tests.log || finish "TESTS FAILED"
-say "build"; nice -19 $S/own-box.sh 1 python3 -I /scripts/own-build.py $T $(awk '{print $2}' $S/own.txt) MassGap.Main || finish "BUILD FAILED"
+say "build"; nice -19 $S/own-box.sh 1 python3 -I /scripts/own-build.py $T $(awk '{print $2}' $L) MassGap.Main || finish "BUILD FAILED"
 bad=0
 while read -r id mod thm <&3; do
   say "=== $id $thm"
@@ -27,14 +27,14 @@ while read -r id mod thm <&3; do
   else echo "no acceptance by nanoda unchanged:"; tail -3 out/own_$id.log | cut -c1-400; cp out/own_$id.log out/own_$id.plain.log
     if run $id $thm driver-order; then echo "ACCEPTED by nanoda with order.py"; else echo "NOT ACCEPTED"; bad=1; fi; fi
   sha256sum out/own_$id.ndjson; cat out/own_$id.statement.txt
-  if [ $id = fluxPaths ]; then  # control: the same proof, claimed for the statement of propext
+  if [ $id = fluxPaths ] || [ $id = iff ]; then  # control: the same proof, claimed for the statement of propext
     X=$(grep -m1 '^{"axiom".*' out/own_$id.ndjson | grep -o '"type":[0-9]*')
     { head -n -1 out/own_$id.ndjson; tail -1 out/own_$id.ndjson | sed -E "s/\"type\":[0-9]+/$X/"; } > out/own_tampered.ndjson
     cmp -s out/own_$id.ndjson out/own_tampered.ndjson && { echo "CONTROL NOT CHANGED"; bad=1; }
     run tampered $thm driver && { echo "CONTROL ACCEPTED"; bad=1; } || echo "control: rejected as it must"; rm out/own_tampered.ndjson
   fi
   rm out/own_$id.ndjson
-done 3< $S/own.txt
+done 3< $L
 say "=== control: the goal with sorry"
 export1 goal MassGap.Main YangMills.existenceAndMassGap || bad=1
 run goal YangMills.existenceAndMassGap driver && { echo "SORRY ACCEPTED"; bad=1; }; rm out/own_goal.ndjson

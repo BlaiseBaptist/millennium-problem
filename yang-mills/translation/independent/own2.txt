@@ -1,0 +1,4 @@
+main MassGap.CoverSeedMain YangMills.CoverSeed.yangMillsMassGapStrong_of_box
+bridge MassGap.BridgeOperatorProof YangMills.BridgeOp.classBridge
+cover MassGap.CoversFundamental YangMills.Covers.exists_simplyConnected_cover
+iff MassGap.UniformReferee YangMills.CoverSeed.Uniform.classSeed_iff_onePair
