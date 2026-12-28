@@ -61,4 +61,7 @@ import MassGap
 #print axioms YangMills.LocalBox.powerRare_of_realizes
 #print axioms YangMills.LocalBox.localDecay_of_small
 #print axioms YangMills.LocalBox.SO3.massGapStrong_small
+#print axioms YangMills.LocalBox.not_boxCondition_of_faceOrder
+#print axioms YangMills.LocalBox.gapCondition_of_boxCondition
+#print axioms YangMills.LocalBox.localDecay_of_gap
 #print axioms YangMills.existenceAndMassGap

@@ -92,4 +92,5 @@ import MassGap.FluxSectorsChess
 import MassGap.FluxSectorsLarge
 import MassGap.FluxSectorsClean
 import MassGap.FluxSectorsRare
+import MassGap.RefereeBox
 import MassGap.Main
