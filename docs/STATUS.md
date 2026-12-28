@@ -26,12 +26,12 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
    statement and has `PowerInsertions`.
 
 Conclusion: `YangMillsMassGapStrong`. Nothing else is assumed. A version for the named published families uses the compiled published proof, so
-that only clause 2 is left (`translation/Translation/BoxesWitness.lean`; not yet compiled against that proof in its present form).
+that only clause 2 is left (`translation/Translation/BoxesWitness.lean`; compiled against that proof and replayed with `leanchecker`).
 
-**A weaker form of clause 2** (`MassGap/NeutralCover.lean`, `yangMillsMassGapStrong_of_neutral`): for some finite cover `κ`, `ClassNeutralSeed κ C`. It is the same inequality for **some** subgroup `B` of the fluxes, with
-the sum of the classes in `B` in place of the class zero and `|A/B|` in place of `|A|`. `ClassSeed` is the case `B = 0`, so the theorem above is a special case (`yangMillsMassGapStrong_of_box'`). This form does not ask for
-confinement: equal energies in all electric sectors pass with `B = A` (`neutralSeed_free`, Lean). It is still **open** and still contains the whole infrared problem; if SO(3) confines, only `B = 0` can pass on large boxes.
-A hostile reading of it is running.
+**A slightly more general form of clause 2** (`MassGap/NeutralCover.lean:177`, `yangMillsMassGapStrong_of_neutral`): for some finite cover `κ`, `ClassNeutralSeed κ C`, the same inequality for some subgroup `B` of the fluxes, with
+`|A/B|` in place of `|A|`. `ClassSeed` is the case `B = 0`; `B = A` is the plain box test of the group (`top_iff_boxTest`, Lean). In content it is `ClassSeed` with **any** finite cover instead of the simply connected one. So confinement
+is not asked of groups that are not simply connected, such as SO(3). **For SU(2), SU(3) and every simply connected group nothing changes** (`trivial_iff_boxTest`, `MassGap/NeutralReferee.lean`): there the clause still asks for
+confinement. It is **open** and still contains the whole infrared problem.
 
 Two earlier hypotheses are now theorems in Lean:
 
@@ -123,5 +123,4 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- **RF:** hostile reading of `ClassNeutralSeed`, the box test that does not ask for confinement.
-- **AS:** the main theorem for the named published families, compiled against the published proof (running on littlearch). The check with `nanoda` is done: it accepts the main theorem and three others at 4cac0b8, unchanged.
+- **Nothing is running.** `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). There is no live idea for the infrared clause.
