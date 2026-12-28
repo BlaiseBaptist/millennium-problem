@@ -166,4 +166,14 @@ import MassGap.FiniteLocal
 import MassGap.FiniteSize
 import MassGap.FiniteTorus
 import MassGap.FiniteCriterion
+import MassGap.GradedDefectPhase
+import MassGap.GradedDefectBlock
+import MassGap.GradedDefectThermal
+import MassGap.GradedDefectMoment
+import MassGap.GradedDefectSlice
+import MassGap.GradedDefectLabel
+import MassGap.GradedDefectMix
+import MassGap.GradedDefectLimit
+import MassGap.GradedDefect
+import MassGap.GradedDefectCover
 import MassGap.Main

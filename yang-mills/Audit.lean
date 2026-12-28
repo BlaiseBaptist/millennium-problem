@@ -80,6 +80,11 @@ import MassGap
 #print axioms YangMills.Finite.oneSlab_of_finiteCriterion
 #print axioms YangMills.Finite.boxIndep_of_blocksGood
 #print axioms YangMills.Finite.blocksGood_of_cells
+#print axioms YangMills.Defect.SO3_massGapStrong_of_rule
+#print axioms YangMills.Defect.massGapStrongFor_of_rule
+#print axioms YangMills.Defect.massGapStrongFor_of_labelled
+#print axioms YangMills.Defect.pairDecay_of_labelled
+#print axioms YangMills.Strong.Realizes.withMassGap_of_pairDecay
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
