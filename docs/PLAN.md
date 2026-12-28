@@ -364,3 +364,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   by size and the transplant bounds. Left: 3,500 to 9,000 lines (a guess), without `cost_local`.
 - Decision: continue, one risk at a time. It would reduce the SU(2) goal to "the box passes in the continuum limit at some large physical
   size", with no question about spacings left. That statement stays open. SL proves the change of `order` next; if it fails, the route stops.
+
+- **CO: `cost_local` is proved for the published trajectories** (`translation/locality/CostLocal.lean:235`; 8 files, 2,000 lines, replayed), with the
+  source's own hypotheses and divisible periods assumed. Left before it fills the field in `Winding.lean`: slow growth of the constants, one
+  common transplant with SL, and the flow built from the published levels. CO continues with these.
