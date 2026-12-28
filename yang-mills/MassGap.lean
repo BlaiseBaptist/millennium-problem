@@ -225,4 +225,9 @@ import MassGap.FluxBridgeTrace
 import MassGap.FluxBridgeStep
 import MassGap.FluxRare
 import MassGap.FluxRareDivide
+import MassGap.FluxRareMoreCore
+import MassGap.FluxRareMoreDivide
+import MassGap.FluxRareMoreCochain
+import MassGap.FluxRareMoreSlice
+import MassGap.FluxRareMoreCover
 import MassGap.Main

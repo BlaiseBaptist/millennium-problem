@@ -19,15 +19,22 @@
 - The estimate is uniform in the sides. So no sum over side lengths is needed.
 - For radii that do not depend on `K`, `M = log₂ (log₂ D)²` is used. It tends to infinity, and `653 M⁴ ≤ (log₂ D)²` for large `N`.
 
-## 3. Other covers
+## 3. Follow-ups [Lean]
 
-`FluxRare.lean` uses no cover: any gauge group, any `t > 0`. For a finite central cover one still needs that small plaquettes have lifts near the kernel, and that six of them close up around a cube. `FluxBridgeLift.lean` treats the double cover. For
-general covers I did not write it on unequal tori. For general covers `twisted_of_abs` has no counterpart yet, but `weight_le` is its main step.
+- `powerRare_of_good` (`FluxRareMoreCore.lean`): `PowerRare` for every measurable set that contains the good configurations, on families with even periods. `powerRare_sameMag`: the case of `FluxBridge.SameMag`, along any axis, with the same
+  radii as the bound for `badW`.
+- `Signed.powerRare_sameMag` (`FluxRareMoreSigned.lean`): the same for any `FluxCover`, with `BridgeSigned.SameMag` of `FluxBridgeSigned.lean`.
+- `twisted_of_abs_char` (`FluxRareMoreDivide.lean`): `CoverSeed.Twisted` for any finite abelian `A`. The error is `2 |A|⁶ δ + e`, the condition is `(6 |A|⁶ + 1) δ ≤ 1/2`. Also `W ≤ 2 |A|⁶ δ Z 0`.
+- `FluxRareMoreCochain.lean`: cochains with signs on tori with unequal sides, with `box_exact` and `torus_exact`.
+- `FluxRareMoreSlice.lean`: `mag`, `ele` and `exists_flux` with signs, for any time axis. The step `st` contains the sign of the time axis. `ele` is the value that all fillings give, so `ele_neg` holds for all cochains.
+- `FluxRareMoreCover.lean`: any `FluxCover`, unequal sides. `near_kernel`: a plaquette of a lift that is not near the kernel is large. `lines_big`: the central elements close up around a cube without large plaquettes near it.
+  `mem_class_iff`: a good configuration is in `classSet κ r φ` exactly when `mag` of one slice and the sum of `ele` over the steps are `φ`. The electric part has the sign `ts a {k}`: `1` if the time axis comes before the space axis, else `-1`.
 
 ## 4. Not done
 
-- `PowerRare` for the set `G` of `FluxBridge.md`. It should follow from `good_rare` on the cube [paper].
+- Trace formulas for general `A` (`BridgeOperator*.lean`), and the assembly of `ClassBridge`.
 - Not run: `lake build`, `check.sh`. Each file was checked alone with `LEAN_NUM_THREADS=2`: no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`.
-- `FluxRare.lean` imports `FluxBridgeGood.lean`, which imports `FluxBridgeTame.lean` and `FluxBridgeCochain.lean`. It must be landed with or after them.
 
-**For the integrator:** import `MassGap.FluxRare`, `MassGap.FluxRareDivide`. Audit `YangMills.FluxRare.rare_lines`, `good_rare`, `weight_le`, `twisted_of_abs`.
+**For the integrator:** import `MassGap.FluxRare`, `MassGap.FluxRareDivide`, `MassGap.FluxRareMoreCore`, `MassGap.FluxRareMoreDivide`, `MassGap.FluxRareMoreCover` (it imports `FluxRareMoreSlice` and `FluxRareMoreCochain`). `MassGap.FluxRareMoreSigned` needs `FluxBridgeSigned`. `FluxRareMoreCore` needs
+`FluxBridgeStep`, `FluxRareMoreCover` needs `FluxBridgeLift` and `CoverSeedReferee`. Audit `YangMills.FluxRare.rare_lines`, `good_rare`, `weight_le`, `twisted_of_abs`, `powerRare_of_good`, `powerRare_sameMag`, `twisted_of_abs_char`,
+`Signed.exists_flux`, `Signed.powerRare_sameMag`, `Lift.lines_big`, `Lift.mem_class_iff`.
