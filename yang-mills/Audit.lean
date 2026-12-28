@@ -239,6 +239,10 @@ import MassGap
 #print axioms YangMills.BridgeOp.classBridge
 #print axioms YangMills.Covers.finite_fundamentalGroup
 #print axioms YangMills.Covers.exists_simplyConnected_cover
+#print axioms YangMills.Threshold.near_W
+#print axioms YangMills.Threshold.twisted_W
+#print axioms YangMills.Threshold.no_threshold
+#print axioms YangMills.Threshold.descent_false
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
