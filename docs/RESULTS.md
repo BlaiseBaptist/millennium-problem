@@ -78,6 +78,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | T3 | `UV` and `Descent` | `TrackBH/Ladder.lean:135` |
 | T3 | `TwoSpacing`, and one box at one coupling with defect plus error `≤ 0.0385` | `TrackME/Reference.lean:47` |
 | T3 | `OneStep δ L₀ A` and `TwoSpacing C α b K`, with `δ ≤ 0.02`, `L₀ ≥ 8`, `C ≥ 0`, `K, b > 0`, `A > 4`, `A log 2 < (1+α/4) c₀`, `c₀ = 3π²/11` | `TrackSF/Flow.lean:156` |
+| T3 | `TunedStep k₀ M δ L₀` alone, with `M > 0`, `L₀ ≥ 8`, `δ ≤ 0.0385` | `TrackTD/Main.lean:248` |
 | T2 | `TwistOnset` and `NeutralGap`, with small enough constants | `TrackBF/VortexDouble.lean:240` |
 | T2 | complex zeros of `Z` stay away from each real interval | `TrackY/Propagation.lean:174` |
 | T2 | a comparison with the decimation model | `TrackF/Comparison.lean:201` |
@@ -88,6 +89,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `SeedAlongCouplings` | `MassGap/StrongAssembly.lean:102` |
 | Former goal for SU(2) | published; T3; calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
 | Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
+| Strong goal for SU(2) | published; `TunedStepAlong k₀ k₁ M δ L₀` for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/TunedAlong.lean:529` |
 | Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
 | The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
 | `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
@@ -103,6 +105,9 @@ Notes:
 - One reference box is enough given `Carries`, but it would be astronomically large. On a reading of the
   published source (a paper estimate, `MassGap/Reference.md`), `r ≥ 9·10⁵`, and a box of 1.3 fm has about
   `10^(10⁶)` sites on a side.
+- `TunedStep` and `TunedStepAlong` carry the whole infrared difficulty. No proof is known, and we have not shown
+  that they are weaker than their conclusions. `TunedStepAlong` is believable only for families whose couplings
+  follow the two-loop length, which the published clauses do not state (`MassGap/TunedAlong.md`).
 - `PlaquetteBound` (`TrackZ/Plaquette.lean:63`) is not progress towards T2: it is equivalent to T2
   (`TrackBD/Main.lean:128`).
 
@@ -110,6 +115,7 @@ Notes:
 
 - T2 and T3 for SU(2), and the seed at any `β > 2/5` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
+- `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
 - `UV`, `Descent` (`TrackBH/Ladder.lean:40`, `:35`), `TwistOnset`, `NeutralGap`
   (`TrackBF/VortexDouble.lean:174`, `:178`), `SplitH2` (`TrackBI/UV.lean:53`).
 - `SeedAlongCouplings` (`MassGap/AssemblyGap.lean:77`): boxes of bounded physical size pass at the
