@@ -110,6 +110,11 @@ import MassGap
 #print axioms YangMills.FiniteGauge.contractsUpTo_of_paths
 #print axioms YangMills.FiniteGauge.coupling_of_moved
 #print axioms YangMills.FiniteGauge.not_blocksGoodGauge_Z2
+#print axioms YangMills.SplitStart.Tower.indep
+#print axioms YangMills.SplitStart.oneSlab_of_split_start
+#print axioms YangMills.SplitStart.su2_massGapStrong_of_split_start
+#print axioms YangMills.SplitStart.periodGap_of_split_start
+#print axioms YangMills.SplitStart.su2_massGapStrong_of_split_start_cube
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

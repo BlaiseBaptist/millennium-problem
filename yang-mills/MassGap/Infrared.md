@@ -41,6 +41,8 @@ criterion has to do at least one of these:
 - `Indep₂.chain` (`:151`): many steps, the errors add. `Indep₂.map` (`:113`): the way back, from fine to coarse.
 
 **Use** [paper]. Let level `j` have spacing `1/den j`, with slabs around the two slices that get a little thinner at each finer level. Then `OneSlab` follows from two statements.
+**Limit.** The published construction has hypercubic tori only, so it supplies no such levels on the torus `2Q × (4Q)³` of `OneSlab`. See `SplitStart.md`, sections 2 and 3.
+
 
 | Statement | Kind | Status |
 |---|---|---|
