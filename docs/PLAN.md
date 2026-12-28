@@ -431,3 +431,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   the two demands pull against each other: K must exceed about R^48 times the typical roughness, yet stay below the level at which a face orders.
 - RQ referees it, first the constant abelian field on a face. HT's results on healing and on moderate roughness feed into this.
 - Running: NB, TN, CO, SL, FX, HT, RQ (all Opus 5.6).
+
+- **The spacing-comparison route is stopped** (CO, SL). CO's paper check: density and vacuum constant depend on totals only, but the outputs `E` and `K` per address do
+  not, and output sites are chosen separately on each torus. Continuing needs a stability bound over many steps and a rebuilt step, thousands of
+  lines, for a reduction that leaves the infrared statement open. Kept: `copy`, `cost_local`, the change of `order`, `Carry` and the failure of the pairing.
+- **Track SB (Opus 5.6, high): remove `SmoothInBoxes`.** Idea: the detectability lemma gives decay of correlations from the block gap with no dependence on the size
+  of the regions, so whole time slices may be used, whose norms reflection positivity bounds by published correlations. Not checked yet.
+- DP (Opus 5.6, high) tries to lower or remove the threshold for K.
+- Running: NB, TN, FX, HT, RQ, DP, SB (all Opus 5.6). SL is wrapping up.
