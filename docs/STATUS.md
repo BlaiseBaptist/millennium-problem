@@ -109,6 +109,9 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **TH** (a larger number in place of 0.05, `MassGap/Threshold.md`): at most about 0.166 with the properties the argument uses, and 0.19 is excluded in Lean (`descent_false`,
   `MassGap/ThresholdLimit.lean`): a massless free field has all these properties, passes at 0.19 and never decays. So the number stays.
 
+- **AN** (exact identities from the trace anomaly, `docs/tracks/AN.md`): dead. The identity splits the drop of the defect into coupling shift times action excess, and a sign on the excess does not bound the shift. U(1)
+  has a plateau with a positive excess (paper). A one-parameter model with all these properties never decays (`identity_and_sign_not_enough`, `MassGap/AnomalyModel.lean`).
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **TW:** a box test that does not ask for confinement.
