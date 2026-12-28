@@ -740,3 +740,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **The covers assumption is larger than needed.** The main theorem uses the group, the projection and the finite central kernel only, never the torus or the filling of spheres. New track FC (Opus, medium): split `FiniteCover` from `FluxCover`, and prove three forms of the main theorem:
   A with a finite simply connected cover assumed; B without any cover hypothesis (the cover is then part of the open clause); C the same clause for all groups, also the simply connected ones, with the identity cover.
 - The proof of A's assumption is split: CV proves that the fundamental group is finite, UC (new, Opus, medium) builds the universal cover as a topological group, PW makes it a matrix group.
+- Landed: the general rarity, flux and division files (9b8dd3c). DP and AV finished: with `FluxBridgeSigned.lean` (strip rule) and `FluxRareMoreSigned.lean` (`PowerRare`), both queued to land, every topological and probabilistic input of `ClassBridge` is in Lean for every finite central cover.
+  What is left of `ClassBridge` is the operator part and the assembly (SK).
+- RF resumed: hostile reading of form C before it is adopted.
