@@ -419,3 +419,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **NB: the b = 3 numbers at the tightest step (n = 19, κ = 2.25) are confirmed on littlearch** with new seeds: s = -0.288(15) at N = 6 and -0.196(10) at N = 8
   (plaquette flow), against -0.287(10) and -0.203(8) on bigarch. The other five b = 3 steps and the b = 2 defects have still run on bigarch only.
   The margin shrinks with N; N = 10 (30⁴) is running, then the direct b = 3 defects.
+
+- **CO: pairing the labels one to one fails** (`translation/locality/LiftFail.lean:132`, replayed). The source averages its output over all translations of the torus and
+  keeps every summand as its own label, so a larger torus has more and smaller labels. A transplant that keeps label sizes stays far from every such
+  state. That this breaks `step_copy` is a paper step, and assumes that the averaged part is not zero.
+- Possible repair: add up the labels at each address after every step. It works only if the couplings do not notice, that is, if the output totals, `delta` and
+  the vacuum constant depend on input totals only. **New gate:** CO checks this on paper against the source first. If it fails, the route stops.
