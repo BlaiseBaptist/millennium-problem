@@ -92,6 +92,8 @@ OpenAI-YM-20261104, restated in our definitions.
 | Former goal for SU(2) | published; T3; calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
 | Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
 | Strong goal for SU(2) | published; `TunedStepAlong k₀ k₁ M δ L₀` for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/TunedAlong.lean:529` |
+| Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
+| Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family | `MassGap/StepLossTuned.lean:101` |
 | Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
 | The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
 | `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
