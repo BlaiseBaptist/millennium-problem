@@ -157,6 +157,14 @@ import MassGap
 #print axioms YangMills.CoverSeed.massGapStrongFor_of_seed
 #print axioms YangMills.CoverSeed.PSU_massGapStrong_of_seed
 #print axioms YangMills.CoverSeed.yangMillsMassGapStrong_of_boxes
+#print axioms YangMills.boundary_of_not_integrable
+#print axioms YangMills.Hierarchy.LinearSlots.zero
+#print axioms YangMills.Hierarchy.PhaseContinuation.zeroSlots
+#print axioms YangMills.Hierarchy.PhaseContinuation.integrable
+#print axioms YangMills.Strong.realizesWith_iff_ohta
+#print axioms YangMills.yangMillsMassGapStrong_iff_ohta
+#print axioms YangMills.WilsonFamily.pairDecayAlong_of_zero
+#print axioms YangMills.Strong.Realizes.not_zero
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

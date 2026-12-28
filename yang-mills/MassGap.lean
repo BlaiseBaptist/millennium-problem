@@ -214,4 +214,5 @@ import MassGap.OneCellFiniteControl
 import MassGap.CoverSeedTwist
 import MassGap.CoverSeedGap
 import MassGap.CoverSeedAll
+import MassGap.GoalOhta
 import MassGap.Main
