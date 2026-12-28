@@ -70,4 +70,5 @@ import MassGap.DecimationStrong
 import MassGap.Locality
 import MassGap.LocalityDet
 import MassGap.LocalityWinding
+import MassGap.RefereeDecimation
 import MassGap.Main

@@ -20,7 +20,7 @@ scaling limit of 4D Wilson lattice gauge theory that satisfies the Wightman axio
 phase, and whose selected phase has a mass gap: no energy spectrum in `(0, Δ)` for some
 `Δ > 0`, with a finite supremum of such `Δ`. The limit must also have every other property of the
 published existence theorem: a stress tensor with its Ward identities, the one-loop running of the
-coupling, and short-distance agreement with free Maxwell fields, which fixes the field content. See
+coupling, and short-distance agreement with free Maxwell fields, which fixes the number of fields in each dimension. See
 [GoalStrong.lean](MassGap/GoalStrong.lean) and [Gap.lean](MassGap/Gap.lean).
 
 This goal, `YangMillsMassGapStrong`, was approved by Blaise on 2026-12-28. It implies the second of the
@@ -43,7 +43,7 @@ writes the theorem out in plain words.
 |---|---|---|
 | `published` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
 | `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
-| `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate | **Open** |
+| `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate, up to an error that vanishes as the period grows | **Open** |
 
 An earlier version, `yangMillsMassGap_of_seed`, asks for a gap of the whole transfer operator for
 groups such as `SO(3)`. That is expected to be **false** because of magnetic flux sectors

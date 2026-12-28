@@ -93,26 +93,28 @@ theorem sigma_pos {A σ : ℝ} (hA : 4 < A) (h : A * Real.log 2 < (1 + σ) * sca
   by_contra! hσ
   nlinarith
 
-/-- **The SU(2) goal from one decimation step and a comparison with a power error.** Hypotheses:
+/-- **The SU(2) goal from one decimation step and a comparison with a fixed small error.** Hypotheses:
 
 * `published`: the published existence theorem, not verified by us;
 * `oneStep`: **open**, infrared. For SU(2) at all large couplings;
-* `compare`: **open**, ultraviolet. For each published family there are `σ > A log 2 / scaleRate - 1` and
-  `k σ < α` such that, at infinitely many spacings `M`, with `D = denominator M`, the box value at every
-  physical side `R ≤ D^σ` changes by at most `C₀ R^k D^(-α)` when the spacing is refined. One-sided.
+* `compare`: **open**, ultraviolet. For each published family there is `σ > A log 2 / scaleRate - 1` such
+  that, at infinitely many spacings `M`, with `D = denominator M`, the box value at every physical side
+  `R ≤ D^σ` grows by at most `0.05` when the spacing is refined. An error `C₀ R^k D^(-α)` with `k σ < α`
+  gives this (`PowerCarries.carriesUpTo`), but is too much to ask of every published family; see
+  `Referee.md`, A1.
 
-`A`, `δ`, `L₀` are free within the stated bounds. No calibration of the couplings is assumed. -/
-theorem su2_massGap_of_oneStep (published : UpstreamExistence) {δ A : ℝ} {L₀ : ℕ} (hL₀ : 1 ≤ L₀)
+`L₀ = 1` is excluded because `OneStep` is expected to be false there (`Referee.md`, A2). No calibration
+of the couplings is assumed. -/
+theorem su2_massGap_of_oneStep (published : UpstreamExistence) {δ A : ℝ} {L₀ : ℕ} (hL₀ : 2 ≤ L₀)
     (hA : 4 < A) (hδ : δ ≤ 0.058) (oneStep : OneStep δ L₀ A)
-    (compare : ∀ C : WilsonFamily SU2, Upstream.Realizes C → ∃ σ k α C₀ : ℝ,
-      A * Real.log 2 < (1 + σ) * scaleRate ∧ 0 ≤ k ∧ k * σ < α ∧ C.PowerCarries σ k α C₀) :
+    (compare : ∀ C : WilsonFamily SU2, Upstream.Realizes C → ∃ σ : ℝ,
+      A * Real.log 2 < (1 + σ) * scaleRate ∧ C.CarriesUpTo σ 0.05) :
     YangMillsMassGapFor SU2 := by
   refine su2_massGap published fun C hC => ?_
-  obtain ⟨σ, k, α, C₀, h1, h2, h3, h4⟩ := compare C hC
+  obtain ⟨σ, h1, h4⟩ := compare C hC
   have reg := hC.construction.1
-  exact seedAlong_of_oneStepAlong hC hL₀ hA hδ (sigma_pos hA h1) h1
-    (oneStepAlong_of_oneStep reg (by linarith) oneStep)
-    ((h4.carriesUpTo h2 h3).transfers reg le_rfl)
+  exact seedAlong_of_oneStepAlong hC (by omega) hA hδ (sigma_pos hA h1) h1
+    (oneStepAlong_of_oneStep reg (by linarith) oneStep) (h4.transfers reg le_rfl)
 
 /-- **The weakest form.** One published family; `OneStep` only at its couplings; the comparison only as
 a transfer of passing boxes. `oneStep` and `transfer` are **open**. Given the rest, `transfer` is

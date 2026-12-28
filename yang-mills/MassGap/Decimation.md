@@ -1,3 +1,7 @@
+> **Corrected after `Referee.md`.** `compare` is now `CarriesUpTo σ 0.05` instead of `PowerCarries`, and
+> `L₀ ≥ 2` instead of `L₀ ≥ 1`: both old forms are expected to be false in cases they allowed. The table
+> below describes the first version.
+
 # Track CC: from one decimation step to the SU(2) goal without calibration
 
 **The mass gap is not proved.** Two hypotheses besides the published theorem are open. The two-loop
