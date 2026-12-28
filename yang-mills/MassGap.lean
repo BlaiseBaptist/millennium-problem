@@ -71,4 +71,6 @@ import MassGap.Locality
 import MassGap.LocalityDet
 import MassGap.LocalityWinding
 import MassGap.RefereeDecimation
+import MassGap.TunedAlong
+import MassGap.TunedAlongGroups
 import MassGap.Main
