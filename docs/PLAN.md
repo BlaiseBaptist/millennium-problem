@@ -533,3 +533,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - FX next: SU(3)/Z3 as a second proved case, and the references for the general case.
 
 - **IK finished and rerun by me from an empty start:** nanoda accepts all 184,936 declarations behind the published theorem, the export has the same checksum, the statement matches `Challenge`.
+- Track UB (Opus 5.6, high): bound the defect at one fixed physical size, uniformly in the spacing (the short-distance half of `OneBox`). With it SU(2) would be left with one infrared clause.
+- Running: AF, FX, UV, RH, DP, AV, UB (all Opus 5.6).
