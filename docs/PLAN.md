@@ -314,3 +314,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Track CO (Opus 5.6, high) resumes the comparison of spacings, now for that one family. With it the SU(2) goal would follow from one
   inequality for one box at one coupling (`MassGap/ReferenceSU2.lean:45`). First target: `copy` for stores, the largest missing part.
 - Running: NB, WC, SD, FB, TN, NW, CO (all Opus 5.6).
+
+- **SD finished (454 declarations): the SU(2) uniform gap is proved for 0 ≤ β ≤ 9/20** (`TrackSD/Seed.lean:91`), before 2/5. Strong
+  coupling only. This method stops at 0.453 as it is, and at 0.492 at best.
+- TN: the tuned-orbit test is running on bigarch, criterion fixed beforehand.
+- Track BK (Opus 5.6, medium) studies a computer-certified finite-block criterion for couplings beyond 0.5.
+- Running: NB, WC, FB, TN, NW, CO, BK (all Opus 5.6).
