@@ -368,3 +368,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **CO: `cost_local` is proved for the published trajectories** (`translation/locality/CostLocal.lean:235`; 8 files, 2,000 lines, replayed), with the
   source's own hypotheses and divisible periods assumed. Left before it fills the field in `Winding.lean`: slow growth of the constants, one
   common transplant with SL, and the flow built from the published levels. CO continues with these.
+
+- **FX, second part: `PowerRare` is proved for the published families** (`MassGap/FluxSectorsRare.lean:314`), by chessboard estimates with the
+  entropy included, and SO(3) is now a real gauge group in Lean, simple, connected and doubly covered by SU(2). Open for SO(3): the two
+  finite-box clauses, `RuleReached` (weaker with a core of small fields) and `PowerInsertions` (true for the published family on paper).

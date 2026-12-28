@@ -146,7 +146,9 @@ Notes:
 - `LocalDecay` (`MassGap/OtherGroups.lean:137`).
 - `BoxCriterion` (`MassGap/LocalBox.lean`), for every group. Its third clause is proved when there is one sector, the case meant
   for simply connected groups; for SO(3)-type groups three other statements replace it: `RuleReached` (configurations only), `PowerInsertions` and `PowerRare`
-  (ultraviolet, fixed period), all open (`MassGap/FluxSectors.lean:164`, `:257`, `:263`).
+  (ultraviolet, fixed period). `PowerRare` is **proved** for the published families (`MassGap/FluxSectorsRare.lean:314`); the other two
+  are open (`MassGap/FluxSectors.lean:164`, `:257`). SO(3) itself is a gauge group in Lean, simple and connected
+  (`MassGap/FluxSectorsSO3.lean`).
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
   The published proof does not give it either: it controls the one-loop slope with errors that do not sum. In Lean, with the
