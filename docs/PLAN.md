@@ -747,3 +747,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - PW finished: a finite cover of a matrix group is a matrix group (`exists_gaugeGroup`), and every closed subgroup of a unitary group is a `GaugeGroup` (`ofClosed`). UC finished: the universal covering group of every connected `g.image`, compact with finite central kernel if the
   fundamental group is finite (`exists_univCover_image`, `exists_compact_univCover_image`). Statements read by me. Missing for the covers: Weyl's theorem, the fundamental group is finite (CV).
 - New track TH (Opus, high): the best threshold and the best shape for the box test, `MassGap/Threshold*`. A larger threshold makes the open clause weaker.
+- Landed: `PowerRare` for every finite central cover (39c595f).
+- RF: **form C survives the hostile reading.** For a trivial kernel `ClassSeed` is equivalent to the old box test and to `OnePair` (`classSeed_iff_onePair`, Lean). So the two open clauses are one clause. Warnings that go into the docstrings: a cover hidden in `∃ κ` is still an assumption; the clause asks for one
+  vacuum, and for confinement if the covering group has a centre; the bridge needs realizing families (even periods).
+- Aim (form D): every group with its simply connected cover, one clause `ClassSeed` for all, covers proved. Missing for it: Weyl's theorem (CV) and the assembly of `ClassBridge` (SK).
