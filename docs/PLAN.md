@@ -408,3 +408,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   polymers agree on a torus and its cover (`FlagCopy.lean:200`).
 - CO continues with `lift_live` for `raise`, then the flow. That completes `cost_local`. `step_local` still depends on SL's change of `order`.
 - Running: NB, TN, CO, SL, DP, FX, HT (all Opus 5.6).
+
+- **SL, second part: the change of `order` is solved, with no error** (`translation/locality/StepOrder.lean:179`; 5 files, 1,353 lines, axioms printed and
+  replayed). Above a bound free of the period, the order does not affect the output. Renumbering of labels is avoided: a weaker statement,
+  `Carry` (`StepRun.lean:26`), gives the same SU(2) conclusion (`StepRun.lean:536`). The gate is passed and the route goes on; left: 2,000 to 6,000 lines (a guess).
+- Next gates: `cost_near` and `cost_cauchy`, which the source does not state, and the path letters (SL); one pairing for all fields and states (CO).
+- Unchanged: the finished route gives SU(2) only if the box passes at some large physical size in the continuum limit, which is open.
+- Running: NB, TN, CO, SL, DP, FX, HT (all Opus 5.6).
