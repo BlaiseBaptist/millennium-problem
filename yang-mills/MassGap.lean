@@ -60,4 +60,7 @@ import MassGap.GoalStrongFree
 import MassGap.GoalStrongLaws
 import MassGap.GoalStrong
 import MassGap.GoalStrongSanity
+import MassGap.Winding
+import MassGap.WindingCheck
+import MassGap.WindingSource
 import MassGap.Main
