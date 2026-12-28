@@ -4,6 +4,10 @@ Labels: [Lean] = proved in Lean. [paper] = argued on paper. [guess] = expected.
 
 The mass gap is not proved.
 
+**Correction.** `RuleGradedCore` is false for every double cover (`AveragedSector.lean`, `not_ruleGradedCore`; `Averaged.md`, section 11). So
+`SO3_massGapStrong_of_rule` is correct but vacuous, and `LabelledCore` is probably unsatisfiable too. `PairDecay`, the blocks and the labels stay valid.
+SO(3) has no usable criterion at present.
+
 ## Verdict
 
 It works. `CoreGrowth` drops out, and no clause on partition functions replaces it. [Lean]

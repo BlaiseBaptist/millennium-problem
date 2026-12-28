@@ -3,7 +3,10 @@ import MassGap.GradedDefectLimit
 
 /-! # `SO(3)` from the graded criterion alone
 
-**The mass gap is not proved.** `RuleGradedCore C κ` is **open**: the graded criterion for one density, `rule * Boltzmann`, with a roughness
+**Warning.** `RuleGradedCore C κ` is **false** for every double cover (`AveragedSector.lean`, `not_ruleGradedCore`). So the theorems here that assume it are correct but
+vacuous. The labels and the references remain useful.
+
+**The mass gap is not proved.** `RuleGradedCore C κ` is the graded criterion for one density, `rule * Boltzmann`, with a roughness
 that is bounded on flat configurations. With the published property `PowerInsertions` it gives the strong goal for every group with a
 double cover by `SU(2)` (`massGapStrongFor_of_rule`), `SO(3)` among them. The clause `CoreGrowth` is gone.
 
@@ -210,7 +213,7 @@ theorem labelledCore_of_rule (κ : DoubleCover g) : ∃ (δ : ℝ) (c : ℕ), 0 
     rintro N ⟨⟨h, gr, flat⟩, -, Λ, calm⟩
     exact ⟨fun _ => h, fun j => sectors_graded_of_rule j hp gr, Λ, calm _ _ fun _ => flat⟩
 
-/-- **The pair moments settle, from the graded criterion for the rule.** `box` is **open**. `ins` is a theorem for the published family. -/
+/-- **The pair moments settle, from the graded criterion for the rule.** **`box` is false** (`not_ruleGradedCore`). `ins` is a theorem for the published family. -/
 theorem pairDecay_of_rule (κ : DoubleCover g) {C : WilsonFamily g} (real : Upstream.Realizes C) (box : RuleGradedCore C κ)
     (ins : PowerInsertions C) : ∃ m : ℝ, 0 < m ∧ C.PairDecay m := by
   obtain ⟨δ, c, hδ, hc, H⟩ := labelledCore_of_rule κ
@@ -222,7 +225,7 @@ theorem pairDecay_of_rule (κ : DoubleCover g) {C : WilsonFamily g} (real : Upst
     (coreRare_of_power ins (powerRare_fluxCoreBy hc real.construction.1 even _ (κ.roundAt hδ)))
 
 /-- **The strong goal for a group with a double cover by `SU(2)`.** `published` is the published theorem with its property
-`PowerInsertions`. `opens` is **open**. -/
+`PowerInsertions`. **`opens` is false** (`not_ruleGradedCore`), so this is vacuous. -/
 theorem massGapStrongFor_of_rule (κ : DoubleCover g)
     (published : ∃ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C ∧ PowerInsertions C)
     (opens : ∀ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C → RuleGradedCore C κ) :
@@ -230,7 +233,7 @@ theorem massGapStrongFor_of_rule (κ : DoubleCover g)
   obtain ⟨B, C, hC, ins⟩ := published
   exact ⟨B, C, hC.withMassGap_of_pairDecay (pairDecay_of_rule κ hC.upstream (opens B C hC) ins)⟩
 
-/-- **The strong goal for `SO(3)`.** The only open input is the graded criterion for one density. -/
+/-- **Vacuous: `opens` is false** (`not_ruleGradedCore`). The strong goal for `SO(3)` from the graded criterion for one density. -/
 theorem SO3_massGapStrong_of_rule
     (published : ∃ (B : Strong.Maxwell.Reference SO3.group) (C : WilsonFamily SO3.group), Strong.Realizes B C ∧ PowerInsertions C)
     (opens : ∀ (B : Strong.Maxwell.Reference SO3.group) (C : WilsonFamily SO3.group), Strong.Realizes B C → RuleGradedCore C SO3.cover) :

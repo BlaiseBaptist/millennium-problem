@@ -1,5 +1,7 @@
 # Referee's report: the graded criterion in several flux sectors
 
+**Correction.** `RuleGradedCore` is false for every double cover (`AveragedSector.lean`, `not_ruleGradedCore`). The advice below to use it is withdrawn.
+
 **The mass gap is not proved.** Labels: [Lean] is in `RefereeGraded.lean`, [paper] is an argument I did not formalize, [guess] is neither.
 
 ## Summary

@@ -3,6 +3,8 @@ import MassGap.UltraGraded
 
 /-! # The open clause with an explicit roughness
 
+**Warning.** `RuleGradedCore` and `RuleRoughCondition` are **false** (`AveragedSector.lean`). `RoughCondition` (`SU(2)`) is not affected.
+
 **The mass gap is not proved.** `GradedCondition` and `RuleGradedCore` ask for some roughness. Here it is the function `rough q` of
 `RoughCore.lean`. What stays **open** are two inequalities about it:
 

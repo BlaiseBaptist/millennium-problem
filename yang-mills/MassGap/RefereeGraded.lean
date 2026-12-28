@@ -2,6 +2,9 @@ import MassGap.GradedFlux
 
 /-! # Referee's report on the graded criterion in several flux sectors
 
+**Warning.** `RuleGradedCore C κ` is **false** for every double cover (`AveragedSector.lean`, `not_ruleGradedCore`). So `exists_localDecay_of_rule` is
+vacuous.
+
 **The mass gap is not proved.** Everything here is about the hypotheses.
 
 * `sectors_graded_of_rule`: in a box that does not wind, the conditional law of a class is that of the rule alone. So the graded

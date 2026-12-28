@@ -10,7 +10,7 @@ import MassGap.UltraGraded
 * `covers`: **assumed**, classical (`FluxCover.md`): a `TextbookCover` for every group that is not simply connected and is not a quotient of
   some `SU(N)`. For quotients of `SU(N)`, `SO(3)` among them, the cover is proved;
 * `one`: **open**, for simply connected groups: the graded criterion for the measure as a whole;
-* `flux`: **open**, for the other groups: `FluxClauses` in the flux sectors.
+* `flux`: for the other groups: `FluxClauses` in the flux sectors. Not refuted, but **expected to be false** (`Averaged.md`, section 11).
 
 To drop `CoreGrowth`, change `FluxClauses` and the proof of `localDecay_of_clauses`. Nothing else mentions it. -/
 

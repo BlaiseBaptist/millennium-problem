@@ -176,4 +176,11 @@ import MassGap.GradedDefectMix
 import MassGap.GradedDefectLimit
 import MassGap.GradedDefect
 import MassGap.GradedDefectCover
+import MassGap.AveragedSector
+import MassGap.AveragedSectorGlue
+import MassGap.AnyUnitCells
+import MassGap.AnyUnit
+import MassGap.AnyUnitTiles
+import MassGap.AnyUnitSector
+import MassGap.AnyUnitAll
 import MassGap.Main

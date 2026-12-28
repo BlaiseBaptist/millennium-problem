@@ -148,7 +148,7 @@ condition, and its proposed witness is the `-1` pattern. That pattern is not cal
 So `h ≤ D^a` on `G` is enough. This does not contradict section 3: healing on `G` is still needed.
 
 **Other groups.** `calm` and its bounds hold for every gauge group. `CoreCondition` uses the measure as a whole, so it can only hold for groups
-with one flux sector. For the others the same step has to be done in the sectors. I did not do that.
+with one flux sector. The version in the sectors meets an obstruction, section 11.
 
 ### What is missing at larger scales
 
@@ -179,7 +179,7 @@ Contraction and healing for fields that are smooth at the lattice scale up to no
 
 1. `CoreCondition` for SU(2).
 2. The large-deviation bound for blocks above. It would make `G` smaller.
-3. The version in flux sectors.
+3. A sector clause that survives section 11, for groups that are not simply connected.
 
 ## 9. Literature
 
@@ -200,3 +200,55 @@ Add `MassGap.AveragedCore`, `MassGap.Averaged`, `MassGap.AveragedModel`, `MassGa
 `localDecay_of_averaged`, `su2_massGapStrong_of_averaged`, `mean_bound_not_enough`, `rare_set_is_charged`,
 `calmSet_compl_le`, `pattern_not_calm`, `localDecay_of_coreCondition`, `su2_massGapStrong_of_core`. I checked each file alone, not
 with a full `lake build`.
+
+## 11. Flux sectors: the calm form is obstructed
+
+**The mass gap is neither proved nor refuted here.** This concerns only the form of the open clause for groups that are not simply connected.
+SU(2) and `CoreCondition` for simply connected groups are not affected. Files: `AveragedSector.lean`, `AveragedSectorGlue.lean`.
+
+### Verdict
+
+The weights of the sectors are not the problem. The problem is topological: **contraction for arbitrary pairs of boundary conditions merges the
+flux classes, and no box update can change the class.**
+
+1. `RuleGradedCore C κ` is **false** for every double cover, `SO(3)` included, and so is `RuleRoughCondition C κ`
+   [Lean: `not_ruleGradedCore`, `not_ruleRoughCondition`, no extra hypothesis]. Theorems that assume them (`exists_localDecay_of_rule`,
+   `ruleGradedCore_of_rough`) are correct but vacuous. `RefereeGraded.md` recommends this clause; that advice should be withdrawn.
+2. The calm clause in each sector (`GradedCoreCalm`) is false under two hypotheses, `Reglues` and `TwoWeights` [Lean: `not_gradedCoreCalm`].
+   Neither is proved. I expect both.
+3. `GradedCore` itself has the same defect: with local influences and regluing for all allowed configurations, only one class is left
+   [Lean: `one_class_of_sector`]. I have **not** refuted `GradedCore` without those hypotheses.
+
+### The argument
+
+- An update in a box that does not wind keeps the class. So the indicator of a class is fixed by the averaged heat bath.
+- Contraction and healing for all pairs make every fixed observable constant [Lean: `fixed_const`]. With exceptions of probability `q` the share `s`
+  of a class obeys `s(1-s) ≤ E_m + 4 m q'`, where `E_m → 0` and `q'` is the probability under the rule [Lean: `share_le`]. This is linear in `q'`.
+- `RuleGradedCore` admits pairs from different classes, so it is refuted at once.
+- A sector clause admits only pairs in one class. But a box reads the boundary only near itself. If near any cell every configuration looks like one of the
+  given class (`Reglue`), the clause holds for all pairs (`contracts_all`, `heals_all`), and the same conclusion follows.
+- With `G` rare faster than every power of the spacing, `share_i * share_j` gets arbitrarily small at each large period [Lean: `shares_trivial`].
+
+In pictures: two configurations of different flux can agree outside a tube around a closed surface. An update moves the surface but cannot cut it. So
+the expected number of differing cells cannot tend to zero, while the clause says that it does.
+
+### The hypotheses
+
+- `Reglues` [paper sketch, not proved]: insert one unit of flux in a tube far from the given cell, after smoothing the field there. Weak point: the
+  smoothing must not leave `G`.
+- `TwoWeights` [guess]: at a fixed period the shares of two flux sectors have positive limits as the spacing tends to zero.
+- `ContractsNear`: the influences `k i y z` vanish unless `y` is a cell the box reads. `GradedCore` allows any `k`. I expect no gain from that: the
+  flux can be closed along about `log(P/R)` disjoint surfaces, and a distant `k` would have to charge all of them [paper sketch].
+
+### What survives
+
+- `CoreBox` (`BlockContracts`) compares configurations that differ in **one cell**, and links others by a path inside the class. The indicator of a class has
+  oscillation zero there, so this argument says nothing against it.
+- **Suggested repair** [paper, not proved]: a graded and calm version of `CoreBox`. Ask contraction only for pairs that differ in one cell, and measure distance by
+  paths of allowed configurations. The roughness along the path then has to be controlled. That is the new work.
+- `CoreGrowth` plays no role in the obstruction. Removing it does not help.
+
+I did not write the theorem for all groups in calm form: its sector hypothesis would be one I expect to be false.
+
+**For the integrator.** Add `MassGap.AveragedSector`, `MassGap.AveragedSectorGlue`; audit `not_ruleGradedCore`, `not_ruleRoughCondition`, `one_class_of_sector`,
+`shares_trivial`, `not_gradedCoreCalm`. The headers of `GradedAll.lean`, `RefereeGraded.lean` and `Rough.lean` should mention section 11.

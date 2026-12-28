@@ -174,4 +174,13 @@ import MassGap
 #print axioms YangMills.LocalBox.massGapStrongFor_of_gradedFlux
 #print axioms YangMills.LocalBox.SO3_massGapStrong_of_graded
 #print axioms YangMills.FluxCover.SO3.fluxCover
+#print axioms YangMills.FluxReach.not_ruleGradedCore
+#print axioms YangMills.FluxReach.not_ruleRoughCondition
+#print axioms YangMills.LocalBox.one_class_of_sector
+#print axioms YangMills.LocalBox.shares_trivial
+#print axioms YangMills.LocalBox.not_gradedCoreCalm
+#print axioms YangMills.Ultra.su2_massGapStrong_of_freeUnit
+#print axioms YangMills.Ultra.localDecay_of_freeUnit
+#print axioms YangMills.AnyUnitAll.yangMillsMassGapStrong_of_method
+#print axioms YangMills.AnyUnitAll.yangMillsMassGapStrong_of_anyUnit
 #print axioms YangMills.existenceAndMassGap
