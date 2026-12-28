@@ -110,6 +110,10 @@ OpenAI-YM-20261104, restated in our definitions.
 | **Strong goal for SU(2), two inequalities** | published; `Contracts` and `HealsUp` for one explicit roughness `rough q`, with compatible constants (`RoughCondition`) | `MassGap/Rough.lean`, `su2_massGapStrong_of_rough` |
 | `LocalDecay` for one published family, one sector, any group | published; `GradedCondition` alone | `MassGap/UltraGraded.lean:157` |
 | Thermal excess of one torus: `(1-η)² Z ≤ ‖T‖^(2h)` on the torus of side `2h` | two slices at distance `h` are independent up to `η` in total variation | `MassGap/UltraThermal.lean`, `partition_le_of_near_product` |
+| Strong goal for SU(2), one number | published; `DominatedAlong C Q e^0.058`: on one torus of fixed physical side `2Q`, the joint law of two opposite slices is at most `e^0.058` times a product law. **Equivalent** to `SeedAlongCouplings` (`:412`) | `MassGap/UltraSlabDom.lean:420` |
+| Strong goal for SU(2), one number | published; `OneSlab C Q 0.0142`: on the torus `2Q × (4Q)³` two slices at distance `Q` are independent up to 0.0142 in total variation. Also equivalent | `MassGap/UltraSlab.lean:403` |
+| Exact form of the defect: `defectAt h ≤ log B` if and only if the pair law is at most `B` times a product | nothing | `MassGap/UltraSlabDom.lean:343` |
+| Strong goal for any simple group (expected to be usable only for simply connected ones) | published; `GradedCondition` for the whole torus | `MassGap/UltraSlabDom.lean:437` |
 | Strong goal for SU(2) | published; `OneBox`: on one torus of fixed physical side `4Q`, slice observables at distance `2Q` decorrelate with factor `η`, and the defect at time `Q` is at most `U`, with `η e^(3U) ≤ 2/10⁴`. Stronger than `SeedAlongCouplings` | `MassGap/RefereeDefect.lean:204` |
 | `LocalDecay` for one published family, any group | published; `HalfDecay`: connected word correlations at most `e^(-mP)` at half the period | `MassGap/RefereeDefect.lean:225` |
 | Strong goal for SU(2) | published; `GradedCondition`, and `HalfDefect` for every `ε > 0`: `2 log Z(h × (2h)³) - log Z((2h)⁴) ≤ ε P` at half the period | `MassGap/Ultra.lean:314` |

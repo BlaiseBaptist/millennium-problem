@@ -562,3 +562,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   it is enough that it tends to 0 with the spacing (:373). Nothing is asked of the rest, not even healing. A bound on the mean roughness cannot replace healing (counterexample, `AveragedModel.lean:212`).
 - This answers the doubt about `-1` patterns at the lattice scale: `powerRare_fluxCoreBy` already proves that dense clusters of bad plaquettes are improbable. AV next: put this in, so that the
   clause for SU(2) speaks only of configurations with sparse bad plaquettes. Strong fields at physical scale (AF) stay in the clause.
+
+- **UV: the box test is one number, proved in both directions** (`MassGap/UltraSlabDom.lean:343`, `:412`, `UltraSlab.lean:398`): two opposite slices of one torus dominated by e^0.058 times a product, or
+  independent up to 0.0142 in total variation. This restates the gap and loses nothing.
+- UV next, my idea: join this with AV's result. At ONE fixed size the excluded boundaries need only a small fixed probability, also at physical scale, and then no healing is needed. Goal: a finite
+  criterion: boxes contract between typical boundaries, with an explicit failure probability.
+- Running: AF, FX, UV, DP, AV, CP, SK (all Opus 5.6).
