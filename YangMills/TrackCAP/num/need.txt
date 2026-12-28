@@ -1,0 +1,14 @@
+# check against plain sampling (statistical errors): beta t  sampled  err  lower  upper
+1 1  0.040574 0.000038  0.040525 0.040568
+1 2  0.000239 0.000001  0.000238 0.000239
+2 1  0.007496 0.000017  0.007368 0.007640
+2 2  0.000002 0.000000  0.000002 0.000002
+# smallest cut with a certified D(2) bracket narrower than 0.058: beta cut work states work_states maxblock width states^(1/6)
+0.25 2 12 13 5082 4 0.0515 1.53
+0.5 4 14 75 10410 13 0.0217 2.05
+1 6 20 291 59917 33 0.0542 2.57
+1.5 10 20 2254 59917 153 0.0553 3.62
+2 12 26 5082 232428 291 0.0186 4.15
+2.5 14 28 10410 343876 519 0.0322 4.67
+3 16 30 19767 496740 882 0.0481 5.20
+nice /tmp/cap_cell need  200.40s user 0.42s system 285% cpu 1:10.42 total

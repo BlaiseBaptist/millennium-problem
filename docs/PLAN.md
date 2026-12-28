@@ -626,3 +626,14 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   the correlation length, which the free cell size avoids.
 - Track AS (Sonnet 5.6, low) takes the slot: assemble the best honest theorem for all groups (finite criterion for simply connected groups, `PairDecay` for the others), also for the named families.
 - Running: DP, AV, CP, SK, CAP, RF (Opus 5.6), AS (Sonnet 5.6).
+
+- **CAP: a computer-assisted proof through the crossover is hopeless with known methods** (`docs/tracks/CAP.md`). The chain exists on paper, and it is the only one we know where "the flow does not stop" really enters.
+  The number that decides: a certified error of about 7·10^-6 per site for one coarse step at coupling of order one, for every coarse field, about 31 times. Nothing certified is known between β = 0.81 (claimed) and the
+  published start at 9·10^5. The cost is exponential in the number of variables, so a cluster does not help. Lean by-product: what a certificate would have to deliver (`MassGap/Certificate.lean`).
+- **UB again (Opus 5.6): prove the short-distance half (`Split`) with typical coarse fields only**, now that IR removed "every coarse field". If it works, the only open statement for SU(2) is `Start`: near independence of
+  two coarse slabs on one fixed finite lattice. That is still the infrared problem.
+- Running: DP, AV, CP, SK, RF, UB (Opus 5.6), AS (Sonnet 5.6).
+
+- **AS: the whole goal in one theorem with clauses that may be true** (`MassGap/FiniteAll.lean:27`, `:38`; named families in `translation/Translation/FiniteAllWitness.lean`, compiled and replayed on littlearch):
+  `FiniteCriterion` for simply connected groups, `PairDecay` for the others. No assumed covers. `LocalDecay` does not give `PairDecay` directly, since the good spacings may differ at two distances.
+- Track ST (Sonnet 5.6, low): a one-page status report, `docs/STATUS.md`, and a list of outdated lines in RESULTS.md.

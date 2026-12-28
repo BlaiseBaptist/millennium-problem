@@ -1,0 +1,49 @@
+# check: 2x2 slice, neutral states with E <= 10: 505 (505 in the preprint 2612.00919)
+## 2x2 slice (3D theory): links 8, gauge invariant dimensions 12
+# E  states with energy <= E
+0 1
+2 5
+4 35
+6 147
+8 617
+10 2093
+12 6663
+14 18795
+16 49754
+18 121534
+20 281442
+22 614918
+24 1286310
+# beta  cut  states  states^(1/dims)   (t = 2, 0.5%)
+0.5 0 1.000e0 1.000
+1 2 5.000e0 1.144
+1.5 4 3.500e1 1.345
+1.8 4 3.500e1 1.345
+2 4 3.500e1 1.345
+2.3 6 1.470e2 1.516
+2.6 6 1.470e2 1.516
+3 8 6.170e2 1.708
+# 2x2x2: labels n <= 10 on each link, counts exact for E <= 21
+## 2x2x2 slice (4D theory): links 24, gauge invariant dimensions 48
+# E  states with energy <= E
+0 1
+2 13
+4 211
+6 3575
+8 50702
+10 656474
+12 7603162
+14 79195870
+16 747374095
+18 6428037967
+20 50712457609
+# beta  cut  states  states^(1/dims)   (t = 2, 0.5%)
+0.5 0 1.000e0 1.000
+1 2 1.300e1 1.055
+1.5 6 3.575e3 1.186
+1.8 8 5.070e4 1.253
+2 10 6.565e5 1.322
+2.3 14 7.920e7 1.461
+2.6 18 6.428e9 1.601
+3 cut above 21
+nice /tmp/cap_count  163.10s user 0.12s system 298% cpu 54.767 total
