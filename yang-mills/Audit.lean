@@ -2,6 +2,15 @@ import MassGap
 #print axioms YangMills.WightmanTheory.energyGap_of_lightMomenta
 #print axioms YangMills.WightmanTheory.bddAbove_energyGap
 #print axioms YangMills.ExistenceAndMassGap.jointExistence
+#print axioms YangMills.FluxReach.RefereeGraded.sectors_graded_of_rule
+#print axioms YangMills.FluxReach.RefereeGraded.sref_small
+#print axioms YangMills.FluxReach.RefereeGraded.sref_agree
+#print axioms YangMills.FluxReach.RefereeGraded.exists_smooth_class
+#print axioms YangMills.FluxReach.RefereeGraded.calm_of_flat
+#print axioms YangMills.FluxReach.RefereeGraded.exists_localDecay_of_rule
+#print axioms YangMills.FluxReach.RefereeGraded.not_coreRare_of_empty
+#print axioms YangMills.FluxReach.RefereeGraded.no_doubleCover_of_comm
+#print axioms YangMills.FluxReach.RefereeGraded.slabGrowth_of_coreSlow
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

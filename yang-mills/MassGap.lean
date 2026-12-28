@@ -126,4 +126,5 @@ import MassGap.FluxCoverCochain
 import MassGap.FluxCoverGroup
 import MassGap.FluxCoverFlux
 import MassGap.FluxCoverSO3
+import MassGap.RefereeGraded
 import MassGap.Main

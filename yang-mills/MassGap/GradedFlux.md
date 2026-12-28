@@ -46,9 +46,12 @@ The maximum of `h` is gone. Only the roughness at **one** configuration `o` ente
 `Calm` is new. Its bound alone is automatic: every sector has a configuration with all `h_y ≤ 2 P⁴ B/(1-c₀)` [Lean: `LocalSector.exists_calm`]. New is that two such
 configurations agree near the origin. For one sector there is nothing to show.
 
-I expect `Calm` for flux sectors [guess]. Spread the 't Hooft flux smoothly over a length of order `P`, away from the origin. The field strength is then at most of order 1
-in physical units, so any reasonable `h` is bounded there. `FluxReachRef` has such references, but with the flux in a thin sheet.
-For them `h` would have to be checked.
+**`Calm` holds for the flux sectors, for every `h` that is bounded on flat configurations** [Lean: `calm_of_flat` in `RefereeGraded.lean`]. The references spread the flux smoothly over a
+cell; those of `FluxReachRef` have it in a thin sheet and do not serve. So `h` must not contain the bare action or the bare coupling: a flat field has bare action of order `β` per cell,
+which is unbounded as the spacing tends to zero.
+
+**The sectors can be dropped from the open clause.** `GradedCore` follows from `RuleGradedCore`: the graded criterion for the one density `rule * Boltzmann`, with `h` bounded on flat
+configurations [Lean: `exists_localDecay_of_rule`]. It may be strictly stronger. See [RefereeGraded.md](RefereeGraded.md).
 
 **`CoreCovered`**: at large periods and small spacings the core lies in the sectors. Of `RuleReached` only this is used. The number of changes and
 the bound for the number of sectors do not matter here. It is **proved** for the flux sectors, by `ruleReached`.
@@ -104,9 +107,9 @@ either clause (`CoreGrowth`).
 
 ## 6. Open
 
-1. `GradedCore` for SO(3) at weak coupling, with some `h`. This includes the graded criterion for SU(2)-like boxes.
+1. `GradedCore` for SO(3) at weak coupling, with some `h`; `RuleGradedCore` suffices. This includes the graded criterion for SU(2)-like boxes.
 2. `CoreGrowth`.
-3. `Calm` for a given `h`. It could be weakened to the roughness near the origin only, by finite speed [paper, not in Lean].
+3. Nothing for `Calm` if `h` is bounded on flat configurations: it is proved. For other `h` it could be weakened to the roughness near the origin only, by finite speed [paper, not in Lean].
 
 ## 7. To add elsewhere
 
