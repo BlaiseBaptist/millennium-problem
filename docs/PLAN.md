@@ -198,3 +198,14 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Doubt raised by the lead: `openGap` in `MassGap/AssemblyAll.lean` may be FALSE for groups like SO(3), because
   magnetic flux sectors can be nearly degenerate on a torus. Track OG (Opus 5.6, medium) checks and repairs it.
 - Running: BD, TR, OS, RB, OG (Opus 5.6); FA (Fable 5.2, finishing).
+
+- RB finished (95 declarations): the SU(2) goal follows from one reference box plus `Carries` (both open). The
+  published coupling is at least about 9·10⁵, so the box would be astronomically large: **don't fund a
+  computer-assisted box.**
+- OG finished (34): `PhysicalGap` is expected false for SO(3)-type groups. Replaced by `LocalDecay` (open).
+- TR finished: the published statement is proved to imply both `UpstreamExistence` and `UpstreamFullExistence`
+  (`translation/` in the continuum project). When the full build ends, `SOLUTION=1` plugs in the real theorem.
+- FA finished (105): SU(2) and abelian groups are separated by the cost of a twist at a fixed box, but no bound
+  is uniform in the volume. Vortex route not worth more funding against descent.
+- Slots (seven now, all Opus 5.6): BD, OS, SF, NB, VD, SG, SC. NB tests `OneStep` on bigarch; VD closes the UV
+  comparison; SG carries the reductions to the stronger goal; SC pushes the SU(2) range past 1/3.
