@@ -1,4 +1,7 @@
-# A box test that does not ask for confinement
+# A box test for a subgroup of the fluxes
+
+**Corrected after the second reading (`NeutralReferee.md`).** This test avoids confinement only for groups that are **not** simply connected. For SU(2), SU(3) and every other simply connected group it is the old box test
+(`trivial_iff_boxTest` [Lean]), which asks for confinement if the group has a centre.
 
 **The mass gap is not proved.** Labels: [Lean], [paper] (argued here, not formalized), [guess].
 
@@ -10,8 +13,9 @@
 - It holds if all electric sectors have the same energy (`B = A`), where `Seed` is false, and if all magnetic ones have (`B = 0`) [Lean].
 - It fails if the states without flux are not close to one state on the box, for every `B` [Lean, for exact spectral forms].
 - **How new is it?** For a fixed `B` it is close to `ClassSeed` for the cover of `g` by `H/B`, and `B = A` is close to the plain box test of `g`. `pairDecay_of_box_seed` already takes any finite cover.
-  New are: one clause for all `B`, `B` may change with the spacing and the period, no intermediate cover is needed, and the proof that the neutral sector decides what fails.
-- **It does not make the open step easy.** If SO(3) confines, as expected, only `B = 0` can pass on a large box. The gain is that a proof of a gap need not also prove confinement.
+  `B = A` is exactly the plain box test (`top_iff_boxTest` [Lean]). So the open content is `∃ κ, ClassSeed κ C` with any finite cover. Only `B` changing with the period is new (`neutral_choice`, `alternating_fixed` [Lean]).
+  The proof treats all `B` at once and needs no intermediate cover.
+- **It does not make the open step easy.** If SO(3) confines, as expected, only `B = 0` can pass on a large box. For groups that are not simply connected, a proof of a gap need not also prove confinement. For SU(2) that would need the sum over twisted tori and a new bridge [paper].
 - Purity of the neutral sector **alone** is not settled (section 4).
 
 ## 2. Lean
@@ -47,7 +51,7 @@
 |---|---|
 | Two or more equal vacua without flux | fails: `copies_fail` [Lean]. If local observables tell the vacua apart, the neutral sector contains them all [paper] |
 | First-order coexistence | fails while the weights of the phases on the box are comparable. If one phase dominates, it passes, as it should [paper] |
-| U(1), free photon | photon states carry no flux. Their neutral defect stays near `1.0` on every box (number from `FluxSeedReferee.md`), so no `B` passes: `no_box_of_neutral` [Lean], the photon number [paper] |
+| U(1), free photon | photon states carry no flux. Their neutral defect stays near `1.94` on every box (`NeutralReferee.md`; the first modes alone give `1.04`), so no `B` passes: `no_box_of_neutral` [Lean], the photon number [paper] |
 | SU(2) in five dimensions, weak coupling | the same: massless gluon states without flux [paper]. The Lean structure has four axes only |
 
 **What it still asks beyond `PairDecay`:** each flux sector is either light or heavy on the box. If the string tension is much smaller than the square of the gap, `L` must be large. That a theory with a gap and one local vacuum passes for some `B` on large boxes is a [guess].

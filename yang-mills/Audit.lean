@@ -259,6 +259,13 @@ import MassGap
 #print axioms YangMills.CoverSeed.Neutral.neutral_le
 #print axioms YangMills.CoverSeed.Neutral.no_box_of_neutral
 #print axioms YangMills.CoverSeed.Neutral.copies_fail
+#print axioms YangMills.CoverSeed.NeutralReferee.top_iff_boxTest
+#print axioms YangMills.CoverSeed.NeutralReferee.classNeutral_of_boxTest
+#print axioms YangMills.CoverSeed.NeutralReferee.trivial_iff_boxTest
+#print axioms YangMills.CoverSeed.NeutralReferee.neutral_choice
+#print axioms YangMills.CoverSeed.NeutralReferee.alternating_neutral
+#print axioms YangMills.CoverSeed.NeutralReferee.alternating_fixed
+#print axioms YangMills.CoverSeed.NeutralReferee.no_box_of_persistent
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

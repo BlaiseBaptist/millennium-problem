@@ -1,6 +1,6 @@
 import MassGap.NeutralCoarse
 
-/-! # `PairDecay` from one box, without asking for confinement
+/-! # `PairDecay` from one box, for some subgroup of the fluxes
 
 **The mass gap is not proved.** `NeutralSeed` is **open**.
 

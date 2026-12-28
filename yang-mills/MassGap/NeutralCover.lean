@@ -1,9 +1,9 @@
 import MassGap.NeutralGap
 import MassGap.CoverSeedMain
 
-/-! # The test without confinement, for the flux classes of a cover
+/-! # The box test for a subgroup of the fluxes of a cover
 
-**The mass gap is not proved.** `ClassNeutralSeed` is **open**.
+**The mass gap is not proved.** `ClassNeutralSeed` is **open**. For a simply connected group, such as SU(2), it is the old box test, which asks for confinement (`trivial_iff_boxTest`, `NeutralReferee.lean`).
 
 * `famZ_covariant`: a permutation of the axes permutes the flux classes of a finite central cover. A plane whose orientation is reversed changes the sign of its flux;
 * `pairDecay_of_classNeutral`: `PairDecay` from `ClassNeutralSeed` alone, since `ClassBridge` is a theorem;
@@ -171,7 +171,9 @@ theorem pairDecay_of_classNeutral {C : WilsonFamily g} (real : Upstream.Realizes
   haveI := C.probability; haveI := C.invariantHaar
   exact pairDecay_of_neutral real ins seed (BridgeOp.classBridge κ real.construction.1 fun p => even_iff_two_dvd.1 (Ultra.even_of_realizes real p)) fun N p => famZ_covariant κ C N p
 
-/-- **The strong goal for all connected simple groups, without asking for confinement.** `published` is the published theorem. `seed` is **open**. -/
+/-- **The strong goal for all connected simple groups, from the box test for some subgroup of the fluxes of some finite cover.** `published` is the published theorem. `seed` is **open**.
+
+It avoids confinement only for groups that are **not** simply connected. For SU(2) or SU(3) the kernel is trivial, and `seed` is the old box test (`NeutralReferee.trivial_iff_boxTest`). -/
 theorem yangMillsMassGapStrong_of_neutral (published : GradedAll.PublishedWithPowers)
     (seed : ∀ (g : GaugeGroup) (_ : g.IsSimple) (_ : g.IsConnected) (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C →
       PowerInsertions C → ∃ κ : FiniteCover g, ClassNeutralSeed κ C) : YangMillsMassGapStrong := by
