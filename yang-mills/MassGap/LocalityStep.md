@@ -4,9 +4,9 @@ Continues `Locality.md` and `LocalityCopy.md`; same abbreviations and source (co
 Files: `translation/locality/Step*.lean`.
 
 **Answer.** `step_local` cannot be proved as `Winding.lean:151` stands together with `lift_dist`, for the source's own live states and
-step data. The structure `Winding` can stay as it is, but it must be proved for another recursion: our own choice of step data, live
-states with small tails, and distances up to renumbering of labels. The eight lemmas of `Locality.md` are not enough;
-four more are needed (below). With all of them, `WindingSource.lean:390` applies. The mass gap is not proved, and neither is `step_local`.
+step data. `lift_dist` is not needed: `Carry` (`StepRun.lean:26`) is a weaker statement without it and gives the same conclusion
+(`su2_massGap_of_carry_box`, `StepRun.lean:536`). It keeps the live states of the source, needs no renumbering of labels, and one `order`
+serves all periods. What is left is the copy itself with its error bounds. The mass gap is not proved, and neither is `step_local`.
 
 ## What is wrong with the first statement
 
@@ -18,37 +18,45 @@ four more are needed (below). With all of them, `WindingSource.lean:390` applies
 
 ## The restatement
 
-**Live states.** A live state must also satisfy `dist s (cut r s) ≤ τ r m` for all `r ≤ q`. The step produces such states from any
-input, so the runs do not change. Proved: `OneTorus`, `Limits`, `ReadsLimits` and the surviving runs carry over (`StepGlue.lean:131`, `:145`,
-`:178`, `:113`).
+**No lower bound for the transplant.** `lift_dist` was used to compare two cutoffs at one period (`WindingSource.lean:121`). Two runs
+with the same cutoff and period differ, at every level, by at most the difference of their couplings (`cone`, `StepCone.lean:52`; `cone_beta`,
+`:119`), proved from the published one-step estimates. So couplings are enough to compare, and a transplant keeps the coupling. This has three effects:
 
-**The pieces.** `Pieces` (`StepGlue.lean:30`) lists what the lemmas on one step must give: the cut and the transplant (isometric on what it sees),
-tails of the start and of each output (`start_tail`, `step_tail`), and the copy for inputs without tails, seen on small labels (`step_copy`,
-`cost_copy`, `start_copy`). They give `Winding` (`Pieces.winding`, `StepGlue.lean:190`) if
+- The transplant may depend on the cutoff. The source numbers the labels of an output by `Classical.choice`, so the transplant of the
+  output follows from that of the input, level by level from the top. No step has to commute with a renumbering.
+- States that differ only by winding labels do no harm, so live states need no small tails. Only the states of a run need
+  them (`Tame`), and every output of a step has them.
+- Convergence in the cutoff is asked for couplings only (`Runs.cauchy`, `StepRun.lean:54`), not for activities.
 
-    (den (m+1) / den m)^a * τ q (m+1) + max (η q m) (ηc q m) + 2 * τ q m ≤ err q m
+**Symmetry (`Home`).** The published step is Lipschitz (`ticket`) for two states with the same permutations. `Level` (`StepHome.lean:59`) is the set
+of all symmetric states of norm at most 1/8, with the largest distance that is at most the norm inside each `Home`. Zero lies in every `Home`.
+The published step is Lipschitz for it, for any two states (`out_lip`, `drum_lip`, `StepHome.lean:193`, `:228`).
 
-and with the box hypothesis the SU(2) statement (`su2_massGap_of_pieces_box`, `StepGlue.lean:260`).
+**The pieces.** `Parts` (`StepRun.lean:461`) lists what the lemmas on one step must give. It replaces `Pieces` of `StepGlue.lean`. `Parts.carry` gives `Carry` if
 
-**Can the choices agree for all periods?** Reading of the source, not proved:
+    (den (m+1) / den m)^a * τ q (m+1) + max (η q m) (ηc q m) + τ q m ≤ err q m
 
-- `tone` has no period in its type. One choice serves all.
-- `order` must only be large enough (`Rain.celebrates`, `FullVolume/C/Dawn.lean:83`), but the threshold depends on the period. One number for finitely
-  many periods exists; one for all periods does not follow from the source.
-- It is not needed. The terms dropped above `order` can be made smaller than any positive bound (`Meadow.cashier`, `Meadow/Loft.lean:39`).
-  Choose `order` so large that a further increase changes the output by at most `δ`. Then different orders cost `2 δ`: `copy_of_orders`, `StepGlue.lean:71`, proved
-  with this change of order as a hypothesis.
-- The terms removed by `order` are indexed by path data without a period. Their replacements live on auxiliary tori of fixed size (`moor`), and
-  `Meadow.replay` (`Meadow/Tableau.lean:42`) compares them on covers.
-- A choice of our own is allowed: most of the source takes the step data `Lyrics` as a variable. Only the last theorems hide it behind `∃` and must be
-  run again (`factorShip`, `operaShip`, `july`). The family `C` is then the one built with our choice.
+**One order for all periods.** Above a bound that depends on the path data and the level only, a further increase of `order` does not change the output
+at all (`moment_order`, `StepOrder.lean:179`). The reason: only finitely many path terms are short enough to be removed. So there is a full set of step data
+whose `order` and `tone` do not depend on the period (`steady_lyrics`, `StepOrder.lean:239`). `copy_of_orders` is not needed.
+
+One condition is left. The form of the path data (`Prairie`) is needed for all `m < N` (`enough_of_paths`, `StepPaths.lean:86`). The construction in the
+source has it (`prairie_of_revised`, `StepPaths.lean:125`), but the published structure `Imperial` does not record it, and `Cadre` gives it only for `N` large at each `m`.
+So the last theorems of the source have to be run again with this clause and with our step data. `for_any_run` (`CostExists.lean`) then gives the published existence theorem
+for such a run. The run of `priced_family` does not have the clause yet, and its history is built with step data that we do not control.
 
 ## Proved
 
-Axioms: propext, Classical.choice, Quot.sound. All files replayed with `leanchecker`. `StepGlue.lean` uses only this project; the others use the compiled source.
+Axioms: propext, Classical.choice, Quot.sound. All files replayed with `leanchecker`. `StepGlue.lean` and `StepRun.lean` use only this project; the others use the compiled source.
 
 | Statement | Where |
 | --- | --- |
+| The SU(2) statement from `Carry`, one-torus facts and the box | `su2_massGap_of_carry_box`, `StepRun.lean:536` |
+| `Carry` from the lemmas on one step | `Parts.carry`, `StepRun.lean:484` |
+| The difference of two runs is at most that of their couplings | `cone_beta`, `StepCone.lean:119` |
+| The step is Lipschitz for states of different symmetry | `out_lip`, `drum_lip`, `StepHome.lean:193`, `:228` |
+| The output does not depend on `order`, above a bound free of the period | `moment_order`, `StepOrder.lean:179` |
+| Such a bound exists for the constructed path data | `enough_of_paths`, `prairie_of_revised`, `StepPaths.lean:86`, `:125` |
 | Cut by size: tail at most `exp (-θ s)` if the bounds hold with exponent larger by `θ`; for `K` and for field derivatives | `rest_state`, `StepCut.lean:215` |
 | The same for the coupling correction `delta` | `delta_cut`, `StepCut.lean:242` |
 | Fused labels of `K`: large ones are small in norm, at the exponent of the norm itself | `fused_tail`, `StepFuse.lean:151` |
@@ -62,26 +70,30 @@ Neither is applied to a full output yet. `coverMatch` needs that one period divi
 
 ## Left
 
-Guesses, in lines. Rows marked * are not among the eight lemmas.
+Guesses, in lines.
 
 | Item | Lines |
 | --- | --- |
-| Change of `order`, for the output of a step * | 400 to 1,000 |
-| Running the last source theorems with our step data * | 100 to 500 |
-| Distance up to renumbering; the step commutes with renumbering; `Home` * | 500 to 1,200 |
-| `InputCopy` for the transplanted input | 150 to 300 |
-| Sums over flagged polymers, from `flagged_copy` | 800 to 1,500 |
+| Last source theorems again, with our step data and `Prairie` for all `m < N` | 100 to 500 |
+| The pairing of labels for each cutoff and level; `liftS W` maps each `Home` into a `Home`; `start_copy` | 400 to 1,000 |
+| Large-field part of the output, from `smiles_match` and `smiles_tail` | 200 to 600 |
 | Path letters made by the step; copy of the coupling correction | 500 to 2,000 |
-| `step_tail` for all parts of the output * | 400 to 1,000 |
-| `start_copy`, `start_tail`, `lift_live`, projection | 200 to 500 |
-| Periods that do not divide each other, through a common multiple | 150 to 300 |
-| `Pieces` for the source, with `τ`, `η`, `ηc` in the form `powerErr` | 300 to 700 |
+| `step_tail` for all parts of the output | 400 to 1,000 |
+| `TorusFlow`, `OneTorus`, `Runs` and `Parts` for the source, errors in the form `powerErr` | 400 to 900 |
 
-Together 3,500 to 9,000, without `cost_local` (`cost_copy` in `Pieces`). `LocalityCopy.md` guessed 4,600 to 10,000.
-The files `Cost*.lean` of the parallel work define a transplant for any two periods and may replace the row on common multiples.
+Together 2,000 to 6,000. No longer needed: the effect of `order` on the output, distances up to renumbering, a projection to the smaller torus.
+Done in `Cost*.lean`: `InputCopy` for the transplanted input, periods that divide each other, the vacuum constant.
 
-**Largest risks:** the change of `order` (the source bounds the dropped terms, but I have not found a statement about the output), and
-renumbering (`Home` depends on the chosen numbers).
+**One definition of the transplant.** `liftS W` (`StepLift.lean`) for a pairing `W` with `Covering` (`StepCover.lean:61`), on periods that divide each other
+(`divisor_chain`, `CostState.lean`). `raise` is the case of the fixed pairing `coverMatch`, which keeps the number inside each address. That pairing does not fit the outputs of
+a step, whose numbers are chosen anew on each torus. So `W` has to be chosen for each cutoff and level, from the pairing one level above.
+`covering_copy` holds for every such `W`; `raise_cost` is stated for `coverMatch` only.
+
+**Not proved:** that `liftS W` maps `Home T` into some `Home T'`, and that the pairing of the outputs exists as one `Covering` for all fields and states.
+`smiles_match` (`FlagCopy.lean`) gives it for one ball and one field.
+
+**Largest risks:** path letters and the coupling correction, where outputs on two tori agree only up to small errors; and that the Lipschitz bound of the vacuum
+constant (`cost_near`) and its convergence (`cost_cauchy`) are hypotheses that the source does not state.
 
 ## What it would give
 
