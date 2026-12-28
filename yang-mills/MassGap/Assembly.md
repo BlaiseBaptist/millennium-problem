@@ -4,7 +4,7 @@ The mass gap is not proved. `su2_massGap` (`AssemblySU2.lean`) says what is stil
 
 | Hypothesis | Meaning | Status |
 | --- | --- | --- |
-| `published : UpstreamExistence` | the published existence theorem, restated | not verified by us |
+| `published : UpstreamExistence` | the published existence theorem, restated | built and accepted by Lean's kernel, see `translation/README.md` |
 | `openSeed : ∀ C, Realizes C → C.SeedAlongCouplings` | boxes of bounded physical size pass the test at the bare couplings of the construction | **open** |
 
 `EuclideanToHamiltonian` is no longer a hypothesis: `Spectrum.euclideanToHamiltonian`

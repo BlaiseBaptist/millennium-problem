@@ -36,12 +36,12 @@ that this counterexample is blocked; it does not prove that no other defect rema
 ## What is left
 
 `yangMillsMassGapStrong_of_seed_or_localDecay` ([StrongAssembly.lean](MassGap/StrongAssembly.lean))
-proves the goal from three hypotheses. None is proved here. [StrongAssembly.md](MassGap/StrongAssembly.md)
+proves the goal from three hypotheses. The first is a published theorem; the other two are open. [StrongAssembly.md](MassGap/StrongAssembly.md)
 writes the theorem out in plain words.
 
 | Hypothesis | What it says | State |
 |---|---|---|
-| `published` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
+| `published` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Published by others. **We rebuilt its proof and Lean's kernel accepts it**; see [what was checked](translation/README.md#checking-the-published-proof) |
 | `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
 | `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate, up to an error that vanishes as the period grows | **Open**. It follows from `BoxCriterion` ([LocalBox.md](MassGap/LocalBox.md)), which is open too; for `SO(3)` its sector clause is replaced by a statement about configurations, which is open ([FluxSectors.md](MassGap/FluxSectors.md)) |
 

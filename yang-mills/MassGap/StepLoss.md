@@ -12,7 +12,7 @@ of the lattice project) and `TrackOS/Loss.lean` there (an excerpt of `TrackOS/{S
 
 | Hypothesis | Says | Status |
 |---|---|---|
-| `published : UpstreamFullExistence` | the published existence theorem | not verified by us |
+| `published : UpstreamFullExistence` | the published existence theorem | built and accepted by Lean's kernel, see `translation/README.md` |
 | `step : StepLoss b δ L₀ A J` | at large `β`, step `n` of the decimation lowers the box value at most as much as enlarging the box by `b^(1 + k n)`, `Σ k n ≤ J` | **open**, infrared |
 | `compare` | for each published family there is `σ` with `A log b < (1 + σ) scaleRate` and `CarriesUpTo σ 0.05` | **open**, ultraviolet |
 

@@ -15,7 +15,7 @@ Files: `Decimation.lean`, `DecimationSU2.lean`, `DecimationStrong.lean`, `third_
 
 | Hypothesis | Says | Status |
 |---|---|---|
-| `published` | the published existence theorem | not verified by us |
+| `published` | the published existence theorem | built and accepted by Lean's kernel, see `translation/README.md` |
 | `oneStep : OneStep δ L₀ A`, `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 1` | one decimation step lowers the box value at most as much as one doubling does, for the first `A β` steps, at large `β` | **open**, infrared |
 | `compare` | for each published family there are `σ > θ` and `k σ < α` such that, at infinitely many spacings `M`, `Carries R M (C₀ R^k D^(-α))` holds for all `R ≤ D^σ` | **open**, ultraviolet |
 

@@ -11,7 +11,8 @@ theorem upstreamFullExistence_of_published (h : PublishedStatement) : UpstreamFu
 ```
 
 `PublishedStatement` is the type of `jointExistence`; `PlugIn.lean` checks that by using the theorem
-itself. This does not show that the published theorem is true: its proof is not built here.
+itself. The default run leaves the published proof out. The proof was built and checked separately; see
+[Checking the published proof](#checking-the-published-proof).
 
 ```
 'YangMills.upstreamExistence_of_published' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -108,10 +109,31 @@ changes the meaning.
 When `Comparators.Existence.Solution` is built in `PUBLISHED/.lake`, run the same command with
 `SOLUTION=1` in front. `PlugIn.lean` then imports the proof in place of the `sorry`, and the script
 fails if `sorryAx` is left. The result is `su2_massGap_of_openSeed`, whose one hypothesis is the open
-lattice problem. This mode was tested only against the statement with `sorry`.
+lattice problem. `translate-strong.sh` does the same for the strong goal. It passed with the real proof on 2026-12-28: 435 and
+440 constants compared, 0 different, and only the three standard axioms.
 
 The published proof runs its own code while compiling, so `#print axioms` after importing it is not
 enough: also replay the finished build with `leanchecker`, in the sandbox.
+
+## Checking the published proof
+
+Done on 2026-12-28 on one machine, in a sandbox without network. It covers `YangMills.jointExistence` of
+`OpenAI-YM-20261104` at `c1bb5a55`, with Lean 4.32.0.
+
+* **Build.** The full build passed. The 37,673 source files still match their checksums from before the build.
+* **Statement.** Read from the compiled files without running their code, the theorem in `Solution` has the same statement as in
+  `Challenge`. The 40,280 constants behind the statement agree.
+* **Axioms.** The proof uses 182,104 constants in 8,575 modules. None is missing or unsafe, and the axioms are `propext`,
+  `Classical.choice` and `Quot.sound`.
+* **Kernel.** `leanchecker` replayed all 9,997 modules that `Solution` imports from the publication, with no failure. The same command
+  rejects a deliberately false theorem. The other source files of the publication are not used by the theorem and were not checked.
+
+What this does not cover:
+
+* Lean's kernel, compiler and `leanchecker` are trusted. `leanchecker` uses Lean's own kernel, so it is not an independent checker.
+* Mathlib and the other standard packages were taken as compiled files and not replayed.
+* Nobody here has reviewed the mathematics by hand. The check says the proof proves the formal statement.
+* The theorem gives existence. It contains no mass gap.
 
 ## Files
 

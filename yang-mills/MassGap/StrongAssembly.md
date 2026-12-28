@@ -1,7 +1,7 @@
 # The strong goal from two hypotheses
 
 **The mass gap is not proved.** Lean proves that two hypotheses imply the proposed strong goal,
-`YangMillsMassGapStrong`. The first is a published theorem that we have not verified. The second is an
+`YangMillsMassGapStrong`. The first is a published theorem whose proof we rebuilt and Lean's kernel accepts (`translation/README.md`). The second is an
 open problem. The approved goal is still `YangMillsMassGap`; the strong goal implies it.
 
 ## The theorem
@@ -49,7 +49,7 @@ For a published family it implies local decay (`Strong.Realizes.localDecay_of_se
 
 | Hypothesis | Status |
 |---|---|
-| Published existence | Claimed by its authors. Not verified by us |
+| Published existence | Published. Rebuilt here and accepted by Lean's kernel |
 | Local decay | **Open for every group.** Expected to be true. It is the infinite-volume decay that a mass gap should produce |
 | Box test | **Open.** Stronger than local decay. Expected for simply connected groups; not used for groups such as SO(3), where magnetic flux should make it fail ([OtherGroups.md](OtherGroups.md)) |
 

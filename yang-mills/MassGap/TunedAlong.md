@@ -11,7 +11,7 @@ Files: `TunedAlong.lean` (SU(2)), `TunedAlongGroups.lean` (every gauge group), `
 
 | Hypothesis | Says | Status |
 |---|---|---|
-| `published : UpstreamFullExistence` | the published existence theorem | not verified by us |
+| `published : UpstreamFullExistence` | the published existence theorem | built and accepted by Lean's kernel, see `translation/README.md` |
 | `step` | for each published family there are `k₀`, `k₁`, `L₀ ≥ 2`, `M > 0`, `δ ≤ 0.058` with `TunedStepAlong k₀ k₁ M δ L₀` | **open** |
 
 `su2_massGapStrong_of_family` (`:538`) needs both for one family only.
