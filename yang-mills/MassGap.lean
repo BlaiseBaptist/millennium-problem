@@ -197,4 +197,8 @@ import MassGap.FiniteGaugePath
 import MassGap.FiniteGaugeBulk
 import MassGap.FiniteGaugeControl
 import MassGap.SplitStart
+import MassGap.FluxSeed
+import MassGap.FluxSeedTwist
+import MassGap.FluxSeedSheet
+import MassGap.FluxSeedGap
 import MassGap.Main

@@ -115,6 +115,13 @@ import MassGap
 #print axioms YangMills.SplitStart.su2_massGapStrong_of_split_start
 #print axioms YangMills.SplitStart.periodGap_of_split_start
 #print axioms YangMills.SplitStart.su2_massGapStrong_of_split_start_cube
+#print axioms YangMills.FluxSeed.defect_le
+#print axioms YangMills.FluxSeed.Twisted.all_close
+#print axioms YangMills.FluxSeed.block_twist
+#print axioms YangMills.FluxSeed.block_trace_of_defect
+#print axioms YangMills.FluxSeed.pairDecay_of_traces
+#print axioms YangMills.FluxSeed.massGapStrongFor_of_seed
+#print axioms YangMills.FluxSeed.SO3_massGapStrong_of_seed
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
