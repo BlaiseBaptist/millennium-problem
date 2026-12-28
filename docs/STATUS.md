@@ -23,9 +23,12 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 
 1. The published existence theorem together with its property `PowerInsertions` (`PublishedWithPowers`), restated by hand in our definitions.
 2. **Assumed, classical.** A finite cover for each group that is neither simply connected nor a quotient of some SU(N) (`CoversAssumed`).
+   Two tracks are proving it.
 3. **Open.** `OnePair C Q 0.01 0.001` at some physical size `Q`, for every simply connected simple group.
 4. **Open.** `ClassSeed` for every other connected simple group.
-5. **Not proved.** `ClassBridge` for the same groups: structure of the theory, no gap in it. A sketch exists on paper; three tracks are proving it.
+5. **Not proved.** `ClassBridge` for the same groups: structure of the theory, no gap in it. Two of its three parts are in Lean for ℤ/2: the strip rule
+   (`class_of_good`, `MassGap/FluxBridgeStep.lean`) and the rarity of long monopole lines (`good_rare`, `MassGap/FluxRare.lean`). The operator, the
+   assembly and general kernels are in work.
 
 Clauses 3 to 5 are asked of every lattice family that realizes the published statement and has `PowerInsertions`. Conclusion:
 `YangMillsMassGapStrong`. A hostile second reading refuted none of them, alone or together (`MassGap/CoverSeedReferee.md`).
@@ -65,7 +68,7 @@ tension should pass on a large enough box (paper).
 (`not_seed_free`, Lean).
 
 **It needs `ClassBridge`**, a structural statement: each flux class comes from a positive operator in every direction, up to very rare long monopole
-lines. It is argued on paper only. Two hostile readings found no error (`MassGap/FluxSeedReferee.md`, `MassGap/CoverSeedReferee.md`).
+lines. The whole is argued on paper; for ℤ/2 the strip rule and the rarity of long lines are proved in Lean. Two hostile readings found no error (`MassGap/FluxSeedReferee.md`, `MassGap/CoverSeedReferee.md`).
 
 **What it replaces.** `PairDecayAlong` (`MassGap/PairReferee.lean`) holds for a published family exactly if every sequence of volumes has a
 refinement with a published limit in which every phase has a gap (`Strong.Realizes.pairDecayAlong_iff`, Lean). So it reduces nothing. The routes

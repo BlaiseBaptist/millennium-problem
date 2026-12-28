@@ -732,3 +732,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - DP: the strip rule for ℤ/2 is in Lean (`class_of_good`, `sele_refl`, measurability; seven `FluxBridge*` files; statements read by me). Landing with `FluxRare`. Split of the general case: AV does signed cochains, slices and lifts, `PowerRare` and
   the division with characters; DP does the signed strip rule on top of it; SK does the operator and the assembly.
 - New track CV (Opus, high; the slot of AS): prove `CoversAssumed`, the only classical assumption left in the main theorem. Files `MassGap/Covers*`.
+- Landed: strip rule and rarity (f9a0f50; 573 declarations audited, `check.sh` ok).
+- IK finished: nanoda 0.4.33, unchanged, accepts seven of our theorems at 533fd46, among them the older main form and the refutations (ec5ce14, `translation/independent/OWN.md`; log read by me). `yangMillsMassGapStrong_of_boxes` is newer and not yet checked this way.
+- CP: **undecided**. U(1) at β = 2 does not clearly fail on the same boxes, so by the rule fixed before the runs SU(2) at β ≥ 2.2 is no evidence for contraction. A last recomputation from the raw data is running.
+- New track PW (Opus, medium; the slot of IK): matrix form of the finite covers (weak Peter-Weyl), files `MassGap/PeterWeyl*`. CV does the topology.
