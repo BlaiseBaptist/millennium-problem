@@ -1,0 +1,14 @@
+beta 0.8 thr 1e-5 <0|M|0> 1.00906258 true error -1.6e-3 bound 1.4e-2 peak 79888 0.28s
+beta 0.8 thr 1e-6 <0|M|0> 1.00957163 true error -1.1e-3 bound 3.6e-3 peak 314598 1.24s
+    <plaquette yz|M|0> 0.39810453 bound 1.5e-2 peak 314598 1.24s
+    <plaquette xy|M|0> 0.39799669 bound 2.2e-2 peak 314598 4.72s
+    <two loops y|M|0> 0.07769932 bound 1.4e-2 peak 314598 1.26s
+beta 0.8 thr 1e-7 <0|M|0> 1.01062900 true error -5.7e-5 bound 1.7e-3 peak 1055347 4.81s
+beta 0.8 thr 3e-8 <0|M|0> 1.01062666 true error -6.0e-5 bound 1.5e-3 peak 1797057 9.51s
+beta 0.94 thr 1e-5 <0|M|0> 1.01775983 true error -3.5e-3 bound 2.6e-2 peak 178620 0.69s
+beta 0.94 thr 1e-6 <0|M|0> 1.01907194 true error -2.1e-3 bound 9.5e-3 peak 681002 3.08s
+    <plaquette yz|M|0> 0.47023262 bound 3.8e-2 peak 681002 3.12s
+    <plaquette xy|M|0> 0.47012909 bound 5.8e-2 peak 681002 12.48s
+    <two loops y|M|0> 0.10740770 bound 3.8e-2 peak 681002 3.11s
+beta 0.94 thr 1e-7 <0|M|0> 1.02102898 true error -1.8e-4 bound 6.4e-3 peak 2275621 11.98s
+beta 0.94 thr 3e-8 <0|M|0> 1.02104367 true error -1.7e-4 bound 6.0e-3 peak 3978260 23.95s

@@ -871,3 +871,4 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   - If both fail: stop the other tracks after saving what they have, audit, write the final state into STATUS and RESULTS, commit and push both branches, start nothing new. The repository stays private.
   - No new tracks until both verdicts are in.
 - **MR finished: it fails** by the stop rule above and by its own criteria (error over one coarse link about 0.8, limit 0.3; more couplings do not help). **Now only NM decides.** 3 agents left: NM, SB, SX. Nothing new is started.
+- **SX finished: no certificate.** The design would reach about `β = 0.84` in a day, which would extend the proved lattice range but not touch the continuum. Not started, because nothing new starts before NM's verdict. 2 agents left: NM, SB.

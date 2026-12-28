@@ -169,8 +169,10 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **MR** (the blocked SU(2) action, `docs/tracks/MR.md`): a computer-assisted chain through the crossover has no design. At `β = 2.5` a list of 33 couplings leaves 5.5% of the force undescribed in typical fields, and over the whole range of one coarse link the error in the log density is about 0.8, over 5,000 times too large (computed on one machine, provisional; the factor is a paper estimate).
   The step does contract in an average norm, except for the coupling, whose error grows 1.5 to 3 times per step in the crossover. Reopening this needs a lemma that a box tolerates a 10% remainder in an average norm; none is known.
 
+- **SX** (a certified box of side 2, `docs/tracks/SX.md`): no certificate; the proved range stays `β ≤ 16/25`. A new design doubles the box one side at a time and needs an upper bound for `Z(2⁴)` only (paper; without the sectors `defect_two_le`, `YangMills/TrackSX/Chain.lean`, Lean). It is forecast to reach about `β = 0.84` in a day of computing (estimate with one guessed factor); most of the 4D code is not written. At 0.94 it misses.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes).
-- Others: **SX** (a certified side-2 box for SU(2) near `β = 1`, summing the boundary instead of bounding every boundary field), **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card).
+- Others: **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

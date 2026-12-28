@@ -1,0 +1,30 @@
+cost.rs: one column of T on the 2^3 slice, start state 0, only the starting end fixed
+== beta 0.8 threshold 1e-4
+step 23 plaq (1, 2) finished links 24 states 4718 -> 552 norm2 1.0089 err 1.6e-1 0.6s
+thr 1e-4 theta 0 peak states 169952 time 0.6
+E=0: states 1 sum M^2 1.02093559 sum k M^2 1.02093559e0
+E=4: states 42 sum M^2 3.82104991 sum k M^2 5.51028452e-3
+E=6: states 176 sum M^2 0.83307873 sum k M^2 4.19238484e-5
+E=8: states 270 sum M^2 4.50922038 sum k M^2 7.90214342e-6
+== beta 0.8 threshold 1e-5
+step 23 plaq (1, 2) finished links 24 states 38977 -> 3054 norm2 1.0090 err 5.4e-2 6.4s
+thr 1e-5 theta 0 peak states 1950487 time 6.4
+E=0: states 1 sum M^2 1.02132051 sum k M^2 1.02132051e0
+E=4: states 54 sum M^2 3.87827967 sum k M^2 5.59273612e-3
+E=6: states 368 sum M^2 0.86408567 sum k M^2 4.35380879e-5
+E=8: states 2064 sum M^2 6.17222462 sum k M^2 1.10171868e-5
+== beta 0.94 threshold 1e-4
+step 23 plaq (1, 2) finished links 24 states 12273 -> 1262 norm2 1.0226 err 3.1e-1 1.7s
+thr 1e-4 theta 0 peak states 519078 time 1.7
+E=0: states 1 sum M^2 1.04108720 sum k M^2 1.04108720e0
+E=4: states 42 sum M^2 5.38325794 sum k M^2 1.42433532e-2
+E=6: states 272 sum M^2 1.63474082 sum k M^2 2.05738741e-4
+E=8: states 690 sum M^2 10.68330190 sum k M^2 6.42858750e-5
+== beta 0.94 threshold 1e-5
+step 23 plaq (1, 2) finished links 24 states 126490 -> 9170 norm2 1.0228 err 1.2e-1 25.8s
+thr 1e-5 theta 0 peak states 6829256 time 25.8
+E=0: states 1 sum M^2 1.04270870 sum k M^2 1.04270870e0
+E=4: states 54 sum M^2 5.45690312 sum k M^2 1.44377189e-2
+E=6: states 368 sum M^2 1.76433037 sum k M^2 2.22638959e-4
+E=8: states 3121 sum M^2 11.98939532 sum k M^2 7.22492434e-5
+E=10: states 4412 sum M^2 4.78171874 sum k M^2 1.25109241e-6

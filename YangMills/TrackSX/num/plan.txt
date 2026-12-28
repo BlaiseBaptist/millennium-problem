@@ -1,0 +1,23 @@
+Mon Dec 28 16:31:42 EST 2026
+TRACK SX: PLAN AND CRITERIA. Written before the pilot of the chain.
+
+Object. D(beta,2) = 2 ln Z(2x4^3) - ln Z(4^4), SU(2) Wilson. Weights f/c0, so ln Z starts at order u^4 on tori with a side 2. q = u^8, u = I2/I1.
+Design (doubling chain). With T >= 0 (reflection positivity) tr_e T^4 <= (tr_e T^2)^2 in every sector e of the centre symmetry. So
+  2^4 -> 4x2^3 -> 4^2x2^2 -> 4^3x2 : three doublings give an UPPER bound of ln Z(2x4^3) from an upper bound of ln Z(2^4) (multiplicity 16 in D).
+  Sector traces are twisted partition functions, which the other channel supplies. Excited levels are subtracted by lower bounds only.
+  LOWER bound of ln Z(4^4): lambda_0 >= <v|T|v>/<v|v>, v = M^1/2 (dressed), four times in turn: a tesseract with open sides, exact, against 3D, 2D pieces.
+
+PILOT 1 (3D, the same chain with one direction less). beta = 0.8, 1.0, 1.3.
+  Chain bound of ln Z(2x4x4) from tr T^2, tr T^4 on the 2x2 slice, against tr T^4 on the 2x4 slice (independent, floating point).
+  P1. chain bound >= independent value at every beta (else the design is wrong).
+  P2. excess <= 1.5 times the predicted leading loss: 12 q (loops) + 2 (6 + 8) q (pairs of loops, plaquettes) = 40 q, for ln Z(2x4x4).
+  P3. lower bound of ln Z(4^3) from the open cube <= upper bound from the chain, gap <= 0.002 at beta = 0.8.
+PILOT 2 (4D, base torus). Upper bound of ln Z(2^4) and of its twisted versions.
+  P4. rigorous error of ln Z(2^4) <= 2e-4 at beta = 0.8 and an extrapolated cost below 20 GB and 24 h for an error 6e-5 at beta = 0.94. Else production is not started.
+PRODUCTION only if P1-P4 pass. Success: certified upper end D(beta,2) <= 0.0105. Aim beta = 0.94; anything above 0.8223 would pass the methods uniform in the boundary.
+Pilot 1 done: P1, P2, P3 pass (out_chain3.txt). Floating point, cuts and drops not enclosed.
+Outcome (28 Dec, 16:55). Pilot 2: P4 FAILS. One start state fixed: rigorous error 0.054 at 0.8, 0.12 at 0.94 (out_cost.txt). Both ends fixed: works, but the number of elements is too large
+at 0.94 (out_forecast.txt). Production not started, as fixed above.
+A first version of the weighted error bound in elem.rs was wrong: true error 4.4e-3 above a "bound" of 2.0e-3 at 0.8. The weight was used while plaquettes of the same sheet were still to act.
+Fixed; since then the known value lies inside the bound in all 8 cases. No proof of the bound has been written out.
+Process: a leftover copy of an older test program ran beside pilots 1 and 2 (about 30 minutes, 4 threads). The timings used in the forecast were repeated after it had stopped.

@@ -1,0 +1,24 @@
+beta 0.8 u 0.19487 q 2.080e-6 dims 195 149 drops 2.9e-5 4.6e-4
+  ln Z(222) 0.01063003 ln Z(242) 0.00941721 | same from the 2x4 slice 0.00940709 difference 1.0e-5
+  sector 0: tr T^2 chain 1.003572721 direct 1.003567933   tr T^4 bound 1.007e0 direct 1.007e0
+  sector 1: tr T^2 chain 0.005884485 direct 0.005879071   tr T^4 bound 3.463e-5 direct 8.714e-6
+  sector 2: tr T^2 chain 0.000004349 direct 0.000004338   tr T^4 bound 1.892e-11 direct 9.086e-12
+  sector 3: tr T^2 chain 0.000000138 direct 0.000000135   tr T^4 bound 1.918e-14 direct 6.351e-16
+  ln Z(244): chain 0.00716709 direct 0.00707380 excess 9.329e-5 = 44.9 q (predicted 40 q); without sectors 1.176e-2
+  ln Z(444): lower bound 0.01407420 (dressing 0.0015), upper bound 2 ln Z(244) = 0.01433418, gap 2.60e-4, D3(beta,2) in [0, 0.000260]
+beta 1 u 0.24019 q 1.108e-5 dims 195 149 drops 1.2e-4 6.7e-4
+  ln Z(222) 0.02732422 ln Z(242) 0.02638355 | same from the 2x4 slice 0.02629083 difference 9.3e-5
+  sector 0: tr T^2 chain 1.012723172 direct 1.012674741   tr T^4 bound 1.026e0 direct 1.025e0
+  sector 1: tr T^2 chain 0.013984945 direct 0.013938511   tr T^4 bound 1.956e-4 direct 4.967e-5
+  sector 2: tr T^2 chain 0.000024687 direct 0.000024454   tr T^4 bound 6.094e-10 direct 2.767e-10
+  sector 3: tr T^2 chain 0.000001871 direct 0.000001776   tr T^4 bound 3.499e-12 direct 1.474e-13
+  ln Z(244): chain 0.02547650 direct 0.02493734 excess 5.392e-4 = 48.7 q (predicted 40 q); without sectors 2.783e-2
+  ln Z(444): lower bound 0.04958179 (dressing 0.0030), upper bound 2 ln Z(244) = 0.05095301, gap 1.37e-3, D3(beta,2) in [0, 0.001371]
+beta 1.3 u 0.30429 q 7.350e-5 dims 195 149 drops 8.7e-4 1.2e-3
+  ln Z(222) 0.08488391 ln Z(242) 0.09038037 | same from the 2x4 slice 0.08916289 difference 1.2e-3
+  sector 0: tr T^2 chain 1.054862014 direct 1.054119520   tr T^4 bound 1.113e0 direct 1.109e0
+  sector 1: tr T^2 chain 0.039491124 direct 0.038915771   tr T^4 bound 1.560e-3 direct 4.063e-4
+  sector 2: tr T^2 chain 0.000198235 direct 0.000189288   tr T^4 bound 3.930e-8 direct 1.512e-8
+  sector 3: tr T^2 chain 0.000039185 direct 0.000034147   tr T^4 bound 1.535e-9 direct 8.100e-11
+  ln Z(244): chain 0.10822053 direct 0.10387255 excess 4.348e-3 = 59.2 q (predicted 40 q); without sectors 7.689e-2
+  ln Z(444): lower bound 0.20734627 (dressing 0.0085), upper bound 2 ln Z(244) = 0.21644107, gap 9.09e-3, D3(beta,2) in [0, 0.009095]

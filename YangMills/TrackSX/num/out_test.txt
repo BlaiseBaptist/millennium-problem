@@ -1,0 +1,15 @@
+[2, 2] [true, true]: links 8 edges 12 plaquettes 4
+  commutator and symmetry defect 9.3e-16, largest |chi v|/|v| 1.6733 (<= 2)
+  sheet of 4 plaquettes: 0.062500000000 = 2^-4.000000
+[4, 2] [true, true]: links 16 edges 24 plaquettes 8
+  commutator and symmetry defect 8.2e-16, largest |chi v|/|v| 1.5811 (<= 2)
+  sheet of 8 plaquettes: 0.003906250000 = 2^-8.000000
+[2, 4] [false, true]: links 12 edges 12 plaquettes 4
+  commutator and symmetry defect 6.7e-16, largest |chi v|/|v| 1.5811 (<= 2)
+[2, 2, 2] [false, false, false]: links 12 edges 12 plaquettes 6
+  commutator and symmetry defect 7.7e-16, largest |chi v|/|v| 1.6733 (<= 2)
+  cube: 0.062500000000 (1/16 = 0.0625)
+[2, 2, 2] [true, true, true]: links 24 edges 48 plaquettes 24
+  commutator and symmetry defect 5.4e-16, largest |chi v|/|v| 1.5811 (<= 2)
+  sheet of 4 plaquettes: 0.062500000000 = 2^-4.000000
+  cube: 0.062500000000 (1/16 = 0.0625)
