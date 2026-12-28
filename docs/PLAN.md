@@ -261,3 +261,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **Decision: the target is now `StepLoss`, first at scale factor 3.** `OneStep` at `L₀ = 8` is dropped. WC, IP, NB and RT
   are redirected. Track LB (Opus 5.6, medium) carries the new form to the continuum goal and compares scale factors.
 - Running: BD, NB, WC, IP, SD, RT, LB (all Opus 5.6).
+
+- **The published proof is built** (OpenAI-YM-20261104 at c1bb5a55, all 18,654 jobs, no errors, sandboxed on littlearch).
+  Read without running its code: `YangMills.jointExistence` has the challenge's statement, and its proof uses 182,104
+  constants, none missing, with axioms `propext`, `Classical.choice`, `Quot.sound` only. Still running: the kernel replay
+  of all 9,997 modules, and the plug-in into our reduction. Until both pass it counts as not verified by us.
