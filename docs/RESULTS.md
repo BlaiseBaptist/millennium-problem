@@ -5,7 +5,7 @@ continuum. The goal is now `YangMillsMassGapStrong` (`MassGap/GoalStrong.lean:10
 published existence theorem, and a mass gap in the selected phase. It implies the former goal
 `YangMillsMassGap` (`GoalStrong.lean:169`).
 
-Paths `Track…` are under `YangMills/`. Paths `MassGap/…` and `translation/…` are under
+Paths `Track…` and `Target.lean` are under `YangMills/`. Paths `MassGap/…` and `translation/…` are under
 `/Users/blaise/.t3/worktrees/millennium-problem/ym-cloud/yang-mills/`, where `MassGap/Main.lean:10` still
 has a deliberate `sorry` for the goal. Coupling: `β = 4/g²`, action `β Σ_p (1 - ½ Re tr U_p)`. "Strong
 coupling" is small `β`; the continuum limit is `β → ∞`.
@@ -24,15 +24,15 @@ T3 does not give T2.
 
 **The main lattice result**
 - For SU(2) and `0 ≤ β ≤ 9/20`, one `m > 0` is a gap of the transfer operator on every periodic slice
-  `(ℤ/n)³`: `TrackSD/Seed.lean:91` (before: `β ≤ 2/5`, `TrackSC/Seed.lean:91`, and `β < 1/3`, `TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in
-  `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
+  `(ℤ/n)³`: `TrackSD/Seed.lean:91`. Earlier ranges: `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
+  (`TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
 - **The decimation step inequality at weak coupling, for boundedly many steps.** For SU(2) in four dimensions, scale factor 2 or 3,
   every `L₀ ≥ 8` and every `K`: for all large `β` and all `n, m ≤ K`, the defect of `f_n` on the box `b^(m+1) L₀` is strictly
   below that of `f_(n+1)` on `b^m L₀` (`TrackWC/Main.lean:115`, `:121`). The bound may also grow with `β`, extremely slowly: `K = ⌊log log β / 500⌋`,
   for even `L₀ ≥ 8` (`TrackWC/Growth.lean`). T3 needs `n, m` up to order `β`, so this does not reach the correlation length and
   says nothing about confinement.
-- The seed behind it: `TrackSD/Seed.lean:74` (before: `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`). For every gauge group, `β < artanh(1/12) ≈ 0.0835`:
-  `TrackC/StrongCoupling.lean:69`.
+- The seed behind it: `TrackSD/Seed.lean:74`. Earlier: `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`.
+- A seed for every gauge group when `β < artanh(1/12) ≈ 0.0835`: `TrackC/StrongCoupling.lean:69`.
 - Its partition function is the usual SU(2) one: `TrackBJ/Match.lean:83`.
 
 **The seed and the gap, every gauge group, `β ≥ 0`** (equivalences; neither side is proved in general)
@@ -75,39 +75,76 @@ T3 does not give T2.
 Each line is a proved implication. The hypotheses are not proved. "Published" is the existence theorem of
 OpenAI-YM-20261104, restated in our definitions.
 
+### Strong goal for SU(2)
+
+| Conclusion | Hypotheses | Where |
+|---|---|---|
+| Strong goal for SU(2) | published; `SeedAlongCouplings` | `MassGap/StrongAssembly.lean:102` |
+| Strong goal for SU(2) | published; `TunedStepAlong k₀ k₁ M δ L₀` for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/TunedAlong.lean:529` |
+| Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/StepLossTuned.lean:101` |
+| Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
+| Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
+
+### Strong goal for all connected simple groups
+
+| Conclusion | Hypotheses | Where |
+|---|---|---|
+| **Strong goal**, all connected simple groups | published; `SeedAlongCouplings` for simply connected groups; `LocalDecay` for the others | `MassGap/StrongAssembly.lean:79` |
+| The same | published; `LocalDecay` for every group | `MassGap/StrongAssembly.lean:69` |
+| Strong goal, all connected simple groups | published; `BoxCriterion` for every published family | `MassGap/LocalBox.lean:369` |
+
+### SO(3) and local decay
+
+| Conclusion | Hypotheses | Where |
+|---|---|---|
+| `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
+| Strong goal for SO(3) | `CoreBox`, `CoreSmooth`, `RuleReached` for one named family; the published theorem is used through its compiled proof | `translation/Translation/InsertionsWitness.lean:107` |
+| `LocalDecay` for one published family, any group | published; `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
+
+### Former goal and continuum construction
+
+| Conclusion | Hypotheses | Where |
+|---|---|---|
+| Former goal for SU(2) | published; T3; calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
+| Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
+| The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
+| `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
+
+### T3 (lattice, SU(2), large `β`)
+
+| Conclusion | Hypotheses | Where |
+|---|---|---|
+| T3 | `TunedStep k₀ M δ L₀` alone, with `M > 0`, `L₀ ≥ 8`, `δ ≤ 0.0385` | `TrackTD/Main.lean:248` |
+| T3 | `OneStep δ L₀ A` and `TwoSpacing C α b K`, with `δ ≤ 0.02`, `L₀ ≥ 8`, `C ≥ 0`, `K, b > 0`, `A > 4`, `A log 2 < (1+α/4) c₀`, `c₀ = 3π²/11` | `TrackSF/Flow.lean:156` |
+| T3 | `StepLoss b δ L₀ A J` (the step inequality with a bounded total loss) and `TwoSpacing C α b' K`, with `b ≥ 2`, `L₀ ≥ 8`, `δ ≤ 0.02`, any `J`, and the rate conditions on `A` | `TrackOS/Loss.lean:59` |
+| T3 | the step inequality at scale factor 3 (`StepTo 3`), and `TwoSpacing` with `α ≥ 1.6`, `L₀ ≥ 8`, `δ ≤ 0.02` | `TrackOS/Boxes.lean:108` |
+| T3 | the split: `Carry b δ L₀ κ` (steps while the width exceeds `κ`, bounded loss), `LimitGap b δ L₀ κ` (each limit weight at width `κ` passes some box) and `TwoSpacing`, with `σ_min(b) < α/4`, `b ≥ 2`, `L₀ ≥ 8`, `δ ≤ 0.02`, `κ > 0` | `TrackCR/Split.lean:236` |
+| T3 | `TwoSpacing`, and one box at one coupling with defect plus error `≤ 0.0385` | `TrackME/Reference.lean:47` |
+| T3 | `UV` and `Descent` | `TrackBH/Ladder.lean:135` |
+| T3 | a reference box, and closeness of blocked densities | `TrackG/Reduction.lean:127` |
+| `UV` | `SplitH2`, about the averaging kernel | `TrackBI/UV.lean:86` |
+
+### T2 (lattice, SU(2), every `β`)
+
+| Conclusion | Hypotheses | Where |
+|---|---|---|
+| T2 | `TwistOnset` and `NeutralGap`, with `3ε/2 + δ ≤ 0.0285`, `L₀ ≥ 256` | `TrackBF/VortexDouble.lean:240` |
+| T2 | complex zeros of `Z` stay away from each real interval | `TrackY/Propagation.lean:174` |
+| T2 | a comparison with the decimation model | `TrackF/Comparison.lean:201` |
+
+### From a seed or from T2, T3 to a lattice gap
+
 | Conclusion | Hypotheses | Where |
 |---|---|---|
 | Exponential decay of the defect; gap `1/(200 L)` for `n ≥ 2200 L`; one gap for all `n` (any group, `β ≥ 0`) | a seed at `L` | `TrackA/Purity.lean:58`, `TrackA/Gap.lean:131`, `:161` |
 | Gap uniform in volume at every `β` | T2 | `TrackA/Gap.lean:185` |
 | Gap at least `c / twoLoopLength β` on large slices | T3 | `TrackA/Gap.lean:192` |
-| T3 | `UV` and `Descent` | `TrackBH/Ladder.lean:135` |
-| T3 | `TwoSpacing`, and one box at one coupling with defect plus error `≤ 0.0385` | `TrackME/Reference.lean:47` |
-| T3 | `OneStep δ L₀ A` and `TwoSpacing C α b K`, with `δ ≤ 0.02`, `L₀ ≥ 8`, `C ≥ 0`, `K, b > 0`, `A > 4`, `A log 2 < (1+α/4) c₀`, `c₀ = 3π²/11` | `TrackSF/Flow.lean:156` |
-| T3 | `StepLoss b δ L₀ A J` (the step inequality with a bounded total loss) and `TwoSpacing C α b' K`, with `b ≥ 2`, `L₀ ≥ 8`, `δ ≤ 0.02`, any `J`, and the rate conditions on `A` | `TrackOS/Loss.lean:59` |
-| T3 | the step inequality at scale factor 3 (`StepTo 3`), and `TwoSpacing` with `α ≥ 1.6` | `TrackOS/Boxes.lean:108` |
-| T3 | the split: `Carry b δ L₀ κ` (steps while the width exceeds `κ`, bounded loss), `LimitGap b δ L₀ κ` (each limit weight at width `κ` passes some box) and `TwoSpacing`, with `σ_min(b) < α/4` | `TrackCR/Split.lean:236` |
-| T3 | `TunedStep k₀ M δ L₀` alone, with `M > 0`, `L₀ ≥ 8`, `δ ≤ 0.0385` | `TrackTD/Main.lean:248` |
-| T2 | `TwistOnset` and `NeutralGap`, with small enough constants | `TrackBF/VortexDouble.lean:240` |
-| T2 | complex zeros of `Z` stay away from each real interval | `TrackY/Propagation.lean:174` |
-| T2 | a comparison with the decimation model | `TrackF/Comparison.lean:201` |
-| T3 | a reference box, and closeness of blocked densities | `TrackG/Reduction.lean:127` |
-| `UV` | `SplitH2`, about the averaging kernel | `TrackBI/UV.lean:86` |
-| **Strong goal**, all connected simple groups | published; `SeedAlongCouplings` for simply connected groups; `LocalDecay` for the others | `MassGap/StrongAssembly.lean:79` |
-| The same | published; `LocalDecay` for every group | `MassGap/StrongAssembly.lean:69` |
-| Strong goal for SU(2) | published; `SeedAlongCouplings` | `MassGap/StrongAssembly.lean:102` |
-| Former goal for SU(2) | published; T3; calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
-| Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
-| Strong goal for SU(2) | published; `TunedStepAlong k₀ k₁ M δ L₀` for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/TunedAlong.lean:529` |
-| Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
-| Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family | `MassGap/StepLossTuned.lean:101` |
-| `LocalDecay` for one published family, any group | `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
-| Strong goal, all connected simple groups | published; `BoxCriterion` for every published family | `MassGap/LocalBox.lean:369` |
-| `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
-| Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
-| The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
-| `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
 
 Notes:
+- **`BoxCriterion` is probably false as stated for SU(2), and `CoreBox` is doubtful.** The referee's draft (track RQ) finds that both ask for
+  contraction under every boundary, however improbable, and that a rough boundary can order the layer behind a face at weak
+  coupling. This rests on a paper argument and a small simulation, not a proof. The implications stay proved, but their
+  hypotheses may be impossible to meet. A repair is being looked for.
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the
@@ -127,7 +164,7 @@ Notes:
 - Referee report (`docs/tracks/RT.md`): both tuned inequalities should be read with `δ > 0` and `M ≥ 5`. On paper they
   are false for `δ ≤ 0`, and indirect numerics say they are false for `M ≤ 1` at `L₀ = 8`. No fault was found otherwise.
   They ask for more than T3: every tuned weight must pass, not only the Wilson one (`TrackRT/Main.lean`).
-- `PlaquetteBound` (`TrackZ/Plaquette.lean:63`) is not progress towards T2: it is equivalent to T2
+- `PlaquetteBound` (`TrackZ/Plaquette.lean:34`) is not progress towards T2: it is equivalent to T2
   (`TrackBD/Main.lean:128`).
 
 ## 3. Open
@@ -148,7 +185,7 @@ Notes:
   for simply connected groups; for SO(3)-type groups three other statements replace it: `RuleReached` (configurations only), `PowerInsertions` and `PowerRare`
   (ultraviolet, fixed period). `PowerRare` is **proved** for the published families (`MassGap/FluxSectorsRare.lean:314`), and
   `PowerInsertions` for the family in the published proof, for every simple group (`translation/Translation/InsertionsWitness.lean`,
-  with the compiled proof imported). `RuleReached` is open (`MassGap/FluxSectors.lean:164`). SO(3) itself is a gauge group in Lean, simple and connected
+  with the compiled proof imported). `RuleReached` is open (`MassGap/FluxSectors.lean:165`). SO(3) itself is a gauge group in Lean, simple and connected
   (`MassGap/FluxSectorsSO3.lean`).
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
@@ -183,4 +220,5 @@ Links and status: `docs/tracks/CA.md`.
   (215) files passed the same audit. The translation was built and its axioms printed on another machine
   by the script in `translation/`, against the published statement with its proof left out.
 - The cited statements were reread for this update. Nothing was built.
-- Tracks BB, BC, BG, OS, TD, NB, WC and IP are partial or in progress, and nothing here uses them.
+- Tracks BB, BC, BG, OS, TD, NB, WC and IP are partial or in progress. This file cites results from OS, TD
+  and WC; it uses nothing from the others.

@@ -381,3 +381,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   other hypothesis: `CoreBox`, `CoreSmooth`, `RuleReached`. `RuleReached` waits for the referee RQ.
 - RW (Sonnet 5.6, low) checks every reference in `docs/RESULTS.md` and tidies it.
 - Running: NB, TN, CO, SL, BK, RQ (Opus 5.6), RW (Sonnet 5.6).
+
+- **RW finished:** two references and several incomplete hypotheses in `docs/RESULTS.md` corrected; the conditional table is now in groups.
+- **RQ, draft verdict: `BoxCondition` is probably false for SU(2) at weak coupling**, for every box size, since it takes the worst boundary. A
+  rough boundary (alternating centre elements on a face) seems to order the layer behind it (`FaceOrder`, not proved; small simulation).
+  `CoreBox` is doubtful for the same reason. The proved implications stand. The repair in Lean, `GapCondition`, is about the whole torus.
+- Track DP (Opus 5.6, high) tries a finite-box repair in the manner of Dobrushin and Pechersky: contraction only for boundaries of bounded
+  roughness, plus a drift bound that makes rough boundaries heal. `RuleReached` waits for it.
+- Running: NB, TN, CO, SL, BK, RQ, DP (all Opus 5.6).
