@@ -603,3 +603,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **DP: SO(3) now rests on one open clause too** (`MassGap/GradedDefect.lean`, 3,084 lines in ten files). `CoreGrowth` is gone. Slices are labelled by their magnetic flux; inside one label two opposite slices are nearly
   independent, so there is one light state for each flux, at most 8. This gives `PairDecay`, which is enough because each phase has one vacuum. Open: `RuleGradedCore`.
 - DP next: is there a box test for SO(3), so that contraction at one fixed size is enough there as well?
+
+- **CORRECTION (AV): the SO(3) clause is false.** `RuleGradedCore` fails for every double cover (`MassGap/AveragedSector.lean`, `not_ruleGradedCore`, checked again by me). A box update cannot change the flux class, but
+  contraction for all pairs would make the class constant. So the one-clause SO(3) theorem of track DP is correct but vacuous. The per-sector clauses (`GradedCore`, `LabelledCore`, `CoreAnyUnit`) are expected to be
+  false for the same reason (Lean under two unproved hypotheses, `AveragedSectorGlue.lean`). **Groups that are not simply connected have no usable criterion at present**; `PairDecay` and `LocalDecay` stay plausible.
+  SU(2) and the finite criterion are not affected: there is one class.
+- **SK: cells of any size, with no divisibility** (`MassGap/AnyUnit*.lean`): `FreeUnit` gives SU(2). The published periods are 4(M+i+1), so unequal cells were needed. Also for the named families
+  (`translation/Translation/AnyUnitWitness.lean`, compiled and replayed on littlearch).
+- DP now: repair for flux groups, by lifting each flux class to SU(2) with a fixed background of signs, or by comparing pairs that differ in one cell only.
