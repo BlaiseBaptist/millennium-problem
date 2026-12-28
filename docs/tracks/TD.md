@@ -28,7 +28,8 @@ Margin of a step `κ → κ'`: `log 2 - (Psi κ - Psi κ')`, the doubling minus 
   must be summable. A margin `ω/κ` with fixed `ω > 0` at every scale is impossible: `ω ≤ const/log β` (`minimax`).
 - The scheme has margin at least `log 2 · q/(1+q)`, `q = M g/c₀`,
   `g = 1/(κ(1+κ)) + 1/((3+κ) log²(3+κ)) + 1/((1+κ) log(3+β)) + 1/(1+β)` (`margin_ge`, `orbit_margin`).
-  - `κ ≪ √M`: close to 100%. The step inequality is then close to plain monotonicity of the defect in `L`.
+  - `κ ≪ √M`, down to `κ ≈ 0.40`: close to 100%. The step inequality is then close to plain monotonicity of the defect in `L`.
+    Below `0.40` the cap `ζ ≤ 8` binds and the weight falls like `κ⁴`, whatever `M` is (Track RT, `tune_close`). Harmless for `δ > 0`.
   - `κ` of order `β`: about `0.26 M/β`, so order `1/κ`.
   - in between: `0.26 M/(κ log β)`, the best possible order by `minimax`, or `0.26 M/(κ log²κ)` where that is larger.
 - `M` is free. It costs a factor `e^(3M) w^(-M)` in `K`, `w = endWidth L₀` the final width (about `5·10⁻⁹` at `L₀ = 8`). T3 does not see it.
@@ -82,7 +83,7 @@ ends at strong coupling for U(1) too. The group enters through the inequality, a
 `num/flow.rs`:
 - With `M = 0` the box is `2^n = ξ · e^(-1.2 to -1.7)` at `κ < 1`, for `β = 8` to `96`: no growth. One-loop tuning alone leaves a growth like `β^0.25` (Track TS).
 - `(ζ - 4) κ` is between `-0.031` and `-0.057` after the first five steps, as `zeta_ge` predicts.
-- The width at `θ = 0` equals the target and is the largest second derivative on the group to `4·10⁻⁵`. So the bound on the width is attained; there is no hidden overshoot.
+- The width at `θ = 0` equals the target and is the largest second derivative on the group to `4·10⁻⁵`. So the bound on the width is attained for `κ ≥ 1`; `flow.rs` did not test below that.
 - Margins in the logarithm of the length (`M = 5`, `β = 32`): `0.051` at `κ = 32`, `0.063` at 18, `0.091` at 9.6, `0.166` at 4.3. Plain Migdal-Kadanoff has `0.022` to `0.030` there.
 
 `num/mismatch.sh`, `mismatch.py` (gradient-flow coupling, one tuned step at `N = 6` against no step at `N = 12`, `c = 0.3`). A proxy for the scale, not the defect. The sign needed is

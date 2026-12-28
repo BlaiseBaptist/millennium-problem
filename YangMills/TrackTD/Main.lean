@@ -10,7 +10,7 @@ import YangMills.TrackBF.Seed
 first `k₀` steps are free: the target width does not fall. After them each step lowers `Pot M β` by `log 2`.
 `k₀` and `M` are arbitrary; they change the final box only by a constant factor.
 
-`StepAt G T L₀ δ g κ' m`: one weight `g`, one target width, one pair of boxes.
+`StepAt G T δ g κ' L`: one weight `g`, one target width, one pair of boxes.
 `TunedStep`: `StepAt` along the orbit, for large `β`, for boxes that the remaining steps can reach. **OPEN for SU(2).**
 
 * `su2ScalingSeed_of_tunedStep`: `TunedStep` for SU(2) gives T3, with no other hypothesis.
@@ -258,7 +258,8 @@ theorem orbit_class {k₀ : ℕ} {M β : ℝ} (n : ℕ) : IsClass (orbit UGroup.
   | zero => exact isClass_wilson β
   | succ n ih => exact isClass_rstep ih _
 
-/-- **The margin of step `n ≥ k₀`**: at least `log 2 · q/(1+q)`, `q = M · dens β κ_n / c₀`. -/
+/-- **The margin of step `n ≥ k₀`**: at least `log 2 · q/(1+q)`, `q = M · dens β κ_n / c₀`.
+It concerns the target widths; below `κ ≈ 0.40` the cap on the power binds and the weight is narrower than its target. -/
 theorem orbit_margin {k₀ : ℕ} {M β : ℝ} (hM : 0 < M) (hβ : 0 < β) {n : ℕ} (hn : k₀ ≤ n) :
     Real.log 2 * (M * dens β (width k₀ M β n) / (c₀ + M * dens β (width k₀ M β n))) ≤
       margin (width k₀ M β n) (width k₀ M β (n + 1)) :=

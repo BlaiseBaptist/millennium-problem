@@ -112,6 +112,9 @@ Notes:
 - `TunedStep` and `TunedStepAlong` carry the whole infrared difficulty. No proof is known, and we have not shown
   that they are weaker than their conclusions. `TunedStepAlong` is believable only for families whose couplings
   follow the two-loop length, which the published clauses do not state (`MassGap/TunedAlong.md`).
+- Referee report (`docs/tracks/RT.md`): both tuned inequalities should be read with `δ > 0` and `M ≥ 5`. On paper they
+  are false for `δ ≤ 0`, and indirect numerics say they are false for `M ≤ 1` at `L₀ = 8`. No fault was found otherwise.
+  They ask for more than T3: every tuned weight must pass, not only the Wilson one (`TrackRT/Main.lean`).
 - `PlaquetteBound` (`TrackZ/Plaquette.lean:63`) is not progress towards T2: it is equivalent to T2
   (`TrackBD/Main.lean:128`).
 
