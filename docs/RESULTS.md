@@ -120,6 +120,8 @@ OpenAI-YM-20261104, restated in our definitions.
 | `LocalDecay` for one published family, one sector, any group | published; `GapCondition` and `HalfDefect` for every `ε > 0` | `MassGap/Ultra.lean:304` |
 | Strong goal for a group with a `FluxCover` (a compact cover with finite central kernel and three filling properties) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for one published family, in the flux sectors. `RuleReached` and `PowerRare` are proved | `MassGap/FluxCoverGraded.lean:49` |
 | Strong goal for SU(N)/Z_N, every `N ≥ 2` | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for one published family. The cover is proved | `MassGap/FluxCoverSUSimple.lean:265` |
+| **Strong goal, all connected simple groups, graded clauses only** | published, with `PowerInsertions`; covers **assumed** for groups that are neither simply connected nor quotients of some SU(N) (`CoversAssumed`, classical); **open**: `GradedCondition` for simply connected groups, `GradedCore` and `CoreGrowth` for the others | `MassGap/GradedAll.lean`, `yangMillsMassGapStrong_of_graded` |
+| The same for one named published family per group | the covers and the open clauses for that family. The published theorem and `PowerInsertions` are used through the compiled proof | `translation/Translation/GradedAllWitness.lean` |
 | The same for the named published family | the cover; `GradedCore` and `CoreGrowth` for that family. The published theorem is used through its compiled proof | `translation/Translation/GradedWitness.lean` |
 | `LocalDecay` for one published family of a group doubly covered by SU(2) | published; `RuleGradedCore` (one criterion, no sectors), `CoreGrowth`, `PowerInsertions` | `MassGap/RefereeGraded.lean:490` |
 | Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
@@ -197,7 +199,7 @@ Notes:
   Two hypercubic tori suffice (`MassGap/Ultra.lean:202`). **Open**, and it does not follow from the published statement (`MassGap/Ultra.md`).
 - `OneBox` and `HalfDecay` speak only about expectations and partition functions on tori: no fixed boundary links, so the doubt about rough boundaries does not
   touch them. **Open.** They are forms of the gap itself, not weaker statements (`MassGap/RefereeDefect.md`, section 4).
-- `FluxCover` is proved for SO(3) and for SU(N)/Z_N, every `N ≥ 2` (`MassGap/FluxCoverSU.lean:361`); SU(N)/Z_N is also proved simple and connected. `TextbookCover` (`MassGap/FluxCoverSmooth.lean`) states it in classical terms: the cover, and continuous extension of maps from
+- `FluxCover` is proved for SO(3) and for SU(N)/Z_N, every `N ≥ 2` (`MassGap/FluxCoverSU.lean:361`); SU(N)/Z_N is also proved simple and connected. The same holds for every quotient SU(N)/Z_d (`MassGap/FluxCoverSUZd.lean:324`). `TextbookCover` (`MassGap/FluxCoverSmooth.lean`) states it in classical terms: the cover, and continuous extension of maps from
   spheres of dimension 0, 1 and 2. Every compact connected simple group has one by classical theorems (references in
   `MassGap/FluxCover.md`; most were read, some numbers are marked as unchecked).
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.

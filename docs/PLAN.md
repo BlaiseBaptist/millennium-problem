@@ -568,3 +568,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - UV next, my idea: join this with AV's result. At ONE fixed size the excluded boundaries need only a small fixed probability, also at physical scale, and then no healing is needed. Goal: a finite
   criterion: boxes contract between typical boundaries, with an explicit failure probability.
 - Running: AF, FX, UV, DP, AV, CP, SK (all Opus 5.6).
+
+- **FX finished: the whole strong goal, all connected simple groups, is one theorem from the graded clauses** (`MassGap/GradedAll.lean`; for the named published families
+  `translation/Translation/GradedAllWitness.lean`, compiled and replayed on littlearch, standard axioms only). Open: `GradedCondition` for simply connected groups, `GradedCore` and `CoreGrowth`
+  for the others. Assumed: classical covers for groups that are neither simply connected nor quotients of SU(N). Covers for all SU(N)/Z_d are proved (`FluxCoverSUZd.lean:324`).
+- CP, first result: coupling link by link is useless above β of about 0.3, so it uses another estimate at the couplings of interest. Main runs are going on littlearch.
+- Track IR (Opus 5.6, high) takes FX's slot: attack the one open clause itself in its weakest form (typical boundaries, one physical size), with the dead ends and kill tests as constraints.
+- Running: AF, UV, DP, AV, CP, SK, IR (all Opus 5.6).
