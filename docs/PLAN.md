@@ -557,3 +557,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **FX: SU(N)/Z_N is a proved case of `FluxCover` for every N ≥ 2** (`MassGap/FluxCoverSU.lean:361`, 1,194 lines): the cover, the filling property for SU(N), simple and connected. Left for these
   groups: `GradedCore` and `CoreGrowth`. References for the general case are in `FluxCover.md`.
 - FX next: one theorem for the whole strong goal (all groups) from the graded clauses and the covers, then SU(N)/Z_d.
+
+- **AV: improbable boundaries can be dropped completely** (`MassGap/Averaged.lean`). The graded criterion is needed only for boundaries in a set G, if the probability of the rest is at most e^(-θP), and
+  it is enough that it tends to 0 with the spacing (:373). Nothing is asked of the rest, not even healing. A bound on the mean roughness cannot replace healing (counterexample, `AveragedModel.lean:212`).
+- This answers the doubt about `-1` patterns at the lattice scale: `powerRare_fluxCoreBy` already proves that dense clusters of bad plaquettes are improbable. AV next: put this in, so that the
+  clause for SU(2) speaks only of configurations with sparse bad plaquettes. Strong fields at physical scale (AF) stay in the clause.

@@ -106,6 +106,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
 | Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed | `MassGap/GradedFlux.lean:384` |
 | **Strong goal for SU(2), one open clause** | published; `GradedCondition` alone. No short-distance clause | `MassGap/UltraGraded.lean:165` |
+| **Strong goal for SU(2), improbable boundaries dropped** | published; `AveragedCondition`: the graded criterion only for boundaries in a set `G` whose complement has probability at most `e^(-θP)` on the torus, and bounded mean roughness | `MassGap/Averaged.lean:365` |
 | **Strong goal for SU(2), two inequalities** | published; `Contracts` and `HealsUp` for one explicit roughness `rough q`, with compatible constants (`RoughCondition`) | `MassGap/Rough.lean`, `su2_massGapStrong_of_rough` |
 | `LocalDecay` for one published family, one sector, any group | published; `GradedCondition` alone | `MassGap/UltraGraded.lean:157` |
 | Thermal excess of one torus: `(1-η)² Z ≤ ‖T‖^(2h)` on the torus of side `2h` | two slices at distance `h` are independent up to `η` in total variation | `MassGap/UltraThermal.lean`, `partition_le_of_near_product` |
@@ -182,6 +183,9 @@ Notes:
 - **The graded criterion alone suffices for one sector.** It makes two opposite time slices nearly independent in total variation, and that bounds the trace of the transfer
   operator by its top eigenvalue. So `SlabGrowth`, `SmoothInBoxes` and `HalfDefect` are no longer needed for SU(2). `GradedCondition` is still **open**, and it contains the
   long-distance problem (`MassGap/Ultra.md`, section 6).
+- `AveragedCondition` is weaker than `GradedCondition` (`MassGap/Averaged.lean:379`). It is enough that the excluded boundaries become improbable as the spacing tends to zero, at
+  any speed (`:373`). So patterns at the lattice scale can be excluded; strong fields at a fixed physical scale cannot. Healing cannot be replaced by a bound on the mean roughness:
+  counterexample in Lean (`MassGap/AveragedModel.lean:212`). **Open.**
 - `RoughCondition` names the roughness: a maximum over scales and boxes of the cost of the field at that scale, divided by the size of typical fluctuations, to a power `q`
   (`MassGap/Roughness.md`). It is bounded on flat fields and large on `-1` sheets and defect lines (proved). Both inequalities are **open**, and `HealsUp` needs the mean action per
   site to fall like `1/log D`. There is no simulation of this roughness yet.
