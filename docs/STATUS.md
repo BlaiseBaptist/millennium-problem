@@ -134,6 +134,9 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 - **FK** (`docs/tracks/FK.md`): given one ultraviolet statement, the SU(2) seed is equivalent to one strict inequality for one Wilson weight on one finite box (`seed_iff_check`, Lean). A restatement, not a mechanism, and the box is far beyond any certified computation (about 3·10⁶ variables at β = 2.5, computed from guessed inputs).
 
+- **VC** (`MassGap/VacuumConstant.md`): a way around comparing two tori. The strong goal for SU(2) follows from the published theorem and two open clauses on the blocked field at one fixed scale: `Readout` (ultraviolet) and `LimitBox` (infrared; asked for every boundary field), `su2_massGapStrong_of_blocked`, Lean.
+  Not a gain in the infrared part. Lean does not tie the blocked laws to the published construction; with a poor choice of them `Readout` would be the decay itself.
+
 - **QG** (SU(2) at a root of unity, `docs/tracks/QG.md`): dead (paper). The two gapped ends are different phases.
 
 - **What survives: the step inequality** (`TunedStep`, `docs/tracks/TD.md`, `RT.md`, `TN.md`; or scale factor 3, `NB.md`). It is open and at least as hard as the seed. Numerics support it at the sizes measured, and for SU(2) it gives the goal with the published theorem alone (`su2_massGapStrong_of_tunedStepAlong`, Lean).
@@ -144,5 +147,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes), **IS** (can it be proved in a spin model that has correlation inequalities?), **RS** (precise test in 2D spin models, with O(2) as control), **TZ** (the same inequality for the sum over centre twists).
-- Others: **LC** (a clause for SU(2) that does not ask for confinement: main step proved, three structural pieces missing, `MassGap/LocalClause.md`), **MM** (extend the proved range `β ≤ 11/20`), **VC** (the ultraviolet statement behind the finite check).
+- Others: **LC** (a clause for SU(2) that does not ask for confinement: main step proved, three structural pieces missing, `MassGap/LocalClause.md`), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
