@@ -13,7 +13,7 @@ band, with the transplanted input on the larger torus. The transplant is lawful 
 deduced for it.** So we choose our own run, which has it (`own_run`), and the published existence proof works for that run too
 (`priced_family`). For it the error is `e q / den m ^ P` with `e q → 0`, for every `P`.
 
-**One transplant serves both fields of `Winding.lean`: `raise` of `StepCover.lean`** (`liftS` along the covering map), on a sequence of periods in which each
+**One transplant can serve both fields: `raise` of `StepCover.lean`, but only if labels with the same address are added up after each step** ("No pairing fits the outputs") (`liftS` along the covering map), on a sequence of periods in which each
 divides the next. See "The common transplant". The field `cost_local` still lacks the flow itself and `lift_live` for `raise`.
 
 **The sums over flagged polymers match exactly** on a torus and a cover, for supports in a ball (`smiles_sum`). See "Large fields of the output".
@@ -176,6 +176,32 @@ renumbering are not treated here.
 lemmas (`Nest`, `ringed`, `less`, `swans`, `makeup`) do not mention `Stellar` and are used as they are. Lemmas that take a `Stellar` apply to the
 two sides with their stores removed (`Paired.bare`). The rest is proved again here.
 
+## No pairing fits the outputs
+
+**One `Covering` per level, as `LocalityStep.md` asks for, does not make `step_copy` hold for the published labels.** The source averages its regular
+output over all `Seat c = Signed × Site c` and keeps each summand as its own label, with weight `Rim c = 1/|Seat c|` (`choir`, `Song/Score.lean:42`;
+used by `timbres`, `Meadow/Fir.lean:35`, and `bison`, `Marlin/Bison.lean:30`). The reset renumbers labels but never adds them up (`use`, `Shelves.lean:35`).
+So on a cover the value at one address is split into more and smaller pieces, while `liftS W` keeps the size of each label.
+
+| Statement | Status |
+| --- | --- |
+| A state whose labels at a site are all below some `β > 0` is as far from `liftS W f` as the sum of the two norms there, up to `ε`; `β` is the same for all covers, all `W` with `Covering` and all second states | Lean: `copy_far`, `LiftFail.lean:132` |
+| An averaged label has at most `Rim N` times the size of its source, up to a constant; `Rim N ≤ 1/N` | Lean: `choir_small`, `rim_small`, `LiftFail.lean:220`, `:211` |
+| Hence `step_copy` fails for the averaged part of an output, if that part is not zero | paper; not zero is a guess |
+| From the second step on, `InputCopy` fails for the same reason, since it pairs labels one to one | paper |
+
+`smiles_match`, `raise_cost` and `covering_copy` stay true. Their hypotheses do not hold for the outputs of a step as they are numbered now.
+
+**Proposed change (paper).** Add up all labels with the same address after each step and put the sum in one fixed slot.
+
+- The density does not change, and adding up is linear and does not raise the norm. So Lipschitz bounds of a step should stay.
+- All such states have the same permutations, given by the addresses. So they lie in one `Home`, and `lift_live` needs no choice of permutations.
+- The fixed pairing `coverMatch` then fits, for all cutoffs and levels. `raise_cost` applies as it stands.
+- `step_copy` then compares totals at an address. For the large fields this is the form of `smiles_sum`.
+
+**New task.** The flow with added-up states must have the couplings of the published run. This holds if the totals of an output, its coupling correction and its vacuum
+constant depend only on the totals of the input. Not proved. If it fails, the last source theorems would have to be run again for the new flow.
+
 ## What is left
 
 Guesses, in lines. `Locality.md` guessed 3,500 to 7,500 for all of `cost_local`. The files `Copy*.lean` have 3,820, `Cost*.lean` 2,770 and `Flag*.lean` 720.
@@ -187,8 +213,8 @@ Guesses, in lines. `Locality.md` guessed 3,500 to 7,500 for all of `cost_local`.
 | From `smiles_sum` to the labels of the published states | 100 to 400 |
 | Cut by size in the weighted norms, for `K` and for field derivatives | 1,500 to 3,000 |
 | Path letters made by the step (`posting`, `plusone`); coupling correction `delta` | 800 to 2,500 |
-| Projection, `lift_live`, `lift_start`, `lift_dist` | 1,000 to 2,000 |
+| `lift_live`, `start_copy` (`lift_dist` and the projection are no longer needed) | 300 to 1,000 |
 | `Carries R 0 e` with explicit `e` | no estimate; no method known to me |
 
-Together about 200 to 600 for `cost_local` and 3,900 to 8,900 for `step_local`; `LocalityStep.md` has a newer list for the latter.
-I saw no obstruction in either.
+Together, without the new items, about 200 to 600 for `cost_local` and 3,200 to 7,900 for `step_local`; `LocalityStep.md` has a newer list for the latter.
+The table is older than "No pairing fits the outputs". That section adds: the added-up states and their symmetry, 300 to 700; an output depends on totals only, 500 to 2,000 (guesses).
