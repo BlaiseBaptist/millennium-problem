@@ -284,3 +284,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **BD finished: `PlaquetteBound` for SU(2) is equivalent to T2** (`TrackBD/Main.lean:128`), and so is its logarithmic window form.
   No shortcut. Kept: the local bound `abs_deriv_defect_le` (`TrackBD/Local.lean:180`), every group. The Monte Carlo test up to
   L = 8 is inconclusive.
+- Track KL (Opus 5.6, high) looks inside the compiled published proof: do its SU(2) couplings follow the two-loop law? The
+  published statement does not say so, and the step inequality is believable only if they do.
+- Running: NB, WC, SD, RT, CR, FB, KL (all Opus 5.6).
