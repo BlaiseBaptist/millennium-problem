@@ -1,15 +1,22 @@
 # The identity `copy`
 
-Continues `Locality.md`; same abbreviations and source (commit `c1bb5a55`, Apache-2.0). Files: `translation/locality/Copy*.lean` and `Cost*.lean`.
+Continues `Locality.md`; same abbreviations and source (commit `c1bb5a55`, Apache-2.0). Files: `translation/locality/Copy*.lean`, `Cost*.lean` and `Flag*.lean`.
 
 **Answer: `copy` is proved for a torus and a cover of it, for every type of polymer and every coarse field.** Stores, warnings, the
 input `K`, regular inputs, paths of any length and mixed averages are included. The hypothesis is on the *incoming*
 activities (`InputCopy`): they must match near every site.
 
 **`cost_local` is proved for the published trajectories** (`family_cost_local`): every level, all periods `q ≤ t`, every live input in the
-band, with the transplanted input on the larger torus. The transplant is lawful with the same constants, and `InputCopy` is proved for it. Three
-things are missing for the field `cost_local` of `Winding.lean`: a bound on how the constants grow with the level, one transplant that also serves
-`step_local`, and the flow itself. See "What `cost_local` still lacks".
+band, with the transplanted input on the larger torus. The transplant is lawful with the same constants, and `InputCopy` is proved for it.
+
+**The published run `witnessRun` satisfies every hypothesis of `family_cost_local`, but the slow growth that `family_cost_power` needs cannot be
+deduced for it.** So we choose our own run, which has it (`own_run`), and the published existence proof works for that run too
+(`priced_family`). For it the error is `e q / den m ^ P` with `e q → 0`, for every `P`.
+
+**One transplant serves both fields of `Winding.lean`: `raise` of `StepCover.lean`** (`liftS` along the covering map), on a sequence of periods in which each
+divides the next. See "The common transplant". The field `cost_local` still lacks the flow itself and `lift_live` for `raise`.
+
+**The sums over flagged polymers match exactly** on a torus and a cover, for supports in a ball (`smiles_sum`). See "Large fields of the output".
 
 The mass gap is not proved. `step_local` is not proved either.
 
@@ -22,8 +29,10 @@ The mass gap is not proved. `step_local` is not proved either.
 | The same for two periods that do not divide each other | proved, given matching inputs on a common cover: `common_cost_local`, `CopyGas.lean:292` |
 | Transplanted input, lawful; `InputCopy` for it | proved: `transplant_lawful`, `CostMoves.lean:345`; `copy_first`, `copy_second`, `CostCopy.lean:269`, `:134` |
 | → `cost_local` for the published step, all periods `q ≤ t` | proved: `family_cost_local`, `CostLocal.lean:235` |
-| → the error `e q / den m ^ P` | proved if the constants of the levels grow slowly: `family_cost_power`, `CostLocal.lean:270` |
-| → the field `cost_local`, `MassGap/Winding.lean:153` | missing: that growth, and the same `lift` as `step_local` |
+| → the error `e q / den m ^ P` | proved for our own run: `own_run`, `priced_cost`, `CostOwn.lean:156`, `:200` |
+| The published existence theorem for that run | proved, every simple gauge group: `priced_family`, `CostExists.lean:70` |
+| The same error for the transplant of states that `step_local` uses | proved: `raise_cost`, `CostState.lean:244` |
+| → the field `cost_local`, `MassGap/Winding.lean:153` | missing: a `TorusFlow` from the published levels, and `lift_live` for `raise` |
 | `step_local`, `Winding.lean:151` | missing, and must be restated; see below |
 | `Winding` → comparison of spacings | proved: `pairValue_of_winding`, `MassGap/WindingSource.lean:390` |
 | → `Carries R M e` for `M ≥ M₀(R, e)` | `M₀` is not explicit |
@@ -94,15 +103,72 @@ on the schedule (NEXT`/Pane/Divisors.lean:21`). The proof uses it to find a comm
 | **Published trajectories** | `family_cost_local`, `CostLocal.lean:235` |
 | `lift_live`, if the free predicate `retain` of the recipe passes to transplants | `moveTo_lives`, `CostLocal.lean:224` |
 
-### What `cost_local` still lacks
+## The run
 
-1. **Growth of the constants.** `family_cost_power` assumes `levelSize m ≤ A₀ den m ^ k` and `s √(den m) ≤ levelRate m * den m`, with `A₀` and `s > 0` the same for all levels.
-   The constants belong to stages that change with the level. The source chooses how late a stage may start (`Delays`), so I expect a
-   late enough start to give both. Not proved.
-2. **One transplant.** `Winding` has one `lift` for all its fields. Track SL's `liftS` (`StepLift.lean:534`) works on states with a fixed list of labels and cuts by
-   cover number; `moveTo` works on inputs with their own labels and cuts by radius. Either prove `InputCopy` for `liftS` as in `copy_first`, or
-   show that `moveTo` serves `step_local`.
-3. **The flow.** No `TorusFlow` is built from the published levels yet.
+**`witnessRun`.** Everything `family_cost_local` assumes is a field of `Run` (`FullVolume/Cross.lean:30`): the conditions behind `walls`, and `AsDivisors`
+as `kit.floor`. So the bound holds for every run (`run_cost_local`, `CostRun.lean:141`), and the published trajectory is one of the inputs
+(`run_trajectory`, `:152`). The growth is different. `witnessRun` comes from `Classical.choose`, applied to a statement that does not mention the size of
+`levelSize` and `levelRate`. I see no way to prove or refute their slow growth for this run.
+
+**Our own run.** The source selects a run by a lemma that accepts further requests on the coupling at which a stage may start. We request that the
+constants of `cost_local` are, from some level on, at most `1 + log log` of that coupling. The coupling grows like `log (den m)`. So the factor is at most
+`A₀ den m`, and the rate times `den m` is at least `s √(den m)` (`Priced`, `CostOwn.lean:90`). These constants come from a `Book` for each level (`CostRun.lean:24`),
+not from the ones stored in the run.
+
+| Statement | Where |
+| --- | --- |
+| The bound at one level, from the ledger of that level | `level_cost_local`, `CostRun.lean:83` |
+| **For every simple group and `β > 0`: a run with penalty `β`, all properties of the published choice, and slow constants** | `own_run`, `CostOwn.lean:156` |
+| **Such a run has `cost_local` with error `e q / den m ^ P`, every `P`** | `priced_cost`, `CostOwn.lean:200` |
+| The published existence proof for any run with these properties | `for_any_run`, `CostExists.lean:64` |
+| One family with both | `priced_family`, `CostExists.lean:70` |
+
+`for_any_run` is made from the published proof term by exchanging the run; the kernel checks the result.
+
+## The common transplant
+
+**Choice, for track SL: use `raise` (`StepCover.lean`) as `lift` for both fields.** The states of `Winding` live in a normed space with a fixed list of labels.
+`liftS` stays in that space and keeps distances. `moveTo` makes its own labels, so it cannot be the `lift` of `step_local`. It is no longer needed for
+`cost_local` either: `raise` is proved local directly.
+
+**What SL gets.** `raise_cost` is `cost_copy` of `Pieces` (`StepGlue.lean:30`): the constants of `cutS s S` and of its transplant `raise S` differ per site by at most
+`e q / den m ^ P`. For a state that is not cut, add the tail, as `Pieces` does. `covering_copy` gives `InputCopy` for every `Match` with a `Covering`. The values need
+no symmetry, and the cut `s` only needs `Room`.
+
+**What SL must provide.**
+
+1. The input and its transplant are both live, with the same coupling, budget, paths, clip and vacuum constant. For `raise` this is `lift_live`, not proved.
+2. The periods divide each other. For `q ≤ t` in the published schedule they need not. `divisor_chain` gives indices `φ 0 < φ 1 < …` with
+   `period (φ q) ∣ period (φ t)` for `q ≤ t`. So build the flow on the periods `φ q`. It then compares only these tori. No `Match` for other pairs is needed.
+
+| Statement | Where |
+| --- | --- |
+| A pairing along the covering map gives `InputCopy` | `covering_copy`, `CostState.lean:59` |
+| The same for a cut state and `raise` | `raise_copy`, `CostState.lean:148` |
+| The bound at one level for any two live inputs that match | `level_cost_cover`, `CostState.lean:181` |
+| **`cost_copy` for `raise`** | `raise_cost`, `CostState.lean:244` |
+| Periods that divide each other | `divisor_chain`, `CostState.lean:280` |
+
+## Large fields of the output
+
+The new input `K` consists of values `smilesPool` of families: flagged polymers together with clusters of unflagged ones. All statements hold at every coarse field and
+its pull-back to the cover, given `InputCopy`.
+
+| Statement | Where |
+| --- | --- |
+| The value depends only on supports, weights and flags, and moves with them | `word_carry`, `word_live`, `FlagWords.lean:318`, `:324` |
+| The families in a ball correspond one to one, with values, supports and flags | `smiles_match`, `FlagCopy.lean:157` |
+| **For each support and set of flags in the ball, the total value is the same on both tori** | `smiles_sum`, `FlagCopy.lean:200` |
+| Families at a site that leave the ball: total at most `armK · exp (-(a (n - 2B)/(4B + 2)))` | `smiles_tail`, `FlagCopy.lean:326` |
+| Sets of disjoint families in the ball | `canopy_match`, `FlagCopy.lean:241` |
+
+`canopyPool` asks that a set of families covers all flags of the torus. On a cover the flags of a pulled-back field fill every sheet, so `canopyPool` is not a local
+quantity. `canopy_match` is its local part. The source shows that the sum of `canopyPool` is the gas of the new input `K` (`inundated`,
+NEXT`/Cadre/Syllabus.lean`), so the step on states only needs `smilesPool`.
+
+**Not covered.** The correspondence in `smiles_match` may depend on the coarse field; the sums in `smiles_sum` do not have this problem. If the renumbering of the
+output separates families with equal support and equal flags, SL needs a finer version of `smiles_sum`. The change of `order` and the
+renumbering are not treated here.
 
 ## More on `copy`
 
@@ -112,19 +178,17 @@ two sides with their stores removed (`Paired.bare`). The rest is proved again he
 
 ## What is left
 
-Guesses, in lines. `Locality.md` guessed 3,500 to 7,500 for all of `cost_local`. The files `Copy*.lean` have 3,820 and `Cost*.lean` 2,000; the first two
-rows are left.
+Guesses, in lines. `Locality.md` guessed 3,500 to 7,500 for all of `cost_local`. The files `Copy*.lean` have 3,820, `Cost*.lean` 2,770 and `Flag*.lean` 720.
 
 | Item | Lines |
 | --- | --- |
-| Growth of `levelSize` and `levelRate` with the level | 200 to 800 |
-| The same transplant for `cost_local` and `step_local` | 200 to 600 |
+| The flow on the periods of `divisor_chain`, for `cost_local` (`lift_live` is counted below) | 200 to 600 |
 | `step_local`, restated with a common number `order` | 500 to 1,000 |
-| Sums over flagged polymers (`smilesPool`, `canopyPool`), from `flagged_copy` | 800 to 1,500 |
+| From `smiles_sum` to the labels of the published states | 100 to 400 |
 | Cut by size in the weighted norms, for `K` and for field derivatives | 1,500 to 3,000 |
 | Path letters made by the step (`posting`, `plusone`); coupling correction `delta` | 800 to 2,500 |
 | Projection, `lift_live`, `lift_start`, `lift_dist` | 1,000 to 2,000 |
 | `Carries R 0 e` with explicit `e` | no estimate; no method known to me |
 
-Together about 400 to 1,400 for `cost_local`, without the flow, and 4,600 to 10,000 for `step_local`; `LocalityStep.md` has a newer list for the latter.
+Together about 200 to 600 for `cost_local` and 3,900 to 8,900 for `step_local`; `LocalityStep.md` has a newer list for the latter.
 I saw no obstruction in either.
