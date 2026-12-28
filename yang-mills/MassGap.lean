@@ -64,4 +64,7 @@ import MassGap.Winding
 import MassGap.WindingCheck
 import MassGap.WindingSource
 import MassGap.StrongAssembly
+import MassGap.Decimation
+import MassGap.DecimationSU2
+import MassGap.DecimationStrong
 import MassGap.Main
