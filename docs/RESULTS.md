@@ -23,15 +23,15 @@ T3 does not give T2.
 "No hypothesis" means Lean reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 **The main lattice result**
-- For SU(2) and `0 ≤ β ≤ 9/20`, one `m > 0` is a gap of the transfer operator on every periodic slice
-  `(ℤ/n)³`: `TrackSD/Seed.lean:91`. Earlier ranges: `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
+- For SU(2) and `0 ≤ β ≤ 11/20`, one `m > 0` is a gap of the transfer operator on every periodic slice
+  `(ℤ/n)³`: `TrackBK/Seed.lean:90`. Earlier ranges: `β ≤ 9/20` (`TrackSD/Seed.lean:91`), `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
   (`TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
 - **The decimation step inequality at weak coupling, for boundedly many steps.** For SU(2) in four dimensions, scale factor 2 or 3,
   every `L₀ ≥ 8` and every `K`: for all large `β` and all `n, m ≤ K`, the defect of `f_n` on the box `b^(m+1) L₀` is strictly
   below that of `f_(n+1)` on `b^m L₀` (`TrackWC/Main.lean:115`, `:121`). The bound may also grow with `β`, extremely slowly: `K = ⌊log log β / 500⌋`,
   for even `L₀ ≥ 8` (`TrackWC/Growth.lean`). T3 needs `n, m` up to order `β`, so this does not reach the correlation length and
   says nothing about confinement.
-- The seed behind it: `TrackSD/Seed.lean:74`. Earlier: `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`.
+- The seed behind it: `TrackBK/Seed.lean:73`. Earlier: `TrackSD/Seed.lean:74`, `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`.
 - A seed for every gauge group when `β < artanh(1/12) ≈ 0.0835`: `TrackC/StrongCoupling.lean:69`.
 - Its partition function is the usual SU(2) one: `TrackBJ/Match.lean:83`.
 
@@ -169,7 +169,7 @@ Notes:
 
 ## 3. Open
 
-- T2 and T3 for SU(2), and the seed at any `β > 9/20` in this project.
+- T2 and T3 for SU(2), and the seed at any `β > 11/20` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
 - `StepLoss` (`TrackOS/Loss.lean:23`). Indirect numerics indicate that `OneStep` is **false** at `L₀ = 8`, `δ = 0.02`,
@@ -199,7 +199,7 @@ coupling may drift with the volume (`MassGap/GoalStrongSanity.lean:97`), and onl
 
 ## 4. Priority and credit
 
-**No priority is claimed for the range `β ≤ 9/20`.** Outside preprints claim more for SU(2): `β ≤ 0.8123`
+**No priority is claimed for the range `β ≤ 11/20`.** Outside preprints claim more for SU(2): `β ≤ 0.8123`
 and `0.419` (Rajabu), `0.6725` (Yan), `0.6246` (da Silva Junior), `0.56` (Kang). We have not checked them.
 Links and status: `docs/tracks/CA.md`.
 
