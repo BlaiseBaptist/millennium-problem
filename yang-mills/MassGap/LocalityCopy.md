@@ -196,11 +196,52 @@ So on a cover the value at one address is split into more and smaller pieces, wh
 
 - The density does not change, and adding up is linear and does not raise the norm. So Lipschitz bounds of a step should stay.
 - All such states have the same permutations, given by the addresses. So they lie in one `Home`, and `lift_live` needs no choice of permutations.
-- The fixed pairing `coverMatch` then fits, for all cutoffs and levels. `raise_cost` applies as it stands.
+- The fixed pairing `coverMatch` then fits the slots, for all cutoffs and levels. `raise_cost` applies as it stands. The chosen sites are still a problem: see the next section.
 - `step_copy` then compares totals at an address. For the large fields this is the form of `smiles_sum`.
 
-**New task.** The flow with added-up states must have the couplings of the published run. This holds if the totals of an output, its coupling correction and its vacuum
-constant depend only on the totals of the input. Not proved. If it fails, the last source theorems would have to be run again for the new flow.
+The flow with added-up states must have the couplings of the published run. The next section checks this.
+
+## Does a step depend only on totals?
+
+Paper only: my reading of the source, nothing here is in Lean. Question: split a label into two with the same address and half the value. What changes?
+Paths are relative to `YM/`; E6 = `AnalyticNext/CONNECTED_ACTIVITY_JETS_E6`, NEXT = `PhysicalNext/RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP`.
+
+**Short answer.** The density and the new vacuum constant do not change. The coupling correction changes only through labels that wrap around the torus. The
+output totals per full address do change, because of how sites are chosen. Two gaps remain before the route works.
+
+| Place | Source | Result |
+| --- | --- | --- |
+| Input density: `E` is a sum; two `K` labels with one address never occur together | `RG/Activities.lean:114`, `:125`, `:131` | exact |
+| Regular label in a polymer, factor `exp(t) - 1`: `(1 + v₁)(1 + v₂) - 1 = exp(t₁ + t₂) - 1` | E6`/Depot.lean:64`, `Batch.lean:46` | exact |
+| `K` label in a polymer: linear, supports pairwise disjoint; other factors see supports only | E6`/Depot.lean:36`, `Eligibility.lean:22`, `:24` | exact |
+| Hard core between polymers: equal support means blocked; tuples with `1/n!` | `Push/ABSOLUTE_SUMS/Ursell.lean:22`, `FiniteLog.lean:24` | exact |
+| New large fields before the reset: powers with `1/n!`; flags and support are read from sites | `Push/ABSOLUTE_SUMS/Copies.lean:28`, NEXT`/Cadre/Aurora.lean:26` | exact |
+| Cuts by size and number (`ripened`, `melody`, `bouquet`): path letters only | NEXT`/Meadow/Urb.lean:21`, `:58`, `Nil.lean:19`, `Blox.lean:21` | exact |
+| `order`: depends on the list of addresses, which is the same for all states | `FullVolume/C/Ribbon.lean:34`, `Table/Vola.lean:45` | exact |
+| Weight `Rim`: linear | NEXT`/Song/Score.lean:42` | exact |
+| New vacuum constant `log (push 1) / sites` | `UVNext/COUPLING_RESET/Reset.lean:51`, `Advance.lean:49` | exact |
+| Site of an output label: a cluster of one input label gets the site of that label, every other cluster a chosen site | NEXT`/Beam/Docket.lean:34`, `Song/Octet.lean:31` | **false**, second order in the label |
+| Hence `E` and `K` per address after the reset, which subtracts a term placed at that site | `AnalyticBridge/VERIFIED_RESET_STEP/Residual.lean:27`, `:28`, `:29` | **false** |
+| `delta` | `AnalyticBridge/VERIFIED_RESET_STEP/Isotropy.lean:75` | approximate, see below |
+
+**`delta`.** It is linear in the labels, and by symmetry it is an average over sites, so the site of a label matters only through `projection` (`Projection.lean:89`).
+For a label that does not wrap around the torus, seen from both sites, the coefficient is the same: it depends only on the curl (`hessian_curl`, `Affine.lean:97`).
+A label that wraps counts as zero, and "wraps" (`Nonwrapping`, `Lattice/Support.lean:78`) depends on the site. Such labels have cover number at least about
+`side / (10 (4B + 2))`. So with budget `H` and threshold `θ` the change is at most about
+
+    6 H / θ² * exp (-(supportExponent * side / (10 (4 B + 2))))
+
+For the slow constants of `own_run` this should have the form `e q / den m ^ P`, as in `priced_cost`.
+
+**Gap 1: more than one step.** The kernel of `push` contains the coupling (`noise`, `RG/Block.lean:63`). After one step the two runs have the same density but slightly
+different couplings, so the next densities differ. The induction "same density at every level" stops there. One needs: if the coupling in the kernel changes by `ε` and the
+density stays, the next coupling changes by at most `C ε`. I found no such lemma. The published Lipschitz bounds change both together. A guess: 500 to 1,500 lines.
+Alternative: make the added-up step the step of the run itself. `Relays` (`Shoot/Criteria.lean:88`) asks only for equal densities, a bounded drift and a free condition `next`.
+But 69 files in `FullVolume` use `moment`, so that run of the source theorems would be large.
+
+**Gap 2: `step_copy` for `E`.** The chosen site in `locate` is `Classical.choose`, separately on each torus. Nothing ties the choice on a cover to the choice below. So
+`step_copy` cannot be proved for `E` in a norm that sees the site, added up or not. Repair: a step of our own that uses a site fixed by the support and compatible with covers, before the reset.
+The bound in the source holds for every site of the support (NEXT`/Song/Octet.lean:55`), so this looks possible.
 
 ## What is left
 
