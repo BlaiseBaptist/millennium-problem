@@ -75,6 +75,11 @@ import MassGap
 #print axioms YangMills.Infrared.near_of_typical
 #print axioms YangMills.Infrared.Indep₂.chain
 #print axioms YangMills.Infrared.Indep₂.map
+#print axioms YangMills.Finite.su2_massGapStrong_of_finiteCriterion
+#print axioms YangMills.Finite.yangMillsMassGapStrong_of_finiteCriterion_or_localDecay
+#print axioms YangMills.Finite.oneSlab_of_finiteCriterion
+#print axioms YangMills.Finite.boxIndep_of_blocksGood
+#print axioms YangMills.Finite.blocksGood_of_cells
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

@@ -162,4 +162,8 @@ import MassGap.Sceptic
 import MassGap.ScepticUnit
 import MassGap.Infrared
 import MassGap.InfraredScales
+import MassGap.FiniteLocal
+import MassGap.FiniteSize
+import MassGap.FiniteTorus
+import MassGap.FiniteCriterion
 import MassGap.Main
