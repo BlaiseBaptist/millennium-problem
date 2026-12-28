@@ -209,3 +209,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   is uniform in the volume. Vortex route not worth more funding against descent.
 - Slots (seven now, all Opus 5.6): BD, OS, SF, NB, VD, SG, SC. NB tests `OneStep` on bigarch; VD closes the UV
   comparison; SG carries the reductions to the stronger goal; SC pushes the SU(2) range past 1/3.
+
+- **Goal changed, approved by Blaise:** `existenceAndMassGap` now states `YangMillsMassGapStrong`. The former
+  goal follows from it. The coupling's drift with the volume stays as in the published theorem.
