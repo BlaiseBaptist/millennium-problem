@@ -1,0 +1,30 @@
+name = "YangMills"
+defaultTargets = ["YangMills"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "YangMills"
+
+[[lean_lib]]
+name = "Corridor"
+srcDir = "vendor/seed-bridge/Corridor"
+roots = ["YangMillsMassGap.E8_Machine", "YangMillsMassGap.E8_Machine2", "YangMillsMassGap.G5A_SU2", "YangMillsMassGap.G5B_Lattice", "YangMillsMassGap.G5B_ProductHaar", "YangMillsMassGap.G5B_SU2Haar", "YangMillsMassGap.G5B_Wilson", "YangMillsMassGap.G5C2_Compact", "YangMillsMassGap.G5C2_EigenTrace", "YangMillsMassGap.G5C2_Gap", "YangMillsMassGap.G5C2_Gauge", "YangMillsMassGap.G5C2_HS", "YangMillsMassGap.G5C2_Insert", "YangMillsMassGap.G5C2_Mul", "YangMillsMassGap.G5C2_Operator", "YangMillsMassGap.G5C2_Partition", "YangMillsMassGap.G5C2_Positivity", "YangMillsMassGap.G5C2_Power", "YangMillsMassGap.G5C2_Trace", "YangMillsMassGap.G5C2_Transfer", "YangMillsMassGap.G5C_Boundary", "YangMillsMassGap.G5C_Doubling", "YangMillsMassGap.G5C_Kernel", "YangMillsMassGap.G5C_Locality", "YangMillsMassGap.G5C_RP", "YangMillsMassGap.G5C_RPCore", "YangMillsMassGap.G5C_Reflection", "YangMillsMassGap.LatticeSymm", "YangMillsMassGap.LemaRPrime", "YangMillsMassGap.R5_Compact", "YangMillsMassGap.R5_Gap", "YangMillsMassGap.R5_HS", "YangMillsMassGap.R5_Operator", "YangMillsMassGap.R5_Partition", "YangMillsMassGap.R5_Positivity", "YangMillsMassGap.R5_Power", "YangMillsMassGap.R5_Trace", "YangMillsMassGap.R5_Transfer", "YangMillsMassGap.R5_Wilson", "YangMillsMassGap.SpectralTsum"]
+
+[[lean_lib]]
+name = "Dob"
+srcDir = "vendor/seed-bridge/Dob"
+roots = ["DobCore", "DobGeom", "DobGibbs", "DobPhi", "DobRob", "DobSeed", "DobSlab", "DobTV", "DobWilson"]
+
+[[lean_lib]]
+name = "Purity"
+srcDir = "vendor/seed-bridge/Purity"
+roots = ["SylBar", "SylBar64", "SylInd", "SylInd64", "SylInf", "SylKey", "SylLoss", "SylSpec", "SylTime"]
+
+[[lean_lib]]
+name = "SeedBridge"
+srcDir = "vendor/seed-bridge/SeedBridge"
+roots = ["Pure1"]

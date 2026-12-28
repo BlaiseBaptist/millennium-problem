@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Run a command while holding one of N machine-wide slots (default 6).
+
+Usage: scripts/lean-slot lake env lean -j2 YangMills/TrackA/Foo.lean
+The kernel releases the slot when the process exits, however it exits.
+"""
+import fcntl, os, subprocess, sys, time
+N = int(os.environ.get("LEAN_SLOTS", "6"))
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".lake", "slots")
+os.makedirs(root, exist_ok=True)
+files = [open(os.path.join(root, str(i)), "w") for i in range(N)]
+while True:
+    for f in files:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            continue
+        sys.exit(subprocess.call(sys.argv[1:]))
+    time.sleep(0.5)

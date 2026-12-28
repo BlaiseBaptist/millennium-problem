@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Check every declaration of the given modules' namespaces for axioms, and the sources for
+forbidden constructs. Usage: scripts/audit TrackA TrackB ...   Exit 0 only if all pass."""
+import glob, os, re, subprocess, sys, tempfile
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+BAD = re.compile(r"\b(sorry|admit|axiom|native_decide|opaque|unsafe|implemented_by|extern|csimp|ofReduceBool)\b|debug\.|skipKernelTC")
+fail = False
+for t in sys.argv[1:]:
+    files = sorted(glob.glob(f"YangMills/{t}/**/*.lean", recursive=True))
+    if not files:
+        print(f"{t}: no files"); fail = True; continue
+    for f in files:
+        code = re.sub(r"/-.*?-/", lambda m: "\n" * m.group().count("\n"), open(f).read(), flags=re.S)
+        for n, line in enumerate(code.split("\n"), 1):
+            if BAD.search(line.split("--")[0]):
+                print(f"{f}:{n}: {line.strip()}"); fail = True
+    mods = [f[:-5].replace("/", ".") for f in files]
+    b = subprocess.run(["lake", "build", *mods], capture_output=True, text=True)
+    if b.returncode:
+        print(t, "BUILD FAILED\n", b.stdout[-1500:]); fail = True; continue
+    src = "".join(f"import {m}\n" for m in mods) + f"""
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let ok : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut n : Nat := 0
+  for (c, ci) in env.constants.map₁.toList do
+    if let some i := env.getModuleIdxFor? c then
+      if (`YangMills.{t}).isPrefixOf env.header.moduleNames[i.toNat]! then
+        n := n + 1
+        if ci matches .axiomInfo _ then logError m!"axiom {{c}}"
+        for a in (← liftCoreM (collectAxioms c)) do
+          unless ok.contains a do logError m!"{{c}} uses {{a}}"
+  if n == 0 then logError "nothing checked"
+  logInfo m!"{t}: {{toString n}} declarations checked"
+"""
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as h:
+        h.write(src)
+    r = subprocess.run(["lake", "env", "lean", h.name], capture_output=True, text=True)
+    os.unlink(h.name)
+    print(re.sub(r"^\S*\.lean:\d+:\d+: ", "", r.stdout, flags=re.M).strip()[:2000])
+    fail |= r.returncode != 0
+sys.exit(fail)
