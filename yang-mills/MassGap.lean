@@ -127,4 +127,7 @@ import MassGap.FluxCoverGroup
 import MassGap.FluxCoverFlux
 import MassGap.FluxCoverSO3
 import MassGap.RefereeGraded
+import MassGap.UltraCore
+import MassGap.UltraSlice
+import MassGap.Ultra
 import MassGap.Main

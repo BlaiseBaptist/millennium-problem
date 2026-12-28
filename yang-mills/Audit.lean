@@ -11,6 +11,10 @@ import MassGap
 #print axioms YangMills.FluxReach.RefereeGraded.not_coreRare_of_empty
 #print axioms YangMills.FluxReach.RefereeGraded.no_doubleCover_of_comm
 #print axioms YangMills.FluxReach.RefereeGraded.slabGrowth_of_coreSlow
+#print axioms YangMills.Ultra.physicalGap_of_halfDefect
+#print axioms YangMills.Ultra.halfDefect_of_cubes
+#print axioms YangMills.Ultra.localDecay_of_halfDefect
+#print axioms YangMills.Ultra.su2_massGapStrong_of_graded_defect
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
