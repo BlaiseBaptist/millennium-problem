@@ -114,6 +114,6 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **RF:** an attempt to refute `ClassSeed` or `ClassBridge`.
 - **SK:** the one-box reduction for every group that is not simply connected.
 - **AV:** whether a version of `FluxPaths` with steps of a whole block is worth stating.
-- **IK:** a check of the new headline theorems by an independent kernel.
-- **LT:** recent outside work on the long-distance problem.
+- **RM:** the mechanism behind the 2026 proof of decay in the 2D O(n) model, tried on SU(2) in 4D (`docs/tracks/LT.md`, section 3).
+- **LT:** whether a weakness reported in the published specification touches our goal.
 - **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.

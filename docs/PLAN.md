@@ -687,3 +687,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - So for these groups the one-box route (`ClassSeed` and `ClassBridge`) is the only one that reduces anything. DP, RF and SK are on it.
 - CP: the 34 SU(2) runs are done. Early sign, not a verdict: two U(1) boxes at β = 2 look like SU(2) at 2.3 to 2.5, so the test may not discriminate. Its remaining U(1) runs are going.
 - Track IK again: independent check (`nanoda`) of the new headline theorems once this lands.
+
+- **LT: a mechanism we did not have** (`docs/tracks/LT.md`; read by me, sources not checked line by line). The 2D O(n) model, n ≥ 3, has exponential decay at every temperature: a proof by OpenAI with Lean (September 2026) and another one
+  (2611.04908). Rotations about two axes combine to one about a third, with waves on all scales, and the price of a boundary twist falls like 1/log N. No small parameter, so no plateau. In 4D the scale count also works on a trivial background, but
+  the gradient estimate fails: a link shift is carried around the plaquette by the other links. Even repaired it would give flux decay only, not the full gap. Nothing found helps `OnePair` or `FiniteCriterion` directly.
+  The 2D O(4) proof of the full gap uses the one-box test, so the seed is the right target.
+- **Track RM (Opus 5.6, high): the rotation mechanism in 4D**, or a precise reason why it cannot work. The most concrete lead on the infrared so far.
+- LT again: an outside paper (2612.40437) says that the published specification has clauses that force less than they seem to. Check our goal for the same.
+- Running: DP, AV, CP, SK, RF, RM, LT (all Opus 5.6). IK (independent kernel) waits for a free slot and for littlearch.
