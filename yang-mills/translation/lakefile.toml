@@ -1,0 +1,27 @@
+name = "translated"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Spec"
+roots = ["PublicTheory", "PublicWilson", "ChallengeSpec"]
+
+[[lean_lib]]
+name = "MassGap"
+
+[[lean_lib]]
+name = "YangMillsMassGap"
+srcDir = "third_party/ym-corridor"
+
+[[lean_lib]]
+name = "Translation"
+roots = ["Translation.Basic", "Translation.Full", "Translation.SU2", "Translation.Axioms"]
+
+[[lean_lib]]
+name = "PlugIn"
+
+# The published project, unchanged.
+[[require]]
+name = "yang_mills"
+path = "../published"
