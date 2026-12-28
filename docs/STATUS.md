@@ -114,7 +114,7 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **DP:** a Lean proof of `ClassBridge`.
 - **IK:** a check of the headline theorems by an independent kernel.
 - **SK:** the one-box reduction for every group that is not simply connected.
-- **AV:** whether a version of `FluxPaths` with steps of a whole block is worth stating.
+- **AV:** the analytic half of `ClassBridge`: long monopole lines are rare on tori with unequal sides. The path route of `FluxPaths` is closed.
 - **RM:** the mechanism behind the 2026 proof of decay in the 2D O(n) model, tried on SU(2) in 4D (`docs/tracks/LT.md`, section 3).
 - **LT:** whether a weakness reported in the published specification touches our goal.
 - **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.

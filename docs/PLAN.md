@@ -701,3 +701,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   states give defect log 8 (Lean, a model). `ClassSeed` asks for confinement, not only for a gap. `ClassBridge` survives on paper only and is still unproved.
 - IK runs: independent check of seven headline theorems on littlearch.
 - Running: DP, AV, CP, SK, RM, LT, IK (all Opus 5.6).
+
+- **AV: the path route for flux groups is closed** (`MassGap/OneCellFinite.md`). One-cell steps fail also for the massive free field on a fine lattice (paper). Steps of a whole block are not refuted, but they are not better than `ClassSeed`: they cannot see the
+  relative weight of the flux classes, and gluing stays global. Kept: a model with two classes and real contraction that satisfies the abstract clause (`OneCellFiniteControl.lean`); its spins are independent, so it says little.
+- AV next: the analytic half of `ClassBridge`, rarity of long monopole lines on tori with unequal sides. DP does the topology of the strips.
+- Running: DP, AV, CP, SK, RM, LT, IK (all Opus 5.6).
