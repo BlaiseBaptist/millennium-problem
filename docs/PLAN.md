@@ -535,3 +535,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **IK finished and rerun by me from an empty start:** nanoda accepts all 184,936 declarations behind the published theorem, the export has the same checksum, the statement matches `Challenge`.
 - Track UB (Opus 5.6, high): bound the defect at one fixed physical size, uniformly in the spacing (the short-distance half of `OneBox`). With it SU(2) would be left with one infrared clause.
 - Running: AF, FX, UV, RH, DP, AV, UB (all Opus 5.6).
+
+- **UV: SU(2) is down to one open clause.** `GradedCondition` alone gives the strong goal from the published theorem (`MassGap/UltraGraded.lean`, `su2_massGapStrong_of_graded_only`).
+  Two opposite slices are independent up to η in total variation; the joint density is K²/Z, so the overlap with the product gives (1-η)² Z ≤ ‖T‖^P. No two tori are compared. I read the
+  whole proof. The clause holds the long-distance problem and is open.
+- The proof uses the closeness to equilibrium only on average over the starting configuration. AV is told: an averaged criterion in total variation would be enough.
+- UV next: the one-number form. On a torus of time h and cross-section 2h, slices at distance h/2 independent up to about 0.014 should give the box test, with no other clause.
