@@ -712,3 +712,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   flux are needed, and the rule for a strip must be odd under reflection. It becomes the main theorem on the status page after a hostile reading (RF, running).
 - IK, interim: the negative tests still reject false proofs; our own theorems are being compiled in the sandbox.
 - Running: DP, AV, CP, RF, RM, LT, IK (all Opus 5.6).
+
+- **LT: our goal does not have the weakness reported for the published specification** (`docs/tracks/LT.md` section 7, `MassGap/GoalOhta.lean`). An outside paper (2612.40437, not refereed) says that the earlier release does not force correlations to be linear in an
+  inserted field, and that its boundary clause can hold for no reason, since Lean's integral of a non-integrable function is 0. Our strong goal states both missing clauses, and adding the repairs gives an equivalent goal (Lean). No change to the goal is needed.
+- Track AS (Sonnet 5.6, low): the one-box theorem for the named published families, without an existence hypothesis.
+- Running: DP, AV, CP, RF, RM, IK (Opus 5.6), AS (Sonnet 5.6).

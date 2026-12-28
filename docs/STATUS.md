@@ -11,7 +11,8 @@ independent checker `nanoda` accepts it too, after one change to the order in wh
 (`translation/independent/README.md`). Nobody here reviewed that mathematics by hand. On top of it we have, in Lean, a list of
 implications of the form "if these open statements hold, then the goal holds". The goal is `YangMillsMassGapStrong`
 (`MassGap/GoalStrong.lean:105`): the published properties and a mass gap in the selected phase, for every compact connected
-simple group. It is not identical to Jaffe and Witten's text (`MassGap/GoalStrong.md`, section D). The strongest gap proved
+simple group. It is not identical to Jaffe and Witten's text (`MassGap/GoalStrong.md`, section D). A weakness that an outside
+paper reports for the published specification does not touch it (`yangMillsMassGapStrong_iff_ohta`, `MassGap/GoalOhta.lean`). The strongest gap proved
 without hypotheses is for SU(2) lattice theory at strong coupling, `0 <= beta <= 11/20`, on every periodic spatial slice
 (`su2_uniform_gap_eleven_twentieths`, `YangMills/TrackBK/Seed.lean`). That says nothing about the continuum limit, and no
 priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md`).
@@ -116,5 +117,4 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **SK:** the one-box reduction for every group that is not simply connected.
 - **AV:** the analytic half of `ClassBridge`: long monopole lines are rare on tori with unequal sides. The path route of `FluxPaths` is closed.
 - **RM:** the mechanism behind the 2026 proof of decay in the 2D O(n) model, tried on SU(2) in 4D (`docs/tracks/LT.md`, section 3).
-- **LT:** whether a weakness reported in the published specification touches our goal.
 - **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.

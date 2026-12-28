@@ -46,7 +46,7 @@ None of the 2026 items is peer reviewed as far as I could see. "Formalized" is t
 | [Francescato](https://github.com/altair-veyr/su2-3d-gap-area-law) | 3D SU(2), gap and area law for `β ≤ 1.80` | [README]; in `CAP.md` | bounded range, 3D |
 | [Cohen, 2+1 Hamiltonian](https://www.alphaxiv.org/abs/2612.su2-kogut-susskind-gap-bounds) | Certified gap up to intermediate coupling, six assumed hypotheses | excerpt only | its README says U(1) would pass too, so it cannot reach weak coupling in 4D |
 | [Sussman, Alpöge, 3D](https://github.com/ethanwsussman/Yang--Mills-LLM-experiment) | Confinement in 3D if one box inequality holds | second hand | the public notes put its deciding coupling above `10^(10^11)` |
-| [Ohta, 2612.40437](https://arxiv.org/abs/2612.40437) | The published *specification* does not force correlations to be linear, and its boundary clause can hold vacuously for two or more insertions. The accepted *construction* is linear and has finite mass | [text], abstract and introduction; Lean claimed | no error in the theorem. Check that `MassGap/GoalStrong` does not rely on that clause alone |
+| [Ohta, 2612.40437](https://arxiv.org/abs/2612.40437) | The published *specification* does not force correlations to be linear, and its boundary clause can hold vacuously for two or more insertions. The accepted *construction* is linear and has finite mass | [text], in full; Lean claimed, not opened | no error in the theorem. Our goal has neither gap: section 7 |
 
 ### Criteria and certificates
 
@@ -128,6 +128,55 @@ where links 1 and 4 of `p` start at the same site. This is of order `β‖F‖²
 - The 4D count and the identity in section 3 are mine, on paper. The claim about covariant frames is an estimate, not a theorem.
 - Searches were by keyword on arXiv, Zenodo and the web. Work with unusual titles can be missing.
 - Scripts: `/tmp/lt-own/count.py` (temporary, not in the project).
+
+## 7. Ohta's points against our goal
+
+**Verdict: our goal has neither gap, and this is checked in Lean.** The later release that our goal restates has a clause for each point. The earlier release (our vendored `Hierarchy.Properties`)
+has both gaps. No change to the goal is needed. Lean: `MassGap/GoalOhta.lean` in the worktree (new, no `sorry`, standard axioms).
+
+Ohta's paper ([2612.40437](https://arxiv.org/abs/2612.40437), 24 Dec 2026, not yet refereed) was read in full. It checks the **earlier** release, commit `319ecd52`. Its Lean files were not opened.
+
+### What the earlier clauses do not force
+
+1. **Linearity.** The correlations are bare functions `C_s(a; x)` of a list of fields. Quote: "Nothing in the definition or in the axioms below requires `C_s(a; x)` or `F_a` to be linear, or even to vanish,
+   in a field argument `v_j`." Our vendored text is the same: `correlation {n} : Option Character → (Fin n → Σ d, Field d) → Points n → ℂ`. Only the field map `toLabel` is linear.
+   - *Zero slots*: `C_χ*(a; x) = 0` at time-ordered `x` if some `v_j = 0`. Ohta proves: zero slots and the trace test give finite mass (Prop. III.3).
+2. **The boundary clause.** For strictly increasing `η` and tests `f_j`: `lim_{r↓0} ∫ F_a(t + irη, ξ) ∏ f_j(ξ_j, t_j) dx = W(ιa; f)`. Quote: "The integral in the boundary clause is the Bochner integral of
+   Mathlib. For a function that is not integrable it is defined to be 0." So the clause can hold with limit 0 and say nothing about `F`.
+   - Ohta: boundary values determine `F` for one insertion (Thm IV.2), but not for two or more (Thm IV.3, explicit `F`).
+3. **Finite mass** (some energy above the vacuum) then has no proof from these clauses by this route. Ohta builds no full hierarchy that violates it, and leaves open whether the other clauses (OPE) exclude one.
+   The accepted construction is multilinear and has finite mass (Thm V.2).
+
+### Our side
+
+| Point | Earlier release, `Properties` | Older goal `YangMillsMassGap` | **The goal** `YangMillsMassGapStrong` |
+|---|---|---|---|
+| Linear slots | not stated | zero slots proved in every phase at ordered times (`PhaseContinuation.zeroSlots`); full linearity not checked | stated: `TableLaws.multilinear`, every phase and the mixture. Lean: `ContinuumLimit.linearSlots` |
+| Boundary integral converges | not stated | proved in every phase (`PhaseContinuation.integrable`), from `continuous` and `growth` | stated: `PhaseSource.integrable`, with `sliceGrowth`. Lean: `ContinuumLimit.boundaryIntegrable` |
+| Finite mass | not proved | demanded: `HasMassGap.finite` | demanded, and proved for every published limit (`exists_excited_of_laws`) |
+
+- **The repairs change nothing.** `yangMillsMassGapStrong_iff_ohta`: the goal with both of Ohta's repairs added is equivalent to the goal. The same holds for `Realizes` with any extra requirement.
+- **The project had seen point 2 before**: see the comments in `Excited.lean` and at `PhaseContinuation` in `TransferPlan.lean`.
+- **Other integrals in the goal.** I read each one for the same trap and found none: they have compact tests away from the singular points, continuous integrands on a compact space, or an explicit
+  integrability clause (`TestedDifference`). This is by reading, not in Lean.
+
+### The open clauses
+
+- `OnePair` uses only the lattice measure, the couplings and the sizes. `PairDecayAlong` uses only lattice moments. Neither mentions a continuation or a limit correlation, so Ohta's points do not touch them.
+- **`PairDecayAlong` alone is weak.** It holds for a family whose insertions are all zero (`pairDecayAlong_of_zero`). Such a family does not realize the published statement (`Realizes.not_zero`).
+  The theorem that gets the goal from it (`withMassGap_of_pairDecayAlong`) assumes `Realizes`, so this is harmless. Never state the clause without it.
+- **`OnePair` does not see the insertions**, so it alone says nothing about content either. Its known freedom is the coupling, which may drift with the volume (already in `GoalStrong.md`). This is not Ohta's point.
+- Both clauses are asked of *every* realizing family. An unnatural family that realizes the statement makes them harder, not easier.
+
+### Exact text, if the owner wants it visible
+
+Not needed for strength. In `YangMillsMassGapStrong`, replace the last line by
+
+```lean
+Strong.RealizesWith B C fun T => T.theory.HasMassGap ∧ T.LinearSlots ∧ T.BoundaryIntegrable
+```
+
+with `LinearSlots` and `BoundaryIntegrable` as defined in `GoalOhta.lean`. For anything still stated with the earlier `Properties` alone, the same two clauses are a real strengthening.
 
 ## Credit
 
