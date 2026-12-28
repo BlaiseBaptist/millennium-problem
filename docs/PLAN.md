@@ -493,3 +493,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - RQ referees `GradedCore`, `Calm` first.
 - IK, interim: nanoda_lib 0.4.33 passes its small tests and rejects false proofs; the full check of the published theorem is running on littlearch.
 - Running: TN, HT, AF, FX, IK, UV, RQ (all Opus 5.6).
+
+- **FX: the SO(3) theorem for the published family is built and replayed against the compiled proof** (`translation/Translation/ReachWitness.lean`): two open clauses, no published hypothesis.
+  It still names `CoreBox`; FX adds the version with `GradedCore`.
+- FX, other groups: the filling with uniform constants and the flux with signed cochains are proved (`MassGap/FluxCover*.lean`, 1,687 lines). The assumed facts sit in one
+  structure, `FluxCover` (`FluxCoverGroup.lean`), which SU(2) → SO(3) satisfies with nothing assumed. `RuleReached` for these groups is not proved yet.
