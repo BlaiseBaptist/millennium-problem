@@ -215,4 +215,5 @@ import MassGap.CoverSeedTwist
 import MassGap.CoverSeedGap
 import MassGap.CoverSeedAll
 import MassGap.GoalOhta
+import MassGap.CoverSeedReferee
 import MassGap.Main

@@ -165,6 +165,13 @@ import MassGap
 #print axioms YangMills.yangMillsMassGapStrong_iff_ohta
 #print axioms YangMills.WilsonFamily.pairDecayAlong_of_zero
 #print axioms YangMills.Strong.Realizes.not_zero
+#print axioms YangMills.CoverSeed.Referee.twisted_free
+#print axioms YangMills.CoverSeed.Referee.not_seed_free
+#print axioms YangMills.CoverSeed.Referee.seed_const
+#print axioms YangMills.CoverSeed.Referee.not_twisted_chiral
+#print axioms YangMills.CoverSeed.Referee.flux_unique
+#print axioms YangMills.CoverSeed.Referee.cube_sum
+#print axioms YangMills.CoverSeed.Referee.one_mem_class
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
