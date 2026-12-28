@@ -131,4 +131,9 @@ import MassGap.UltraCore
 import MassGap.UltraSlice
 import MassGap.Ultra
 import MassGap.RefereeDefect
+import MassGap.FluxCoverWall
+import MassGap.FluxCoverRef
+import MassGap.FluxCoverMain
+import MassGap.FluxCoverGraded
+import MassGap.FluxCoverSmooth
 import MassGap.Main

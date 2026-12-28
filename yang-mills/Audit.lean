@@ -20,6 +20,11 @@ import MassGap
 #print axioms YangMills.RefereeDefect.seedAlongCouplings_of_oneBox
 #print axioms YangMills.RefereeDefect.su2_massGapStrong_of_oneBox
 #print axioms YangMills.RefereeDefect.localDecay_of_halfDecay
+#print axioms YangMills.FluxCover.ruleReached
+#print axioms YangMills.FluxCover.powerRare
+#print axioms YangMills.FluxCover.SO3.ruleReached
+#print axioms YangMills.FluxCover.massGapStrongFor_of_graded
+#print axioms YangMills.FluxCover.cubeExt_of_sphere
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
