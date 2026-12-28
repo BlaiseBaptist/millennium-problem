@@ -228,3 +228,13 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   `Carry` is enough: `OneStep` + `Carry` ⇒ T3 (`TrackTS/Weak.lean:44`). A decimation whose box stays below K ξ would
   need no comparison at all (`Cells.lean:114`). Track TD (Opus 5.6, high) builds such a tuned decimation.
 - Don't fund a proof of `TwoSpacing`/`Carry` before `OneStep` is settled.
+
+- CC finished (59 declarations): `OneStep` leads straight to the SU(2) goal, without calibration
+  (`MassGap/DecimationSU2.lean`, `DecimationStrong.lean`).
+- RV (internal referee) finished: no wrong theorem, but two hypotheses of that theorem were too strong and expected
+  to be false. **Corrected**: `CarriesUpTo σ 0.05` instead of a power error, and `L₀ ≥ 2`. See `MassGap/Referee.md`.
+- WL finished (56 local declarations): the locality estimate is in the published source; missing is one exact
+  identity (`copy`). Size left: a guess of 10,000-17,000 lines. Paused until the step inequality is settled.
+- Slots: WC (Opus 5.6, high) proves the step inequality at a fixed box and weak coupling; TA (Opus 5.6, medium) tunes
+  the flow to the construction itself, so that one inequality is left.
+- Running: BD, OS, NB, SC, TD, WC, TA (all Opus 5.6).
