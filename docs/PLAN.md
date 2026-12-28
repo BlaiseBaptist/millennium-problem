@@ -439,3 +439,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   of the regions, so whole time slices may be used, whose norms reflection positivity bounds by published correlations. Not checked yet.
 - DP (Opus 5.6, high) tries to lower or remove the threshold for K.
 - Running: NB, TN, FX, HT, RQ, DP, SB (all Opus 5.6). SL is wrapping up.
+
+- SL wrapped up: `cost_near` is proved (`translation/locality/StepCost.lean:452`, `:516`, replayed). `cost_cauchy` has a plan on paper only; path letters not started.
+  What a restart needs is in `MassGap/LocalityStep.md`, "Where it stopped". No agent works on this route now.
