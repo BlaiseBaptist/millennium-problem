@@ -1,0 +1,65 @@
+// Track SB: lattice gauge theory on a GPU. usage: sb jobfile out.csv ; one job per line, key=value.
+// th su2|hk|nl8|u1|z2|higgs ; S side ; box full|half|tw ; b beta list ; reps replicas per beta ; kap ; therm, blocks, sweeps (per block), or (overrelaxation per heat bath)
+// plaq=n measure every n sweeps ; loops=n ; poly=n ; flow=n (every n sweeps) ; pm plane mask (1 = plane 01 only: independent 2D tori) ; start cold|hot ; eps
+// out: th,kap,S,box,beta,quantity,value,error,bins
+mod gpu; use gpu::*; use std::collections::{HashMap,BTreeMap}; use std::io::Write; use std::time::Instant;
+type Bins=BTreeMap<String,Vec<Vec<(f64,f64)>>>; // name -> [beta][bin] (sum,count)
+fn tree(l:[u32;4],t:f64)->f64{ let f=|n:u32|(0..n).map(|k|(-2.0*t*(2.0-2.0*(2.0*std::f64::consts::PI*k as f64/n as f64).cos())).exp()).sum::<f64>(); let v:f64=l.iter().map(|&x|(1u64<<x) as f64).product(); (l.iter().map(|&x|f(1<<x)).product::<f64>()-1.0)/v }
+fn main(){ let a:Vec<String>=std::env::args().collect(); let jobs=std::fs::read_to_string(&a[1]).unwrap(); let mut out=std::fs::OpenOptions::new().create(true).append(true).open(&a[2]).unwrap(); let done=std::fs::read_to_string(format!("{}.done",a[2])).unwrap_or_default();
+ let mut g=Gpu::new(); eprintln!("gpu {}",g.name); let mut cache=HashMap::new();
+ for (jn,line) in jobs.lines().enumerate(){ let line=line.trim(); if line.is_empty()||line.starts_with('#')||done.lines().any(|x|x==line){continue} let t0=Instant::now(); job(&mut g,&mut cache,line,jn as u32,&mut out);
+  let mut f=std::fs::OpenOptions::new().create(true).append(true).open(format!("{}.done",a[2])).unwrap(); writeln!(f,"{line}").unwrap(); eprintln!("{:8.1} s  {line}",t0.elapsed().as_secs_f64()); } eprintln!("ALLDONE"); }
+fn job(g:&mut Gpu,cache:&mut HashMap<String,ash::vk::Pipeline>,line:&str,jn:u32,out:&mut std::fs::File){
+ let kv:HashMap<&str,&str>=line.split_whitespace().map(|x|x.split_once('=').unwrap()).collect(); let gs=|k:&str,d:&str|kv.get(k).copied().unwrap_or(d).to_string(); let gu=|k:&str,d:usize|kv.get(k).map(|x|x.parse::<usize>().unwrap()).unwrap_or(d); let gf=|k:&str,d:f64|kv.get(k).map(|x|x.parse::<f64>().unwrap()).unwrap_or(d);
+ let th=gs("th","su2"); let s=gu("S",8); let bx=gs("box","full"); let bl:Vec<f64>=gs("b","2.3").split(',').map(|x|x.parse().unwrap()).collect(); let reps=gu("reps",1); let kap=gf("kap",0.0); let pm=gu("pm",63) as u32;
+ let (therm,blocks,sweeps,nor)=(gu("therm",200),gu("blocks",20),gu("sweeps",100),gu("or",3)); let (mp,ml,my,mf)=(gu("plaq",0),gu("loops",0),gu("poly",0),gu("flow",0)); let cs:Vec<f64>=gs("c","0.1,0.15,0.2,0.3,0.4").split(',').map(|x|x.parse().unwrap()).collect();
+ let grp=match th.as_str(){"u1"=>1,"z2"=>2,_=>0}; let act=match th.as_str(){"hk"=>1,"nl8"=>2,_=>0}; let hig=th=="higgs"; let nor=if grp==2{0}else{nor}; let l=s.trailing_zeros(); let mut ls=[l;4]; if bx=="half"{ls[3]=l-1;} let v=1usize<<(ls.iter().sum::<u32>());
+ let nr=bl.len()*reps; let nt=v*nr; let gsz=[16u64,8,4][grp]; let chunks=nt/64; let ug=chunks/2; let seed=0x1234567u32.wrapping_mul(2*jn+1)^gu("seed",1) as u32;
+ let u=g.buf(4*nt as u64*gsz,false); let fl=mf>0&&grp!=2; let w=g.buf(if fl{4*nt as u64*gsz}else{256},false); let z=g.buf(if fl{4*nt as u64*gsz}else{256},false); let hf=g.buf(if hig{nt as u64*16}else{256},false); let acc=g.buf(ug as u64*16,false); let acch=g.buf(ug as u64*16,true);
+ let rec=8*chunks; let nrec=((48usize<<20)/(4*rec)).clamp(6,256); let o=g.buf((4*rec*nrec) as u64,true); let par=g.buf(nr as u64*16,true); let up=g.buf(4*nt as u64*gsz,true);
+ let eps=gf("eps",0.5); for r in 0..nr{let b=bl[r/reps]; unsafe{let p=(par.p as *mut f32).add(4*r); *p=b as f32;*p.add(1)=kap as f32;*p.add(2)=if bx=="tw"{1.0}else{0.0};*p.add(3)=eps as f32;}}
+ // start
+ let hot=gs("start","cold")=="hot"; let mut st=0x9E3779B97F4A7C15u64^(jn as u64*7919+gu("seed",1) as u64); let mut rn=||{st^=st<<13;st^=st>>7;st^=st<<17;(st>>40) as f32/(1u64<<24) as f32-0.5};
+ unsafe{ let p=up.p as *mut f32; let k=gsz as usize/4; for i in 0..4*nt{ if hot{ if k==1{*p.add(i)=if rn()>0.0{1.0}else{-1.0};}else{let mut q=[0.0f32;4]; let mut n=0.0; while n<0.01||n>0.25{n=0.0; for j in 0..k{q[j]=rn();n+=q[j]*q[j];}} for j in 0..k{*p.add(k*i+j)=q[j]/n.sqrt();}} }else{for j in 0..k{*p.add(k*i+j)=if j==0{1.0}else{0.0};}} } }
+ g.copy(&up,&u,4*nt as u64*gsz); if hig{ g.flush(); unsafe{let p=up.p as *mut f32; for i in 0..nt{for j in 0..4{*p.add(4*i+j)=if j==3{1.0}else{0.0};}}} g.copy(&up,&hf,nt as u64*16);} g.fill(&acc); g.flush(); g.free(&up);
+ let sa=g.set([&u,&z,&hf,&acc,&o,&par]); let sb=g.set([&w,&z,&hf,&acc,&o,&par]);
+ let mut df:Vec<(String,String)>=vec![("GRP".into(),grp.to_string()),("ACT".into(),act.to_string()),("HIG".into(),(hig as u32).to_string()),("TW".into(),((bx=="tw") as u32).to_string()),("NTT".into(),format!("{nt}u")),("HITS".into(),if act==1{"2u".into()}else{"6u".into()})]; for m in 0..4{df.push((format!("L{m}"),ls[m].to_string()));}
+ let mut mk=|k:&str,mu:usize,kind:usize|{let mut d=df.clone(); d.push((k.into(),"1".into())); d.push(("MU".into(),mu.to_string())); d.push(("KIND".into(),kind.to_string())); g.pipe("sb.comp",&d,cache)};
+ let upd:Vec<Vec<_>>=(0..2).map(|k|(0..4).map(|m|mk("K_UPD",m,k)).collect()).collect(); let ph=mk("K_HIG",0,0); let pp=mk("K_PLAQ",0,0); let pc=mk("K_CLOV",0,0); let pl=mk("K_LOOP",0,0); let py=mk("K_POLY",0,0); let fz=mk("K_FZ",0,0); let fu=mk("K_FU",0,0);
+ let nb=blocks.max(1); let mut bins:Bins=BTreeMap::new(); let nbin=nb*reps; let mut cnt=0u32; let mut pend:Vec<(char,String,u32,usize)>=vec![]; // kind, tag, offset(record), block
+ let mut lp=[0u32;16]; let mut lpn:Vec<(u32,u32)>=vec![]; for r in [2u32,s as u32/4,s as u32/8*3]{ if r<2{continue} for q in [(r,r),(r,r-1),(r-1,r-1)]{ if q.1>0&&2*r<=s as u32&&!lpn.contains(&q)&&lpn.len()<8{lpn.push(q);} } } assert!(lpn.iter().all(|q|q.0<=64&&q.1<=64)); for (i,q) in lpn.iter().enumerate(){lp[2*i]=q.0;lp[2*i+1]=q.1;}
+ let base=Push{pmask:pm,seed,lp,..Default::default()}; let cost=nt*4; let lim=(100_000_000/cost).max(8); let np=6.0*v as f64; let planes=pm.count_ones() as f64; let sides:Vec<usize>=ls.iter().map(|x|1usize<<x).collect(); let nper=v/64; let sl=sides[3]; let cps=nper/sl;
+ let mut add=|bins:&mut Bins,n:&str,rep:usize,blk:usize,x:f64|{let e=bins.entry(n.to_string()).or_insert_with(||vec![vec![(0.0,0.0);nbin];bl.len()]); let c=&mut e[rep/reps][(rep%reps)*nb+blk]; c.0+=x;c.1+=1.0;};
+ let ptr=o.p as *const f32; let harvest=|bins:&mut Bins,pend:&mut Vec<(char,String,u32,usize)>,add:&mut dyn FnMut(&mut Bins,&str,usize,usize,f64)|{ for (k,tag,rc,blk) in pend.drain(..){ let off=rc as usize*rec; let get=|i:usize|unsafe{*ptr.add(off+i) as f64}; for r in 0..nr{ let c0=r*nper; match k{
+   'p'=>{let mut q=[0.0;4]; for c in 0..nper{for j in 0..4{q[j]+=get(4*(c0+c)+j);}} let n=planes*v as f64; add(bins,"P",r,blk,q[0]/n);add(bins,"P2",r,blk,q[1]/n);add(bins,"d",r,blk,q[2]/n);add(bins,"dd",r,blk,(q[2]/n).powi(2));}
+   'l'=>{let mut q=[0.0;8]; for c in 0..nper{for j in 0..8{q[j]+=get(8*(c0+c)+j);}} for (j,x) in lpn.iter().enumerate(){add(bins,&format!("W{tag}_{}_{}",x.0,x.1),r,blk,q[j]/np);}}
+   'y'=>{let mut q=[0.0;8]; for c in 0..nper{for j in 0..8{q[j]+=get(8*(c0+c)+j);}} let mut e=[0.0;4]; for m in 0..4{let n=(v/sides[m]) as f64; let x=q[m]/n; let nm=if m==3&&bx=="half"{"s"}else{""}; if nm=="s"{add(bins,&format!("L2{tag}s"),r,blk,x*x);add(bins,&format!("L4{tag}s"),r,blk,x.powi(4));add(bins,&format!("La{tag}s"),r,blk,q[4+m]/n);}else{e[0]+=x*x;e[1]+=x.powi(4);e[2]+=q[4+m]/n;e[3]+=1.0;}} for j in 0..3{add(bins,&format!("{}{tag}",["L2","L4","La"][j]),r,blk,e[j]/e[3]);}}
+   _=>{let mut q=[0.0;4]; let mut es=vec![0.0;sl]; for t in 0..sl{for c in 0..cps{let i=4*(c0+t*cps+c); for j in 0..4{q[j]+=get(i+j);} es[t]+=get(i)+get(i+1);}} let n=v as f64; add(bins,&format!("e{tag}"),r,blk,(q[0]+q[1])/(6.0*n)); add(bins,&format!("ec{tag}"),r,blk,q[2]/(6.0*n)); add(bins,&format!("Q2{tag}"),r,blk,q[3]*q[3]); add(bins,&format!("Qa{tag}"),r,blk,q[3].abs());
+     let w=(sl as f64)/(6.0*n); for (nm,d) in [("C0",0),("C4",sl/4),("C2",sl/2)]{let mut x=0.0; for t in 0..sl{x+=es[t]*es[(t+d)%sl];} add(bins,&format!("{nm}{tag}"),r,blk,x/sl as f64*w*w);}} }}}};
+ let ct:Vec<f64>=cs.iter().map(|c|(c*s as f64).powi(2)/8.0).collect();
+ for blk in 0..=nb{ // block 0 is thermalisation
+  let n=if blk==0{therm}else{sweeps}; for sw in 1..=n{
+   for k in 0..=nor{ for m in 0..4{for p in 0..2{ let mut x=base; x.sweep=cnt; x.parity=p; g.run(upd[(k>0) as usize][m],sa,x,ug as u32);} } if hig{for p in 0..2{let mut x=base;x.sweep=cnt;x.parity=p;g.run(ph,sa,x,ug as u32);}} cnt+=1; }
+   if blk==0{ if g.n>lim{g.flush();} continue } let b0=blk-1;
+   macro_rules! room{()=>{if pend.len()>=nrec{g.flush();harvest(&mut bins,&mut pend,&mut add);}}}
+   macro_rules! meas{($p:expr,$s:expr,$k:expr,$t:expr)=>{{room!(); let i=pend.len() as u32; let mut x=base; x.off=i*rec as u32; g.run($p,$s,x,chunks as u32); pend.push(($k,$t,i,b0));}}}
+   if mp>0&&sw%mp==0{meas!(pp,sa,'p',String::new());} if ml>0&&sw%ml==0{meas!(pl,sa,'l',String::new());} if my>0&&sw%my==0{meas!(py,sa,'y',String::new());}
+   if fl&&sw%mf==0{ g.copy(&u,&w,4*nt as u64*gsz); let mut t=0.0f64; for (i,&tt) in ct.iter().enumerate(){ while tt-t>1e-9{ let stage=if t<1.0-1e-9{tt.min(1.0)}else{tt}; let h=if t<1.0-1e-9{0.05}else{0.125}; let ns=((stage-t)/h-1e-6).ceil().max(1.0); let e=(stage-t)/ns; for _ in 0..ns as usize{ for (a,b) in [(0.25,0.0),(8.0/9.0,-17.0/9.0),(0.75,-1.0)]{let mut x=base;x.a=(a*e) as f32;x.b=b as f32;g.run(fz,sb,x,chunks as u32);g.run(fu,sb,x,chunks as u32);} if g.n>lim{g.flush();} } t=stage; }
+      let tag=format!("@{}",cs[i]); meas!(pc,sb,'c',tag.clone()); if i==1||i==3{meas!(pl,sb,'l',tag.clone());meas!(py,sb,'y',tag);} } }
+   if g.n>lim{g.flush();harvest(&mut bins,&mut pend,&mut add);} }
+  g.copy(&acc,&acch,ug as u64*16); g.fill(&acc); g.flush(); harvest(&mut bins,&mut pend,&mut add);
+  if blk>0{ let q=acch.p as *const f64; for r in 0..nr{ let (mut a,mut b)=(0.0,0.0); for c in 0..nper/2{unsafe{a+=*q.add(2*(r*nper/2+c));b+=*q.add(2*(r*nper/2+c)+1);}} let n=4.0*planes*v as f64*(sweeps*(nor+1)) as f64; add(&mut bins,"f",r,blk-1,a/n);add(&mut bins,"z",r,blk-1,b/n);} } }
+ // jackknife
+ let dimg=if grp==0{3.0}else{1.0}; for (ib,b) in bl.iter().enumerate(){ let mut wr=|n:&str,v:f64,e:f64,k:usize|{writeln!(out,"{th},{kap},{s},{bx},{b},{n},{v:.9e},{e:.3e},{k}").unwrap();};
+  let nj=nbin.min(100); let col=|n:&str|->Option<Vec<(f64,f64)>>{ bins.get(n).map(|x|{let mut o=vec![(0.0,0.0);nj]; for (i,c) in x[ib].iter().enumerate(){let k=i*nj/nbin;o[k].0+=c.0;o[k].1+=c.1;} o}) };
+  let jk=|cols:&[Vec<(f64,f64)>],f:&dyn Fn(&[f64])->f64|->(f64,f64){ let tot:Vec<(f64,f64)>=cols.iter().map(|c|c.iter().fold((0.0,0.0),|a,b|(a.0+b.0,a.1+b.1))).collect(); let m=f(&tot.iter().map(|t|t.0/t.1).collect::<Vec<_>>()); let js:Vec<f64>=(0..nj).map(|k|f(&(0..cols.len()).map(|i|(tot[i].0-cols[i][k].0)/(tot[i].1-cols[i][k].1)).collect::<Vec<_>>())).collect(); let a=js.iter().sum::<f64>()/nj as f64; (m,(js.iter().map(|x|(x-a).powi(2)).sum::<f64>()*(nj as f64-1.0)/nj as f64).sqrt()) };
+  if nj<4{for n in bins.keys(){let c=col(n).unwrap(); let t=c.iter().fold((0.0,0.0),|a,b|(a.0+b.0,a.1+b.1)); wr(n,t.0/t.1,-1.0,nj);} continue}
+  for n in bins.keys(){ let (m,e)=jk(&[col(n).unwrap()],&|x|x[0]); wr(n,m,e,nj); }
+  // control variate: f - c z, mean of z is zero
+  { let (cf,cz)=(&bins["f"][ib],&bins["z"][ib]); let n=cf.len() as f64; let av=|c:&Vec<(f64,f64)>|c.iter().map(|x|x.0/x.1).sum::<f64>()/n; let (mf,mz)=(av(cf),av(cz)); if act==0&&!hig&&grp!=2{ let (mut a,mut b)=(0.0,0.0); for i in 0..cf.len(){let (x,y)=(cf[i].0/cf[i].1-mf,cz[i].0/cz[i].1-mz);a+=x*y;b+=y*y;} let c=if b>0.0{a/b}else{0.0}; let (m,e)=jk(&[col("f").unwrap(),col("z").unwrap()],&|x|x[0]-c*x[1]); wr("fcv",m,e,nj);} }
+  if let (Some(a),Some(c))=(col("d"),col("dd")){let k=planes*v as f64; let (m,e)=jk(&[a,c],&|x|(x[1]-x[0]*x[0])*k); wr("var",m,e,nj);}
+  for (i,c) in cs.iter().enumerate(){ let nn=tree(ls,ct[i]); for (n,nm) in [("e","u"),("ec","uc")]{ if let Some(x)=col(&format!("{n}@{c}")){let (m,e)=jk(&[x],&|x|4.0*x[0]/(dimg*nn)); wr(&format!("{nm}@{c}"),m,e,nj);} }
+    if let (Some(e),Some(x4),Some(x2),Some(x0))=(col(&format!("e@{c}")),col(&format!("C4@{c}")),col(&format!("C2@{c}")),col(&format!("C0@{c}"))){let (m,s)=jk(&[e.clone(),x4.clone(),x0.clone()],&|x|(x[1]-x[0]*x[0])/(x[2]-x[0]*x[0])); wr(&format!("r4@{c}"),m,s,nj); let (m,s)=jk(&[e,x2,x0],&|x|(x[1]-x[0]*x[0])/(x[2]-x[0]*x[0])); wr(&format!("r2@{c}"),m,s,nj);} }
+  for t in ["".to_string(),format!("@{}",cs.get(1).unwrap_or(&0.0)),format!("@{}",cs.get(3).unwrap_or(&0.0))]{ for r in [2,s/4,s/8*3]{ if r<2{continue} let n=|a:usize,b:usize|format!("W{t}_{a}_{b}"); if let (Some(a),Some(b),Some(c))=(col(&n(r,r)),col(&n(r,r-1)),col(&n(r-1,r-1))){let (m,e)=jk(&[a,b,c],&|x|-(x[0]*x[2]/(x[1]*x[1])).ln()); wr(&format!("chi{t}_{r}"),m,e,nj);} }
+    if let (Some(a),Some(b))=(col(&format!("L2{t}")),col(&format!("L4{t}"))){let (m,e)=jk(&[a,b],&|x|x[1]/(x[0]*x[0])); wr(&format!("bL{t}"),m,e,nj);} } }
+ out.flush().unwrap(); g.free_sets(&[sa,sb]); for b in [&u,&w,&z,&hf,&acc,&acch,&o,&par]{g.free(b);} }

@@ -1,0 +1,57 @@
+BLX
+    su2w 4.0 8 value-c = -0.149 +- 0.015 rejects
+    su2w 6.0 8 value-c = -0.281 +- 0.017 rejects
+    su2w 12.0 8 value-c = -0.376 +- 0.022 rejects
+    su2w 24.0 8 value-c = -0.438 +- 0.038 rejects
+    su2w 4.0 16 value-c = -0.118 +- 0.050 rejects
+    su2w 6.0 16 value-c = -0.258 +- 0.060 rejects
+    su2w 12.0 16 value-c = -0.391 +- 0.084 rejects
+    su2w 24.0 16 value-c = -0.463 +- 0.089 rejects
+    hig0.68 2.7 16 value-c = 0.035 +- 0.070 ACCEPTS
+    hig0.7 2.7 8 value-c = -0.022 +- 0.034 rejects
+    hig0.7 2.7 16 value-c = -0.205 +- 0.095 rejects
+    hig0.75 2.5 8 value-c = 0.006 +- 0.027 ACCEPTS
+CXb
+    su2w 4.0 8 value-c = -0.048 +- 0.010 rejects
+    su2w 6.0 8 value-c = -0.178 +- 0.008 rejects
+    su2w 12.0 8 value-c = -0.309 +- 0.009 rejects
+    su2w 24.0 8 value-c = -0.353 +- 0.009 rejects
+    su2w 4.0 16 value-c = -0.210 +- 0.039 rejects
+    su2w 6.0 16 value-c = -0.348 +- 0.040 rejects
+    su2w 12.0 16 value-c = -0.429 +- 0.030 rejects
+    su2w 24.0 16 value-c = -0.524 +- 0.035 rejects
+    hig0.7 2.7 8 value-c = -0.035 +- 0.019 rejects
+    hig0.7 3.0 8 value-c = -0.032 +- 0.014 rejects
+    hig0.75 2.7 8 value-c = -0.012 +- 0.016 rejects
+CYb
+    su2w 4.0 8 value-c = -0.007 +- 0.019 rejects
+    su2w 6.0 8 value-c = -0.130 +- 0.017 rejects
+    su2w 12.0 8 value-c = -0.276 +- 0.018 rejects
+    su2w 24.0 8 value-c = -0.313 +- 0.017 rejects
+    su2w 4.0 16 value-c = -0.035 +- 0.078 rejects
+    su2w 6.0 16 value-c = -0.103 +- 0.080 rejects
+    su2w 12.0 16 value-c = -0.107 +- 0.060 rejects
+    su2w 24.0 16 value-c = -0.226 +- 0.070 rejects
+CYu2
+    su2w 4.0 8 value-c = -0.430 +- 0.022 rejects
+    su2w 6.0 8 value-c = -0.968 +- 0.021 rejects
+    su2w 12.0 8 value-c = -1.820 +- 0.023 rejects
+    su2w 24.0 8 value-c = -2.544 +- 0.023 rejects
+    su2w 4.0 16 value-c = -0.439 +- 0.081 rejects
+    su2w 6.0 16 value-c = -0.923 +- 0.095 rejects
+    su2w 12.0 16 value-c = -1.576 +- 0.082 rejects
+    su2w 24.0 16 value-c = -2.408 +- 0.094 rejects
+u4/u3
+    su2w 4.0 8 value-c = 0.006 +- 0.002 ACCEPTS
+    su2w 6.0 8 value-c = -0.011 +- 0.002 rejects
+    su2w 12.0 8 value-c = -0.023 +- 0.002 rejects
+    su2w 24.0 8 value-c = -0.025 +- 0.002 rejects
+    su2w 6.0 16 value-c = 0.002 +- 0.006 ACCEPTS
+    su2w 12.0 16 value-c = -0.003 +- 0.005 rejects
+    su2w 24.0 16 value-c = -0.011 +- 0.006 rejects
+    hig0.68 2.7 16 value-c = -0.022 +- 0.007 rejects
+with C replaced by its free value 3/4, points where the next doubling does not descend (S=16) or the last scale (S=32), hig0.68, hig0.7 at beta 2.7:
+    hig0.68 16 measured C 1.285(0.036) CXb +0.42 CYb +0.84 CYu2 +0.85
+    hig0.68 32 measured C 1.309(0.100) CXb +0.34 CYb +0.75 CYu2 +0.61
+    hig0.7 16 measured C 1.130(0.041) CXb +0.19 CYb +0.47 CYu2 +0.32
+    hig0.7 32 measured C 1.091(0.087) CXb -0.16 CYb +0.14 CYu2 -0.17

@@ -171,8 +171,10 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 - **SX** (a certified box of side 2, `docs/tracks/SX.md`): no certificate; the proved range stays `β ≤ 16/25`. A new design doubles the box one side at a time and needs an upper bound for `Z(2⁴)` only (paper; without the sectors `defect_two_le`, `YangMills/TrackSX/Chain.lean`, Lean). It is forecast to reach about `β = 0.84` in a day of computing (estimate with one guessed factor); most of the 4D code is not written. At 0.94 it misses.
 
+- **SB** (the search for a separating inequality, on real 4D data, `docs/tracks/SB.md`): dead (computed). Of 167,496 fixed forms and 200 genetic runs none is a candidate; the 23 left by the kill tests mostly restate how the coupling runs inside one box. Not simulated: 5D, conformal window, stacked theories, field `W`.
+  Near its transition, SU(2) with an adjoint Higgs field looks like pure SU(2) in a small box and stops descending in a larger one, so no strict inequality at a single scale can promise the next steps (paper). Kept: the data table `YangMills/TrackSB/num/features.csv`, with `D` for SU(2) integrated up to the box `8 × 16³` against `16⁴`.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes).
-- Others: **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

@@ -1,0 +1,8 @@
+th=su2 S=16 box=full b=2.3,2.5,2.7,3 reps=4 therm=500 blocks=10 sweeps=300 plaq=20 seed=3
+th=su2 S=16 box=half b=2.3,2.5,2.7,3 reps=8 therm=500 blocks=10 sweeps=300 plaq=20 seed=3
+th=su2 S=32 box=full b=2.5 reps=1 therm=200 blocks=8 sweeps=50 flow=50 plaq=10 seed=3
+th=su2 S=32 box=full b=2.5 reps=1 therm=200 blocks=10 sweeps=300 seed=4
+th=hk S=16 box=full b=2.3,2.6 reps=8 therm=100 blocks=10 sweeps=50 seed=3
+th=higgs kap=2 S=16 box=full b=2.5,3 reps=8 therm=100 blocks=10 sweeps=50 flow=50 seed=3
+th=u1 S=32 box=full b=1.1,2 reps=1 therm=200 blocks=8 sweeps=50 flow=50 seed=3
+th=u1 S=64 box=full b=1.1 reps=1 therm=30 blocks=4 sweeps=10 flow=10 seed=3 c=0.1,0.15,0.2,0.3

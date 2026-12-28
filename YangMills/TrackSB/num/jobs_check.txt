@@ -1,0 +1,17 @@
+th=su2 S=4 box=full b=1.7,6 pm=1 reps=1024 therm=200 blocks=10 sweeps=200 plaq=5
+th=hk S=4 box=full b=1.7,6 pm=1 reps=1024 therm=200 blocks=10 sweeps=200 plaq=5
+th=nl8 S=4 box=full b=1.7,6 pm=1 reps=1024 therm=400 blocks=10 sweeps=200 plaq=5 eps=0.7
+th=u1 S=4 box=full b=1.7,6 pm=1 reps=1024 therm=200 blocks=10 sweeps=200 plaq=5
+th=z2 S=4 box=full b=0.6,1.2 pm=1 reps=1024 therm=600 blocks=10 sweeps=400 plaq=5
+th=su2 S=4 box=full b=1.8,2.3,3 reps=1024 therm=300 blocks=10 sweeps=200 plaq=5 poly=5 loops=20
+th=su2 S=4 box=half b=1.8,2.3,3 reps=1024 therm=300 blocks=10 sweeps=200 plaq=5
+th=hk S=4 box=full b=2.2 reps=1024 therm=300 blocks=10 sweeps=200 plaq=5
+th=hk S=4 box=half b=2.2 reps=1024 therm=300 blocks=10 sweeps=200 plaq=5
+th=nl8 S=4 box=full b=2,6 reps=1024 therm=1000 blocks=10 sweeps=200 plaq=5 eps=0.5
+th=u1 S=4 box=full b=0.9,1.5 reps=1024 therm=300 blocks=10 sweeps=200 plaq=5
+th=u1 S=4 box=half b=0.9,1.5 reps=1024 therm=300 blocks=10 sweeps=200 plaq=5
+th=z2 S=4 box=full b=0.4,0.6 reps=1024 therm=600 blocks=10 sweeps=400 plaq=5
+th=higgs kap=2 S=4 box=full b=1.5,2.5 reps=1024 therm=600 blocks=10 sweeps=300 plaq=5
+th=higgs kap=2 S=4 box=half b=1.5,2.5 reps=1024 therm=600 blocks=10 sweeps=300 plaq=5
+th=u1 S=16 b=100 reps=8 therm=300 blocks=8 sweeps=100 flow=50
+th=su2 S=16 b=100 reps=8 therm=300 blocks=8 sweeps=100 flow=50

@@ -1,0 +1,38 @@
+th=su2 S=8 b=4,6,12,24 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=41
+th=su2 S=8 box=half b=4,6,12,24 reps=64 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=41
+th=su2 S=16 b=4,6,12,24 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=41
+th=su2 S=16 box=half b=4,6,12,24 reps=8 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=41
+th=higgs kap=0.4 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.4 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.4 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.5 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.5 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.5 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.6 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.6 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.6 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.7 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.7 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.7 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.75 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.75 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.75 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.8 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.8 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.8 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.85 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.85 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.85 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.9 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=0.9 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=0.9 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=1.0 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=1.0 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=1.0 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=1.2 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+th=higgs kap=1.2 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+th=higgs kap=1.2 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+th=higgs kap=0.6 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+th=higgs kap=0.7 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+th=higgs kap=0.8 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+th=higgs kap=0.9 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42

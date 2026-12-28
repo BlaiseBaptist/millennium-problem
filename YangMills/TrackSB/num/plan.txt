@@ -1,0 +1,42 @@
+Track SB. Fixed 2026-12-28 after the pilot (pilot.csv) and before any production run. Only the pilot rows had been seen.
+NAMES  S = side of the full box S^4; half box (S/2) x S^3; tw = full box with one centre twist in plane 01. D(S) = 2 log Z(half) - log Z(full); S = 4L of the clause.
+PILOT  error of dD/dbeta for SU(2) Wilson per 24 s and coupling (both boxes, with the Schwinger-Dyson control variate): S=8 about 0.2, S=16 about 3.2, S=32 about 25.
+  KEPT  D for S=4,8,16 (Wilson), S=4,8 (other weights and groups); twist cost there; flow coupling u at c=sqrt(8t)/S=0.1..0.4; Creutz ratios on flowed links; Polyakov moments;
+        charge; action variance; correlator of the flowed action density at S/4.
+  DROPPED  direct D at S>=32 (100 times too noisy); raw plaquette correlators; correlator at S/2 (no signal); D across the transition of nl8 at S>=8 (hysteresis).
+  U(1), Higgs phase: D at S>=16 from D = (3/2) log(2 pi / u) + C(S), u the measured flow coupling at c=0.3 (times 3 for the Higgs theory, one photon out of three colours),
+        C(S) the exact constants of TrackSI/num/u1weak.txt. Checked against integration at S=4,8. SU(2) at S=32: D read off the measured curve D against u of S=16. Both are marked "derived".
+SYSTEMS  good: SU(2) Wilson beta 2.0..3.0; SU(2) heat kernel 1.9..2.7. bad, massless: U(1) beta 1.05..3; SU(2)+adjoint Higgs kappa=2, beta 2..3.5.
+  later tests: nl8 = exp(b((1+t)/2)^8) on the weak side; Z2 below and above its transition (exact D limit, no flow); stacked = sum of two SU(2) copies at different scales (additive features).
+FEATURES at ONE scale S: u2,u3,u4 (u at c=.2,.3,.4), X=(S/4)^2 chi(S/4,S/4) at c=.15, Y= the same at c=.3, L=<P^2>, B=<P^4>/<P^2>^2 (c=.3), q=<Q^2> (c=.3), r=correlator ratio at S/4 (c=.3),
+  h = u3(half)/u3(full), D, E = beta dD/dbeta, T = twist cost; local: A=-log P, C = beta^2 Var/plaquettes, beta.
+CLASSES  L: a1 y1+a2 y2+a3 y3 >= c, y in {x, log x}, a in {+-1,+-2}, up to 3 different features (as Track SI).
+  G: genetic search over expressions with at most 9 nodes (+ - * / log sqrt, features, constants 1,2,3), 200 runs of 20,000 evaluations; the best 200 different ones are kept.
+SEPARATES  train = Wilson at alternate couplings, S=8,16, against U(1), Higgs at alternate couplings: gap between the classes above 0 after 2 sigma on both sides and at least 0.05 of the spread.
+  held out = heat kernel (all), Wilson at the other couplings, every S=32 and S=64 point, with the same constant c (middle of the gap); no violation beyond 2 sigma on good, no bad point accepted by more than 2 sigma.
+PLACEBO  Wilson against heat kernel, same classes. CHANCE  the same count with labels permuted over curves (theory, beta), 20 permutations; the expected number of chance passes is their mean.
+MATTERS  over all points of all theories with 0.058 <= D(S) <= U (U = largest D of the good set) and inequality true: D(2S) <= D(S) - 0.05 within 2 sigma, S >= 8. And the inequality must hold again at 2S for the good set.
+DISGUISE  drop = D(S)-D(2S), shift = 1/u3(S) - 1/u3(2S). The inequality is descent in other words if it contains both D and E, or if its left side is explained by a quadratic function of (drop, shift) with R^2 >= 0.9 over all points.
+  It must be possible to write it at a single scale (true for all of L and G by construction).
+SWAP  for every survivor: a theory with (nearly) the same features at S and another next step. Pairs of points nearest to each other in features across theories are listed.
+KILL  nl8, Z2 above its transition and the Higgs theory (a pure SU(2) action by EN.md) must each violate it at a named place; stacked too, or the step that fails is named.
+
+ADDENDUM, 2026-12-28 about 14:35, written after a trial of the search code on the first 35 of 75 jobs (so NOT blind to the main data) and before any run of jobs4.txt.
+FLAW   MATTERS as fixed above is empty: a rule that separates the labels accepts only SU(2) points, and those descend. 3337 of 3337 held-out rules passed it. DISGUISE by R^2 hardly removes anything either. Three tests are added.
+ A1 weak coupling: a survivor must also hold for SU(2) Wilson at beta = 4, 6, 12, 24, S = 8, 16 (a bound along the continuum limit has to). Fails if violated by more than 2 sigma.
+ A2 three photons: U(1)^3 with a loop charged under all three must violate it. Exact map from the U(1) data: X,Y,A,C,D,E,T times 3; L -> L^3, B -> B^3; u,r,h,beta unchanged; q times 3. Fails if a point with beta >= 1.05 is accepted by more than 2 sigma.
+ A3 near-critical Higgs theory (pure SU(2) with loops, EN.md): kappa scan at beta = 2.5, 2.7, 3, S = 8, 16, 32. Photon side = u3 falls from S=16 to S=32 by more than 2 sigma. A survivor that accepts such a theory at S = 8 or 16 by more than 2 sigma does not imply descent.
+ A survivor of all of A1-A3 is reported as open, with its form examined by hand.
+BUG    heat kernel: the derivative of log w was 0/0 when a plaquette was exactly 1 in single precision. Links were updated correctly. Rows f, d, dd, var of the heat kernel from before the fix are dropped if they hit the outlier (of order 1e10), and all are repeated (jobs3.txt).
+
+ADDENDUM 2, 2026-12-28 about 18:20, AFTER the full search (69 class-L survivors of A1-A3, no class-G survivor) and before jobs6.txt. Two targeted tests, suggested by the form of the survivors, so post hoc.
+ A4 U(1) at beta = 6, 12, 24, S = 8, 16 must be violated: the coupling of a photon is free, so a rule with the bare beta must not start to accept it. Fails if a point is accepted by more than 2 sigma.
+ A5 kappa = 0.64, 0.66, 0.68 at beta = 2.7, S = 8, 16, 32: closer to the transition. Same criterion as A3 (photon side = u3 falls from 16 to 32 by more than 2 sigma; accepted at S = 8 or 16 by more than 2 sigma = killed).
+ The prediction before the run: A4 removes the rules with +beta or +log beta, A5 removes those with u4/u3.
+
+ADDENDUM 3, 2026-12-28 about 18:35, AFTER seeing that A1-A5 leave no survivor. A3 and A5 were too strict: kappa = 0.68 still descends from S=8 to 16 and stops from 16 to 32,
+ so accepting it at S = 8 is correct. Corrected criterion A3c (replaces A3 and A5): a rule is killed only if it accepts a scan point (kappa <> 2) at S = 8 or 16 by more than 2 sigma where u3(2S) < u3(S) by more than 2 sigma,
+ that is, where the very next doubling does not descend. This can only revive rules. A1, A2, A4 unchanged.
+ POSITIVE CONTROL: the two-scale rule log u3(2S) - log u3(S) >= c (descent itself) is put through the same stages; it must pass, or the tests reject the truth.
+ RESULT OF THE CONTROL (seen before the next step): the control passes A2, A3c, A4 but fails A1 at beta >= 4, S = 8: at weak coupling the coupling runs slowly, so no fixed c works. A1 is therefore not used to kill; counts without it are given.
+ LAST STEP: list the rules that pass A2, A3c, A4 by the features they use, and regress their left sides on log u3(2S)/u3(S) alone, over all points (post hoc).

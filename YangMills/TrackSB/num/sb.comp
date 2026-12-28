@@ -1,0 +1,234 @@
+#version 460
+// Track SB. One source for all kernels. Defines: GRP 0 SU(2), 1 U(1), 2 Z2; ACT 0 Wilson exp(b t), 1 heat kernel, 2 exp(b((1+t)/2)^8);
+// HIG adjoint Higgs field; TW centre twist flag per replica; L0..L3 log2 of the sides; NTT = replicas * volume; K_* the kernel.
+#extension GL_EXT_shader_explicit_arithmetic_types_float64 : enable
+#extension GL_KHR_shader_subgroup_arithmetic : enable
+#extension GL_KHR_shader_subgroup_basic : enable
+#extension GL_EXT_control_flow_attributes : enable
+layout(local_size_x=64) in;
+#if GRP==0
+#define G vec4
+#elif GRP==1
+#define G vec2
+#else
+#define G float
+#endif
+layout(std430,binding=0) buffer B0 { G u[]; };
+layout(std430,binding=1) buffer B1 { G z[]; };
+layout(std430,binding=2) buffer B2 { vec4 hf[]; };
+layout(std430,binding=3) buffer B3 { double acc[]; };
+layout(std430,binding=4) buffer B4 { float o[]; };
+layout(std430,binding=5) readonly buffer B5 { vec4 par[]; }; // beta, kappa, twist, metropolis step
+layout(push_constant) uniform PC { uint sweep, parity, off, gx; float a, b; uint pmask, seed; uvec4 lp[4]; };
+const uint V=1u<<(L0+L1+L2+L3);
+#define UN(m) ((m)==0?1u:(m)==1?(1u<<L0):(m)==2?(1u<<(L0+L1)):(1u<<(L0+L1+L2)))
+#define LG(m) ((m)==0?L0:(m)==1?L1:(m)==2?L2:L3)
+#define MK(m) (((1u<<LG(m))-1u)*UN(m))
+uint up(uint s,int m){ return (s&~MK(m))|((s+UN(m))&MK(m)); }
+uint dn(uint s,int m){ return (s&~MK(m))|((s-UN(m))&MK(m)); }
+uint base;
+G U(int m,uint s){ return u[uint(m)*NTT+base+s]; }
+#if GRP==0
+G mul(G a,G b){ return vec4(a.x*b.x-dot(a.yzw,b.yzw), a.x*b.yzw+b.x*a.yzw+cross(a.yzw,b.yzw)); }
+G cj(G a){ return vec4(a.x,-a.yzw); }
+float re(G a){ return a.x; }
+float im2(G a){ return dot(a.yzw,a.yzw); }
+G one(){ return vec4(1,0,0,0); }
+const float DIM=3.0;
+#elif GRP==1
+G mul(G a,G b){ return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x); }
+G cj(G a){ return vec2(a.x,-a.y); }
+float re(G a){ return a.x; }
+float im2(G a){ return a.y*a.y; }
+G one(){ return vec2(1,0); }
+const float DIM=1.0;
+#else
+G mul(G a,G b){ return a*b; }
+G cj(G a){ return a; }
+float re(G a){ return a; }
+float im2(G a){ return 0.0; }
+G one(){ return 1.0; }
+const float DIM=1.0;
+#endif
+int plane(int m,int n){ int a=min(m,n),b=max(m,n); return a==0?b-1:(a==1?b+1:5); }
+bool on(int m,int n){ return ((pmask>>uint(plane(m,n)))&1u)!=0u; }
+float sg(uint corner,int m,int n,float tw){
+#if TW
+  if(tw>0.5&&plane(m,n)==0&&(corner&(MK(0)|MK(1)))==0u) return -1.0;
+#endif
+  return 1.0; }
+// log weight and its derivative in beta
+const float PI=3.14159265358979;
+float lw(float b,float t){
+#if ACT==0
+  return b*t;
+#elif ACT==1
+  t=clamp(t,-0.99999,1.0); float s2=1.0-t*t; if(t>0.99999){ return b*(t-1.0); } float x=acos(t); float e=exp(-2.0*PI*b*(PI-x));
+  return -0.5*b*x*x+log(max((x-(2.0*PI-x)*e),1e-30)/sqrt(s2));
+#else
+  float h=0.5*(1.0+t); h*=h; h*=h; h*=h; return b*h;
+#endif
+}
+float dw(float b,float t){
+#if ACT==0
+  return t;
+#elif ACT==1
+  t=clamp(t,-0.99999,1.0); float x=t>0.99999?sqrt(2.0*(1.0-t)):acos(t); if(x<0.3) return -0.5*x*x; /* image term below exp(-17 b); at x = 0 it was 0/0 */ float e=exp(-2.0*PI*b*(PI-x));
+  return -0.5*x*x+(2.0*PI-x)*2.0*PI*(PI-x)*e/max(x-(2.0*PI-x)*e,1e-30);
+#else
+  float h=0.5*(1.0+t); h*=h; h*=h; h*=h; return h;
+#endif
+}
+uvec4 philox(uvec4 c,uvec2 k){ [[unroll]] for(int i=0;i<7;i++){ uint h0,l0,h1,l1; umulExtended(0xD2511F53u,c.x,h0,l0); umulExtended(0xCD9E8D57u,c.z,h1,l1);
+  c=uvec4(h1^c.y^k.x,l1,h0^c.w^k.y,l0); k+=uvec2(0x9E3779B9u,0xBB67AE85u);} return c; }
+uint rs; vec4 rnd(uint i,uint tag){ uvec4 r=philox(uvec4(rs,sweep,tag,i),uvec2(seed,0x5bd1e995u)); return (vec4(r)+0.5)*2.3283064365386963e-10; }
+shared vec4 sh[64];
+vec4 redu(vec4 v){ vec4 s=subgroupAdd(v); if(subgroupElect()) sh[gl_SubgroupID]=s; barrier(); vec4 r=vec4(0); if(gl_LocalInvocationIndex==0u) for(uint i=0u;i<gl_NumSubgroups;i++) r+=sh[i]; barrier(); return r; }
+uint gid(){ return gl_WorkGroupID.y*gx+gl_WorkGroupID.x; }
+vec3 dir(vec2 r){ float c=2.0*r.x-1.0,s=sqrt(max(0.0,1.0-c*c)),p=2.0*PI*r.y; return vec3(c,s*cos(p),s*sin(p)); }
+bool vm(float k,uint tag,out float th){ // von Mises angle, Best-Fisher
+  float ta=1.0+sqrt(1.0+4.0*k*k); float rho=(ta-sqrt(2.0*ta))/(2.0*k); float r=(1.0+rho*rho)/(2.0*rho); th=0.0;
+  for(uint i=0u;i<12u;i++){ vec4 q=rnd(i,tag); float zz=cos(PI*q.x); float f=(1.0+r*zz)/(r+zz); float c=k*(r-f);
+    if(c*(2.0-c)>q.y||log(c/q.y)+1.0-c>=0.0){ th=acos(clamp(f,-1.0,1.0))*(q.z<0.5?-1.0:1.0); return true; } } return false; }
+#if GRP==0
+bool kp(float al,uint tag,out vec4 a){ // Kennedy-Pendleton: density sqrt(1-a0^2) exp(al a0)
+  a=one(); for(uint i=0u;i<8u;i++){ vec4 r=rnd(i,tag); float c=cos(2.0*PI*r.y); float d=-(log(r.x)+c*c*log(r.z))/al;
+    if(r.w*r.w<=1.0-0.5*d){ vec4 q=rnd(64u,tag); a=vec4(1.0-d,sqrt(max(0.0,d*(2.0-d)))*dir(q.xy)); return true; } } return false; }
+#endif
+
+#ifdef K_UPD
+void main(){
+  uint g=gid(); uint h=g*64u+gl_LocalInvocationIndex; uint rep=h/(V/2u); h-=rep*(V/2u); base=rep*V; vec4 pr=par[rep]; float be=pr.x;
+  uint hi=h>>(L0-1), lo=h&((1u<<(L0-1))-1u); uint c1=hi&((1u<<L1)-1u),c2=(hi>>L1)&((1u<<L2)-1u),c3=hi>>(L1+L2);
+  uint s=(hi<<L0)|(2u*lo+((c1+c2+c3+parity)&1u)); rs=base+s; uint tag=uint(MU)|(parity<<2)|(uint(KIND)<<3);
+  G x=U(MU,s); G st=G(0.0); uint xm=up(s,MU);
+#if ACT!=0
+  G si[6]; float tt=0.0; int ns=0;
+#endif
+  [[unroll]] for(int n=0;n<4;n++){ if(n==MU) continue; if(!on(MU,n)) continue;
+    uint y=dn(s,n);
+    G A=mul(mul(U(n,xm),cj(U(MU,up(s,n)))),cj(U(n,s)))*sg(s,MU,n,pr.z);
+    G B=mul(mul(cj(U(n,dn(xm,n))),cj(U(MU,y))),U(n,y))*sg(y,MU,n,pr.z);
+    st+=cj(A)+cj(B);
+#if ACT!=0
+    si[ns++]=cj(A); si[ns++]=cj(B);
+#endif
+  }
+  float f=dot(x,st), k2=dot(st,st), k=sqrt(max(k2,1e-20)); G v=st/k; vec4 ob=vec4(f,be*(k2-f*f)-DIM*f,0,0);
+#if ACT!=0
+  float s0=0.0, d0=0.0; for(int i=0;i<ns;i++){ float t=dot(x,si[i]); s0+=lw(be,t); d0+=dw(be,t); } ob=vec4(d0,f,0,0);
+#endif
+#if GRP==2
+  float p=1.0/(1.0+exp(-2.0*be*st)); x=rnd(0u,tag).x<p?1.0:-1.0;
+#elif HIG
+  vec4 hx=hf[base+s], hy=cj(hf[base+xm]); float ka=pr.y;
+  ob.y=0.0;
+#if KIND==0
+  { float pp=f,qq=dot(mul(hx,x),st); float kv=be*sqrt(pp*pp+qq*qq),th; if(kv>1e-6&&vm(kv,tag|64u,th)){ float al=atan(qq,pp)+th; x=normalize(cos(al)*x+sin(al)*mul(hx,x)); } }
+  for(uint j=0u;j<3u;j++){ vec4 a; if(kp(be*k,tag|(128u<<j),a)){ vec4 w=normalize(mul(a,v)); // hop = phi_x . Ad(U) phi_y = - re(phi_x U phi_y U^+)
+    float dh=ka*(dot(w,mul(mul(hx,w),hy))-dot(x,mul(mul(hx,x),hy))); if(dh>=0.0||rnd(80u+j,tag).x<exp(dh)) x=w; } }
+#else
+  { float pp=f,qq=dot(mul(hx,x),st); float al=2.0*atan(qq,pp); x=normalize(cos(al)*x+sin(al)*mul(hx,x)); }
+  { vec4 w=normalize(2.0*dot(x,v)*v-x); float dh=ka*(dot(w,mul(mul(hx,w),hy))-dot(x,mul(mul(hx,x),hy))); if(dh>=0.0||rnd(80u,tag).x<exp(dh)) x=w; }
+#endif
+#elif ACT!=0
+#if KIND==0
+  for(uint j=0u;j<HITS;j++){ vec4 w; float q=0.0;
+#if ACT==1
+    vec4 a; if(!kp(be*k,tag|(128u<<j),a)) continue; w=normalize(mul(a,v)); q=-be*(dot(w,st)-dot(x,st));
+#else
+    vec4 r=rnd(j,tag); vec4 r2=rnd(j+32u,tag); float e=pr.w*pow(r.z,0.333333); w=normalize(mul(vec4(sqrt(max(0.0,1.0-e*e)),e*dir(r.xy)),x));
+#endif
+    float s1=0.0; for(int i=0;i<ns;i++) s1+=lw(be,dot(w,si[i])); q+=s1-s0; if(q>=0.0||rnd(j+80u,tag).w<exp(q)){ x=w; s0=s1; } }
+#else
+  { vec4 w=normalize(2.0*dot(x,v)*v-x); float s1=0.0; for(int i=0;i<ns;i++) s1+=lw(be,dot(w,si[i])); if(s1>=s0||rnd(80u,tag).x<exp(s1-s0)) x=w; }
+#endif
+#elif KIND==0
+#if GRP==0
+  vec4 a; if(kp(be*k,tag,a)) x=normalize(mul(a,v));
+#else
+  float th; if(vm(be*k,tag,th)) x=normalize(mul(vec2(cos(th),sin(th)),v));
+#endif
+#else
+  x=normalize(2.0*dot(x,v)*v-x);
+#endif
+  u[uint(MU)*NTT+base+s]=x;
+  vec4 r=redu(ob); if(gl_LocalInvocationIndex==0u){ acc[2u*g]+=double(r.x); acc[2u*g+1u]+=double(r.y); }
+}
+#endif
+
+#ifdef K_HIG
+void main(){
+  uint g=gid(); uint h=g*64u+gl_LocalInvocationIndex; uint rep=h/(V/2u); h-=rep*(V/2u); base=rep*V; float ka=par[rep].y;
+  uint hi=h>>(L0-1), lo=h&((1u<<(L0-1))-1u); uint c1=hi&((1u<<L1)-1u),c2=(hi>>L1)&((1u<<L2)-1u),c3=hi>>(L1+L2);
+  uint s=(hi<<L0)|(2u*lo+((c1+c2+c3+parity)&1u)); rs=base+s; uint tag=0x1000u|parity;
+#if GRP==0
+  vec4 f=vec4(0); [[unroll]] for(int m=0;m<4;m++){ vec4 a=U(m,s); f+=mul(mul(a,hf[base+up(s,m)]),cj(a)); uint y=dn(s,m); vec4 b=U(m,y); f+=mul(mul(cj(b),hf[base+y]),b); }
+  float k=max(ka*length(f.yzw),1e-6); vec3 e=f.yzw*ka/k; vec4 r=rnd(0u,tag); float zz=clamp(1.0+log(r.x*(1.0-exp(-2.0*k))+exp(-2.0*k))/k,-1.0,1.0);
+  vec3 q=abs(e.x)<0.6?vec3(1,0,0):vec3(0,1,0); vec3 p1=normalize(cross(e,q)),p2=cross(e,p1); float sn=sqrt(max(0.0,1.0-zz*zz));
+  hf[base+s]=vec4(0,normalize(zz*e+sn*(cos(2.0*PI*r.y)*p1+sin(2.0*PI*r.y)*p2)));
+#endif
+}
+#endif
+
+#define SITE uint g=gid(); uint s=g*64u+gl_LocalInvocationIndex; uint rep=s/V; s-=rep*V; base=rep*V; vec4 pr=par[rep];
+#ifdef K_PLAQ
+void main(){ SITE vec4 r=vec4(0); [[unroll]] for(int m=0;m<4;m++) [[unroll]] for(int n=m+1;n<4;n++) if(on(m,n)){
+    float t=sg(s,m,n,pr.z)*dot(mul(U(m,s),U(n,up(s,m))),mul(U(n,s),U(m,up(s,n)))); r+=vec4(t,t*t,dw(pr.x,t),n==3?t:0.0); }
+  r=redu(r); if(gl_LocalInvocationIndex==0u) for(int i=0;i<4;i++) o[off+4u*g+uint(i)]=r[i]; }
+#endif
+
+#ifdef K_CLOV
+G lf(uint s,int m,int n){ return mul(mul(U(m,s),U(n,up(s,m))),mul(cj(U(m,up(s,n))),cj(U(n,s)))); }
+G clo(uint s,int m,int n){ uint a=dn(s,m),b=dn(s,n),c=dn(a,n);
+  G r=lf(s,m,n); // all leaves start and end at s, same orientation
+  r+=mul(mul(U(n,s),cj(U(m,up(a,n)))),mul(cj(U(n,a)),U(m,a)));
+  r+=mul(mul(cj(U(m,a)),cj(U(n,c))),mul(U(m,c),U(n,b)));
+  r+=mul(mul(cj(U(n,b)),U(m,b)),mul(U(n,up(b,m)),cj(U(m,s)))); return 0.25*r; }
+void main(){ SITE vec4 r=vec4(0);
+#if GRP!=2
+  G F[6]; int k=0; [[unroll]] for(int m=0;m<4;m++) [[unroll]] for(int n=m+1;n<4;n++){ G p=lf(s,m,n); float e=im2(p)/(1.0+re(p)); if(re(p)<-0.99)e=1.0-re(p); if(n==3)r.y+=e; else r.x+=e; F[k]=clo(s,m,n); r.z+=0.5*im2(F[k]); k++; }
+#if GRP==0
+  r.w=(dot(F[0].yzw,F[5].yzw)-dot(F[1].yzw,F[4].yzw)+dot(F[2].yzw,F[3].yzw))/(2.0*PI*PI);
+#else
+  r.w=(F[0].y*F[5].y-F[1].y*F[4].y+F[2].y*F[3].y)/(2.0*PI*PI);
+#endif
+#endif
+  r=redu(r); if(gl_LocalInvocationIndex==0u) for(int i=0;i<4;i++) o[off+4u*g+uint(i)]=r[i]; }
+#endif
+
+#ifdef K_LOOP
+// loops lp[i/2].xy or .zw, i < NLP, sum over the 6 planes
+void main(){ SITE vec4 r[2]; r[0]=vec4(0); r[1]=vec4(0);
+  [[unroll]] for(int i=0;i<8;i++){ uint R=(i%2==0)?lp[i/2].x:lp[i/2].z, T=(i%2==0)?lp[i/2].y:lp[i/2].w; if(R==0u||R>64u||T>64u) continue; float q=0.0;
+   [[unroll]] for(int m=0;m<4;m++) [[unroll]] for(int n=m+1;n<4;n++){ uint y=s; G p=one();
+     for(uint j=0u;j<R;j++){ p=mul(p,U(m,y)); y=up(y,m);} for(uint j=0u;j<T;j++){ p=mul(p,U(n,y)); y=up(y,n);}
+     for(uint j=0u;j<R;j++){ y=dn(y,m); p=mul(p,cj(U(m,y)));} for(uint j=0u;j<T;j++){ y=dn(y,n); p=mul(p,cj(U(n,y)));} q+=re(p); }
+   r[i/4][i%4]=q; }
+  vec4 a=redu(r[0]); vec4 b=redu(r[1]); if(gl_LocalInvocationIndex==0u) for(int i=0;i<4;i++){ o[off+8u*g+uint(i)]=a[i]; o[off+8u*g+4u+uint(i)]=b[i]; } }
+#endif
+
+#ifdef K_POLY
+void main(){ SITE vec4 r=vec4(0),q=vec4(0); [[unroll]] for(int m=0;m<4;m++) if((s&MK(m))==0u){ uint y=s; G p=one(); for(uint j=0u;j<(1u<<LG(m));j++){ p=mul(p,U(m,y)); y=up(y,m);} r[m]=re(p); q[m]=re(p)*re(p); }
+  vec4 a=redu(r); vec4 b=redu(q); if(gl_LocalInvocationIndex==0u) for(int i=0;i<4;i++){ o[off+8u*g+uint(i)]=a[i]; o[off+8u*g+4u+uint(i)]=b[i]; } }
+#endif
+
+#ifdef K_FZ
+// z = a * force(u) + b * z ; force = - imaginary part of U * (sum of staples)
+void main(){ SITE
+#if GRP!=2
+  [[unroll]] for(int m=0;m<4;m++){ G A=G(0.0); uint xm=up(s,m); [[unroll]] for(int n=0;n<4;n++){ if(n==m) continue; uint y=dn(s,n);
+     A+=mul(mul(U(n,xm),cj(U(m,up(s,n)))),cj(U(n,s)))+mul(mul(cj(U(n,dn(xm,n))),cj(U(m,y))),U(n,y)); }
+   G w=mul(U(m,s),A); w.x=0.0; uint k=uint(m)*NTT+base+s; z[k]=-a*w+b*z[k]; }
+#endif
+}
+#endif
+#ifdef K_FU
+void main(){ SITE
+#if GRP==0
+  [[unroll]] for(int m=0;m<4;m++){ uint k=uint(m)*NTT+base+s; vec3 w=z[k].yzw; float n2=dot(w,w),n=sqrt(n2); float sn=n2<1e-6?1.0-n2/6.0:sin(n)/n; u[k]=normalize(mul(vec4(cos(n),sn*w),u[k])); }
+#elif GRP==1
+  [[unroll]] for(int m=0;m<4;m++){ uint k=uint(m)*NTT+base+s; float w=z[k].y; u[k]=normalize(mul(vec2(cos(w),sin(w)),u[k])); }
+#endif
+}
+#endif

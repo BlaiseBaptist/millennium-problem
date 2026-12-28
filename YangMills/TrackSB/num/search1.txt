@@ -1,0 +1,130 @@
+points 183
+train good 10 bad 10 ; all good 48 bad 32 ; features used ["u2", "u3", "u4", "X", "Y", "L", "B", "q", "r", "h", "D", "A", "C", "beta"] ; missing somewhere in training ["E", "T"]
+photon side of the kappa scan: [("hig0.7", 2700), ("hig0.7", 3000), ("hig0.8", 2700), ("hig0.8", 3000), ("hig0.9", 2700), ("hig0.9", 3000)]
+class L: tried 167496 separate on training 4407
+  placebo Wilson/heat kernel: 2 and 2
+  held out 3236 ; matters 3236 ; not a disguise 3236
+  added tests, passed: A1 weak coupling 834 ; A2 three photons 535 ; A3 near-critical Higgs 311 ; all three 69
+  L SURVIVOR gap 0.041  -2log L -2B +1log beta >= 0.1103  R2 0.20
+  L SURVIVOR gap 0.034  +2log u3 +1r +2beta >= 5.8106  R2 0.45
+  L SURVIVOR gap 0.019  -1log L -1B +1log beta >= 0.5872  R2 0.25
+  L SURVIVOR gap -0.007  +2log X -2log C +1beta >= 0.4733  R2 0.43
+  L SURVIVOR gap -1.000  -1log u2 +2log u4 +1beta >= 3.3361  R2 0.41
+  L SURVIVOR gap -1.000  +1log u2 +1log u4 +2beta >= 5.4570  R2 0.43
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 +1L >= 0.6281  R2 0.41
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 -1log B >= -0.1190  R2 0.49
+  L SURVIVOR gap -1.000  -1log u3 +1log u4 +1r >= 0.4727  R2 0.56
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 +1r >= 0.5753  R2 0.52
+  L SURVIVOR gap -1.000  -1log u3 +1log u4 +1h >= 1.1060  R2 0.44
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 +1h >= 1.2458  R2 0.44
+  L SURVIVOR gap -1.000  -1log u3 +1log u4 +1log h >= 0.1054  R2 0.44
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 +1log h >= 0.2451  R2 0.44
+  L SURVIVOR gap -1.000  -1log u3 +1log u4 +2h >= 2.0780  R2 0.43
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 -1A >= -0.0321  R2 0.40
+  L SURVIVOR gap -1.000  -1log u3 +2log u4 +1beta >= 3.0712  R2 0.43
+  L SURVIVOR gap -1.000  -2log u3 +2log u4 +1log beta >= 1.2067  R2 0.46
+  L SURVIVOR gap -1.000  +1log u3 +1log u4 +2beta >= 5.7231  R2 0.42
+  L SURVIVOR gap -1.000  -1log u3 +2log u4 +2log beta >= 2.2246  R2 0.43
+  L SURVIVOR gap -1.000  +1log u3 -2h +2log beta >= 0.0311  R2 0.43
+  L SURVIVOR gap -1.000  +1log u3 -2log h +2log beta >= 2.0329  R2 0.44
+  L SURVIVOR gap -1.000  +2log u4 -1X +2beta >= 5.5246  R2 0.47
+  L SURVIVOR gap -1.000  +1log u4 -1Y +1beta >= 2.8709  R2 0.48
+  L SURVIVOR gap -1.000  +2log u4 +1Y +2beta >= 5.9220  R2 0.40
+  L SURVIVOR gap -1.000  +2log u4 -1Y +2beta >= 5.8019  R2 0.45
+  L SURVIVOR gap -1.000  +1log u4 +1Y +2log beta >= 2.1445  R2 0.38
+  L SURVIVOR gap -1.000  +1log u4 -1Y +2log beta >= 2.0243  R2 0.48
+  L SURVIVOR gap -1.000  +1log u4 +2Y +2log beta >= 2.2045  R2 0.34
+  L SURVIVOR gap -1.000  +1log u4 +1L +1beta >= 3.2778  R2 0.42
+  L SURVIVOR gap -1.000  +2log u4 +1L +2beta >= 6.2088  R2 0.42
+  L SURVIVOR gap -1.000  +2log u4 -1L +2beta >= 5.5149  R2 0.42
+  L SURVIVOR gap -1.000  +1log u4 +1L +2log beta >= 2.4312  R2 0.42
+  L SURVIVOR gap -1.000  +1log u4 +2L +2log beta >= 2.7778  R2 0.41
+  L SURVIVOR gap -1.000  +1log u4 -1B +1beta >= 1.4379  R2 0.49
+  L SURVIVOR gap -1.000  +1log u4 -1log B +1beta >= 2.5303  R2 0.48
+  L SURVIVOR gap -1.000  +1log u4 -2log B +1beta >= 2.1293  R2 0.49
+  L SURVIVOR gap -1.000  +2log u4 -1B +2beta >= 4.3693  R2 0.48
+  L SURVIVOR gap -1.000  +2log u4 -1log B +2beta >= 5.4617  R2 0.45
+  L SURVIVOR gap -1.000  +1log u4 +1r +1beta >= 3.1508  R2 0.48
+  features in held rules: ["u2:194", "u3:173", "u4:211", "X:885", "Y:1334", "L:936", "B:710", "q:0", "r:547", "h:991", "D:13", "E:0", "T:0", "A:826", "C:1797", "beta:956"]
+  L gap 0.300  +2log Y +1log L +2log beta >= -5.4384  R2 0.68
+  L gap 0.289  +2log Y +1log L +1beta >= -4.8247  R2 0.68
+  L gap 0.225  +2log Y +1log L +1log beta >= -6.1843  R2 0.60
+  L gap 0.210  +2log Y -1B +1beta >= -5.1292  R2 0.52
+  L gap 0.206  +2log Y -2log B +1beta >= -4.4367  R2 0.50
+  L gap 0.198  +2log Y +2r +1beta >= -3.0031  R2 0.43
+  L gap 0.197  -1X +2log Y +2log beta >= -4.6347  R2 0.42
+  L gap 0.193  +1log Y -2log B +1log beta >= -2.9619  R2 0.59
+  L gap 0.210  +2log Y -1B +1beta >= -5.1292  R2 0.52
+  L gap 0.198  +2log Y +2r +1beta >= -3.0031  R2 0.43
+  L gap 0.190  +2log X -1Y +1beta >= 0.0268  R2 0.40
+  L gap 0.187  +2log Y +1r +1beta >= -3.3212  R2 0.40
+  L gap 0.187  -1X +2log Y +1beta >= -3.9574  R2 0.42
+  L gap 0.177  +2log Y +2C +1beta >= -1.9554  R2 0.31
+  L gap 0.176  +2log Y +1C +1beta >= -2.7973  R2 0.34
+  L gap 0.174  +2log Y +1L +1beta >= -3.2777  R2 0.38
+  chance: permuted labels give [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], mean 0.0
+class G: 200 runs of 20000 evaluations; distinct kept 192 ; separate 192 ; held 183 ; matter 183 ; not a disguise 183
+  added tests, passed: A1 43 A2 19 A3 22 all 0
+  G gap 0.366  (((u3*log(beta))-B)*L) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= -0.2787  R2 0.63
+  G gap 0.340  (log(((u3-Y)*log(beta)))*L) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= -0.1950  R2 0.59
+  G gap 0.334  (sqrt(L)*((C*beta)+log(Y))) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.7 b=3 S=16 hig0.8 b=2.7 S=8 hig0.8] >= -0.6168  R2 0.42
+  G gap 0.308  (sqrt(L)*((beta-L)*Y)) [accepts/violates: weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.7 b=2.7 S=8 h] >= 0.0656  R2 0.74
+  G gap 0.282  ((C*beta)-((X/u3)/u2)) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.7 b=3 S=16 hig0.8 b=2.7 S=8 hig0.8] >= 1.5775  R2 0.57
+  G gap 0.276  (log(Y)/((Y/A)*beta)) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.7 b=3 S=16 hig0.8 b=2.7 S=8 hig0.8] >= -11.3492  R2 0.61
+  G gap 0.256  (((C*L)*(X*beta))-L) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= -0.1286  R2 0.48
+  G gap 0.247  ((log(Y)-sqrt(X))+(beta*r)) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=2.7 S=16 u1^3 b=1.05 S=8 u1^3 b=1.1 S=64] >= -2.7968  R2 0.54
+  G gap 0.229  ((log((u3*log(beta)))*L)*L) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= -0.0760  R2 0.51
+  G gap 0.218  ((((C/B)-A)/B)-L) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 u1^3 b=1.6 S=8 u1^3 b=2 S=8 u1^3 b=3 S=] >= -0.2054  R2 0.60
+  G gap 0.214  ((((C-L)*beta)-L)*beta) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.7 b=3 S=16 hig0.8 b=2.7 S=8 u1^3 b] >= 2.6225  R2 0.49
+  G gap 0.214  (beta*((beta*(C-L))-L)) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.7 b=3 S=16 hig0.8 b=2.7 S=8 u1^3 b] >= 2.6225  R2 0.49
+  G gap 0.205  ((log((Y*beta))*L)*sqrt(B)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= -0.9826  R2 0.34
+  G gap 0.204  (((1/B)*(C-A))-L) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.8 b=2.7 S=8 u1^3 b=1.05 S=8 u1^3 b] >= -0.0156  R2 0.47
+  G gap 0.204  (((C-A)*(1/B))-L) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.8 b=2.7 S=8 u1^3 b=1.05 S=8 u1^3 b] >= -0.0156  R2 0.47
+  G gap 0.199  ((((C-A)/B)/B)-L) [accepts/violates: weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=24 S=16 hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 h] >= -0.1245  R2 0.47
+  G gap 0.180  ((sqrt(B)-C)/log((L*C))) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= -0.3002  R2 0.43
+  G gap 0.176  (sqrt(C)*(C*(L*log(C)))) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0421  R2 0.36
+  G gap 0.172  (3-(((1-C)*C)*L)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= 2.9576  R2 0.35
+  G gap 0.172  (3-(L*((1-C)*C))) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= 2.9576  R2 0.35
+  G gap 0.172  (C*(L*(C-1))) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  (((C*L)*C)-(C*L)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  (((L*C)*C)-(C*L)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  (((L*C)*C)-(L*C)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  ((C*(C*L))-(C*L)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  ((C*(C*L))-(L*C)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  ((C*(L*C))-(C*L)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.172  ((C*(L*C))-(L*C)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=12 S=16 weak b=24 S=16 hig0.] >= -0.0424  R2 0.35
+  G gap 0.170  (beta*((log(2)/B)-L)) [accepts/violates: weak b=4 S=8 weak b=6 S=8 weak b=12 S=8 weak b=24 S=8 weak b=6 S=16 weak b=12 S=16 weak b] >= 0.2665  R2 0.73
+  G gap 0.165  ((C-L)*((A-C)+beta)) [accepts/violates: hig0.7 b=2.7 S=8 hig0.7 b=3 S=8 hig0.7 b=2.7 S=16 hig0.7 b=3 S=16 hig0.8 b=2.7 S=8 hig0.8] >= 1.0321  R2 0.45
+  G placebo: 20 runs, separate 4
+  G permuted 1: 20 runs, separate 0
+  G permuted 2: 20 runs, separate 1
+nearest pairs (rms difference of log u2,u3,u4,X,Y,L,B at the same S)
+  0.005 S=8 su2 b=3 | hig0.4 b=3 ; drop 2.24 | NaN
+  0.005 S=8 su2 b=2.5 | hig0.4 b=2.5 ; drop 7.46 | NaN
+  0.005 S=8 su2 b=3 | hig0.5 b=3 ; drop 2.24 | NaN
+  0.009 S=8 su2 b=2.7 | hig0.4 b=2.7 ; drop 2.72 | NaN
+  0.012 S=16 su2 b=2.7 | hig0.5 b=2.7 ; drop 6.24 | NaN
+  0.014 S=8 su2 b=2.7 | hig0.5 b=2.7 ; drop 2.72 | NaN
+  0.014 S=8 su2 b=2.5 | hig0.5 b=2.5 ; drop 7.46 | NaN
+  0.015 S=16 su2 b=3 | hig0.5 b=3 ; drop 0.99 | NaN
+  0.016 S=16 su2 b=2.5 | hig0.4 b=2.5 ; drop NaN | NaN
+  0.017 S=16 su2 b=3 | hig0.4 b=3 ; drop 0.99 | NaN
+  0.018 S=8 su2 b=2.7 | hig0.6 b=2.7 ; drop 2.72 | NaN
+  0.023 S=8 su2 b=3 | hig0.6 b=3 ; drop 2.24 | NaN
+  0.026 S=16 su2 b=3 | hig0.6 b=3 ; drop 0.99 | NaN
+  0.028 S=16 su2 b=2.7 | hig0.4 b=2.7 ; drop 6.24 | NaN
+  0.029 S=16 su2 b=2.5 | hig0.5 b=2.5 ; drop NaN | NaN
+  0.036 S=8 hk b=2.4 | hig0.7 b=2.5 ; drop 5.44 | NaN
+  0.043 S=8 su2 b=2.5 | hig0.6 b=2.5 ; drop 7.46 | NaN
+  0.044 S=32 su2 b=3 | hig0.6 b=3 ; drop NaN | NaN
+  0.046 S=16 su2 b=2.7 | hig0.6 b=2.7 ; drop 6.24 | NaN
+  0.077 S=8 hk b=2.5 | hig0.4 b=2.7 ; drop 3.27 | NaN
+one-curve test: rms of log(feature / Wilson S=16 curve at the same u3)
+  u2  hk16: 0.010 (noise 0.003, n=4) su232: 0.012 (noise 0.006, n=3) hk32: 0.027 (noise 0.007, n=2) su28: 0.091 (noise 0.002, n=6) u116: 0.676 (noise 0.006, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+  u4  hk16: 0.016 (noise 0.014, n=4) su232: 0.028 (noise 0.027, n=3) hk32: 0.040 (noise 0.031, n=2) su28: 0.035 (noise 0.012, n=6) u116: 0.576 (noise 0.028, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+  X   hk16: 0.005 (noise 0.004, n=4) su232: 0.039 (noise 0.009, n=3) hk32: 0.029 (noise 0.010, n=2) su28: 0.092 (noise 0.003, n=6) u116: 1.066 (noise 0.004, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+  Y   hk16: 0.009 (noise 0.008, n=4) su232: 0.056 (noise 0.016, n=3) hk32: 0.050 (noise 0.019, n=2) su28: 0.065 (noise 0.006, n=6) u116: 1.642 (noise 0.009, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+  L   hk16: 0.056 (noise 0.035, n=4) su232: 0.066 (noise 0.067, n=3) hk32: 0.091 (noise 0.082, n=2) su28: 0.146 (noise 0.025, n=6) u116: 1.469 (noise 0.027, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+  B   hk16: 0.034 (noise 0.029, n=4) su232: 0.036 (noise 0.068, n=3) hk32: 0.087 (noise 0.057, n=2) su28: 0.012 (noise 0.021, n=6) u116: 0.342 (noise 0.022, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+  q   hk16: 0.314 (noise 0.304, n=4) su232: 0.474 (noise 0.442, n=3) hk32: 0.697 (noise 0.233, n=2) su28: 1.987 (noise 0.313, n=6) u116: 8.059 (noise 0.303, n=2) higgs16: NaN (noise NaN, n=0) nl816: NaN (noise NaN, n=0)
+SEARCHDONE

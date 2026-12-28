@@ -1,0 +1,179 @@
+gpu AMD Radeon RX 6600 (RADV NAVI23)
+    73.8 s  th=su2 S=4 box=full b=1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0 reps=96 therm=500 blocks=20 sweeps=400 plaq=40
+   406.8 s  th=su2 S=8 box=full b=1.8,1.9,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.8,2.9,3.0 reps=12 therm=1000 blocks=40 sweeps=800 plaq=40
+    73.8 s  th=su2 S=4 box=half b=1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0 reps=192 therm=500 blocks=20 sweeps=400 plaq=40
+   406.9 s  th=su2 S=8 box=half b=1.8,1.9,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.8,2.9,3.0 reps=24 therm=1000 blocks=40 sweeps=800 plaq=40
+    74.7 s  th=su2 S=4 box=tw b=1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0 reps=96 therm=500 blocks=20 sweeps=400 plaq=40
+   407.8 s  th=su2 S=8 box=tw b=1.8,1.9,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.8,2.9,3.0 reps=12 therm=1000 blocks=40 sweeps=800 plaq=40
+    70.6 s  th=su2 S=8 b=2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3.0 reps=32 therm=500 blocks=10 sweeps=250 flow=25 plaq=5
+    70.7 s  th=su2 S=8 box=half b=2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3.0 reps=64 therm=500 blocks=10 sweeps=250 flow=25 plaq=5
+12:51:22 paused cpu 90500 gpu 56000
+12:58:35 resumed
+   805.6 s  th=su2 S=16 b=2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3.0 reps=4 therm=1000 blocks=25 sweeps=200 flow=25 plaq=10
+   237.4 s  th=su2 S=16 box=half b=2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3.0 reps=8 therm=1000 blocks=15 sweeps=200 flow=25 plaq=10
+   205.6 s  th=su2 S=32 b=2.5 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   203.9 s  th=su2 S=32 b=2.6 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   203.9 s  th=su2 S=32 b=2.7 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   203.9 s  th=su2 S=32 b=2.8 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   204.0 s  th=su2 S=32 b=3.0 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   203.9 s  th=su2 S=32 b=2.4 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   203.8 s  th=su2 S=32 b=2.3 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+    14.0 s  th=u1 S=8 b=1.05,1.1,1.3,1.6,2,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5
+    14.0 s  th=u1 S=8 box=half b=1.05,1.1,1.3,1.6,2,3 reps=64 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5
+   124.1 s  th=u1 S=16 b=1.05,1.1,1.3,1.6,2,3 reps=4 therm=2000 blocks=25 sweeps=200 flow=25 plaq=10
+    83.2 s  th=u1 S=16 box=half b=1.05,1.1,1.3,1.6,2,3 reps=8 therm=2000 blocks=15 sweeps=200 flow=25 plaq=10
+   516.7 s  th=u1 S=32 b=1.05,1.1,1.3,1.6,2,3 reps=1 therm=2000 blocks=40 sweeps=100 flow=50 plaq=20
+13:43:59 paused cpu 91000 gpu 56000
+13:51:11 resumed
+   474.0 s  th=higgs kap=2 S=8 b=2,2.5,3,3.5 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5
+    42.0 s  th=higgs kap=2 S=8 box=half b=2,2.5,3,3.5 reps=64 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5
+   210.7 s  th=higgs kap=2 S=16 b=2,2.5,3,3.5 reps=4 therm=2000 blocks=25 sweeps=200 flow=25 plaq=10
+   143.2 s  th=higgs kap=2 S=16 box=half b=2,2.5,3,3.5 reps=8 therm=2000 blocks=15 sweeps=200 flow=25 plaq=10
+    59.4 s  th=hk S=8 b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=32 therm=500 blocks=10 sweeps=250 flow=25 plaq=5
+    59.6 s  th=hk S=8 box=half b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=64 therm=500 blocks=10 sweeps=250 flow=25 plaq=5
+   307.8 s  th=hk S=16 b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=4 therm=1000 blocks=25 sweeps=200 flow=25 plaq=10
+   196.0 s  th=hk S=16 box=half b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=8 therm=1000 blocks=15 sweeps=200 flow=25 plaq=10
+    13.5 s  th=u1 S=4 box=full b=0.6,0.7,0.8,0.85,0.9,0.94,0.97,0.99,1.0,1.01,1.02,1.04,1.07,1.1,1.15,1.2,1.3,1.4,1.6,1.8,2,2.5,3 reps=96 therm=1000 blocks=20 sweeps=400 plaq=40
+14:09:57 paused cpu 90750 gpu 58000
+14:14:49 resumed
+   477.7 s  th=u1 S=8 box=full b=0.6,0.7,0.8,0.85,0.9,0.94,0.97,0.99,1.0,1.01,1.02,1.04,1.07,1.1,1.15,1.2,1.3,1.4,1.6,1.8,2,2.5,3 reps=12 therm=2000 blocks=40 sweeps=800 plaq=40
+    53.3 s  th=higgs kap=2 S=4 box=full b=0.6,0.8,1.0,1.1,1.2,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.7,1.8,2,2.25,2.5,3,3.5 reps=96 therm=1000 blocks=20 sweeps=300 plaq=40
+   322.2 s  th=higgs kap=2 S=8 box=full b=0.6,0.8,1.0,1.1,1.2,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.7,1.8,2,2.25,2.5,3,3.5 reps=12 therm=2000 blocks=40 sweeps=400 plaq=40
+    53.1 s  th=hk S=4 box=full b=0.8,1.0,1.1,1.2,1.3,1.4,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=96 therm=500 blocks=20 sweeps=400 plaq=40
+14:25:12 paused cpu 91000 gpu 56000
+14:30:14 resumed
+   670.1 s  th=hk S=8 box=full b=1.7,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.5,2.6,2.7 reps=12 therm=1000 blocks=40 sweeps=800 plaq=40
+     9.0 s  th=z2 S=4 box=full b=0.3,0.38,0.42,0.46,0.5,0.6 reps=512 therm=2000 blocks=20 sweeps=1000 plaq=20 loops=20 poly=20
+     7.7 s  th=z2 S=8 box=full b=0.3,0.38,0.42,0.46,0.5,0.6 reps=32 therm=2000 blocks=20 sweeps=1000 plaq=20 loops=20 poly=20
+     8.3 s  th=z2 S=16 box=full b=0.3,0.38,0.42,0.46,0.5,0.6 reps=2 therm=2000 blocks=20 sweeps=1000 plaq=20 loops=20 poly=20
+    16.6 s  th=nl8 S=4 box=full b=2,3,5,6,8 reps=256 therm=3000 blocks=20 sweeps=200 flow=50 plaq=10 eps=0.35
+    68.5 s  th=nl8 S=8 box=full b=2,3,5,6,8 reps=32 therm=3000 blocks=20 sweeps=200 flow=50 plaq=10 eps=0.35
+   155.7 s  th=nl8 S=16 box=full b=2,3,5,6,8 reps=4 therm=3000 blocks=20 sweeps=200 flow=50 plaq=10 eps=0.35
+    12.6 s  th=u1 S=4 box=half b=0.6,0.7,0.8,0.85,0.9,0.94,0.97,0.99,1.0,1.01,1.02,1.04,1.07,1.1,1.15,1.2,1.3,1.4,1.6,1.8,2,2.5,3 reps=192 therm=1000 blocks=20 sweeps=400 plaq=40
+   184.3 s  th=u1 S=8 box=half b=0.6,0.7,0.8,0.85,0.9,0.94,0.97,0.99,1.0,1.01,1.02,1.04,1.07,1.1,1.15,1.2,1.3,1.4,1.6,1.8,2,2.5,3 reps=24 therm=2000 blocks=40 sweeps=800 plaq=40
+    52.4 s  th=higgs kap=2 S=4 box=half b=0.6,0.8,1.0,1.1,1.2,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.7,1.8,2,2.25,2.5,3,3.5 reps=192 therm=1000 blocks=20 sweeps=300 plaq=40
+   322.0 s  th=higgs kap=2 S=8 box=half b=0.6,0.8,1.0,1.1,1.2,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.7,1.8,2,2.25,2.5,3,3.5 reps=24 therm=2000 blocks=40 sweeps=400 plaq=40
+    49.4 s  th=hk S=4 box=half b=0.8,1.0,1.1,1.2,1.3,1.4,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=192 therm=500 blocks=20 sweeps=400 plaq=40
+   372.6 s  th=hk S=8 box=half b=1.7,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.5,2.6,2.7 reps=24 therm=1000 blocks=40 sweeps=800 plaq=40
+    15.9 s  th=z2 S=4 box=half b=0.3,0.38,0.42,0.46,0.5,0.6 reps=1024 therm=2000 blocks=20 sweeps=1000 plaq=20 loops=20 poly=20
+     8.2 s  th=z2 S=8 box=half b=0.3,0.38,0.42,0.46,0.5,0.6 reps=64 therm=2000 blocks=20 sweeps=1000 plaq=20 loops=20 poly=20
+     8.4 s  th=z2 S=16 box=half b=0.3,0.38,0.42,0.46,0.5,0.6 reps=4 therm=2000 blocks=20 sweeps=1000 plaq=20 loops=20 poly=20
+    16.5 s  th=nl8 S=4 box=half b=2,3,5,6,8 reps=512 therm=3000 blocks=20 sweeps=200 flow=50 plaq=10 eps=0.35
+    69.3 s  th=nl8 S=8 box=half b=2,3,5,6,8 reps=64 therm=3000 blocks=20 sweeps=200 flow=50 plaq=10 eps=0.35
+   157.0 s  th=nl8 S=16 box=half b=2,3,5,6,8 reps=8 therm=3000 blocks=20 sweeps=200 flow=50 plaq=10 eps=0.35
+   117.7 s  th=su2 S=16 box=full b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=180 plaq=60 seed=11
+   118.1 s  th=su2 S=16 box=half b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=4 therm=1000 blocks=50 sweeps=180 plaq=60 seed=11
+   115.6 s  th=su2 S=16 box=full b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=180 plaq=60 seed=11
+   115.5 s  th=su2 S=16 box=half b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=4 therm=1000 blocks=50 sweeps=180 plaq=60 seed=11
+   115.6 s  th=su2 S=16 box=full b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=180 plaq=60 seed=12
+   115.6 s  th=su2 S=16 box=half b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=4 therm=1000 blocks=50 sweeps=180 plaq=60 seed=12
+   115.6 s  th=su2 S=16 box=full b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=180 plaq=60 seed=12
+   114.6 s  th=su2 S=16 box=half b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=4 therm=1000 blocks=50 sweeps=180 plaq=60 seed=12
+    82.5 s  th=su2 S=16 box=tw b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=120 plaq=60 seed=13
+    80.2 s  th=su2 S=16 box=tw b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=120 plaq=60 seed=13
+   728.9 s  th=u1 S=64 b=1.1 reps=1 therm=400 blocks=30 sweeps=20 flow=20 c=0.1,0.15,0.2,0.3 plaq=10
+   724.7 s  th=u1 S=64 b=1.3 reps=1 therm=400 blocks=30 sweeps=20 flow=20 c=0.1,0.15,0.2,0.3 plaq=10
+   726.7 s  th=u1 S=64 b=2 reps=1 therm=400 blocks=30 sweeps=20 flow=20 c=0.1,0.15,0.2,0.3 plaq=10
+   204.8 s  th=higgs kap=2 S=32 b=2.5 reps=1 therm=1500 blocks=40 sweeps=100 flow=50 plaq=20
+   203.0 s  th=higgs kap=2 S=32 b=3 reps=1 therm=1500 blocks=40 sweeps=100 flow=50 plaq=20
+   203.1 s  th=higgs kap=2 S=32 b=2 reps=1 therm=1500 blocks=40 sweeps=100 flow=50 plaq=20
+   208.6 s  th=hk S=32 b=2.2 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   206.8 s  th=hk S=32 b=2.3 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   206.8 s  th=hk S=32 b=2.4 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   206.7 s  th=hk S=32 b=2.5 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+   206.5 s  th=hk S=32 b=2.7 reps=1 therm=1500 blocks=50 sweeps=100 flow=50 plaq=20
+ALLDONE
+exit 0
+ENDMARK Mon Dec 28 04:22:39 PM EST 2026
+gpu AMD Radeon RX 6600 (RADV NAVI23)
+   321.4 s  th=su2 S=16 box=full b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+   321.6 s  th=su2 S=16 box=half b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+   319.9 s  th=su2 S=16 box=full b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+   320.0 s  th=su2 S=16 box=half b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+   319.8 s  th=su2 S=16 box=full b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+   319.9 s  th=su2 S=16 box=half b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+   319.9 s  th=su2 S=16 box=full b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+   320.0 s  th=su2 S=16 box=half b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+   218.4 s  th=su2 S=16 box=tw b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=360 plaq=60 seed=23
+   216.9 s  th=su2 S=16 box=tw b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=360 plaq=60 seed=23
+ALLDONE
+exit 0
+ENDMARK jobs2.txt Mon Dec 28 05:12:56 PM EST 2026
+gpu AMD Radeon RX 6600 (RADV NAVI23)
+    43.2 s  th=hk S=8 b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=32 therm=500 blocks=10 sweeps=250 plaq=10 seed=31
+    43.2 s  th=hk S=8 box=half b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=64 therm=500 blocks=10 sweeps=250 plaq=10 seed=31
+   165.8 s  th=hk S=16 b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=4 therm=1000 blocks=25 sweeps=200 plaq=10 seed=31
+   111.1 s  th=hk S=16 box=half b=1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=8 therm=1000 blocks=15 sweeps=200 plaq=10 seed=31
+    53.7 s  th=hk S=4 box=full b=0.8,1.0,1.1,1.2,1.3,1.4,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.1,2.2,2.3,2.4,2.5,2.7 reps=96 therm=500 blocks=20 sweeps=400 plaq=40 seed=31
+   368.2 s  th=hk S=8 box=full b=1.7,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.5,2.6,2.7 reps=12 therm=1000 blocks=40 sweeps=800 plaq=40 seed=31
+ALLDONE
+exit 0
+ENDMARK jobs3.txt Mon Dec 28 05:26:22 PM EST 2026
+gpu AMD Radeon RX 6600 (RADV NAVI23)
+    16.7 s  th=su2 S=8 b=4,6,12,24 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=41
+    16.8 s  th=su2 S=8 box=half b=4,6,12,24 reps=64 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=41
+   102.6 s  th=su2 S=16 b=4,6,12,24 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=41
+   102.9 s  th=su2 S=16 box=half b=4,6,12,24 reps=8 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=41
+     8.4 s  th=higgs kap=0.4 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     8.4 s  th=higgs kap=0.4 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    99.8 s  th=higgs kap=0.4 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=0.5 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.5 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.5 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=0.6 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.6 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.6 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=0.7 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.7 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.7 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=0.75 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.75 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.75 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=0.8 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.8 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.8 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.7 s  th=higgs kap=0.85 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.85 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.85 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=0.9 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=0.9 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=0.9 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.8 s  th=higgs kap=1.0 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=1.0 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=1.0 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+     6.7 s  th=higgs kap=1.2 S=8 b=2.5,2.7,3 reps=16 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=42
+     6.7 s  th=higgs kap=1.2 S=8 box=half b=2.5,2.7,3 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=10 seed=42
+    98.2 s  th=higgs kap=1.2 S=16 b=2.5,2.7,3 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=42
+   280.5 s  th=higgs kap=0.6 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+   279.0 s  th=higgs kap=0.7 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+   279.9 s  th=higgs kap=0.8 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+   280.0 s  th=higgs kap=0.9 S=32 b=2.7,3 reps=1 therm=1500 blocks=25 sweeps=100 flow=50 plaq=20 seed=42
+ALLDONE
+exit 0
+ENDMARK jobs4.txt Mon Dec 28 06:07:54 PM EST 2026
+gpu AMD Radeon RX 6600 (RADV NAVI23)
+    77.7 s  th=u1 S=8 box=full b=0.98,0.985,0.99,0.9925,0.995,0.9975,1.0,1.0025,1.005,1.0075,1.01,1.0125,1.015,1.02,1.03 reps=16 therm=3000 blocks=40 sweeps=800 plaq=40 seed=51
+    78.9 s  th=u1 S=8 box=half b=0.98,0.985,0.99,0.9925,0.995,0.9975,1.0,1.0025,1.005,1.0075,1.01,1.0125,1.015,1.02,1.03 reps=32 therm=3000 blocks=40 sweeps=800 plaq=40 seed=51
+ALLDONE
+exit 0
+ENDMARK jobs5.txt Mon Dec 28 06:10:42 PM EST 2026
+gpu AMD Radeon RX 6600 (RADV NAVI23)
+     6.0 s  th=u1 S=8 b=6,12,24 reps=32 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=61
+     6.1 s  th=u1 S=8 box=half b=6,12,24 reps=64 therm=1000 blocks=10 sweeps=250 flow=25 plaq=5 seed=61
+    25.7 s  th=u1 S=16 b=6,12,24 reps=4 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=61
+    25.7 s  th=u1 S=16 box=half b=6,12,24 reps=8 therm=1500 blocks=15 sweeps=200 flow=25 plaq=10 seed=61
+    11.5 s  th=higgs kap=0.68 S=8 b=2.7 reps=64 therm=1500 blocks=10 sweeps=250 flow=25 plaq=5 seed=62
+    11.4 s  th=higgs kap=0.68 S=8 box=half b=2.7 reps=128 therm=1500 blocks=10 sweeps=250 flow=25 plaq=10 seed=62
+    68.0 s  th=higgs kap=0.68 S=16 b=2.7 reps=8 therm=2000 blocks=15 sweeps=200 flow=25 plaq=10 seed=62
+   214.6 s  th=higgs kap=0.68 S=32 b=2.7 reps=1 therm=2000 blocks=40 sweeps=100 flow=50 plaq=20 seed=62
+     9.8 s  th=higgs kap=0.66 S=8 b=2.7 reps=64 therm=1500 blocks=10 sweeps=250 flow=25 plaq=5 seed=62
+     9.8 s  th=higgs kap=0.66 S=8 box=half b=2.7 reps=128 therm=1500 blocks=10 sweeps=250 flow=25 plaq=10 seed=62
+    66.4 s  th=higgs kap=0.66 S=16 b=2.7 reps=8 therm=2000 blocks=15 sweeps=200 flow=25 plaq=10 seed=62
+   212.7 s  th=higgs kap=0.66 S=32 b=2.7 reps=1 therm=2000 blocks=40 sweeps=100 flow=50 plaq=20 seed=62
+     9.8 s  th=higgs kap=0.64 S=8 b=2.7 reps=64 therm=1500 blocks=10 sweeps=250 flow=25 plaq=5 seed=62
+     9.8 s  th=higgs kap=0.64 S=8 box=half b=2.7 reps=128 therm=1500 blocks=10 sweeps=250 flow=25 plaq=10 seed=62
+    66.2 s  th=higgs kap=0.64 S=16 b=2.7 reps=8 therm=2000 blocks=15 sweeps=200 flow=25 plaq=10 seed=62
+   212.2 s  th=higgs kap=0.64 S=32 b=2.7 reps=1 therm=2000 blocks=40 sweeps=100 flow=50 plaq=20 seed=62
+ALLDONE
+exit 0
+ENDMARK jobs6.txt Mon Dec 28 06:28:04 PM EST 2026

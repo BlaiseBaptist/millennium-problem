@@ -872,3 +872,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   - No new tracks until both verdicts are in.
 - **MR finished: it fails** by the stop rule above and by its own criteria (error over one coarse link about 0.8, limit 0.3; more couplings do not help). **Now only NM decides.** 3 agents left: NM, SB, SX. Nothing new is started.
 - **SX finished: no certificate.** The design would reach about `β = 0.84` in a day, which would extend the proved lattice range but not touch the continuum. Not started, because nothing new starts before NM's verdict. 2 agents left: NM, SB.
+- **SB finished: dead**, with a reusable data table and a cheap new kill test (Higgs, `β = 2.7`, hopping 0.68, box 16). Only NM is left.
+- **NM, Test B finished**: `TunedStep` at `M = 5` on larger boxes supported at width 2.75, undecided at 4.5; scale factor 3 supported; nothing refuted. The direct test (side 4 to 8) is still running and is the last thing that can trigger the stop rule.

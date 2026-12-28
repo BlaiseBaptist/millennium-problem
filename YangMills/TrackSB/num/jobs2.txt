@@ -1,0 +1,10 @@
+th=su2 S=16 box=full b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+th=su2 S=16 box=half b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+th=su2 S=16 box=full b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+th=su2 S=16 box=half b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=21
+th=su2 S=16 box=full b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+th=su2 S=16 box=half b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+th=su2 S=16 box=full b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+th=su2 S=16 box=half b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=4 therm=1000 blocks=50 sweeps=540 plaq=60 seed=22
+th=su2 S=16 box=tw b=2.4,2.45,2.5,2.55,2.6,2.65,2.7 reps=2 therm=1000 blocks=50 sweeps=360 plaq=60 seed=23
+th=su2 S=16 box=tw b=2.75,2.8,2.85,2.9,2.95,3.0,2.35 reps=2 therm=1000 blocks=50 sweeps=360 plaq=60 seed=23
