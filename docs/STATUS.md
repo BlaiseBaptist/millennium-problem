@@ -63,7 +63,9 @@ theory with a gap (paper judgement). No refutation is known.
 
 **Why doubt it.** It is a form of the gap itself. For SO(3) and the other groups with a double cover by SU(2), it follows from
 `FluxPaths` (`MassGap/OneCellGap.lean`), an open clause that compares only allowed configurations differing in one cell. That clause
-avoids the known obstruction, but only a trivial model is proved to satisfy it. The proof from `RuleGradedCore` is vacuous, and the
+avoids the known obstruction, but only a trivial model is proved to satisfy it. It also follows from `ClassSeed` and
+`ClassBridge` (`MassGap/FluxSeedGap.lean`): the first is one open inequality on one box in one flux class, the second is a structural
+statement argued on paper only. The proof from `RuleGradedCore` is vacuous, and the
 one from `LabelledCore` uses a clause expected to be false. `LocalDecay` is not proved to imply `PairDecay`.
 
 **Checks passed.** It implies the goal for one group (Lean, `Strong.Realizes.withMassGap_of_pairDecay`). It has had no
@@ -109,8 +111,8 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- **DP, AV:** a usable finite clause for groups that are not simply connected (each flux class lifted to SU(2); or comparing only
-  boundaries that differ in one cell).
+- **DP:** a Lean proof of `ClassBridge`.
+- **AV:** `FluxPaths` on one finite torus, and a model that satisfies it with real contraction.
 - **SK:** does a gap imply `FiniteCriterion`? If not, what is the weakest finite clause that it does imply?
 - **RF:** a second reading of `FluxPaths`. Finished before that: `FiniteCriterionGauge`, a form up to gauge that `FiniteCriterion` implies and
   that still gives the goal for SU(2) (`MassGap/FiniteGaugeCriterion.lean`).

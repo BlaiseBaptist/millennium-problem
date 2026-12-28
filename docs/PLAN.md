@@ -662,3 +662,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   do not give `Split` either: a new expansion with two slabs held is needed (7,000 to 21,000 lines, a guess). Not funded. The best SU(2) clause stays `FiniteCriterion`.
 - Track LT (Opus 5.6) takes the slot: what others published from September to December 2026 that bears on the infrared, judged with our kill tests.
 - Running: DP, AV, CP, SK, RF, PD, LT (all Opus 5.6).
+
+- **DP: SO(3) from one box in one flux class** (`MassGap/FluxSeed*.lean`, `FluxSeed.md`; statements read by me). Lift each flux class to SU(2) with a fixed sheet of signs. Both configurations of a comparison carry the same sheet,
+  so regluing gives nothing. Lean: a small defect of the class zero on one box of fixed physical size passes down the scales, then all 64 classes agree on the large torus, then `PairDecay` and the goal, for every group with a
+  double cover by SU(2). Two inputs: **`ClassSeed`** (open, one inequality on one box, no contraction or gluing) and **`ClassBridge`** (structure: a positive operator that carries the electric flux; a sketch on paper only).
+  This is the best form so far for these groups, if `ClassBridge` can be proved.
+- DP next: prove `ClassBridge`, after trying to break its statement.
+- Running: DP, AV, CP, SK, RF, PD, LT (all Opus 5.6).
