@@ -23,7 +23,7 @@ T3 does not give T2.
 "No hypothesis" means Lean reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 **The main lattice result**
-- For SU(2) and `0 ≤ β ≤ 11/20`, one `m > 0` is a gap of the transfer operator on every periodic slice
+- For SU(2) and `0 ≤ β ≤ 16/25`, one `m > 0` is a gap of the transfer operator on every periodic slice
   `(ℤ/n)³`: `TrackBK/Seed.lean:90`. Earlier ranges: `β ≤ 9/20` (`TrackSD/Seed.lean:91`), `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
   (`TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
 - **The decimation step inequality at weak coupling, for boundedly many steps.** For SU(2) in four dimensions, scale factor 2 or 3,
@@ -262,7 +262,7 @@ Notes:
 
 - **What the main theorem rests on:** `ClassSeed` (`MassGap/CoverSeedGap.lean`) for the simply connected cover of every connected simple group. It contains the long-distance problem. For simply connected
   groups it is equivalent to `OnePair` (`MassGap/ConversePair.lean`). One page on it: `docs/STATUS.md`.
-- T2 and T3 for SU(2), and the seed at any `β > 11/20` in this project.
+- T2 and T3 for SU(2), and the seed at any `β > 16/25` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
 - `StepLoss` (`TrackOS/Loss.lean:23`). Indirect numerics indicate that `OneStep` is **false** at `L₀ = 8`, `δ = 0.02`,
@@ -297,7 +297,7 @@ coupling may drift with the volume (`MassGap/GoalStrongSanity.lean:97`), and onl
 
 ## 4. Priority and credit
 
-**No priority is claimed for the range `β ≤ 11/20`.** Outside preprints claim more for SU(2): `β ≤ 0.8123`
+**No priority is claimed for the range `β ≤ 16/25`.** Outside preprints claim more for SU(2): `β ≤ 0.8123`
 and `0.419` (Rajabu), `0.6725` (Yan), `0.6246` (da Silva Junior), `0.56` (Kang). We have not checked them.
 Links and status: `docs/tracks/CA.md`.
 

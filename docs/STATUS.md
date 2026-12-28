@@ -13,8 +13,8 @@ implications of the form "if these open statements hold, then the goal holds". T
 (`MassGap/GoalStrong.lean:105`): the published properties and a mass gap in the selected phase, for every compact connected
 simple group. It is not identical to Jaffe and Witten's text (`MassGap/GoalStrong.md`, section D). A weakness that an outside
 paper reports for the published specification does not touch it (`yangMillsMassGapStrong_iff_ohta`, `MassGap/GoalOhta.lean`). The strongest gap proved
-without hypotheses is for SU(2) lattice theory at strong coupling, `0 <= beta <= 11/20`, on every periodic spatial slice
-(`su2_uniform_gap_eleven_twentieths`, `YangMills/TrackBK/Seed.lean`). That says nothing about the continuum limit, and no
+without hypotheses is for SU(2) lattice theory at strong coupling, `0 <= beta <= 16/25`, on every periodic spatial slice
+(`su2_uniform_gap_sixteen_twentyfifths`, `YangMills/TrackMM/SeedM.lean`). That says nothing about the continuum limit, and no
 priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md`).
 
 ## 2. The current main theorem
@@ -152,5 +152,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes), **CN** (is there an invariant that keeps the decimated SU(2) weights close to one curve?), **S3** (the step in three dimensions, where fewer steps are at strong coupling), **RS** (precise test in 2D spin models, with O(2) as control).
-- Others: **AS** (the new main theorem on top of the compiled published proof, and an independent kernel check), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
+- Others: **AS** (the new main theorem on top of the compiled published proof, and an independent kernel check), **VL** (weak-coupling end of the step: two of the six lemmas behind `ValleyLaw`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
