@@ -18,40 +18,37 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 
 ## 2. The current main theorem
 
-`yangMillsMassGapStrong_of_finite_or_pairDecay` (`MassGap/FiniteAll.lean:38`). Hypotheses:
+`yangMillsMassGapStrong_of_onePair_or_pairDecay` (`MassGap/OnePairAll.lean`). Hypotheses:
 
 1. The published full existence theorem (`UpstreamFullExistence`), restated by hand in our definitions.
-2. **Open.** For every simple, simply connected group and every lattice family realizing the published statement: there are a
-   block radius `R`, a margin `0 < delta <= 1` and a length `l` with `FiniteCriterion C R delta l`.
+2. **Open.** For every simple, simply connected group and every lattice family realizing the published statement: there is a physical
+   size `Q` with `OnePair C Q 0.01 0.001`.
 3. **Open.** For every other connected simple group and every such family: there is `m > 0` with `PairDecay m`.
 
-Conclusion: `YangMillsMassGapStrong`. One group at a time: `massGapStrongFor_of_clauses` (`FiniteAll.lean:27`).
+Conclusion: `YangMillsMassGapStrong`.
 
-`translation/Translation/FiniteAllWitness.lean` states the same for one named published family per group
-(`yangMillsMassGapStrong_of_finite_or_pairDecay`, namespace `YangMills.PublishedInsertions`). It has no existence hypothesis,
-because it imports the compiled published proof; only clauses 2 and 3 remain, for those families.
-
-Both files are committed (`105893f`), and `FiniteAll` is in `Audit.lean`. The witness needs the compiled published proof, so it was
-compiled and replayed on another machine; its axioms are the three standard ones.
+An earlier form asks for `FiniteCriterion` in clause 2 (`MassGap/FiniteAll.lean:38`). That clause implies `OnePair`
+(`onePair_of_finiteCriterion`). For the earlier form there is also a version for one named published family per group, without an existence
+hypothesis (`translation/Translation/FiniteAllWitness.lean`). It imports the compiled published proof, so it was compiled and replayed on
+another machine.
 
 ## 3. The two open clauses
 
-### `FiniteCriterion` (simply connected groups; `MassGap/FiniteCriterion.lean:214`)
+### `OnePair` (simply connected groups; `MassGap/ConversePair.lean`)
 
-**Says.** For all large `p` and infinitely many `N`: on one torus of fixed physical size, divided into cells, every block of
-radius `R` cells forgets its boundary (contracts with margin `delta`) between any two boundaries outside an exceptional event of
-probability at most `badBlock R delta`, a fixed number (about `10^-22` at `delta = 1/2`). The cell size is free up to `l` units.
+**Says.** Take the torus of the box test: time length `2Q`, cross-section `(4Q)^3` in physical units. Hold the first time slice fixed. For all
+large `p` and infinitely many `N`: any two choices of that slice, outside a set of probability at most 0.001, give laws of the opposite slice
+that differ by at most 0.01 (means of functions bounded by 1).
 
-**Why it might hold.** In a theory with a gap, cells much larger than the correlation length should see little of each other.
-The massive free field meets it (paper: cells of 15 correlation lengths, `R = 220`; `MassGap/FiniteReferee.md`).
+**Why it might hold.** With a gap, opposite slices of a large enough box should be nearly independent. It is equivalent, in Lean, to the seed of
+the box test (`seedAlongCouplings_iff_onePair`), so it is the weakest clause that acts through the seed.
 
-**Why doubt it.** It contains the whole infrared problem and nothing proves it at weak coupling. It is not shown to follow from
-a gap. A boundary pattern that steers a whole block and is not rare enough to be excluded would break it (paper; open for SU(2)).
+**Why doubt it.** Only as one doubts the gap itself: it contains the whole infrared problem, and nothing proves it at weak coupling.
 
-**Checks passed.** It implies the goal for SU(2) (Lean, `su2_massGapStrong_of_finiteCriterion`). A second reading found the
-quantifiers and constants sound. The block condition holds at tiny coupling for every group (`blocksGood_of_tiny`) and fails for
-Z2 at large coupling, as it should (`not_blocksGood_Z2`). No direct simulation verdict yet (`docs/tracks/CP.md` tests a related,
-older clause and has no results written).
+**Sufficient for it: `FiniteCriterion`** (`MassGap/FiniteCriterion.lean:214`): on one torus, blocks of radius `R` cells contract between any two
+boundaries outside an event of fixed small probability (about `10^-22` at `delta = 1/2`). It can hold (massive free field, on paper), and it
+fails for Z2 at large coupling, as it should. But it is **stronger than a gap**: a spin model with exactly independent cells at distance 3 fails
+its block condition for every `R` and `delta` (`independent_not_blocksGood`, Lean). Whether SU(2) meets it is open.
 
 ### `PairDecay` (groups that are not simply connected; `MassGap/GradedDefectPhase.lean:189`)
 
@@ -61,12 +58,10 @@ older clause and has no results written).
 **Why it might hold.** It is weaker in content than decay to the squared mean, which flux sectors can spoil. It is expected of a
 theory with a gap (paper judgement). No refutation is known.
 
-**Why doubt it.** It is a form of the gap itself. For SO(3) and the other groups with a double cover by SU(2), it follows from
-`FluxPaths` (`MassGap/OneCellGap.lean`), an open clause that compares only allowed configurations differing in one cell. That clause
-avoids the known obstruction, but only a trivial model is proved to satisfy it. It also follows from `ClassSeed` and
-`ClassBridge` (`MassGap/FluxSeedGap.lean`): the first is one open inequality on one box in one flux class, the second is a structural
-statement argued on paper only. The proof from `RuleGradedCore` is vacuous, and the
-one from `LabelledCore` uses a clause expected to be false. `LocalDecay` is not proved to imply `PairDecay`.
+**Why doubt it.** It is a form of the gap itself. For SO(3) and the other groups with a double cover by SU(2), it follows from `ClassSeed` and
+`ClassBridge` (`MassGap/FluxSeedGap.lean`): the first is one open inequality on one box in one flux class, the second is a structural statement
+argued on paper only. A hostile second reading of both is under way. The proofs from `RuleGradedCore` and from `FluxPaths` are vacuous, and the one
+from `LabelledCore` uses a clause expected to be false. `LocalDecay` is not proved to imply `PairDecay`.
 
 **Checks passed.** It implies the goal for one group (Lean, `Strong.Realizes.withMassGap_of_pairDecay`). It has had no
 dedicated second reading or negative control that we found.
@@ -80,6 +75,7 @@ The implications that assume these remain correct theorems, but may be vacuous.
 | **Refuted in Lean** | | | |
 | `RuleGradedCore` (groups with a double cover, e.g. SO(3)) | false | a box update cannot change the flux class | `not_ruleGradedCore` |
 | `RuleRoughCondition` (same groups) | false | same | `not_ruleRoughCondition` |
+| `FluxPaths`, `PathCore`, `CoverPaths` (one-cell clause for flux groups) | false for the published families | a path of boundedly many one-cell steps cannot move a link far at small spacing | `not_fluxPaths`, `not_pathCore`, `not_coverPaths` |
 | Seed at every coupling for every gauge group | false | Z2 has no seed for `beta >= 1` | `not_forall_group_allCouplings` |
 | **Refuted in Lean under a hypothesis** | | | |
 | `GradedCondition` (one sector) | false if `LayerOrder` | ordered boundary layers, if cells are much shorter than the correlation length | `not_gradedCondition_of_layerOrder` |
@@ -112,10 +108,9 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **DP:** a Lean proof of `ClassBridge`.
-- **AV:** `FluxPaths` on one finite torus, and a model that satisfies it with real contraction.
-- **SK:** does a gap imply `FiniteCriterion`? If not, what is the weakest finite clause that it does imply?
-- **RF:** a second reading of `FluxPaths`. Finished before that: `FiniteCriterionGauge`, a form up to gauge that `FiniteCriterion` implies and
-  that still gives the goal for SU(2) (`MassGap/FiniteGaugeCriterion.lean`).
+- **RF:** an attempt to refute `ClassSeed` or `ClassBridge`.
+- **SK:** the one-box reduction for every group that is not simply connected.
+- **AV:** whether a version of `FluxPaths` with steps of a whole block is worth stating.
 - **PD:** a second reading of `PairDecay`.
 - **LT:** recent outside work on the long-distance problem.
 - **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.

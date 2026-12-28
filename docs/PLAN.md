@@ -669,3 +669,13 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   This is the best form so far for these groups, if `ClassBridge` can be proved.
 - DP next: prove `ClassBridge`, after trying to break its statement.
 - Running: DP, AV, CP, SK, RF, PD, LT (all Opus 5.6).
+
+- **SK: `FiniteCriterion` is stronger than a gap; an equivalent clause exists** (`MassGap/Converse*.lean`, `Converse.md`; statements read by me). A spin model whose cells are exactly independent at distance 3 fails the condition of
+  `FiniteCriterion` for every R and δ, because one unusual sign on a face steers a whole line (Lean). So the criterion may fail even in a theory with a gap; for SU(2) this is open. `OnePair`: on the torus of the box test, two typical first
+  slices give laws of the opposite slice within 0.01, exceptional slices 0.001. It is **equivalent to the seed** (Lean), so it is the weakest clause that works through the seed.
+  I assembled the whole goal from it: `MassGap/OnePairAll.lean`, `yangMillsMassGapStrong_of_onePair_or_pairDecay`. **This is the main theorem now.**
+- **RF: the one-cell clause for flux groups is false** (`MassGap/OneCellReferee*.lean`; statements read by me). `Joins` fails at small spacing: a corner link moves only a little in one step while its plaquette stays small, and the number of
+  steps was fixed before the spacing. So `FluxPaths`, `PathCore` and `CoverPaths` are false for the published families, and `SO3_massGapStrong_of_paths` is vacuous. My entry above on AV is withdrawn. It had been landed as open in `d5b2197`.
+  Lesson: a new clause gets a hostile reading before it enters the status page.
+- Next: RF attacks `ClassSeed` and `ClassBridge`; SK extends the one-box reduction to all finite covers; AV decides whether steps of a whole block are worth it.
+- Running: DP, AV, CP, SK, RF, PD, LT (all Opus 5.6).
