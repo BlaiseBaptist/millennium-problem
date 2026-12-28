@@ -252,3 +252,12 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Slots: SD (Opus 5.6, medium) extends the SU(2) range past 2/5; RT (Opus 5.6, high) tries to break the two
   one-inequality theorems.
 - Running: BD, OS, NB, WC, IP, SD, RT (all Opus 5.6).
+
+- **OS finished (46 declarations): `OneStep` is probably false at `L₀ = 8`** (crossover, κ ≈ 2; indirect numerics, not
+  proved). It survives at larger `L₀`. T3 needs only a bounded total loss (`StepLoss`, `TrackOS/Loss.lean:59`) or scale
+  factor 3 (`TrackOS/Boxes.lean:108`), where the one-loop margin is about 25% instead of 3%.
+- U(1) satisfies `OneStep` at weak coupling on paper, so a weak-coupling proof says nothing about confinement. The
+  content sits at κ between 1 and 3.
+- **Decision: the target is now `StepLoss`, first at scale factor 3.** `OneStep` at `L₀ = 8` is dropped. WC, IP, NB and RT
+  are redirected. Track LB (Opus 5.6, medium) carries the new form to the continuum goal and compares scale factors.
+- Running: BD, NB, WC, IP, SD, RT, LB (all Opus 5.6).
