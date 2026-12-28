@@ -401,3 +401,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   and axiom checks and the plug-in, `published` now counts as checked by us, trusting Lean and Mathlib. The mass gap itself is not proved.
 - **RQ finished:** verdict as in its draft; `MassGap/RefereeBox.lean` landed. `BoxCondition` for SU(2) is probably false (not proved).
 - Track HT (Opus 5.6, medium) tests numerically whether rough boundaries heal, for DP's repair.
+
+- **CO, third part** (6 files, 1,488 lines, axioms printed and replayed): the source's own run does not record how fast its constants grow, so CO
+  built another run with slow growth. The published existence theorem holds for it (`translation/locality/CostExists.lean:70`), and `cost_local`
+  has error `e q / den m ^ P` for every P (`CostOwn.lean:200`). `raise` serves as the one transplant (`CostState.lean:244`). The sums over flagged
+  polymers agree on a torus and its cover (`FlagCopy.lean:200`).
+- CO continues with `lift_live` for `raise`, then the flow. That completes `cost_local`. `step_local` still depends on SL's change of `order`.
+- Running: NB, TN, CO, SL, DP, FX, HT (all Opus 5.6).
