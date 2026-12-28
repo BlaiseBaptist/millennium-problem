@@ -130,10 +130,16 @@ Done on 2026-12-28 on one machine, in a sandbox without network. It covers `Yang
 
 What this does not cover:
 
-* Lean's kernel, compiler and `leanchecker` are trusted. `leanchecker` uses Lean's own kernel, so it is not an independent checker.
-* Mathlib and the other standard packages were taken as compiled files and not replayed.
+* `leanchecker` uses Lean's own kernel, so it is not an independent checker, and Mathlib was not replayed with it. The next section covers both points.
 * Nobody here has reviewed the mathematics by hand. The check says the proof proves the formal statement.
 * The theorem gives existence. It contains no mass gap.
+
+### Independent checker
+
+`nanoda`, a type checker in Rust that shares no code with Lean's kernel, accepted the theorem and all it uses, including the Mathlib part:
+184,936 declarations, 0 rejected, the same three axioms, the same statement as `Challenge`. **nanoda needed one change**: the order in which it compares the parts of two
+applications. Without it one lemma ran out of memory with no verdict. The change does not alter what counts as equal. Trusted: nanoda, the exporter, and Lean's
+reading of compiled files. Details and scripts: [independent/](independent/README.md).
 
 ## Files
 
@@ -145,6 +151,8 @@ What this does not cover:
 | `Translation/Calibration.lean`, `CalibrationWitness.lean` | The couplings of the published SU(2) family; needs the built proof and is not run by `translate.sh`. See `MassGap/Calibration.md` |
 | `Translation/Insertions.lean`, `InsertionsWitness.lean` | The published insertions are at most a power of the inverse spacing, and the strong goal for `SO(3)` from three open clauses about one named family; needs the built proof and is not run by `translate.sh`. See `MassGap/FluxSectors.md` |
 | `Translation/ReachWitness.lean` | The strong goal for `SO(3)` from two open clauses about that family; needs the built proof and is not run by `translate.sh`. See `MassGap/FluxReach.md` |
+| `Translation/GradedWitness.lean` | The same with the graded criterion, for every group with a `FluxCover`; for `SO(3)` the cover is proved. Needs the built proof. See `MassGap/FluxCover.md` |
+| `independent/` | The check with `nanoda` |
 | `PlugIn.lean` | The results applied to `YangMills.jointExistence` |
 | `Compare.lean` | The comparison of definitions |
 | `shims/`, `lakefile.toml` | Used in the copy only |
