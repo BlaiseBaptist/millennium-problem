@@ -134,6 +134,16 @@ import MassGap
 #print axioms YangMills.OneCell.Referee.SO3_opens_false
 #print axioms YangMills.OneCell.Referee.steps_separate
 #print axioms YangMills.OneCell.Referee.not_joins_tied
+#print axioms YangMills.settles_iff_phasesGap
+#print axioms YangMills.Strong.Realizes.pairDecay_iff
+#print axioms YangMills.Strong.Realizes.pairDecayAlong_iff
+#print axioms YangMills.Strong.Realizes.pairDecay_of_localDecay
+#print axioms YangMills.Strong.Realizes.withMassGap_of_pairDecayAlong
+#print axioms YangMills.PairReferee.exists_not_pairDecay
+#print axioms YangMills.PairReferee.window_pairDecay
+#print axioms YangMills.PairReferee.window_moves
+#print axioms YangMills.PairReferee.sector_pairDecay
+#print axioms YangMills.PairReferee.sector_not_localDecay
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

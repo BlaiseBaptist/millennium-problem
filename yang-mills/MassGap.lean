@@ -206,4 +206,7 @@ import MassGap.ConversePlanted
 import MassGap.OnePairAll
 import MassGap.OneCellReferee
 import MassGap.OneCellRefereeWilson
+import MassGap.PairReferee
+import MassGap.PairRefereeControl
+import MassGap.PairRefereePositive
 import MassGap.Main

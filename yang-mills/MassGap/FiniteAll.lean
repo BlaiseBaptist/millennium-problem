@@ -8,9 +8,9 @@ import MassGap.GradedDefectPhase
 * for simply connected groups: `Finite.FiniteCriterion`, contraction between typical boundaries at one fixed physical size;
 * for the other groups: `WilsonFamily.PairDecay`, the lattice pair moments settle exponentially.
 
-Each clause concerns one family at a time. `LocalDecay` implies `PairDecay` is **not** proved here. In both statements the good periods `N`
-are only frequent (`∃ᶠ N`) and depend on the separation. So the bounds at two separations `s ≤ s'` cannot be taken at the same `N`, and the
-one-point term of `LocalDecay` does not cancel. -/
+Each clause concerns one family at a time. For a published family `LocalDecay` implies `PairDecay` (`Strong.Realizes.pairDecay_of_localDecay` in
+`PairReferee.lean`), and `PairDecay` is itself a gap in every phase (`Strong.Realizes.pairDecay_iff`). `OnePairAll.lean` has the same theorem from weaker
+clauses. -/
 
 set_option autoImplicit false
 noncomputable section
