@@ -2,8 +2,8 @@
 
 The mass gap is not proved. For `SO(3) = SU(2)/{±1}` the clause `SectorsInvisible` of
 [LocalBox.md](LocalBox.md) is **replaced**: it is no longer assumed. Of the three statements that took its place,
-`PowerRare` is now **a theorem**. `RuleReached` (configurations only) and `PowerInsertions` (true for the published
-family by a paper argument from its source) are open in Lean. The two finite-box clauses stay open as before.
+`PowerRare` is now **a theorem**, and so is `PowerInsertions` for the published family of every simple group
+(section 5). `RuleReached` (configurations only) is open. The two finite-box clauses stay open as before.
 
 Files, in import order: `FluxSectorsMix`, `FluxSectorsRule`, `FluxSectorsCore`, `FluxSectorsDecay`, `FluxSectors`,
 `FluxSectorsSO3`, `FluxSectorsChess`, `FluxSectorsLarge`, `FluxSectorsClean`, `FluxSectorsRare`.
@@ -68,7 +68,7 @@ sup norm by mean squares, which `CoreSmooth` bounds.
 | `CoreBox` | **Open.** Finite box, as `BoxCondition` | As for SU(2): moderately |
 | `CoreSmooth` | **Open.** Finite box, ultraviolet, as `SmoothInBoxes` | Yes |
 | `RuleReached` | **Open.** Configurations only, no measure. On the whole torus, not one box | Yes, from a sketch |
-| `PowerInsertions` | **Open in Lean.** Insertions are at most a power of `1/a` | Yes, for the published family (section 5) |
+| `PowerInsertions` | **Proved** for the published family (section 5), not for every family with `Upstream.Realizes` | |
 | `PowerRare` | **Proved**, `powerRare_of_realizes` | |
 
 `RuleReached`: there are finitely many reference configurations in different classes, equal within a quarter period
@@ -113,8 +113,8 @@ A single small monopole loop is **not** rare: the number of places, `a⁻⁴`, p
   points change by about a power of `h q`. Take `q` very small and `h = q^(-3/4)`. The limits do not change, but `h` can
   exceed every power of `1/a`. I did not check this against each clause in Lean.
 
-So the bound has to come from the explicit insertions of the published construction. **They satisfy it.** This is a paper
-argument from its source (repository of `third_party/openai-ym`, read only; nothing was built or run):
+So the bound has to come from the explicit insertions of the published construction. **They satisfy it, and
+this is proved in Lean** (`translation/Translation/Insertions.lean`). The argument, with places in the published source:
 
 - An insertion is `a^(-d)` times a fixed polynomial in link entries, applied to `threshold^(-grade)` times the
   coefficients `T⁻¹ v` (`YM/Source/Insertion.lean:79`, `:87`; `YM/Source/Local.lean:104`;
@@ -125,22 +125,34 @@ argument from its source (repository of `third_party/openai-ym`, read only; noth
 - `columns(m+1) ≤ block(m)^(1/16)` (`YM/RG/History.lean:106-109`, with `J ≥ 4` from `:64`). The blocks multiply to at most
   `1/a`, so the product is at most `a^(-1/16)`.
 
-So the insertion is at most a constant times `a^(-d-1)` at small `a`, uniformly in the period and the field. The inputs are
-the fields `calibrated` and `logCost` of the source. `YangMills/WilsonProof/PublishedLattice.lean:24` says that the published
-lattice has them (`AdmissibleLattice`), so a proof in `translation/` looks possible.
+So the insertion is at most a constant times a power of `1/a`, uniformly in the period, the site and the field. The Lean
+proof uses larger exponents than these.
+
+`translation/Translation/InsertionsWitness.lean` names the family, for every simple group, as `CalibrationWitness.lean`
+does for `SU(2)`: `family g hg` is the family of `YM.Independent.fundedRun`, read off the compiled proof of
+`jointExistence`. All in the namespace `YangMills.PublishedInsertions`:
+
+| Theorem | Content |
+| --- | --- |
+| `powerInsertions` | `PowerInsertions` for every family with the published properties `Makes`, any gauge group |
+| `witness`, `realizes` | The published family of a simple group is `family g hg`, and it satisfies `Strong.Realizes` |
+| `exists_powerInsertions` | For every simple group there are `B` and `C` with `Strong.Realizes B C` and `PowerInsertions C` |
+| `SO3.massGapStrong` | The strong goal for `SO(3)` from `CoreBox`, `CoreSmooth` and `RuleReached`, all **open**, for the one family `SO3.family` |
+
+These need the built published proof, so they are not part of `lake build` or `translate.sh`. They were compiled in the
+sandbox on the build machine, and `leanchecker` replayed them and the flux modules there. That replay covers our modules
+only; it takes the published ones as compiled.
 
 ## 6. Not settled
 
-- Lean proofs of the open hypotheses above.
+- Lean proofs of the open hypotheses above. `RuleReached` waits for the check of `BoxCondition` at weak coupling.
 - That the classes are the 64 fluxes. No theorem depends on it, but `RuleReached` was only thought through for them.
 - For other quotients, `localDecay_of_cover` needs only a `Cover`. I did not check its clauses on paper.
 
 ## 7. To add elsewhere
 
-- `MassGap.lean`, after `import MassGap.FluxSectors`: `import MassGap.FluxSectorsSO3`, `MassGap.FluxSectorsChess`,
-  `MassGap.FluxSectorsLarge`, `MassGap.FluxSectorsClean` and `MassGap.FluxSectorsRare`, each on its own line.
-- `Audit.lean`: `#print axioms` for `YangMills.LocalBox.SO3.isSimple`, `YangMills.LocalBox.SO3.isConnected`,
-  `YangMills.LocalBox.SO3.cover`, `YangMills.LocalBox.large_field`, `YangMills.LocalBox.powerRare_of_realizes`,
-  `YangMills.LocalBox.localDecay_of_small` and `YangMills.LocalBox.SO3.massGapStrong_small`.
-- `README.md`, row `openDecay`: "for `SO(3)` its sector clause is replaced by a statement about configurations and a power
-  bound on the insertions, both open in Lean ([FluxSectors.md](MassGap/FluxSectors.md))."
+- `translation/README.md`, table of files: "`Translation/Insertions.lean`, `InsertionsWitness.lean` | The published
+  insertions are at most a power of `1/a`, and the strong goal for `SO(3)` from three open clauses about one named family;
+  needs the built proof and is not run by `translate.sh`. See `MassGap/FluxSectors.md`".
+- `README.md`, row `openDecay`: "for `SO(3)` its sector clause is replaced by a statement about configurations, which is
+  open ([FluxSectors.md](MassGap/FluxSectors.md))."
