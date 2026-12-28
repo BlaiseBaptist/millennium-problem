@@ -112,14 +112,76 @@ percolation is not enough in this proof: the dynamics needs a bound in space-tim
 
 The first four use that the criterion implies a conclusion that is false there. They are not checked inside Lean.
 
-## 6. Open
+## 6. Calm configurations
 
-1. The criterion itself for SU(2): contraction and healing for boundaries in `G`, with constants uniform in the spacing.
-2. A set `G` that excludes the ordering patterns at the lattice scale (`RefereeBox.md`) and has `P(Gᶜ) → 0` at fixed `P`. Expected, since
-   their energy grows like `β` times a power of `1/a` [guess].
-3. Strong fields at physical scale. Their probability does not vanish, so they remain in `G`.
+**Result.** The open clause can be asked for *calm* boundary conditions only (`CoreCondition`, `AveragedCoreSetGap.lean:173`). It gives
+`LocalDecay` and the SU(2) goal [Lean]. It contains no probability and no mean of the roughness.
 
-## 7. Literature
+**Definition** (`calm`, `AveragedCoreSet.lean:32`). `D` is the inverse spacing. In every window of radius `r`, for every `n`, the `n`-th
+largest plaquette action `1 - Re tr / N` is below
+
+    (K log D / n + c (1 + log β + log(2r+1))) / β .
+
+`c = noise C` depends on the group only. `K = a + 6` if the roughness is at most `D ^ a` on calm configurations.
+
+| result [Lean] | name | place |
+|---|---|---|
+| The complement has probability at most `6 l^5 / D^K`, `l` the side. Only `large_field` and `β ≥ 1` are used | `calm_compl_le` | `AveragedCoreSet.lean:54` |
+| At a fixed threshold `t`, a window of radius about `log² D` has fewer than `m(t)` large plaquettes. `m` does not grow with `D` | `few_large` | `:220` |
+| Threshold tending to 0: at most about `log D` plaquettes of a window exceed `2c(1 + log β + log(2r+1))/β` | `exceptions_le` | `:157` |
+| Total action of a window | `action_le` | `:136` |
+| For large `D`, calm configurations lie in the flux core of every round cover, with every constant | `calm_subset_fluxCore` | `:284` |
+| A `-1` pattern with one piece of a sheet, of a side that does not depend on `D`, is not calm | `pattern_not_calm` | `:386` |
+| The criterion on calm configurations gives the averaged one | `averaged_of_core` | `AveragedCoreSetGap.lean:176` |
+| `LocalDecay`; the SU(2) goal | `localDecay_of_coreCondition`, `su2_massGapStrong_of_core` | `:203`, `:207` |
+| The same criterion on a flux core implies `CoreCondition` | `core_of_fluxCore` | `:228` |
+
+**Why not `C log D / β` as threshold.** `log D / β` tends to a constant, so "every plaquette below `C log D / β`" says little. The set above has the
+threshold `C log log D / log D` for windows of radius a power of `log D`, with about `log D` exceptions.
+
+**The old counterexample.** `FaceOrder` is a hypothesis about influences and stays as it is. It refutes a bound for *every* boundary
+condition, and its proposed witness is the `-1` pattern. That pattern is not calm. By `few_large`, neither is any other configuration with
+`m` plaquettes equal to `-1` in one window. I did not prove that no calm boundary orders a face.
+
+**The mean of `h`.** Only values of `h` on `G` matter [Lean, `averagedOn_of_bounded`, `AveragedCoreSetGap.lean:145`]. Replace `h` by `min(h, H)`,
+`H` a bound for `h` on `G`. Contraction and healing on `G` survive. Healing on `G` then gives `E min(h, H) ≤ (B + H P(Gᶜ)) / (1 - c₀)`.
+So `h ≤ D^a` on `G` is enough. This does not contradict section 3: healing on `G` is still needed.
+
+**Other groups.** `calm` and its bounds hold for every gauge group. `CoreCondition` uses the measure as a whole, so it can only hold for groups
+with one flux sector. For the others the same step has to be done in the sectors. I did not do that.
+
+### What is missing at larger scales
+
+`action_le` bounds the average action of a block by about `c(1 + log β + log r)/β` per plaquette. The typical value is of order `1/β`. So the
+bound does not see a smooth field whose plaquette angles are as large as `sqrt(log β / β)`. In physical units such a field is very strong.
+Its true probability is tiny [guess], but the union bound over sets of plaquettes does not show it.
+
+Needed: for a block of side `ρD`, a bound `exp(-c β s)` for the probability that its action exceeds the mean by `s`, or the same for block
+averaged plaquettes or loops of side `ρD`. The chessboard bound loses a factor `β^k` for each plaquette. `large_field_sharp` in
+`YangMills/TrackBI/Sharp.lean` removes it for SU(2), but a constant for each plaquette remains. For a block of `n` plaquettes the ratio of
+partition functions has to be known up to `O(1)`, not `O(n)`. That is a renormalization statement.
+
+## 7. The likely final clause, and what can go wrong
+
+Contraction and healing for fields that are smooth at the lattice scale up to noise and few defects. Remaining dangers [paper]:
+
+1. **Strong smooth fields between the lattice scale and the physical scale.** Calm does not exclude them, see above. A constant abelian field is
+   the test case. The roughness must see them, and they must heal.
+2. **Physical-scale fields.** Action of order 1 to `P` in a block has a probability that does not vanish. Contraction must degrade at most
+   linearly, with `amplify * B * φ₀ ≤ δ`.
+3. **Flat fields and small holonomies.** They cost no action. Contraction must hold although the block sees different holonomies around it.
+4. **Few defects.** Up to `m(t)` large plaquettes for each window remain. In a cell there are about `D^4 / log^8 D` windows, so calm alone allows
+   many defects in total. The roughness has to count them.
+5. **Exact agreement.** `dis` asks for equal links. Two calm boundaries differ in their noise almost everywhere. The influence at distance `R`
+   cells must be small in total variation, uniformly in the spacing. This is where the mass gap itself sits.
+
+## 8. Open
+
+1. `CoreCondition` for SU(2).
+2. The large-deviation bound for blocks above. It would make `G` smaller.
+3. The version in flux sectors.
+
+## 9. Literature
 
 I read excerpts only, not whole papers. I found no criterion that averages over boundary conditions.
 
@@ -132,8 +194,9 @@ I read excerpts only, not whole papers. I found no criterion that averages over 
 - [Häggström](https://www.researchgate.net/publication/220345321_A_note_on_disagreement_percolation): the corresponding statement fails
   for arbitrary couplings. This matches section 3: the joint law matters.
 
-## 8. For the integrator
+## 10. For the integrator
 
-Add `MassGap.AveragedCore`, `MassGap.Averaged`, `MassGap.AveragedModel` to `MassGap.lean`, and to `Audit.lean` the names `joint_rare`,
-`localDecay_of_averaged`, `su2_massGapStrong_of_averaged`, `mean_bound_not_enough`, `rare_set_is_charged`. I checked each file alone, not
+Add `MassGap.AveragedCore`, `MassGap.Averaged`, `MassGap.AveragedModel`, `MassGap.AveragedCoreSet`, `MassGap.AveragedCoreSetGap` to `MassGap.lean`, and to `Audit.lean` the names `joint_rare`,
+`localDecay_of_averaged`, `su2_massGapStrong_of_averaged`, `mean_bound_not_enough`, `rare_set_is_charged`,
+`calmSet_compl_le`, `pattern_not_calm`, `localDecay_of_coreCondition`, `su2_massGapStrong_of_core`. I checked each file alone, not
 with a full `lake build`.

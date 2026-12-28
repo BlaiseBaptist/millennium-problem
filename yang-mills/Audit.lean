@@ -64,6 +64,13 @@ import MassGap
 #print axioms YangMills.FluxCover.SUn.Zd.fluxCover
 #print axioms YangMills.FluxCover.SUn.Zd.isSimple
 #print axioms YangMills.FluxCover.SUn.Zd.card_kernel
+#print axioms YangMills.Ultra.su2_massGapStrong_of_core
+#print axioms YangMills.Ultra.localDecay_of_coreCondition
+#print axioms YangMills.Ultra.core_of_fluxCore
+#print axioms YangMills.LocalBox.calm_compl_le
+#print axioms YangMills.Ultra.not_gradedCondition_of_layerOrder
+#print axioms YangMills.Ultra.not_averagedTight_of_layerOrder
+#print axioms YangMills.Ultra.su2_massGapStrong_of_anyUnit
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
