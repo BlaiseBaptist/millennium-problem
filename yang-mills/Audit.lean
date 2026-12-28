@@ -144,6 +144,10 @@ import MassGap
 #print axioms YangMills.PairReferee.window_moves
 #print axioms YangMills.PairReferee.sector_pairDecay
 #print axioms YangMills.PairReferee.sector_not_localDecay
+#print axioms YangMills.FluxSeed.Referee.twisted_one
+#print axioms YangMills.FluxSeed.Referee.twisted_free
+#print axioms YangMills.FluxSeed.Referee.seed_free
+#print axioms YangMills.FluxSeed.Referee.no_seed_of_persistent
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
