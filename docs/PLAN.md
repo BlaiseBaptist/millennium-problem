@@ -455,3 +455,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Undecided: whether a constant abelian field on a face orders its layer within the allowed range (layer coupling about 3 to 7). Track AF (Opus 5.6, medium)
   simulates it to the referee's specification. DP works on a graded form without the hard level K.
 - Running: NB, TN, FX, HT, DP, SB, AF (all Opus 5.6).
+
+- **DP: the threshold falls from R^48 to R^12, and a graded form needs no level at all** (`MassGap/Graded*.lean`, 1,209 lines). The old criterion implies the
+  new ones. What is left is `amplify · B · φ₀ ≤ δ` with `amplify` of order R^4 and a large constant. Only the first moment of the roughness is used, so h may be a
+  power of the action. The roughness must still see the sparse pattern found by RQ.
+- Track MF (Opus 5.6, medium): does the massive free field satisfy `GradedCondition` uniformly in the spacing? If not, the criterion is wrong.
+- Running: NB, TN, FX, HT, SB, AF, MF (all Opus 5.6).
