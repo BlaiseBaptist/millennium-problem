@@ -67,4 +67,7 @@ import MassGap.StrongAssembly
 import MassGap.Decimation
 import MassGap.DecimationSU2
 import MassGap.DecimationStrong
+import MassGap.Locality
+import MassGap.LocalityDet
+import MassGap.LocalityWinding
 import MassGap.Main
