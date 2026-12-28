@@ -352,3 +352,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   SU(2) goal to "the box passes at some physical size in the continuum limit", not to one explicit box. `step_local` must be restated,
   since the source chooses its step data separately for each period. SL settles the restatement first; no long proof of it until then.
 - CO continues with `cost_local`.
+
+- **WC finished (1143 declarations): the weak-coupling step inequality with a bound that grows**, `K(β) = ⌊log log β / 500⌋`
+  (`TrackWC/Growth.lean`), b = 2 and 3. Boxes up to a power of β look reachable without a multiscale argument. Not continued: by
+  `diag_iff` the gap uses boxes near the correlation length, which this regime never reaches.
+- Track RQ (Opus 5.6, medium) reviews the finite-box criterion of FB and FX: satisfiable, false or vacuous?
+- Running: NB, TN, CO, SL, BK, FX, RQ (all Opus 5.6).
