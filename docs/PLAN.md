@@ -1,0 +1,185 @@
+# Attack plan
+
+Target: `YangMills/Target.lean`. T1 (`SeedUpTo`), T2 (`SU2AllCouplings`) and T3 (`SU2ScalingSeed`)
+are the lattice targets. T3 covers only large β, so it does not give T2. T2 and T3 are open problems.
+
+## Rules for every track
+
+1. Work only in `YangMills/Track<X>/` and `docs/tracks/<X>.md`. Never edit `Target.lean`,
+   `YangMills.lean`, `lakefile.toml`, `vendor/` or another track. No git commands that write.
+2. No `sorry`, `axiom`, `native_decide`, `opaque`, `unsafe`, `implemented_by`, or `debug.*` options
+   in anything reported as done. Unfinished work goes in the notes, not in a `.lean` file.
+3. An unproved mathematical input must be an explicit hypothesis of the theorem, named, and listed
+   in the notes under "Assumes". Never hide it in a structure field, instance or definition.
+4. Do not restate a target to make it easier. If a target or a hypothesis is false or vacuous,
+   prove that and report it: that is a result.
+5. Every check goes through the slot wrapper, one Lean process at a time per track:
+   `scripts/lean-slot lake env lean -j2 <file>`; to import your own file elsewhere,
+   `scripts/lean-slot lake build YangMills.Track<X>.<File>`. Never run a bare `lake build`,
+   `lake update`, `lake clean` or `lake exe cache`.
+   Keep files under about 400 lines and import only what is needed, so checks finish in about a minute.
+6. End each main file with `#print axioms` for its headline theorems. Only `propext`,
+   `Classical.choice` and `Quot.sound` are allowed.
+7. Reference repositories in `/tmp/ym-ref/{openai,jose,lgt}/repo` are read-only and untrusted.
+   Do not build or execute anything from them. Credit any argument taken from them.
+8. Notes: what is proved (exact statement), what it assumes, what failed and why, and the single
+   next lemma that matters most.
+
+## Tracks
+
+| Track | Goal |
+|---|---|
+| A Purity | Seed at one `L` gives exponential decay of the defect and a uniform transfer gap on larger tori, for `ZqG` with Mathlib-only imports |
+| B Openness | The seeded couplings form an open set; reduce T2 to a closedness (no critical point) statement |
+| C Strong coupling | Push T1 for every gauge group well past `β = 1/100` by sharper Dobrushin constants |
+| D SU(2) range | Push T1 for SU(2) further, using SU(2)-specific single-link estimates |
+| E Controls | Prove where the seed fails: ℤ₂, fixed `L` as `β → ∞`; so no proof may ignore the group or keep `L` bounded |
+| F Decimation | Migdal–Kadanoff/Tomboulis: the SU(2) recursion, its flow, and the exact missing comparison |
+| G Blocking | Port the OpenAI 2D O(4) argument (reference box plus blocked densities at equal terminal coupling) to T3 |
+| H Flux sectors | Twisted partition functions and the exact split of the defect into neutral and electric parts |
+| I Derivative | The defect as an integral over `β` of a finite-size plaquette difference; test monotonicity |
+| J Obstructions | Which hypotheses cannot suffice: abstract families meeting `SymSpec` and strong coupling but violating T2/T3 |
+| U Crossover | A blocking step and norm that contract toward strong coupling, or proof that natural candidates cannot |
+| V Existence proof | What OpenAI's construction controls at its terminal scale, and the estimate missing from it |
+| W Functional inequalities | Log-Sobolev and Poincaré routes: multiscale, gauge-quotient, averaged curvature, two-scale |
+| X Reflection positivity | Raise the purity threshold 0.058 using all four axes |
+| Y Complex coupling | A zero-free strip for the partition function carries the seed from strong coupling along the real axis |
+| Z Critical point | What must hold at a first critical coupling, and which inequality would exclude it |
+| AA Vortices | The exact SO(3) and ℤ₂ split of SU(2), and comparison inequalities |
+
+`scripts/audit TrackA TrackB` rebuilds the named tracks and checks every declaration in them.
+Tracks K-T (the continuum side) run as cloud sessions against branch `t3/yang-mills-mass-gap`.
+
+## Round 2
+
+All seventeen local tracks of round 1 (A-J, U-Z, AA) passed `scripts/audit`. Round 2 tracks may import
+them read-only. Best range so far: `TrackCA.seedUpTo_su2_third` (every β₁ < 1/3; before that `TrackD.seedUpTo_su2`, β₁ < 1/(2√3)); for every group,
+`TrackC.seedUpTo_of_lt_artanh`. Read the notes of the tracks you build on first.
+
+| Track | Goal |
+|---|---|
+| BA Blocks | Multi-link block Dobrushin for SU(2), past the single-link limit 1/3 |
+| BB Characters | Strong-coupling polymer expansion for SU(2) with a verified convergence radius |
+| BC Zero-free | An unconditional zero-free neighbourhood of an interval; failure of the hypothesis for ℤ₂ |
+| BD Scale bound | Prove Track Z's `PlaquetteBound` where possible; test it at larger L; refute it if false |
+| BE Hierarchical | The decimation model with the true asymptotic-freedom rate, separating SU(2) from U(1) |
+| BF Peierls | A coupling at which ℤ₂ has no seed at any L |
+| BG Infinite volume | A unique infinite-volume state with exponential clustering in the proved range |
+| BH Step scaling | T3 from ultraviolet control plus absence of a fixed point |
+| BI Averaging kernel | A block-averaging kernel for Track G's H2, and its small-field half |
+| BJ Fidelity | Independent check of the definitions, and the exact distance from T3 to the continuum input |
+
+## Lead since 2026-12-28 00:37: step scaling
+
+Blaise asked for 5 concurrent agents on one lead. Use the defect D(β, L) as a running
+coupling. Two inputs give T3 (`SU2ScalingSeed`); neither is proved:
+
+- **UV**: for every large β the defect is at most a fixed U at some L ≤ K'·twoLoopLength β.
+- **NFP**: while it lies in [0.058, U], the defect drops by a fixed amount when L doubles.
+
+| Track | Role |
+|---|---|
+| BH | the reduction UV + NFP ⇒ T3, and weaker forms of NFP |
+| BI | towards UV: large-field bound, weak-coupling bound on the defect |
+| BE | the same mechanism proved in the hierarchical model, SU(2) against U(1) |
+| BD | Monte Carlo of D(β, L) against D(β, 2L); infinitesimal form |
+| BF | control: ℤ₂ must violate NFP |
+
+Stopped, partial files kept and unaudited: BA, BB, BC, BG, BJ.
+
+Update, 2026-12-28 00:42 (Blaise: all five on the positive statement): BH attacks NFP for
+SU(2) directly; BF parks the ℤ₂ control (unfinished, not proved) and takes the SU(2) twist
+ratio as a second running coupling; BD keeps numerics short and proves the infinitesimal
+form. BI and BE are unchanged.
+
+2026-12-28, about 00:50: BH finished and audited (145 declarations): `UV` and `Descent` give T3;
+both open for SU(2). Its slot goes to CT, the lattice-to-continuum step, in the worktree
+`ym-cloud` (`yang-mills/MassGap/Transfer*.lean`).
+
+2026-12-28, about 00:57: BF finished and audited (258 declarations). The ℤ₂ control **is
+proved** (the "unfinished, not proved" note above is out of date): no seed at any L for
+β ≥ 1. For SU(2), `TwistOnset` and `NeutralGap` give T2; both open. Its slot goes to CS, the
+field-theory half of the continuum step (`yang-mills/MassGap/Spectrum*.lean` in `ym-cloud`).
+Running: BD, BE, BI, CT, CS.
+
+2026-12-28, about 01:03: BI (507 declarations) and BE (310) finished and audited.
+BI: large-field bound for SU(2), D ≤ C L³ + 36 L² log β, UV from `SplitH2` (open).
+BE: the hierarchical SU(2) flow is strongly coupled after about 147 β + 200 steps (b = 2, d = 4);
+U(1) is not before e^{β/5} (β ≥ 2·10¹⁰). A model, not the real theory.
+Their slots go to CE (published existence proof against `ConstructionLaws`; `Existence.lean` in
+`ym-cloud`) and CA (literature, then an attack on the open core; `YangMills/TrackCA`).
+Running: BD, CT, CS, CE, CA.
+
+2026-12-28, about 01:10: CT finished and audited (570 declarations): interfaces N, O, P are
+theorems, R and L come from CS. `BoxTransferWithLaws` now needs only `EuclideanToHamiltonian`
+(CS is on it). The slot goes to CR, an adversarial review of `YangMillsMassGap`.
+Running: BD, CS, CE, CA, CR.
+
+2026-12-28, about 01:17: CE finished and audited (194 declarations). The published existence
+theorem (OpenAI-YM-20261104, not built or checked by us) gives the whole construction input
+except the box test. New gap: its couplings are only pinned to leading order, so T3 does not
+yet apply to them (`Calibrated`). The slot goes to CG: calibration and the SU(2) chain end to end.
+Running: BD, CS, CA, CR, CG.
+
+2026-12-28, about 01:28: CA finished and audited (141 declarations): T1 for SU(2) for every
+β₁ < 1/3. Its literature search found no known method that closes the open core. CR finished
+(`Review.md`; `ReviewTrivial.lean` audited, 90): the goal is not shown false or hollow, but it is
+weaker than Jaffe-Witten. Slots: CP drafts a stronger goal as a proposal (`GoalStrong*.lean`,
+adoption needs Blaise), BJ resumes (definitions from scratch, `docs/RESULTS.md`).
+Running: BD, CS, CG, CP, BJ.
+
+## Roster, 2026-12-28 (six slots: four Opus/Sonnet 5.6, two Fable 5.2)
+
+| Track | Model, effort | Job |
+|---|---|---|
+| BD | Opus 5.6, medium | rate of change of the defect, corrected plaquette bound for SU(2) |
+| CS | Opus 5.6, medium | interface M (`EuclideanToHamiltonian`), `Spectrum*.lean` |
+| CG | Opus 5.6, medium | calibration and the end-to-end SU(2) theorem, `Assembly*.lean` |
+| BJ | Opus 5.6, medium | independent definitions check, readable theorem for β < 1/3, `docs/RESULTS.md` |
+| CP | Fable 5.2, medium | stronger goal, as a proposal only; adoption needs Blaise's approval |
+| FA | Fable 5.2, high | the open step: Descent, TwistOnset or NeutralGap at weak coupling |
+
+The theorem is not proved. Nothing is published.
+
+### Update, later the same night
+
+- CS and CG finished (audits recorded separately once they pass). In the cloud project, `su2_massGap`
+  (`MassGap/AssemblySU2.lean`) gives the SU(2) goal from two hypotheses: `UpstreamExistence`
+  (published, not verified by us) and `SeedAlongCouplings` (**open**).
+- `SeedAlongCouplings` is weaker than T3: only the construction's own couplings, any constant K,
+  infinitely many N. Calibration is not needed on this route.
+- `MassGap/AssemblyAll.lean` states the same for every connected simple group.
+- Slots refilled (Opus 5.6, medium): UC asks whether the published construction already gives the UV
+  half along its couplings; HY checks that `UpstreamExistence` says no more than the published theorem.
+- Running: BD, BJ, UC, HY (Opus 5.6); CP, FA (Fable 5.2).
+
+Standing order from Blaise: keep going until the positive answer is proved. Refill every slot as it
+frees, with most of the effort on `SeedAlongCouplings`. A slot goes to an attack only if its brief
+names a mechanism that has not already failed. The bar for "proved" does not move.
+
+- Audits passed: Spectrum* and Assembly* (347 declarations), AssemblyAll (2), Limit after a rename (123).
+  All cloud modules are now imported and `./check.sh` passes; `--final` fails, as it should: NOT PROVED.
+
+- BJ finished (79 declarations, audit PASS): independent definitions match; `docs/RESULTS.md` written.
+- UC finished (81, PASS): the published source does not contain the UV half as it stands; UV is expected
+  for U(1) and Z_2 too, so **descent carries all the difficulty** (`MassGap/UVAlong.md`).
+- HY finished (320, PASS): `UpstreamExistence` says no more than the published theorem at c1bb5a55. Building
+  the published proof (9,997 modules) would remove that hypothesis; it runs their code, so ask Blaise first.
+- Slots refilled (Opus 5.6): PF multiscale curvature route (high), CV is the seed equivalent to a uniform
+  gap (medium), ME mechanism survey with kill tests (medium).
+- Extra kill tests for every attack: SU(2) in 5D, SU(2) at short time extent, SU(2) in the conformal window.
+- Running: BD, PF, CV, ME (Opus 5.6); CP, FA (Fable 5.2).
+
+- CP finished (471 declarations, audit PASS): `GoalStrong*.lean`, a stronger goal that fixes review findings
+  1, 2, 4, 5 and the slope half of 3. **Not adopted**: needs Blaise's approval, and first a Lean proof that the
+  published theorem implies our hand copy (track TR).
+- CV finished (91, PASS): at fixed β the seed is exactly a uniform gap plus the UV bound `SubUV`; T3 is exactly
+  `ScalingGap` plus `ScalingUV`.
+- ME finished (40, PASS): survivors are "one passing reference box plus `TwoSpacing`" and rate-limited
+  decimation (`OneStep`, `SharpFlow`). All three inputs are open.
+- Blaise approved building the published proof on the fleet (not archlinux). bigarch: statement files built.
+  littlearch: full build running in a sandbox without network (`~/agent-work/ym-build`, unit `ym-build`).
+- Running: BD, PF, TR, GU, OS (Opus 5.6); FA (Fable 5.2, finishing; its slot then goes to Opus).
+
+Standing order from Blaise: start no new Fable agents. Use Opus 5.6 at medium or high (hard work included)
+and Sonnet 5.6 at low.
