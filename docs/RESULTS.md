@@ -83,6 +83,8 @@ OpenAI-YM-20261104, restated in our definitions.
 | Conclusion | Hypotheses | Where |
 |---|---|---|
 | Strong goal for SU(2) | published; `SeedAlongCouplings` | `MassGap/StrongAssembly.lean:102` |
+| Strong goal, every group | `PublishedWithPowers`; **open:** for each family `TwistSeed` (box test averaged over the twists by some subgroup of the centre) or `ClassNeutralSeed` (some finite cover) | `MassGap/LocalClauseMain.lean`, `yangMillsMassGapStrong_of_twist_or_neutral` |
+| Strong goal for SU(2) | published family; **open:** `TwoSeed`: the box test for the periodic partition function or for the normalized sum over all centre twists. `PowerInsertions` is not needed | `MassGap/LocalClauseMain.lean`, `SU2_massGapStrong_of_two` |
 | Strong goal for SU(2) | published; `TunedStepAlong k₀ k₁ M δ L₀` for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/TunedAlong.lean:529` |
 | Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/StepLossTuned.lean:101` |
 | Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |

@@ -33,6 +33,9 @@ that only clause 2 is left (`translation/Translation/BoxesWitness.lean`; compile
 is not asked of groups that are not simply connected, such as SO(3). **For SU(2), SU(3) and every simply connected group nothing changes** (`trivial_iff_boxTest`, `MassGap/NeutralReferee.lean`): there the clause still asks for
 confinement. It is **open** and still contains the whole infrared problem.
 
+**A weaker clause for groups with a centre** (`MassGap/LocalClauseMain.lean`, `yangMillsMassGapStrong_of_twist_or_neutral`; being read by a referee): for each family, `ClassNeutralSeed` for some finite cover **or** `TwistSeed`, the same box test for the partition function averaged over the twists by some subgroup of the centre. `TwistSeed` needs no `PowerInsertions` and no cover.
+For SU(2) and SU(3) it no longer asks for confinement (paper); for centres such as that of SU(4) it still excludes some partly confined phases (paper). It is **open** and the infrared problem is unchanged. If SU(2) confines, only the old alternative can pass on a large box (paper).
+
 Two earlier hypotheses are now theorems in Lean:
 
 - **`ClassBridge`** (`BridgeOp.classBridge`, `MassGap/BridgeOperatorProof.lean`): each flux class comes from a positive operator in every direction, up to very rare
@@ -148,5 +151,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes), **IS** (can it be proved in a spin model that has correlation inequalities?), **RS** (precise test in 2D spin models, with O(2) as control), **LN** (can it be proved in the large-N limit of 2D O(N), which is solvable and asymptotically free?).
-- Others: **LC** (a clause for SU(2) that does not ask for confinement: main step proved, three structural pieces missing, `MassGap/LocalClause.md`), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
+- Others: **RF** (hostile reading of the weaker clause of section 2), **MM** (extend the proved range `β ≤ 11/20`), **GS** (is the step inequality plausible for groups other than SU(2), and is the theorem for all groups stated with the right hypothesis?).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
