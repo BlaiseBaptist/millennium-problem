@@ -87,4 +87,9 @@ import MassGap.FluxSectorsRule
 import MassGap.FluxSectorsCore
 import MassGap.FluxSectorsDecay
 import MassGap.FluxSectors
+import MassGap.FluxSectorsSO3
+import MassGap.FluxSectorsChess
+import MassGap.FluxSectorsLarge
+import MassGap.FluxSectorsClean
+import MassGap.FluxSectorsRare
 import MassGap.Main

@@ -2,7 +2,8 @@ import MassGap.FluxSectorsDecay
 
 /-! # Magnetic flux sectors for `SO(3) = SU(2)/{±1}`
 
-**The mass gap is not proved.** Four clauses below are open.
+**The mass gap is not proved.** Of the clauses below, `PowerRare` is proved in `FluxSectorsRare.lean`; the others
+are open.
 
 A 3-cube of the lattice is `clean` if its links lift to the covering group so that all six plaquettes
 of the lift are near `1` (positive trace for `SU(2)`). A cube that is not clean carries a monopole, or
@@ -258,7 +259,7 @@ def PowerInsertions (C : WilsonFamily g) : Prop :=
   ∀ v : C.Token, ∃ (A : ℝ) (k : ℕ), ∀ᶠ N : ℕ in atTop, ∀ p x U,
     ‖C.insertion N p v x U‖ ≤ A * ((C.denominator N : ℕ) : ℝ) ^ k
 
-/-- **OPEN.** At fixed period the probability of leaving `G` vanishes faster than every power of the
+/-- Proved for the flux core in `FluxSectorsRare.lean`. At fixed period the probability of leaving `G` vanishes faster than every power of the
 spacing. No insertions appear. -/
 def PowerRare (C : WilsonFamily g) (G : ∀ N p, Set (Configuration g (side C N p))) : Prop :=
   ∀ᶠ p : ℕ in atTop, ∀ k : ℕ,

@@ -1,13 +1,15 @@
 # Track FX: flux sectors for `SO(3)`
 
 The mass gap is not proved. For `SO(3) = SU(2)/{±1}` the clause `SectorsInvisible` of
-[LocalBox.md](LocalBox.md) is **replaced**: it is no longer assumed. Three other statements take its place.
-One is about configurations only, and two are ultraviolet statements at fixed period. **All are open in Lean.**
-The two finite-box clauses stay open as before.
+[LocalBox.md](LocalBox.md) is **replaced**: it is no longer assumed. Of the three statements that took its place,
+`PowerRare` is now **a theorem**. `RuleReached` (configurations only) and `PowerInsertions` (true for the published
+family by a paper argument from its source) are open in Lean. The two finite-box clauses stay open as before.
 
-Files, in import order: `FluxSectorsMix`, `FluxSectorsRule`, `FluxSectorsCore`, `FluxSectorsDecay`, `FluxSectors`.
-Axioms: `propext`, `Classical.choice`, `Quot.sound`. No code was copied from outside the project; some proofs
-adapt those in `LocalBox*.lean`.
+Files, in import order: `FluxSectorsMix`, `FluxSectorsRule`, `FluxSectorsCore`, `FluxSectorsDecay`, `FluxSectors`,
+`FluxSectorsSO3`, `FluxSectorsChess`, `FluxSectorsLarge`, `FluxSectorsClean`, `FluxSectorsRare`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`. `FluxSectorsChess` and the section "Small balls" of
+`FluxSectorsLarge` are copied from our own project `millennium-problem` (same author, commit `3663ca1`, SHA-256 of each
+source in the headers), with namespaces renamed. Nothing else is copied; some proofs adapt those in `LocalBox*.lean`.
 
 ## 1. What was wrong in the plan
 
@@ -46,6 +48,11 @@ be joined to a reference configuration. `LocalSector` is `Sector` without `joine
 | `localDecay_of_cover` | The same for flux sectors of any covering group |
 | `localDecay_of_fluxSectors` | The same for `SO(3)`, with the ultraviolet clause in two parts |
 | `massGapStrongFor_of_fluxSectors` | The strong goal for such a group, from the published theorem and the clauses |
+| `SO3.isSimple`, `SO3.isConnected`, `SO3.cover` | `SO(3)`, as the real unitary 3 by 3 matrices of determinant 1, is simple, connected and doubly covered by `SU(2)` |
+| `large_field` | For every gauge group, even side and `β ≥ 1`: all plaquettes of `S` have action at least `t` with probability at most `(A β^k e^(-βt))^|S|` |
+| `clean_of_small` | A cube whose six plaquettes have small action is clean, for any compact cover |
+| `powerRare_fluxCore`, `powerRare_of_realizes` | **`PowerRare`**, for any compact cover, and for the published families |
+| `localDecay_of_small`, `SO3.massGapStrong_small` | The conclusions without `PowerRare`, with a core of small fields (section 4) |
 | `coreReached_trivial`, `coreRare_univ` | With the rule that allows everything, the new clauses are theorems |
 
 **How item 3 works.** Heat baths in two sectors have the same inner factor, so they are the same maps. Iterate them on a
@@ -61,8 +68,8 @@ sup norm by mean squares, which `CoreSmooth` bounds.
 | `CoreBox` | **Open.** Finite box, as `BoxCondition` | As for SU(2): moderately |
 | `CoreSmooth` | **Open.** Finite box, ultraviolet, as `SmoothInBoxes` | Yes |
 | `RuleReached` | **Open.** Configurations only, no measure. On the whole torus, not one box | Yes, from a sketch |
-| `PowerInsertions` | **Open.** Insertions are at most a power of `1/a` | Yes for usual lattice fields |
-| `PowerRare` | **Open.** At fixed period, leaving the core has probability below every power of `a` | Yes, from a sketch |
+| `PowerInsertions` | **Open in Lean.** Insertions are at most a power of `1/a` | Yes, for the published family (section 5) |
+| `PowerRare` | **Proved**, `powerRare_of_realizes` | |
 
 `RuleReached`: there are finitely many reference configurations in different classes, equal within a quarter period
 of the origin. Every core configuration is joined to one of them by at most `K P^K` changes of one cell, with `K`
@@ -75,11 +82,20 @@ nothing obstructs this at the block scale. Separated blocks are changed together
 depend on the spacing. **Weakest point:** that no intermediate step makes a long line when plaquettes are only known to
 have positive trace.
 
-`PowerRare`: *Sketch.* A bad cube has a plaquette away from `1`. Chessboard estimates apply, since the period is divisible
-by 4 (`Trajectory.periodFour`). They give each such plaquette a factor `a^c`, up to logarithms. A bad window has
-at least `L/100` bad cubes, so its probability is about `a^(c' L)`, below every power of `a`. The positions cost only
-powers of `L` per cube. To formalize this one needs chessboard estimates for the Wilson measure and a lower bound on
-the partition function.
+*A way around it.* `PowerRare` holds whatever size "near `1`" has. So the core may ask for plaquettes within `δ` of `1`,
+for any fixed `δ > 0`, except in few cubes, while the rule stays as it is (`coverAt`, `smallSectors`). The core gets
+smaller (`fluxCore_small`), so `RuleReached` asks less. **Prefer `SO3.massGapStrong_small`.** Away from the bad cubes the
+fields are then smooth at the scale of about `δ^(-1/2)` steps, and the step needed is to fill in smooth `SU(2)` fields with
+curvature at most a constant times larger. *Guess:* this follows from known theorems on null-homotopies with linear
+Lipschitz bounds. I have not checked it, and nothing of `RuleReached` is in Lean.
+
+`PowerRare`, how the proof goes. If all six plaquettes of a cube are near `1`, lift a tree of its links in any way; five
+small lifts fix the other links, and the sixth plaquette is a product of conjugates of these five. So a bad cube has a
+plaquette of action at least a fixed `t`. A plaquette lies in at most 20 cubes as counted, so a bad window has
+`n > L/2000` such plaquettes. Chessboard estimates (`4 ∣ period` gives even sides) and `β ≥ c log(1/a)` bound the
+probability by `(P/a)⁴ (C L⁴ a^c')ⁿ`: the entropy is the factor `L⁴`. As `n` grows like `(log(1/a))²`, this is below every
+power of `a`. The lower bound on the partition function uses that balls in the group have at least polynomial Haar
+measure, which follows from doubling, so it needs no computation in the group.
 
 A single small monopole loop is **not** rare: the number of places, `a⁻⁴`, probably beats its cost. So a rule
 "no monopoles at all" would be wrong.
@@ -97,22 +113,34 @@ A single small monopole loop is **not** rare: the number of places, `a⁻⁴`, p
   points change by about a power of `h q`. Take `q` very small and `h = q^(-3/4)`. The limits do not change, but `h` can
   exceed every power of `1/a`. I did not check this against each clause in Lean.
 
-So the bound has to come from the explicit insertions of the published construction, or be added to the statement.
+So the bound has to come from the explicit insertions of the published construction. **They satisfy it.** This is a paper
+argument from its source (repository of `third_party/openai-ym`, read only; nothing was built or run):
+
+- An insertion is `a^(-d)` times a fixed polynomial in link entries, applied to `threshold^(-grade)` times the
+  coefficients `T⁻¹ v` (`YM/Source/Insertion.lean:79`, `:87`; `YM/Source/Local.lean:104`;
+  `YM/Source/Construction.lean:42`; `YangMills/PerturbativeMatching/NativeLattice.lean:22`). Link entries are bounded.
+- `threshold⁻¹ ≤ (b + c log(1/a))^(1/2)`, since `monitor ≥ 1` (`YM/RG/History.lean:70-74`).
+- `|T⁻¹ v| ≤ (∏ columns(m+1)) |v|` over the steps from the reference level to the cutoff
+  (`YM/Source/Insertion.lean:95`, `:103`, `:111`).
+- `columns(m+1) ≤ block(m)^(1/16)` (`YM/RG/History.lean:106-109`, with `J ≥ 4` from `:64`). The blocks multiply to at most
+  `1/a`, so the product is at most `a^(-1/16)`.
+
+So the insertion is at most a constant times `a^(-d-1)` at small `a`, uniformly in the period and the field. The inputs are
+the fields `calibrated` and `logCost` of the source. `YangMills/WilsonProof/PublishedLattice.lean:24` says that the published
+lattice has them (`AdmissibleLattice`), so a proof in `translation/` looks possible.
 
 ## 6. Not settled
 
 - Lean proofs of the open hypotheses above.
 - That the classes are the 64 fluxes. No theorem depends on it, but `RuleReached` was only thought through for them.
-- A `GaugeGroup` for `SO(3)` with its `DoubleCover`. The project has none, so the theorems take the cover as data.
 - For other quotients, `localDecay_of_cover` needs only a `Cover`. I did not check its clauses on paper.
 
 ## 7. To add elsewhere
 
-- `MassGap.lean`: `import MassGap.FluxSectorsMix`, `MassGap.FluxSectorsRule`, `MassGap.FluxSectorsCore`,
-  `MassGap.FluxSectorsDecay` and `MassGap.FluxSectors`, each on its own line.
-- `Audit.lean`: `#print axioms` for `YangMills.LocalBox.localDecay_of_core`,
-  `YangMills.LocalBox.localDecay_of_cover`, `YangMills.LocalBox.localDecay_of_fluxSectors` and
-  `YangMills.LocalBox.massGapStrongFor_of_fluxSectors`.
-- `README.md`, row `openDecay`: "For `SO(3)`, `SectorsInvisible` is replaced by a statement about configurations and two
-  ultraviolet ones, all open ([FluxSectors.md](MassGap/FluxSectors.md))."
-- `LocalBox.md`, section 4: 64 flux classes, not eight.
+- `MassGap.lean`, after `import MassGap.FluxSectors`: `import MassGap.FluxSectorsSO3`, `MassGap.FluxSectorsChess`,
+  `MassGap.FluxSectorsLarge`, `MassGap.FluxSectorsClean` and `MassGap.FluxSectorsRare`, each on its own line.
+- `Audit.lean`: `#print axioms` for `YangMills.LocalBox.SO3.isSimple`, `YangMills.LocalBox.SO3.isConnected`,
+  `YangMills.LocalBox.SO3.cover`, `YangMills.LocalBox.large_field`, `YangMills.LocalBox.powerRare_of_realizes`,
+  `YangMills.LocalBox.localDecay_of_small` and `YangMills.LocalBox.SO3.massGapStrong_small`.
+- `README.md`, row `openDecay`: "for `SO(3)` its sector clause is replaced by a statement about configurations and a power
+  bound on the insertions, both open in Lean ([FluxSectors.md](MassGap/FluxSectors.md))."

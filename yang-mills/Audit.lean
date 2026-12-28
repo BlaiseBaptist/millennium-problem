@@ -54,4 +54,11 @@ import MassGap
 #print axioms YangMills.LocalBox.localDecay_of_cover
 #print axioms YangMills.LocalBox.localDecay_of_fluxSectors
 #print axioms YangMills.LocalBox.massGapStrongFor_of_fluxSectors
+#print axioms YangMills.LocalBox.SO3.isSimple
+#print axioms YangMills.LocalBox.SO3.isConnected
+#print axioms YangMills.LocalBox.SO3.cover
+#print axioms YangMills.LocalBox.large_field
+#print axioms YangMills.LocalBox.powerRare_of_realizes
+#print axioms YangMills.LocalBox.localDecay_of_small
+#print axioms YangMills.LocalBox.SO3.massGapStrong_small
 #print axioms YangMills.existenceAndMassGap
