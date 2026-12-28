@@ -4,7 +4,7 @@ import MassGap.FluxReachFlux
 
 /-! # The covering group of a compact connected simple group
 
-`FluxCover g` collects what is assumed about the simply connected cover of `g`. Every field is a classical fact, and none of them is
+`FiniteCover g` is a finite central cover by any compact group. `FluxCover g` extends it and collects what is assumed about the simply connected cover of `g`. Every field is a classical fact, and none of them is
 an axiom: a theorem that uses them takes a `FluxCover g`. -/
 
 set_option autoImplicit false
@@ -15,33 +15,39 @@ open scoped Topology NNReal
 
 attribute [local instance] imageMetric
 
+/-- **A finite central cover** `H → g` by a compact group in matrix form, with a finite kernel `Z` in the centre. `H` need not be simply connected: every
+group covers itself (`FiniteCover.refl`). The flux classes and the reduction to one box use only this. -/
+structure _root_.YangMills.FiniteCover (g : GaugeGroup) where
+  /-- The covering group. -/
+  H : GaugeGroup
+  /-- The covering map. -/
+  π : H.image →* g.image
+  continuous : Continuous π
+  surj : Surjective π
+  /-- The kernel. -/
+  Z : Type
+  [addCommGroup : AddCommGroup Z]
+  [fintype : Fintype Z]
+  /-- Its embedding in the centre of `H`. -/
+  ι : Z → H.image
+  ι_add : ∀ z w, ι (z + w) = ι z * ι w
+  ι_inj : Injective ι
+  central : ∀ z u, ι z * u = u * ι z
+  kernel : ∀ u, π u = 1 ↔ ∃ z, ι z = u
+
+attribute [instance] FiniteCover.addCommGroup FiniteCover.fintype
+
 /-- **Assumed data of a finite central cover** `H → g` by a simply connected compact group. For a compact connected group with simple
 Lie algebra all of it exists:
 
-* `H`, `π`, `Z`, `ι`: the universal cover of a compact connected semisimple Lie group is compact, and `π₁(g)` is a finite subgroup of
+* `H`, `π`, `Z`, `ι` (the fields of `FiniteCover`): the universal cover of a compact connected semisimple Lie group is compact, and `π₁(g)` is a finite subgroup of
   its centre (Weyl; Milnor, *Morse Theory*, 21.5). A compact Lie group is a closed group of unitary matrices
   (Peter and Weyl; same book, III.4);
 * `torus`: in a compact connected Lie group the centre lies in every maximal torus (same book, IV.2);
 * `ext`: `π₀(H) = π₁(H) = 0` because `H` is the universal cover, and `π₂(H) = 0` for every Lie group (from Bott, Milnor, *Morse Theory*, 21.7; see `FluxCover.md`).
   The field asks for Lipschitz extensions of Lipschitz maps. That is the same condition, because a continuous extension into a compact
   manifold can be smoothed without changing a Lipschitz map on the boundary. No uniform constant is asked for. -/
-structure _root_.YangMills.FluxCover (g : GaugeGroup) where
-  /-- The covering group. Assumed. -/
-  H : GaugeGroup
-  /-- The covering map. Assumed. -/
-  π : H.image →* g.image
-  continuous : Continuous π
-  surj : Surjective π
-  /-- The fundamental group of `g`. Assumed finite. -/
-  Z : Type
-  [addCommGroup : AddCommGroup Z]
-  [fintype : Fintype Z]
-  /-- Its embedding in the centre of `H`. Assumed. -/
-  ι : Z → H.image
-  ι_add : ∀ z w, ι (z + w) = ι z * ι w
-  ι_inj : Injective ι
-  central : ∀ z u, ι z * u = u * ι z
-  kernel : ∀ u, π u = 1 ↔ ∃ z, ι z = u
+structure _root_.YangMills.FluxCover (g : GaugeGroup) extends FiniteCover g where
   /-- A torus that contains the kernel. Assumed. -/
   rank : ℕ
   torus : (Fin rank → ℝ) → H.image
@@ -51,7 +57,8 @@ structure _root_.YangMills.FluxCover (g : GaugeGroup) where
   /-- `π₀(H) = π₁(H) = π₂(H) = 0`. Assumed. -/
   ext : CubeExt H.image
 
-attribute [instance] FluxCover.addCommGroup FluxCover.fintype
+/-- A `FluxCover` can be used wherever a `FiniteCover` is asked for. -/
+instance {g : GaugeGroup} : Coe (YangMills.FluxCover g) (FiniteCover g) := ⟨FluxCover.toFiniteCover⟩
 
 /-! ## The distance -/
 
@@ -84,7 +91,17 @@ instance : IsIsometricSMul h.imageᵐᵒᵖ h.image := ⟨fun w => Isometry.of_d
 
 theorem compact_image (h : GaugeGroup) : CompactSpace h.image := compactSpace_image h
 
-variable {g : GaugeGroup} (κ : YangMills.FluxCover g)
+end YangMills.FluxCover
+
+/-! ## Any finite central cover -/
+
+namespace YangMills.FiniteCover
+open Function Set FluxCover
+open scoped Topology NNReal
+
+attribute [local instance] imageMetric
+
+variable {g : GaugeGroup} (κ : FiniteCover g)
 
 theorem ι_zero : κ.ι 0 = 1 := by
   have h1 := κ.ι_add 0 0
@@ -149,6 +166,63 @@ theorem round {δ : ℝ} (hδ : 0 < δ) : (coverAt κ δ).Round where
     have : dist (a * x : κ.H.image) (a * 1) < δ := by rw [dist_mul_left]; exact hx
     rwa [mul_one] at this
 
+/-- **Every group covers itself**, with the trivial kernel. -/
+def refl (g : GaugeGroup) : FiniteCover g where
+  H := g
+  π := MonoidHom.id _
+  continuous := continuous_id
+  surj := surjective_id
+  Z := Unit
+  ι := fun _ => 1
+  ι_add := fun _ _ => (one_mul 1).symm
+  ι_inj := fun _ _ _ => rfl
+  central := fun _ u => (one_mul u).trans (mul_one u).symm
+  kernel := fun _ => ⟨fun h => ⟨(), h.symm⟩, fun ⟨_, h⟩ => h.symm⟩
+
+instance (g : GaugeGroup) : Subsingleton (refl g).Z := inferInstanceAs (Subsingleton Unit)
+
+/-- A continuous surjective homomorphism with a finite central kernel is a finite central cover. -/
+def ofHom {K : GaugeGroup} (π : K.image →* g.image) (hc : Continuous π) (hs : Surjective π) (hf : Finite π.ker) (hz : π.ker ≤ Subgroup.center K.image) : FiniteCover g where
+  H := K
+  π := π
+  continuous := hc
+  surj := hs
+  Z := Additive π.ker
+  addCommGroup := { (inferInstance : AddGroup (Additive π.ker)) with
+    add_comm := fun u v => Subtype.ext ((Subgroup.mem_center_iff.1 (hz u.toMul.2) v.toMul.1).symm) }
+  fintype := haveI : Finite (Additive π.ker) := hf; Fintype.ofFinite _
+  ι := fun u => u.toMul.1
+  ι_add := fun _ _ => rfl
+  ι_inj := fun _ _ h => Subtype.ext h
+  central := fun u v => (Subgroup.mem_center_iff.1 (hz u.toMul.2) v).symm
+  kernel := fun u => ⟨fun h => ⟨Additive.ofMul ⟨u, h⟩, rfl⟩, by rintro ⟨z, rfl⟩; exact z.toMul.2⟩
+
+end YangMills.FiniteCover
+
+/-! ## The same for a `FluxCover`
+
+These are the old names. They are the notions of `FiniteCover` for the cover inside a `FluxCover`. -/
+
+namespace YangMills.FluxCover
+open scoped Topology NNReal
+
+attribute [local instance] imageMetric
+
+variable {g : GaugeGroup} (κ : YangMills.FluxCover g)
+
+abbrev sep : ℝ := FiniteCover.sep κ.toFiniteCover
+abbrev cls (x : κ.H.image) : κ.Z := FiniteCover.cls κ.toFiniteCover x
+abbrev coverAt (δ : ℝ) : LocalBox.Cover g := FiniteCover.coverAt κ.toFiniteCover δ
+
+theorem ι_zero : κ.ι 0 = 1 := FiniteCover.ι_zero _
+theorem ι_neg (z : κ.Z) : κ.ι (-z) = (κ.ι z)⁻¹ := FiniteCover.ι_neg _ z
+theorem dist_ι_mul (z : κ.Z) (u v : κ.H.image) : dist (κ.ι z * u) (κ.ι z * v) = dist u v := FiniteCover.dist_ι_mul _ z u v
+theorem exists_sep : ∃ r : ℝ, 0 < r ∧ ∀ z w : κ.Z, dist (κ.ι z) (κ.ι w) < 2 * r → z = w := FiniteCover.exists_sep _
+theorem sep_pos : 0 < sep κ := FiniteCover.sep_pos _
+theorem sep_eq {z w : κ.Z} (h : dist (κ.ι z) (κ.ι w) < 2 * sep κ) : z = w := FiniteCover.sep_eq _ h
+theorem cls_eq {x : κ.H.image} {z : κ.Z} (h : dist x (κ.ι z) < sep κ) : cls κ x = z := FiniteCover.cls_eq _ h
+theorem round {δ : ℝ} (hδ : 0 < δ) : (coverAt κ δ).Round := FiniteCover.round _ hδ
+
 end YangMills.FluxCover
 
-#print axioms YangMills.FluxCover.round
+#print axioms YangMills.FiniteCover.round

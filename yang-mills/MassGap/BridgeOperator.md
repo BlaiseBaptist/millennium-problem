@@ -15,7 +15,6 @@ Labels: [Lean] checked, [paper] argued here only. Namespace `YangMills.BridgeOp`
 | `classZ_perm` | same | the class zero does not see the order of the axes |
 | `classBridge_of_strips` | `BridgeOperator.lean` | `ClassBridge` from any strip rule with `Reads` and `Rare` |
 | `classBridge` | `BridgeOperatorProof.lean` | `ClassBridge`, with the rule of `FluxBridgeSigned.lean` and the rarity of `FluxRareMoreCore.lean` |
-| `yangMillsMassGapStrong_of_two_boxes` | same | the strong goal, without the hypothesis `bridge` |
 
 ## 2. The operator
 
@@ -36,21 +35,12 @@ Labels: [Lean] checked, [paper] argued here only. Namespace `YangMills.BridgeOp`
 
 ## 4. The strong goal now
 
-`yangMillsMassGapStrong_of_two_boxes` has these hypotheses:
-
-- `published`: the published theorem with `PowerInsertions`;
-- `covers : CoversAssumed`: classical, assumed;
-- `pair`: `∃ Q, OnePair C Q 0.01 0.001` for simply connected groups, **open**;
-- `seed`: `ClassSeed` for the other groups, **open**. It asks for confinement as well as a gap (`CoverSeedReferee.md`).
+`CoverSeed.yangMillsMassGapStrong_of_box` in `CoverSeedMain.lean` has two hypotheses: `published`, and the **open** clause `ClassSeed` for a simply connected cover. It asks for confinement as well as a gap
+(`CoverSeedReferee.md`).
 
 ## 5. Checks
 
 - Each file was compiled alone with `LEAN_NUM_THREADS=2` into a temporary folder. No `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`.
 - Not run: `lake build`, `check.sh`. Nobody else has read these files yet.
 
-**For the integrator**
-
-- Import `MassGap.BridgeOperatorProof`. It needs `FluxBridgeSigned`, `FluxRareMoreSigned`, `FluxRareMoreCore`, `FluxRareMoreDivide`, `AveragedCoreSetGap` and `CoverSeedAll`.
-- Audit: `YangMills.BridgeOp.exists_twist_family`, `exists_box_family`, `hasSum_block_box`, `isOpen_classSet`, `classZ_perm`, `classBridge_of_strips`, `classBridge`, `yangMillsMassGapStrong_of_two_boxes`.
-- The files use only `H`, `π`, `continuous`, `surj`, `Z`, `ι`, `ι_add` and the kernel separation of `FluxCover`, apart from what `BridgeSigned` uses.
-- The comments in `CoverSeedGap.lean`, `CoverSeedAll.lean` and `CoverSeed.md` still call `ClassBridge` not proved.
+The files are stated for `FiniteCover`. The covering group need not be simply connected.

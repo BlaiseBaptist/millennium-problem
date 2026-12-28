@@ -1,14 +1,15 @@
 import MassGap.BridgeOperator
 import MassGap.FluxRareMoreSigned
 import MassGap.AveragedCoreSetGap
-import MassGap.CoverSeedAll
+import MassGap.CoverSeedGap
 
 /-! # `ClassBridge` for every finite central cover
 
 **The mass gap is not proved.** This file puts the signed strip rule (`FluxBridgeSigned.lean`) and the rarity of long lines (`FluxRareMoreCore.lean`) into `classBridge_of_strips`.
 
-* `classBridge`: **`ClassBridge κ C`**, for every cover `κ` and every family with `WilsonRegularity` and even periods. It has no other hypothesis;
-* `yangMillsMassGapStrong_of_two_boxes`: the strong goal without the hypothesis `bridge`. `pair` and `seed` are still **open**. -/
+* `classBridge`: **`ClassBridge κ C`**, for every cover `κ` and every family with `WilsonRegularity` and even periods. It has no other hypothesis.
+
+The strong goal without the hypothesis `bridge` is in `CoverSeedMain.lean`. -/
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -23,7 +24,7 @@ open YangMills.FluxRare.Signed (ts ts_sq)
 open YangMills.FluxRare.Lift (flx flx_pair)
 open YangMills.BridgeSigned (smag sele sele_refl measurableSet_smag measurableSet_sele class_of_good cut)
 
-variable {g : GaugeGroup} (κ : YangMills.FluxCover g)
+variable {g : GaugeGroup} (κ : YangMills.FiniteCover g)
 
 /-! ## The planes as the strip rule numbers them -/
 
@@ -136,17 +137,6 @@ theorem classBridge {C : WilsonFamily g} (reg : WilsonRegularity C) (even : ∀ 
     exact ⟨φ, fun φ' => ⟨fun h => ((key 0 φ).1 hφ).unique ((key 0 φ').1 h), fun h => h ▸ hφ⟩, fun a => (key a φ).1 hφ⟩
   · exact Eventually.of_forall fun p K η hη => (rare p K η hη).mono fun N hN s hs => (hN s hs).2
 
-open GradedAll LocalBox CoverSeed in
-/-- **The strong goal for all connected simple groups, from one box for each group.** `pair` and `seed` are **open**. The structure `ClassBridge` is no longer a hypothesis. -/
-theorem yangMillsMassGapStrong_of_two_boxes (published : PublishedWithPowers) (covers : CoversAssumed)
-    (pair : ∀ g : GaugeGroup, g.IsSimple → SimplyConnectedSpace g.image → ∀ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g),
-      Strong.Realizes B C → PowerInsertions C → ∃ Q : ℕ+, Converse.OnePair C Q 0.01 0.001)
-    (seed : ∀ (g : GaugeGroup) (hg : g.IsSimple) (hc : g.IsConnected) (hs : ¬ SimplyConnectedSpace g.image) (B : Strong.Maxwell.Reference g)
-      (C : WilsonFamily g), Strong.Realizes B C → PowerInsertions C → ClassSeed (coverOf covers g hg hc hs) C) : YangMillsMassGapStrong :=
-  yangMillsMassGapStrong_of_boxes published covers pair seed fun _ _ _ _ _ _ real _ =>
-    classBridge _ real.upstream.construction.1 fun p => even_iff_two_dvd.1 (Ultra.even_of_realizes real.upstream p)
-
 end YangMills.BridgeOp
 
 #print axioms YangMills.BridgeOp.classBridge
-#print axioms YangMills.BridgeOp.yangMillsMassGapStrong_of_two_boxes

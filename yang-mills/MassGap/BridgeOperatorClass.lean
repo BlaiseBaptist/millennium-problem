@@ -19,15 +19,15 @@ open YangMills.CoverSeed (liftPlaq sheet wrong classSet classZ)
 
 attribute [local instance] FluxCover.imageMetric
 
-variable {g : GaugeGroup} (κ : YangMills.FluxCover g) {L : Axis → ℕ+}
+variable {g : GaugeGroup} (κ : YangMills.FiniteCover g) {L : Axis → ℕ+}
 
 theorem Short.mono {r : ℕ} {A B : Set (BoxSite L × Directions)} (h : A ⊆ B) (hB : Short r B) : Short r A := fun a b hab =>
   hB a b (hab.lift id fun _ _ h' => ⟨h h'.1, h h'.2.1, h'.2.2⟩)
 
 theorem isOpen_classSet (r : ℕ) (φ : Directions → κ.Z) : IsOpen (classSet (L := L) κ r φ) := by
   let Φ : (BoxSite L × Axis → κ.H.image) → BoxConfiguration g L := Pi.map fun _ => κ.π
-  have hΦ : IsOpenMap Φ := IsOpenMap.piMap (fun _ => (FluxCover.coverAt κ 1).isOpenMap) (Filter.Eventually.of_forall fun _ => κ.surj)
-  have e : classSet (L := L) κ r φ = ⋃ (J : Set (BoxSite L × Directions)) (_ : Short r J), Φ '' ⋂ p : {p // p ∉ J}, {u | dist (liftPlaq κ u p.1) (κ.ι (sheet φ p.1)) < FluxCover.sep κ / 6} := by
+  have hΦ : IsOpenMap Φ := IsOpenMap.piMap (fun _ => (FiniteCover.coverAt κ 1).isOpenMap) (Filter.Eventually.of_forall fun _ => κ.surj)
+  have e : classSet (L := L) κ r φ = ⋃ (J : Set (BoxSite L × Directions)) (_ : Short r J), Φ '' ⋂ p : {p // p ∉ J}, {u | dist (liftPlaq κ u p.1) (κ.ι (sheet φ p.1)) < FiniteCover.sep κ / 6} := by
     ext U
     simp only [classSet, mem_setOf_eq, mem_iUnion, mem_image, mem_iInter]
     constructor
@@ -71,10 +71,10 @@ theorem mem_classSet_perm (hf : ∀ x i, f (x + Pi.single i 1) = f x + Pi.single
   obtain ⟨u, hu, hs⟩ := hU
   refine ⟨fun e => u (f e.1, τ e.2), fun e => hu _, fun a b hab i => ?_⟩
   have sh : ∀ (N : Axis → ℕ+) (p : BoxSite N × Directions), κ.ι (sheet (0 : Directions → κ.Z) p) = 1 := fun N p => by
-    unfold sheet; split_ifs <;> exact FluxCover.ι_zero κ
+    unfold sheet; split_ifs <;> exact FiniteCover.ι_zero κ
   have w : ∀ p, p ∈ wrong κ 0 (fun e : BoxSite M × Axis => u (f e.1, τ e.2)) → (f p.1, sortP τ p.2) ∈ wrong κ 0 u := fun p hp => by
-    have hp' : FluxCover.sep κ / 6 ≤ dist (liftPlaq κ (fun e : BoxSite M × Axis => u (f e.1, τ e.2)) p) (κ.ι (sheet 0 p)) := hp
-    show FluxCover.sep κ / 6 ≤ dist (liftPlaq κ u (f p.1, sortP τ p.2)) (κ.ι (sheet 0 _))
+    have hp' : FiniteCover.sep κ / 6 ≤ dist (liftPlaq κ (fun e : BoxSite M × Axis => u (f e.1, τ e.2)) p) (κ.ι (sheet 0 p)) := hp
+    show FiniteCover.sep κ / 6 ≤ dist (liftPlaq κ u (f p.1, sortP τ p.2)) (κ.ι (sheet 0 _))
     rw [sh] at hp' ⊢
     rwa [← dist_plaq κ hf u p.1 p.2]
   have := hs (f a.1, sortP τ a.2) (f b.1, sortP τ b.2) (hab.lift (fun p => (f p.1, sortP τ p.2)) fun a b h => ⟨w _ h.1, w _ h.2.1, fun j => by

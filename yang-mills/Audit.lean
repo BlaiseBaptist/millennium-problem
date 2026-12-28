@@ -156,7 +156,13 @@ import MassGap
 #print axioms YangMills.CoverSeed.pairDecay_of_box
 #print axioms YangMills.CoverSeed.massGapStrongFor_of_seed
 #print axioms YangMills.CoverSeed.PSU_massGapStrong_of_seed
-#print axioms YangMills.CoverSeed.yangMillsMassGapStrong_of_boxes
+#print axioms YangMills.CoverSeed.massGapStrongFor_of_box
+#print axioms YangMills.CoverSeed.univCover_simplyConnected
+#print axioms YangMills.CoverSeed.yangMillsMassGapStrong_of_box
+#print axioms YangMills.CoverSeed.yangMillsMassGapStrong_of_univCover_box
+#print axioms YangMills.CoverSeed.Uniform.classSeed_iff_seedAlongCouplings
+#print axioms YangMills.CoverSeed.Uniform.classSeed_iff_onePair
+#print axioms YangMills.CoverSeed.classSeed_refl_iff
 #print axioms YangMills.boundary_of_not_integrable
 #print axioms YangMills.Hierarchy.LinearSlots.zero
 #print axioms YangMills.Hierarchy.PhaseContinuation.zeroSlots
@@ -231,7 +237,6 @@ import MassGap
 #print axioms YangMills.BridgeOp.classZ_perm
 #print axioms YangMills.BridgeOp.classBridge_of_strips
 #print axioms YangMills.BridgeOp.classBridge
-#print axioms YangMills.BridgeOp.yangMillsMassGapStrong_of_two_boxes
 #print axioms YangMills.Covers.finite_fundamentalGroup
 #print axioms YangMills.Covers.exists_simplyConnected_cover
 #print axioms YangMills.existenceAndMassGap_of_inputs

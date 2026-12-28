@@ -1,6 +1,6 @@
 # Long monopole lines are rare on tori with unequal sides
 
-**The mass gap is not proved.** This is the analytic half of `ClassBridge` (`FluxBridge.md`, section 0). `ClassBridge` itself is still not proved. Labels: [Lean] checked, [paper] argued here only.
+**The mass gap is not proved.** This is the analytic half of `ClassBridge` (`FluxBridge.md`, section 0). `ClassBridge` itself is proved in `BridgeOperatorProof.lean`. Labels: [Lean] checked, [paper] argued here only.
 
 ## 1. Results [Lean]
 

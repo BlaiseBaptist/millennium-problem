@@ -4,7 +4,7 @@ import MassGap.CoverSeedReferee
 
 /-! # The class of a configuration from any lift, for a finite central cover
 
-**The mass gap is not proved.** This is `FluxBridgeLift.lean` for any `FluxCover`, that is, for fluxes in any finite abelian group, on a torus with four different sides. `sgn κ u` are the central elements next
+**The mass gap is not proved.** This is `FluxBridgeLift.lean` for any `FiniteCover`, that is, for fluxes in any finite abelian group, on a torus with four different sides. `sgn κ u` are the central elements next
 to the plaquettes of a lift `u`.
 
 * `exists_near`: an element with small action has all its lifts near the kernel. The threshold depends on the cover only;
@@ -24,13 +24,13 @@ open Function Finset YangMills.FluxRare.Cochain YangMills.FluxRare.Signed
 open YangMills.FluxBridge.Cochain (Pt sh plane)
 open YangMills.FluxBridge (Nr Tame Nb Big Good subset_nb nb_mono nb_nb sh_eq up three_axes two_axes card_two bianchi mem_plane)
 open YangMills.CoverSeed (liftPlaq sheet wrong classSet)
-open YangMills.FluxCover (sep sep_pos sep_eq cls cls_eq ι_zero ι_neg dist_ι_mul)
+open YangMills.FiniteCover (sep sep_pos sep_eq cls cls_eq ι_zero ι_neg dist_ι_mul)
 open YangMills.FluxSeed (Beside Short)
 open YangMills.FluxReach (pair_inj)
 
 attribute [local instance] FluxCover.imageMetric
 
-variable {g : GaugeGroup} {L : Axis → ℕ+} (κ : YangMills.FluxCover g)
+variable {g : GaugeGroup} {L : Axis → ℕ+} (κ : FiniteCover g)
 
 /-- Lifts of configurations. -/
 abbrev Lf (L : Axis → ℕ+) := BoxSite L × Axis → κ.H.image
@@ -67,7 +67,7 @@ theorem cls_conj (a x : κ.H.image) : cls κ (a * x * a⁻¹) = cls κ x := by
 theorem exists_near : ∃ t : ℝ, 0 < t ∧ ∀ w : κ.H.image, LocalBox.act (κ.π w) < t → dist w (κ.ι (cls κ w)) < sep κ / 6 := by
   have s0 := sep_pos κ
   have hS : IsOpen {w : κ.H.image | dist w 1 < sep κ / 6} := isOpen_lt (continuous_id.dist continuous_const) continuous_const
-  have hO : IsOpen (κ.π '' {w : κ.H.image | dist w 1 < sep κ / 6}) := (FluxCover.coverAt κ 1).isOpenMap _ hS
+  have hO : IsOpen (κ.π '' {w : κ.H.image | dist w 1 < sep κ / 6}) := (FiniteCover.coverAt κ 1).isOpenMap _ hS
   obtain ⟨t, t0, ht⟩ := LocalBox.exists_act hO ⟨1, by show dist (1 : κ.H.image) 1 < _; rw [dist_self]; positivity, map_one _⟩
   refine ⟨t, t0, fun w hw => ?_⟩
   obtain ⟨a, ha, h⟩ := ht _ hw

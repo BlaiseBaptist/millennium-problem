@@ -213,7 +213,6 @@ import MassGap.FluxSeedReferee
 import MassGap.OneCellFiniteControl
 import MassGap.CoverSeedTwist
 import MassGap.CoverSeedGap
-import MassGap.CoverSeedAll
 import MassGap.GoalOhta
 import MassGap.CoverSeedReferee
 import MassGap.FluxBridgeCochain
@@ -245,4 +244,6 @@ import MassGap.BridgeOperatorProof
 import MassGap.CoversFinite
 import MassGap.CoversWeyl
 import MassGap.CoversFundamental
+import MassGap.UniformReferee
+import MassGap.CoverSeedMain
 import MassGap.Main

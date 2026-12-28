@@ -6,17 +6,17 @@
 
 - The reduction of `FluxSeed.md` works for every finite central cover, cyclic kernel or not [Lean].
 - **The constants do not depend on the kernel `A`.** `L ≥ 256`, the start `0.05` and the rate `1/(400 (K+1))` are those of `ℤ₂`. Only the weight `8` becomes `|A|³`.
-- The whole strong goal now rests on one box for each group: `yangMillsMassGapStrong_of_boxes` [Lean]. Its other hypotheses are `published`, `covers` and `ClassBridge`.
+- The whole strong goal now rests on one box for each group: `yangMillsMassGapStrong_of_box` [Lean]. Its only other hypothesis is `published`.
 - Nothing in `ClassBridge` was found to be false for larger `A` **once two points are changed** (section 4). A copy with `ℤ₂` replaced by `A` would have been wrong.
-- **Open:** `ClassSeed`. **Not proved:** `ClassBridge`, for any group in these files.
+- **Open:** `ClassSeed`, and nothing else. `ClassBridge` is proved for every finite central cover (`BridgeOperatorProof.lean`). The simply connected cover is proved to exist (`CoversFundamental.lean`).
 
 ## 2. Files
 
 | File | Content |
 | --- | --- |
 | `CoverSeedTwist.lean` | `Twisted` with characters, `root_neg`, `top_char`, `Twisted.near`, `le_zero`, `ge_off`, `all_close`, `flip`, `twisted_const` |
-| `CoverSeedGap.lean` | `Seed`, `Bridge` for any functions of a flux and four sides; `block_trace_of_defect`, `pairDecay_of_box`; `ClassSeed`, `ClassBridge` for a `FluxCover`; `massGapStrongFor_of_seed`, `PSU_massGapStrong_of_seed` |
-| `CoverSeedAll.lean` | `yangMillsMassGapStrong_of_boxes` |
+| `CoverSeedGap.lean` | `Seed`, `Bridge` for any functions of a flux and four sides; `block_trace_of_defect`, `pairDecay_of_box`; `ClassSeed`, `ClassBridge` for a `FiniteCover`; `classSeed_refl_iff`; `massGapStrongFor_of_seed`, `PSU_massGapStrong_of_seed` |
+| `CoverSeedMain.lean` | `univCover`, `massGapStrongFor_of_box`, `yangMillsMassGapStrong_of_box` |
 
 Used without change: `FluxSeed.defect_le`, `Near`, `tail_sq`, `abs_log_sub_le`, `exists_top`, `pairDecay_of_traces`, `Short`, `lineLength`.
 
@@ -52,6 +52,8 @@ Used without change: `FluxSeed.defect_le`, `Near`, `tail_sq`, `abs_log_sub_le`, 
 
 ## 6. The bridge on paper
 
+This section is older than the proof in `BridgeOperatorProof.lean` (`BridgeOperator.md`).
+
 The steps 1 to 6 of `FluxSeed.md`, section 5, with the changes above: orientation signs in all sums (`FluxCoverCochain.lean` has the signed cochains for any abelian group), an odd rule off the core, and `|A|³` for `8`. The same weak points remain: a line that crosses
 a slice, and the weight of long lines on tori with unequal sides. I checked the algebra of steps 1 to 4 for general `A` by hand. I did not check steps 5 and 6 again.
 
@@ -64,21 +66,15 @@ a slice, and the weight of long lines on tori with unequal sides. I checked the 
 
 ## 7. Hypotheses of the main theorem
 
-`yangMillsMassGapStrong_of_boxes`:
+`yangMillsMassGapStrong_of_box`:
 
 - `published : GradedAll.PublishedWithPowers`. A hypothesis in this file;
-- `covers : GradedAll.CoversAssumed`. Assumed, classical: types B, C, D, E₆, E₇ and other groups that are neither simply connected nor quotients of `SU(N)`;
-- `pair`, **open**: `∃ Q, Converse.OnePair C Q 0.01 0.001` for simply connected groups;
-- `seed`, **open**: `ClassSeed (coverOf ...) C` for the others;
-- `bridge`, **not proved**: `ClassBridge (coverOf ...) C` for the others.
+- `seed`, **open**: some `κ : FiniteCover g` with simply connected `κ.H.image` and `ClassSeed κ C`, for every connected simple `g`. Such a `κ` always exists (`univCover`).
 
-The last three are asked of every family that realizes the published statement and has `PowerInsertions`.
+`seed` is asked of every family that realizes the published statement and has `PowerInsertions`. It asks for one vacuum, and for confinement if the covering group has a centre.
 
 ## 8. Checks
 
 Each file alone with `LEAN_NUM_THREADS=2`, the earlier ones compiled to a temporary folder. Axioms `propext`, `Classical.choice`, `Quot.sound`. No `sorry`. Not run: `lake build`, `check.sh`.
 It is not shown that `Seed` and `Bridge` can hold together for a Wilson family. `twisted_const` shows only that `Twisted` is not empty.
 The proofs of `Twisted.*`, `block_trace_of_defect` and `pairDecay_of_box` follow the proofs of the `ℤ₂` files.
-
-**For the integrator:** import `MassGap.CoverSeedTwist`, `CoverSeedGap`, `CoverSeedAll`. Audit `Twisted.all_close`, `pairDecay_of_box`, `massGapStrongFor_of_seed`, `PSU_massGapStrong_of_seed`, `yangMillsMassGapStrong_of_boxes`
-(namespace `YangMills.CoverSeed`).

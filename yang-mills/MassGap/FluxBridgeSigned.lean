@@ -3,7 +3,7 @@ import MassGap.FluxRareMoreCover
 
 /-! # The strip rule for a finite central cover
 
-This is `FluxBridgeStep.lean` for `YangMills.FluxCover`, with fluxes in `κ.Z` and signs. The signed slices are in `FluxRareMoreSlice.lean`, the class of a lift is in `FluxRareMoreCover.lean`.
+This is `FluxBridgeStep.lean` for `YangMills.FiniteCover`, with fluxes in `κ.Z` and signs. The signed slices are in `FluxRareMoreSlice.lean`, the class of a lift is in `FluxRareMoreCover.lean`.
 
 * `sec`: a Borel section of the cover;
 * `smag`, `sele`: the magnetic flux of a slice and the electric flux of a step;
@@ -16,7 +16,7 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace YangMills.BridgeSigned
 open MeasureTheory Function Finset
-open YangMills.FluxCover (cls cls_eq sep sep_pos sep_eq coverAt)
+open YangMills.FiniteCover (cls cls_eq sep sep_pos sep_eq coverAt)
 open YangMills.FluxBridge (measurableSet_data Sc Tc slc lnk Good planes card_two pair_of_card pair_uniq up Sd ins ins_same sh_ins sh_ins_time sh_eq measurable_slc measurable_lnk)
 open YangMills.FluxBridge.Cochain (Pt sh)
 open YangMills.FluxRare.Cochain (Co Deg)
@@ -28,7 +28,7 @@ open YangMills.BoxBridge
 
 attribute [local instance] FluxCover.imageMetric
 
-variable {g : GaugeGroup} (κ : YangMills.FluxCover g)
+variable {g : GaugeGroup} (κ : YangMills.FiniteCover g)
 
 /-! ## A Borel section -/
 
@@ -46,9 +46,9 @@ theorem pi_ι (z : κ.Z) : κ.π (κ.ι z) = 1 := (κ.kernel _).2 ⟨z, rfl⟩
 theorem inj_ball {c u v : κ.H.image} (hu : dist u c < sep κ) (hv : dist v c < sep κ) (h : κ.π u = κ.π v) : u = v := by
   obtain ⟨z, rfl⟩ := pi_eq κ h
   have h1 : dist (κ.ι z) (κ.ι 0) < 2 * sep κ := by
-    rw [FluxCover.ι_zero, ← dist_mul_right (κ.ι z) 1 u, one_mul]
+    rw [FiniteCover.ι_zero, ← dist_mul_right (κ.ι z) 1 u, one_mul]
     linarith [dist_triangle_right (κ.ι z * u) u c]
-  rw [sep_eq κ h1, FluxCover.ι_zero, one_mul]
+  rw [sep_eq κ h1, FiniteCover.ι_zero, one_mul]
 
 /-- Centres of balls that cover the group. -/
 def ctr (n : ℕ) : κ.H.image := TopologicalSpace.denseSeq κ.H.image n

@@ -1,5 +1,7 @@
 # Second reading of the box test for every finite central cover
 
+**Later:** `ClassBridge` is proved for every finite central cover (`BridgeOperatorProof.lean`), and the covers exist (`CoversFundamental.lean`). The main theorem is in `CoverSeedMain.lean`.
+
 **No refutation of `ClassBridge`, `ClassSeed`, `OnePair` or of the five hypotheses together.** The mass gap is not proved. Labels: [Lean] checked, [paper] argued here, not formalized. `ClassBridge` is still unproved for every group, and this note does not prove it.
 
 ## 1. `ClassBridge` for general `A`

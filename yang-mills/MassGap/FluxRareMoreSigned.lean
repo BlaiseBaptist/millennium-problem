@@ -15,7 +15,7 @@ open YangMills.Transfer (side)
 variable {g : GaugeGroup}
 
 /-- **`PowerRare` for the configurations with one magnetic flux in all slices**, for any finite central cover. The radii are those of the bound for the bad configurations on all tori. -/
-theorem powerRare_sameMag (κ : YangMills.FluxCover g) {C : WilsonFamily g} (reg : WilsonRegularity C) (even : ∀ p, 2 ∣ (C.period p : ℕ)) :
+theorem powerRare_sameMag (κ : YangMills.FiniteCover g) {C : WilsonFamily g} (reg : WilsonRegularity C) (even : ∀ p, 2 ∣ (C.period p : ℕ)) :
     ∃ ρ₁ ρ₂ ρ₃ ρ₅ : ℕ → ℕ, (∀ p, Rare C (BridgeSigned.cut κ) ρ₁ ρ₂ ρ₃ ρ₅ p) ∧
       ∀ a : Axis, (∀ N p, MeasurableSet (BridgeSigned.SameMag κ (ρ₂ N) a fun _ => side C N p)) ∧
         PowerRare C fun N p => BridgeSigned.SameMag κ (ρ₂ N) a fun _ => side C N p := by

@@ -150,7 +150,7 @@ end Read
 /-! ## The hypotheses -/
 
 section Main
-variable {g : GaugeGroup} (κ : YangMills.FluxCover g) (C : WilsonFamily g)
+variable {g : GaugeGroup} (κ : YangMills.FiniteCover g) (C : WilsonFamily g)
 
 /-- The torus with the half sides `s`, as in `famZ`. -/
 abbrev sidesOf (s : Axis → ℕ) : Axis → ℕ+ := fun i => Nat.toPNat' (2 * s i)

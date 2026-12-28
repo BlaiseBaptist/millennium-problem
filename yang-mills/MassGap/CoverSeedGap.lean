@@ -5,10 +5,10 @@ import MassGap.FluxCoverSUSimple
 
 /-! # Any finite central cover: the strong goal from one box in the flux class zero
 
-**The mass gap is not proved.** This is `FluxSeedGap.lean` for `YangMills.FluxCover`, that is, for fluxes in any finite abelian group. Two inputs are named and not proved here.
+**The mass gap is not proved.** This is `FluxSeedGap.lean` for any `FiniteCover`, that is, for fluxes in any finite abelian group. The covering group need not be simply connected. Two inputs are named here.
 
 * `ClassSeed` is **open**. It is the box test for the flux class zero, at one fixed physical size;
-* `ClassBridge` is **not proved**. `CoverSeed.md` has a sketch on paper. It is about structure and contains no gap.
+* `ClassBridge` is a hypothesis here. `BridgeOp.classBridge` (`BridgeOperatorProof.lean`) proves it for every cover. It is about structure and contains no gap.
 
 Proved:
 
@@ -231,7 +231,7 @@ theorem pairDecay_of_box (real : Upstream.Realizes C) (ins : PowerInsertions C) 
 
 section Classes
 attribute [local instance] FluxCover.imageMetric
-variable {L : Axis → ℕ+} (κ : YangMills.FluxCover g)
+variable {L : Axis → ℕ+} (κ : FiniteCover g)
 
 /-- The plaquette of a lifted configuration, first along the smaller axis. -/
 def liftPlaq (u : BoxSite L × Axis → κ.H.image) (p : BoxSite L × Directions) : κ.H.image :=
@@ -242,7 +242,7 @@ def sheet (φ : Directions → A) (p : BoxSite L × Directions) : A := open Clas
 
 /-- The plaquettes that are not near the central element of the sheet. The radius is a sixth of the separation of the kernel, so that six such plaquettes around a cube determine a sum in the kernel. -/
 def wrong (φ : Directions → κ.Z) (u : BoxSite L × Axis → κ.H.image) : Set (BoxSite L × Directions) :=
-  {p | FluxCover.sep κ / 6 ≤ dist (liftPlaq κ u p) (κ.ι (sheet φ p))}
+  {p | FiniteCover.sep κ / 6 ≤ dist (liftPlaq κ u p) (κ.ι (sheet φ p))}
 
 /-- **The flux class `φ`**, for configurations with short monopole lines: some lift is near the sheet up to short pieces. -/
 def classSet (r : ℕ) (φ : Directions → κ.Z) : Set (BoxConfiguration g L) :=
@@ -258,27 +258,68 @@ theorem classZ_nonneg (haar : Measure g.image) (β : ℝ) (r : ℕ) (φ : Direct
 end Classes
 
 /-- The class partition functions of the family. The torus has the sides `2 s i`. -/
-def famZ (κ : YangMills.FluxCover g) (C : WilsonFamily g) (N p : ℕ) (φ : Directions → κ.Z) (s : Axis → ℕ) : ℝ :=
+def famZ (κ : FiniteCover g) (C : WilsonFamily g) (N p : ℕ) (φ : Directions → κ.Z) (s : Axis → ℕ) : ℝ :=
   classZ κ C.haar (C.beta N p) (lineLength C N) φ fun i => Nat.toPNat' (2 * s i)
 
 /-- **OPEN. The box test for the flux class zero** of a cover, at one fixed physical size. -/
-def ClassSeed (κ : YangMills.FluxCover g) (C : WilsonFamily g) : Prop := Seed C (famZ κ C)
+def ClassSeed (κ : FiniteCover g) (C : WilsonFamily g) : Prop := Seed C (famZ κ C)
 
-/-- **Not proved; sketch on paper in `CoverSeed.md`.** The class partition functions have the structure of a transfer operator. -/
-def ClassBridge (κ : YangMills.FluxCover g) (C : WilsonFamily g) : Prop := Bridge C (famZ κ C)
+/-- **Proved in `BridgeOperatorProof.lean`** (`BridgeOp.classBridge`). The class partition functions have the structure of a transfer operator. -/
+def ClassBridge (κ : FiniteCover g) (C : WilsonFamily g) : Prop := Bridge C (famZ κ C)
 
-/-- **`PairDecay` for a group with a finite central cover.** `seed` is **open**, `bridge` is a sketch on paper. -/
-theorem pairDecay_of_seed (real : Upstream.Realizes C) (ins : PowerInsertions C) (κ : YangMills.FluxCover g) (seed : ClassSeed κ C) (bridge : ClassBridge κ C) :
+/-- **`PairDecay` for a group with a finite central cover.** `seed` is **open**, `bridge` is `BridgeOp.classBridge`. -/
+theorem pairDecay_of_seed (real : Upstream.Realizes C) (ins : PowerInsertions C) (κ : FiniteCover g) (seed : ClassSeed κ C) (bridge : ClassBridge κ C) :
     ∃ r : ℝ, 0 < r ∧ C.PairDecay r := pairDecay_of_box real ins seed bridge
 
 /-- **The strong goal for a group with a finite central cover**, from one box in the flux class zero. `published` is the published theorem together with its property `PowerInsertions`. `seed` is **open**.
-`bridge` is a sketch on paper. -/
-theorem massGapStrongFor_of_seed (κ : YangMills.FluxCover g)
+`bridge` is `BridgeOp.classBridge`. -/
+theorem massGapStrongFor_of_seed (κ : FiniteCover g)
     (published : ∃ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C ∧ PowerInsertions C)
     (seed : ∀ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C → PowerInsertions C → ClassSeed κ C)
     (bridge : ∀ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C → PowerInsertions C → ClassBridge κ C) : YangMillsMassGapStrongFor g := by
   obtain ⟨B, C, hC, ins⟩ := published
   exact ⟨B, C, hC.withMassGap_of_pairDecay (pairDecay_of_seed hC.upstream ins κ (seed B C hC ins) (bridge B C hC ins))⟩
+
+/-! ## The cover of a group by itself -/
+
+/-- The partition function of the configurations whose large plaquettes form short pieces only. Large means at distance at least `δ` from `1`. -/
+def shortZ (haar : Measure g.image) (β δ : ℝ) (r : ℕ) (L : Axis → ℕ+) : ℝ :=
+  open FluxCover in ∫ U : BoxConfiguration g L, {U : BoxConfiguration g L | Short r {p | letI := imageMetric g; δ ≤ dist (boxPlaquette U p.1 p.2.val.1 p.2.val.2) 1}}.indicator
+    (fun U => Real.exp (-β * boxEnergy U)) U ∂(Measure.pi fun _ => haar)
+
+theorem classZ_refl (haar : Measure g.image) (β : ℝ) (r : ℕ) (L : Axis → ℕ+) :
+    classZ (FiniteCover.refl g) haar β r 0 L = shortZ haar β (FiniteCover.sep (FiniteCover.refl g) / 6) r L := by
+  have h : classSet (L := L) (FiniteCover.refl g) r 0 =
+      {U | Short r {p | letI := FluxCover.imageMetric g; FiniteCover.sep (FiniteCover.refl g) / 6 ≤ dist (boxPlaquette U p.1 p.2.val.1 p.2.val.2) 1}} := by
+    ext U
+    exact ⟨fun ⟨u, hu, hs⟩ => by obtain rfl : u = U := funext hu; exact hs, fun hs => ⟨U, fun _ => rfl, hs⟩⟩
+  unfold classZ shortZ
+  rw [h]
+
+/-- **What `ClassSeed` says for the cover of `g` by itself**: `2 log Z(2L; (4L)³) - log Z(4L; (4L)³) ≤ 0.05`, where `Z` counts only the configurations with short defects (`shortZ`).
+There is one flux class and its weight is `1`.
+
+This is the box test of `SeedAlongCouplings` with side `2 L`, with `0.05` in place of `0.058`, with a lower bound on `L` in physical units, and without the configurations with long defects.
+The two statements are equivalent: `Uniform.classSeed_iff_seedAlongCouplings` in `UniformReferee.lean`. The radius `sep / 6` of a large plaquette is some fixed positive number.
+For the trivial kernel nothing more is known about it, and its value makes no difference. -/
+theorem classSeed_refl_iff (C : WilsonFamily g) : ClassSeed (FiniteCover.refl g) C ↔
+    ∃ K : ℕ, ∀ᶠ p : ℕ in atTop, ∃ᶠ N : ℕ in atTop, ∃ L : ℕ, 256 ≤ L ∧ (C.denominator N : ℕ) ≤ L ∧ L ≤ K * (C.denominator N : ℕ) ∧
+      2 * Real.log (shortZ C.haar (C.beta N p) (FiniteCover.sep (FiniteCover.refl g) / 6) (lineLength C N) ![Nat.toPNat' (2 * L), Nat.toPNat' (4 * L), Nat.toPNat' (4 * L), Nat.toPNat' (4 * L)]) -
+        Real.log (shortZ C.haar (C.beta N p) (FiniteCover.sep (FiniteCover.refl g) / 6) (lineLength C N) ![Nat.toPNat' (4 * L), Nat.toPNat' (4 * L), Nat.toPNat' (4 * L), Nat.toPNat' (4 * L)]) ≤ 0.05 := by
+  have w : wgt (FiniteCover.refl g).Z = 1 := by
+    have : Fintype.card (FiniteCover.refl g).Z = 1 := Fintype.card_eq_one_iff.2 ⟨(), fun _ => rfl⟩
+    rw [wgt, this]; norm_num
+  have e : ∀ N p t L : ℕ, zeroClass (famZ (FiniteCover.refl g) C N p) t (2 * L) (2 * L) (2 * L) =
+      shortZ C.haar (C.beta N p) (FiniteCover.sep (FiniteCover.refl g) / 6) (lineLength C N) ![Nat.toPNat' (2 * t), Nat.toPNat' (4 * L), Nat.toPNat' (4 * L), Nat.toPNat' (4 * L)] := fun N p t L => by
+    rw [zeroClass, w, one_mul, famZ, classZ_refl]
+    congr 1
+    funext i
+    have h : 2 * (2 * L) = 4 * L := by ring
+    fin_cases i
+    · rfl
+    all_goals exact congrArg Nat.toPNat' h
+  unfold ClassSeed Seed Syl.A4 Syl.Af
+  simp only [e, show ∀ L : ℕ, 2 * (2 * L) = 4 * L from fun L => by ring]
 
 /-- The case of `SU(N) / Z_N`, `N = n + 2`. The cover is proved. -/
 theorem PSU_massGapStrong_of_seed (n : ℕ)
@@ -294,4 +335,5 @@ end YangMills.CoverSeed
 #print axioms YangMills.CoverSeed.block_trace_of_defect
 #print axioms YangMills.CoverSeed.pairDecay_of_box
 #print axioms YangMills.CoverSeed.massGapStrongFor_of_seed
+#print axioms YangMills.CoverSeed.classSeed_refl_iff
 #print axioms YangMills.CoverSeed.PSU_massGapStrong_of_seed

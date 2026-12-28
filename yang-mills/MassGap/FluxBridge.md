@@ -158,4 +158,4 @@ theorem twisted_of_abs {Z : (Directions → ZMod 2) → (Axis → ℕ) → ℝ} 
 - `FluxBridgeStep.lean`: see section A.
 - `FluxBridgeSigned.lean`: see section A.
 
-My half is finished. `ClassBridge` itself is **not proved** yet: the operator part and the assembly are in work in `BridgeOperator*.lean`.
+My half is finished. The operator part and the assembly are in `BridgeOperator*.lean`: `ClassBridge` is proved there for every finite central cover.

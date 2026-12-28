@@ -155,7 +155,7 @@ reading of compiled files. Details and scripts: [independent/](independent/READM
 | `Translation/GradedAllWitness.lean` | The strong goal for all connected simple groups from the open graded clauses about one named family per group, with covers assumed outside the quotients of `SU(N)`. Needs the built proof. See `MassGap/GradedAll.lean` |
 | `Translation/AnyUnitWitness.lean` | The same with cells of any size (`FreeUnit`), for named families. The clause for groups that are not simply connected is expected to be false. Needs the built proof. See `MassGap/AnyUnit.md` |
 | `Translation/FiniteAllWitness.lean` | The strong goal for all connected simple groups, for named families: `FiniteCriterion` for simply connected groups and `PairDecay` for the others, both open. No published hypothesis, no assumed covers. Needs the built proof. See `MassGap/FiniteAll.lean` |
-| `Translation/BoxesWitness.lean` | **Current main form.** The strong goal for all connected simple groups from one box for each named family: `OnePair` for simply connected groups and `ClassSeed` for the others, both open, and `ClassBridge`, unproved. Covers assumed outside the quotients of `SU(N)`; none for the `SU(2)` and `SO(3)` versions. No published hypothesis. Needs the built proof. See `MassGap/CoverSeedAll.lean` |
+| `Translation/BoxesWitness.lean` | **Current main form.** The strong goal for all connected simple groups from one open clause about each named family: `ClassSeed` for a simply connected cover. No published hypothesis, no assumed covers. Needs the built proof. See `MassGap/CoverSeedMain.lean` |
 | `independent/` | The check with `nanoda` |
 | `PlugIn.lean` | The results applied to `YangMills.jointExistence` |
 | `Compare.lean` | The comparison of definitions |

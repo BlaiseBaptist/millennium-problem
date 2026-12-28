@@ -1,4 +1,4 @@
-import MassGap.CoverSeedAll
+import MassGap.CoverSeedGap
 import MassGap.FluxSeedReferee
 
 /-! # Second reading of the box test for a general finite central cover
@@ -106,8 +106,8 @@ end Models
 
 section Classes
 attribute [local instance] FluxCover.imageMetric
-open FluxCover
-variable {g : GaugeGroup} (κ : YangMills.FluxCover g) {L : Axis → ℕ+}
+open FiniteCover
+variable {g : GaugeGroup} (κ : FiniteCover g) {L : Axis → ℕ+}
 
 /-- The signed sum of a function on links around a plaquette. -/
 def bd {A : Type} [AddCommGroup A] (l : BoxSite L × Axis → A) (p : BoxSite L × Directions) : A :=
