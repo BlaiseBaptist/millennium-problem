@@ -575,3 +575,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - CP, first result: coupling link by link is useless above β of about 0.3, so it uses another estimate at the couplings of interest. Main runs are going on littlearch.
 - Track IR (Opus 5.6, high) takes FX's slot: attack the one open clause itself in its weakest form (typical boundaries, one physical size), with the dead ends and kill tests as constraints.
 - Running: AF, UV, DP, AV, CP, SK, IR (all Opus 5.6).
+
+- **AV: the SU(2) clause now speaks only of calm boundaries** (`MassGap/AveragedCoreSetGap.lean:207`). Calm: only a bounded number of large plaquettes in any window, small ones otherwise. That other
+  boundaries are rare is proved for every group (`AveragedCoreSet.lean:54`), and the bound on the mean roughness is no longer assumed. A dense sheet of `-1` plaquettes is not calm (:386).
+  Still inside the clause: smooth strong fields between the lattice and the physical scale, fields at the physical scale, flat holonomies. **Open.**
+- AV next: the same for the flux sectors, so that every group gets the calm form.
