@@ -476,3 +476,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   would differ there by about 0.012, close to the error. A clear answer needs N = 16, many hours. Five of the six steps at N = 6 and 8 come from bigarch only.
 - Track IK (Opus 5.6, medium): check the published theorem, with the Mathlib part it uses, by a checker independent of Lean's kernel, on littlearch.
 - Running: TN, HT, AF, MF, DP, FX, IK (all Opus 5.6).
+
+- FX: the theorem for the named published family of SO(3) is written (`translation/Translation/ReachWitness.lean`) but not yet built against the compiled proof. On paper, all
+  other groups with several flux sectors need about 4,000 to 4,500 lines and one structure of classical facts per group (a simply connected compact
+  cover, its finite centre in a torus, π₂ = 0). Approved, riskiest part first.
+- littlearch: the temperature limit is now 90 °C (the CPU is rated to 95 °C and runs near 83 °C with one boosted thread).
