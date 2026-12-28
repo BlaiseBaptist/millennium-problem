@@ -117,4 +117,7 @@ import MassGap.FluxReachRef
 import MassGap.FluxReachMain
 import MassGap.FluxReachRare
 import MassGap.FreeFieldEnergy
+import MassGap.GradedFluxMix
+import MassGap.GradedFluxCore
+import MassGap.GradedFlux
 import MassGap.Main
