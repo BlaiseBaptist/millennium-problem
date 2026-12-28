@@ -23,7 +23,7 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 1. The published full existence theorem (`UpstreamFullExistence`), restated by hand in our definitions.
 2. **Open.** For every simple, simply connected group and every lattice family realizing the published statement: there is a physical
    size `Q` with `OnePair C Q 0.01 0.001`.
-3. **Open.** For every other connected simple group and every such family: there is `m > 0` with `PairDecay m`.
+3. **Open, and a restatement of the gap.** For every other connected simple group and every such family: `PairDecayAlong`.
 
 Conclusion: `YangMillsMassGapStrong`.
 
@@ -50,21 +50,24 @@ boundaries outside an event of fixed small probability (about `10^-22` at `delta
 fails for Z2 at large coupling, as it should. But it is **stronger than a gap**: a spin model with exactly independent cells at distance 3 fails
 its block condition for every `R` and `delta` (`independent_not_blocksGood`, Lean). Whether SU(2) meets it is open.
 
-### `PairDecay` (groups that are not simply connected; `MassGap/GradedDefectPhase.lean:189`)
+### `PairDecayAlong` (groups that are not simply connected; `MassGap/PairReferee.lean`)
 
-**Says.** For every word of observables: the lattice pair correlations at time separations `s <= s'` differ by at most
-`K exp(-m s)`, up to an arbitrarily small error, for all large `p` and infinitely many `N`. The limit is not named.
+**Says.** Every sequence of volumes has a refinement and a rate `m > 0` such that, for every word of observables, the lattice pair correlations at
+time separations `s <= s'` differ by at most `K exp(-m s)`, up to an arbitrarily small error. `PairDecay m` is the form with one rate for all
+sequences, and it implies this one.
 
-**Why it might hold.** It is weaker in content than decay to the squared mean, which flux sectors can spoil. It is expected of a
-theory with a gap (paper judgement). No refutation is known.
+**What it means.** For a published family it holds exactly if every sequence of volumes has a refinement with a published limit in which **every**
+phase has a gap (`Strong.Realizes.pairDecayAlong_iff`, Lean). So it is the conclusion itself, asked of all phases and not only of the selected one.
+For these groups the main theorem reduces nothing.
 
-**Why doubt it.** It is a form of the gap itself. For SO(3) and the other groups with a double cover by SU(2), it follows from `ClassSeed` and
+**A real reduction, with two unproved inputs.** For SO(3) and the other groups with a double cover by SU(2), it follows from `ClassSeed` and
 `ClassBridge` (`MassGap/FluxSeedGap.lean`): the first is one open inequality on one box in one flux class, the second is a structural statement
 argued on paper only. A hostile second reading of both is under way. The proofs from `RuleGradedCore` and from `FluxPaths` are vacuous, and the one
-from `LabelledCore` uses a clause expected to be false. `LocalDecay` is not proved to imply `PairDecay`.
+from `LabelledCore` uses a clause expected to be false.
 
-**Checks passed.** It implies the goal for one group (Lean, `Strong.Realizes.withMassGap_of_pairDecay`). It has had no
-dedicated second reading or negative control that we found.
+**Checks passed.** It implies the goal for one group (`Strong.Realizes.withMassGap_of_pairDecayAlong`). A second reading found the quantifiers of
+`PairDecay` sound. It fails for a family with power-law correlations and holds for another, with the real definition; both have coupling 0 and
+nonlocal insertions, so neither is a published family (`MassGap/PairReferee.md`).
 
 ## 4. Refuted or doubtful clauses
 
@@ -111,6 +114,6 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **RF:** an attempt to refute `ClassSeed` or `ClassBridge`.
 - **SK:** the one-box reduction for every group that is not simply connected.
 - **AV:** whether a version of `FluxPaths` with steps of a whole block is worth stating.
-- **PD:** a second reading of `PairDecay`.
+- **IK:** a check of the new headline theorems by an independent kernel.
 - **LT:** recent outside work on the long-distance problem.
 - **CP:** a simulation of how far one boundary cell acts, with U(1) as the control that must fail.

@@ -679,3 +679,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   Lesson: a new clause gets a hostile reading before it enters the status page.
 - Next: RF attacks `ClassSeed` and `ClassBridge`; SK extends the one-box reduction to all finite covers; AV decides whether steps of a whole block are worth it.
 - Running: DP, AV, CP, SK, RF, PD, LT (all Opus 5.6).
+
+- The refutation of the one-cell clause is landed (`1aba182`).
+- **PD: `PairDecay` is sound, and it is the gap itself** (`MassGap/PairReferee*.lean`, `PairReferee.md`; statements read by me). Lean: for a published family `PairDecay m` holds exactly if every sequence of volumes has a refinement with a
+  published limit in which **every** phase has the gap m. So for groups that are not simply connected the main theorem only restated the gap, in a slightly stronger form. The clause can fail and can hold (real definition, families at coupling 0
+  with nonlocal insertions, not published ones). `LocalDecay` implies it for published families. A weaker form, `PairDecayAlong`, lets the rate depend on the sequence of volumes and still gives the goal; the main theorem in `OnePairAll.lean` now uses it.
+- So for these groups the one-box route (`ClassSeed` and `ClassBridge`) is the only one that reduces anything. DP, RF and SK are on it.
+- CP: the 34 SU(2) runs are done. Early sign, not a verdict: two U(1) boxes at β = 2 look like SU(2) at 2.3 to 2.5, so the test may not discriminate. Its remaining U(1) runs are going.
+- Track IK again: independent check (`nanoda`) of the new headline theorems once this lands.
