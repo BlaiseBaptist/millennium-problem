@@ -50,6 +50,9 @@ groups such as `SO(3)`. That is expected to be **false** because of magnetic flu
 ([OtherGroups.md](MassGap/OtherGroups.md)), so that version should not be used for them.
 
 For SU(2) alone, `su2_massGapStrong` in the same file needs only the first two.
+`su2_massGapStrong_of_tunedStepAlong` ([TunedAlong.lean](MassGap/TunedAlong.lean)) replaces the second by one
+inequality for a single decimation step, `TunedStepAlong`. It is **open** and carries the whole difficulty;
+[TunedAlong.md](MassGap/TunedAlong.md) says when it is believable.
 
 The step from the lattice to the continuum, `BoxTransferWithLaws`, is proved
 (`boxTransferWithLaws` in [AssemblyAll.lean](MassGap/AssemblyAll.lean)): its lattice half
