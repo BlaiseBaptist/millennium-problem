@@ -49,6 +49,16 @@ import MassGap
 #print axioms YangMills.Ultra.averagedOn_of_contraction
 #print axioms YangMills.LocalBox.mean_bound_not_enough
 #print axioms YangMills.LocalBox.rare_set_is_charged
+#print axioms YangMills.UltraSlab.defectAt_le_of_boxIndep
+#print axioms YangMills.UltraSlab.boxIndep_of_defectAt
+#print axioms YangMills.UltraSlab.seedAlongCouplings_iff_oneSlab
+#print axioms YangMills.UltraSlab.su2_massGapStrong_of_oneSlab
+#print axioms YangMills.UltraSlab.yangMillsMassGapStrong_of_oneSlab_or_localDecay
+#print axioms YangMills.UltraSlab.dominated_iff
+#print axioms YangMills.UltraSlab.seedAlongCouplings_iff_dominated
+#print axioms YangMills.UltraSlab.su2_massGapStrong_of_dominated
+#print axioms YangMills.UltraSlab.yangMillsMassGapStrong_of_dominated_or_localDecay
+#print axioms YangMills.UltraSlab.massGapStrongFor_of_graded_only
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

@@ -190,7 +190,44 @@ was stopped. The step data are chosen by `Classical.choice` separately on each t
 
 `GradedCondition C (whole C)` for SU(2). It is a statement about one block with given boundary links, uniform in the spacing. It includes `Heals`.
 
-## 7. `Heals` and `CoreSmooth`
+## 7. The box test as one number on one torus
+
+**These clauses restate the known form of the gap. They are not weaker than it.** They need no boundary links and no large period.
+
+### Domination: exact [Lean, `UltraSlabDom.lean`]
+
+Take the hypercubic torus of side `2h` and the joint law `J` of its slices at times `0` and `h`. `Dominated h B`: `J ≤ B (p × p')` for some
+probability laws `p`, `p'` on slices.
+
+- `dominated_iff`: for `h ≥ 3` and `B > 0`, `Dominated h B` holds exactly if `defectAt h ≤ log B`. The identity is from track UB
+  (`UltraFixed.md` section 1). The direction to the defect needs no lower bound on `h`.
+- Proof of the bound: cut the slice space into cells where the kernel `K` of `T^h` is nearly constant. This gives `∫ K(x,x) ≤ √(B Z(2h))`, and
+  `∫ K(x,x) = Z(h)`. It is attained because `K(x,y)² ≤ K(x,x) K(y,y)`.
+- `seedAlongCouplings_iff_dominated`: `SeedAlongCouplings` holds exactly if `DominatedAlong C Q e^0.058` holds for some fixed physical `Q`. So it
+  is also equivalent to `BoxPasses`.
+- `su2_massGapStrong_of_dominated`, `yangMillsMassGapStrong_of_dominated_or_localDecay`: the strong goal.
+
+### Near independence: up to constants [Lean, `UltraSlabCore.lean`, `UltraSlab.lean`]
+
+`OneSlab C Q η`: on the torus `2Q × (4Q)³` the two slices at distance `Q` are independent up to `η`, tested on `|F| ≤ 1`. So `η` is
+twice the usual total variation distance.
+
+- `defectAt_le_of_boxIndep`: the defect is at most `4 log(1/(1-η))`. So `η ≤ 0.0142` is enough.
+- `boxIndep_of_defectAt`: a defect at most `δ²/2` with `δ ≤ 1` gives `η ≤ 11 δ`. At the threshold `0.058` itself this says nothing.
+- `seedAlongCouplings_iff_oneSlab`: the equivalence still holds, for every `η` in `(0, 0.0142]`, because a passed box has a tiny defect at a bounded
+  multiple of its size (`cubeDefect_decay`). `Q` depends on `η`.
+
+### Does the graded criterion at one large period give this? [paper]
+
+- **Not as it stands.** On the hypercubic torus of side `P` it gives `Tr T^P ≤ (1 + small) ‖T‖^P`. The box test needs the trace at time length `P/2` on the
+  same cross-section. Many light species can be invisible at `P` and count at `P/2`. Closeness in total variation does not give domination.
+- **Yes for a changed clause:** the graded criterion asked on the torus `h × (2h)³` itself, at one size where the error is below `0.0142`. `joint_mixing`
+  allows any map from links to cells. Cells half as long in time as in space turn this torus into a hypercube of cells. The Markov
+  property of the weight must be proved again for these cells. This is not written.
+- For all large periods the graded criterion gives `LocalDecay` directly (section 6), for any simple group: `massGapStrongFor_of_graded_only`. For groups
+  that are not simply connected I expect the criterion for the whole torus to fail, because of flux sectors.
+
+## 8. `Heals` and `CoreSmooth`
 
 `Heals` asks for a bound at every boundary configuration of a block of fixed physical size. It also depends on the chosen roughness.
 `RefereeExcursion.md` shows that one natural choice fails [paper, for the free field]. The source bounds in section 3 hold for every
@@ -199,7 +236,7 @@ coarse field, not for every set of fine links around a physical block. So `Heals
 `CoreSmooth` is `SmoothInBoxes` for several sectors. The new route does not cover it. A version of `HalfDefect` in each sector is
 the natural replacement [guess].
 
-## 8. Limits
+## 9. Limits
 
 - `./check.sh`, a full `lake build` and `leanchecker` were not run on the five new files. Each was checked alone with `lake env lean`.
 - I wrote their `.olean` and `.ilean` files into `.lake/build`.
@@ -213,3 +250,6 @@ the natural replacement [guess].
 - `Audit.lean`: `YangMills.Ultra.physicalGap_of_halfDefect`, `localDecay_of_halfDefect`, `halfDefect_of_cubes`,
   `su2_massGapStrong_of_graded_defect`, `partition_le_of_near_product`, `localDecay_of_periodGap`, `localDecay_of_graded_only`,
   `su2_massGapStrong_of_graded_only`; and `YangMills.LocalBox.joint_mixing`.
+- `MassGap.lean`: `import MassGap.UltraSlab`, `import MassGap.UltraSlabDom`. `Audit.lean`, in `YangMills.UltraSlab`: `dominated_iff`,
+  `seedAlongCouplings_iff_dominated`, `su2_massGapStrong_of_dominated`, `yangMillsMassGapStrong_of_dominated_or_localDecay`,
+  `massGapStrongFor_of_graded_only`, `defectAt_le_of_boxIndep`, `boxIndep_of_defectAt`, `seedAlongCouplings_iff_oneSlab`.

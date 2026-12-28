@@ -150,4 +150,7 @@ import MassGap.FluxCoverSUSimple
 import MassGap.AveragedCore
 import MassGap.Averaged
 import MassGap.AveragedModel
+import MassGap.UltraSlabDom
+import MassGap.UltraSlabCore
+import MassGap.UltraSlab
 import MassGap.Main
