@@ -201,4 +201,7 @@ import MassGap.FluxSeed
 import MassGap.FluxSeedTwist
 import MassGap.FluxSeedSheet
 import MassGap.FluxSeedGap
+import MassGap.ConversePair
+import MassGap.ConversePlanted
+import MassGap.OnePairAll
 import MassGap.Main

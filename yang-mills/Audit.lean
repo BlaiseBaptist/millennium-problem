@@ -122,6 +122,12 @@ import MassGap
 #print axioms YangMills.FluxSeed.pairDecay_of_traces
 #print axioms YangMills.FluxSeed.massGapStrongFor_of_seed
 #print axioms YangMills.FluxSeed.SO3_massGapStrong_of_seed
+#print axioms YangMills.Converse.seedAlongCouplings_iff_onePair
+#print axioms YangMills.Converse.su2_massGapStrong_of_onePair
+#print axioms YangMills.Converse.planted_indep
+#print axioms YangMills.Converse.independent_not_blocksGood
+#print axioms YangMills.OnePairAll.onePair_of_finiteCriterion
+#print axioms YangMills.OnePairAll.yangMillsMassGapStrong_of_onePair_or_pairDecay
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
