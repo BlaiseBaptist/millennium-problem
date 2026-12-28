@@ -1,0 +1,46 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+// One colour class: direction mu, offset off in the 2^4 block, parity par of the coarse site. mode bit0: overrelaxation, bit1: constraint by V.
+uint nu_; vec4 PA[7], PB[7]; bool PS[7]; uint PL[7]; float PW[7]; int np=0;
+void add(vec4 a, vec4 b, bool s, uvec4 fine, uint d, float w){ PA[np]=a; PB[np]=b; PS[np]=s; PL[np]=4*cidx(fine/2)+d; PW[np]=w; np++; }
+void main(){
+  uint C=k.L/2, id=gl_GlobalInvocationID.x; if(id>=C*C*C*C/2) return;
+  uvec4 x; x.x=id%(C/2); id/=C/2; x.y=id%C; id/=C; x.z=id%C; x.w=id/C;
+  x.x = 2*x.x + ((x.y+x.z+x.w+k.par)&1u);
+  uvec4 y = 2*x + uvec4(k.off&1u,(k.off>>1)&1u,(k.off>>2)&1u,(k.off>>3)&1u);
+  uint m=k.mu, me=4*idx(y)+m; vec4 old=U[me], X=vec4(0);
+  if(k.beta!=0.0){ uvec4 ym=up(y,m);
+    for(uint n=0;n<4;n++) if(n!=m){ uvec4 yn=up(y,n), yd=dn(y,n);
+      X += mul(mul(u(y,n),u(yn,m)),dag(u(ym,n))) + mul(mul(dag(u(yd,n)),u(yd,m)),u(up(yd,m),n)); }
+    X *= k.beta; }
+  if(k.h!=0.0) X += k.h*H[me];
+  bool con=(k.mode&2u)!=0u;
+  if(con){
+    uint odd=0, od=0; for(uint n=0;n<4;n++) if(n!=m && (y[n]&1u)==1u){ odd++; od=n; }
+    bool first=(y[m]&1u)==0u; float wl=k.c/6.0;
+    if(odd==1){ uvec4 b = first? y : dn(y,m); uvec4 e = up(up(b,m),m);       // b: first site of the side path, e: its end
+      vec4 l = first? ONE : u(b,m), r = first? u(up(y,m),m) : ONE;
+      uvec4 s=dn(b,od); add(mul(u(s,od),l), mul(r,dag(u(dn(e,od),od))), true, s, m, wl);
+      s=up(b,od); add(mul(dag(u(b,od)),l), mul(r,u(e,od)), true, s, m, wl); }
+    else if(odd==0){
+      if(first) add(ONE,u(up(y,m),m),true,y,m,1.0-k.c); else add(u(dn(y,m),m),ONE,true,dn(y,m),m,1.0-k.c);
+      uvec4 z=up(y,m);
+      for(uint n=0;n<4;n++) if(n!=m){ uvec4 y2=up(up(y,n),n), yb=dn(dn(y,n),n);
+        if(first){ add(ONE, mul(mul(u(z,n),u(up(z,n),n)),dag(u(y2,m))), true, y, n, wl);
+          uvec4 q=up(yb,m); add(mul(mul(u(yb,m),u(q,n)),u(up(q,n),n)), ONE, false, yb, n, wl); }
+        else { add(ONE, mul(mul(u(y,n),u(up(y,n),n)),u(y2,m)), false, z, n, wl);
+          uvec4 s=up(yb,m); add(mul(mul(dag(u(yb,m)),u(yb,n)),u(up(yb,n),n)), ONE, true, s, n, wl); } } }
+    for(int i=0;i<np;i++){ vec4 v=V[PL[i]]; float w=k.p*PW[i]*M[PL[i]];
+      X += w*( PS[i] ? mul(mul(dag(PA[i]),v),dag(PB[i])) : mul(mul(PB[i],dag(v)),PA[i]) ); } }
+  if(U1==1) X.yz=vec2(0);
+  float z=length(X); rinit(me, 1u+(k.mode&1u)); vec4 nw;
+  if((k.mode&1u)==1u){ if(z<1e-6) return; vec4 Y=X/z; nw=mul(mul(Y,dag(old)),Y); }
+  else { vec4 r=bath(z); if(r==vec4(0)) return; nw = z<1e-6 ? r : mul(r,X/z); }
+  nw=normalize(nw);
+  if(np>0){ float d=0; vec4 q[7];
+    for(int i=0;i<np;i++){ vec4 o=Q[PL[i]]; q[i]=o+PW[i]*mul(mul(PA[i],PS[i]?nw-old:dag(nw-old)),PB[i]);
+      d+=M[PL[i]]*(lnN(k.p*length(q[i]))-lnN(k.p*length(o))); }
+    if(rnd()>=exp(-d)) return;
+    for(int i=0;i<np;i++) Q[PL[i]]=q[i]; }
+  U[me]=nw; }

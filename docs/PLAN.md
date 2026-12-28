@@ -870,3 +870,4 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   - MR fails if the remainder of the blocked action is too large, or does not shrink under blocking, so that no computer-assisted chain has a design.
   - If both fail: stop the other tracks after saving what they have, audit, write the final state into STATUS and RESULTS, commit and push both branches, start nothing new. The repository stays private.
   - No new tracks until both verdicts are in.
+- **MR finished: it fails** by the stop rule above and by its own criteria (error over one coarse link about 0.8, limit 0.3; more couplings do not help). **Now only NM decides.** 3 agents left: NM, SB, SX. Nothing new is started.

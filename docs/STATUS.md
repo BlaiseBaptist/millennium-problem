@@ -166,8 +166,11 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 - **RS** (the step in 2D O(3) and O(4), `docs/tracks/RS.md`): holds through the crossover for the defect itself, with no slack needed (computed). Put on the O(3) schedule, O(2) breaks it clearly; for the plain step O(2) was no working control. Weak support for 4D: in 2D the crossover helps the inequality, in 4D it hurts.
 
+- **MR** (the blocked SU(2) action, `docs/tracks/MR.md`): a computer-assisted chain through the crossover has no design. At `β = 2.5` a list of 33 couplings leaves 5.5% of the force undescribed in typical fields, and over the whole range of one coarse link the error in the log density is about 0.8, over 5,000 times too large (computed on one machine, provisional; the factor is a paper estimate).
+  The step does contract in an average norm, except for the coupling, whose error grows 1.5 to 3 times per step in the crossover. Reopening this needs a lemma that a box tolerates a 10% remainder in an average norm; none is known.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **NM** (attempt to refute it on larger boxes).
-- Others: **SX** (a certified side-2 box for SU(2) near `β = 1`, summing the boundary instead of bounding every boundary field), **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card), **MR** (Monte Carlo on a graphics card: how large is the remainder of the true blocked SU(2) action, and does the block step contract? This decides whether a computer-assisted proof has a design).
+- Others: **SX** (a certified side-2 box for SU(2) near `β = 1`, summing the boundary instead of bounding every boundary field), **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

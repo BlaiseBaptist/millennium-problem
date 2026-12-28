@@ -1,0 +1,16 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+// Sums over 64 sites of each loop class. Table entry: x = steps (4 bits each: dir + 4 for backwards), y = length | class<<8 | power<<16. Output A[group*3 + class/4].
+shared float S[64][12];
+void main(){
+  uint i=gl_LocalInvocationID.x, g=gl_GlobalInvocationID.x, id=g; for(int c=0;c<12;c++) S[i][c]=0.0;
+  if(g<k.L*k.L*k.L*k.L){ uvec4 s; s.x=id%k.L; id/=k.L; s.y=id%k.L; id/=k.L; s.z=id%k.L; s.w=id/k.L;
+    uint last=0; float tr=0;
+    for(uint j=0;j<k.n;j++){ uvec2 e=P[j]; uint len=e.y&255u, cl=(e.y>>8)&255u, pw=e.y>>16;
+      if(j==0 || e.x!=last){ uvec4 y=s; vec4 w=ONE;
+        for(uint t=0;t<len;t++){ uint d=(e.x>>(4*t))&7u; if(d<4){ w=mul(w,u(y,d)); y=up(y,d); } else { y=dn(y,d-4); w=mul(w,dag(u(y,d-4))); } }
+        tr=w.x; last=e.x; }
+      float v=tr; for(uint t=1;t<pw;t++) v*=tr; S[i][cl]+=v; } }
+  barrier();
+  if(i<3){ vec4 o=vec4(0); for(int j=0;j<64;j++) o+=vec4(S[j][4*i],S[j][4*i+1],S[j][4*i+2],S[j][4*i+3]); A[3*gl_WorkGroupID.x+i]=o; } }

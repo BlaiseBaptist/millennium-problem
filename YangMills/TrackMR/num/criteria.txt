@@ -1,0 +1,54 @@
+Track MR: criteria. Written on 28 December 2026 before any program of this track had run.
+Simulation is evidence, not proof. The mass gap is not proved.
+
+OBJECTS
+  U: SU(2) links, Wilson action, weight exp(beta sum_p (1/2) tr U_p), torus.
+  Block step, factor 2. Coarse link (x,mu): Q = (1-c) (straight path) + (c/6) (six staples of length 1+2+1).
+  V has density exp(p (1/2)tr(V Q+)) / N(p|Q|). So the integral over V is one for every U: an exact block step.
+  Blocked law P'(V) = int dU P(U) prod T(V|U).  S' = log P'.
+  Exact identities used:
+    force     d_l S'(V)      = E[ G_l | V ],  G_l = d_l log T(V_l|U)
+    hessian   d_l d_m S'(V)  = Cov( G_l, G_m | V )      (l different from m)
+    link law  P'(v | rest)   = E[ T(v|U) | V outside l ] (factor of l left out)
+  (p, c) are free. They are chosen in a pilot by the smallest remainder at 7 couplings, at beta = 2.5, then kept in beta/p.
+
+(A) REMAINDER at beta = 2.5, one step
+  rho(n)  = rms over links of (true force - best force with n couplings) / rms of the true force. Noise removed by two halves of the run.
+  osc     = max - min over v in SU(2) of log P'(v|rest) - log model(v|rest), for one link; median and 95% point over links.
+  Basis: loops up to length 8, powers of the plaquette, products of neighbouring plaquettes.
+  Needed: error of rho below 0.003. Error of osc below 0.03.
+  Why these levels: CAP puts the true radius of the last box at about 0.1 in beta, that is 4% of the force. Eight steps share
+  the marginal part (0.6% each); the rest may be 2-3% if it contracts by 1/2 or better.
+  DESIGN POSSIBLE: rho(30) <= 0.01 in typical fields, <= 0.05 in rough ones (couplings not refitted), and 95% osc <= 0.05.
+  HOPELESS:        rho(all) >= 0.05 in typical fields, or rho >= 0.30 in rough ones even when refitted, or median osc >= 0.3.
+  UNDECIDED:       otherwise.
+
+(B1) EIGENVALUES (Swendsen's matrix), beta = 2.3, 2.5, 2.7, 3.0
+  lambda_2 = largest modulus after the marginal one. Needed: error 0.05, change when operators are added below 0.1.
+  DESIGN POSSIBLE: lambda_2 + 2 err <= 0.5 at every beta.   HOPELESS: lambda_2 - 2 err >= 1 at some beta.   else UNDECIDED.
+
+(B2) INFLUENCE of a coarse link y outside a box of n^4 cells on the cells z inside
+  a(d) = rms over pairs at distance d of the largest normalized mean shift of the gauge invariant functions of cell z (coarse plaquettes)
+         per typical move of V_y. chi = sum over z of a. rho_box(n) = (number of outside links next to the box) chi / n^4.
+  This is a LOWER bound for a true influence (only plaquettes are looked at). So it can kill, not prove.
+  DESIGN POSSIBLE: rho_box(n) < 1 for some n <= 6, for typical and for rough outside fields, while U(1) at beta = 2 on the same boxes has a
+                   smaller decay rate by more than 2 errors.
+  HOPELESS:        rho_box > 1 for every n <= 6 and the extrapolated size n* is above 16, or rough outside fields show no decay with d.
+  UNDECIDED:       otherwise, in particular if U(1) looks the same.
+
+CONTROLS
+  beta = 1.0: every item must pass. U(1) at beta = 2: marginal eigenvalue 1 within errors, chi grows with the box.
+  If a control fails, the item is reported as undecided whatever SU(2) does.
+
+CODE CHECKS before production
+  plaquette 0.60248 at 2.3 and 0.65233 at 2.5 within 3 errors; GPU against an independent f64 CPU program at 4^4, free and with V fixed;
+  the constrained update leaves the joint law of (U,V) unchanged.
+
+OVERALL: "design possible" needs A, B1 and B2 possible. One "hopeless" kills this design.
+
+PILOT RESULT (before production): kernel fixed at c = 0.8, p = 24 beta (60 at 2.5). It has the smallest remainder at 7 couplings (0.070(1)) of 24 points tried
+  with p from 5 to 160 and c from 0.3 to 1. Small p is much worse (p = 5: 0.56).
+CHANGES FORCED BY THE PILOT (before production):
+  - osc per link has noise about 0.3 at an affordable length. Instead of median and 95% point, I report the rms over 256 links of the
+    remainder of log P'(v|rest) between two points v of a geodesic, free of noise by two halves. Its levels are the ones set for the median.
+  - a(d) uses the rms over the plaquettes of a cell, not the largest. This lowers a(d), so it still can only kill.

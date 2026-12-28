@@ -1,0 +1,14 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "common.glsl"
+// mode 0: Q from U. mode 1: draw V for links with M<=c. mode 2: add the force p vec(Q V+) and p V.Q to accumulator slot. mode 3: clear slot.
+void main(){
+  uint C=k.L/2, N=C*C*C*C, g=gl_GlobalInvocationID.x; if(g>=4*N) return;
+  if(k.mode==1){ if(M[g]>k.c) return; rinit(g,3u); vec4 q=Q[g]; float z=length(q); vec4 r=bath(k.p*z); if(r==vec4(0)) return; V[g]=normalize(mul(r,q/z)); return; }
+  if(k.mode==2){ vec4 q=mul(Q[g],dag(V[g])); A[4*N*k.slot+g]+=k.p*vec4(q.x,q.yzw); return; }
+  if(k.mode==3){ A[4*N*k.slot+g]=vec4(0); return; }
+  uint m=g&3u, id=g>>2; uvec4 s; s.x=id%C; id/=C; s.y=id%C; id/=C; s.z=id%C; s.w=id/C; s*=2;
+  uvec4 s1=up(s,m), e=up(s1,m); vec4 q=(1.0-k.c)*mul(u(s,m),u(s1,m)), t=vec4(0);
+  for(uint n=0;n<4;n++) if(n!=m){ uvec4 a=up(s,n), b=dn(s,n);
+    t+=mul(mul(mul(u(s,n),u(a,m)),u(up(a,m),m)),dag(u(e,n))) + mul(mul(mul(dag(u(b,n)),u(b,m)),u(up(b,m),m)),u(dn(e,n),n)); }
+  Q[g]=q+k.c/6.0*t; }
