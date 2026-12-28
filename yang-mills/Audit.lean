@@ -35,6 +35,12 @@ import MassGap
 #print axioms YangMills.LocalBox.Roughness.gradedCondition_of_rough
 #print axioms YangMills.LocalBox.Roughness.ruleGradedCore_of_rough
 #print axioms YangMills.LocalBox.Roughness.su2_massGapStrong_of_rough
+#print axioms YangMills.FluxCover.isConnected
+#print axioms YangMills.FluxCover.SUn.cubeExt_SU
+#print axioms YangMills.FluxCover.SUn.PSU.fluxCover
+#print axioms YangMills.FluxCover.SUn.PSU.ruleReached
+#print axioms YangMills.FluxCover.SUn.PSU.isSimple
+#print axioms YangMills.FluxCover.SUn.PSU.massGapStrongFor_of_graded
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

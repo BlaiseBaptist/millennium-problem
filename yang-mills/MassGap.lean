@@ -144,4 +144,7 @@ import MassGap.UltraGraded
 import MassGap.RoughCore
 import MassGap.RoughSeen
 import MassGap.Rough
+import MassGap.FluxCoverSUFill
+import MassGap.FluxCoverSU
+import MassGap.FluxCoverSUSimple
 import MassGap.Main

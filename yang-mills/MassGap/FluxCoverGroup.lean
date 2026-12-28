@@ -19,10 +19,10 @@ attribute [local instance] imageMetric
 Lie algebra all of it exists:
 
 * `H`, `π`, `Z`, `ι`: the universal cover of a compact connected semisimple Lie group is compact, and `π₁(g)` is a finite subgroup of
-  its centre (Weyl; Bröcker and tom Dieck, *Representations of Compact Lie Groups*, V.7). A compact Lie group is a closed group of unitary matrices
+  its centre (Weyl; Milnor, *Morse Theory*, 21.5). A compact Lie group is a closed group of unitary matrices
   (Peter and Weyl; same book, III.4);
 * `torus`: in a compact connected Lie group the centre lies in every maximal torus (same book, IV.2);
-* `ext`: `π₀(H) = π₁(H) = 0` because `H` is the universal cover, and `π₂(H) = 0` for every Lie group (É. Cartan; Milnor, *Morse Theory*, §21).
+* `ext`: `π₀(H) = π₁(H) = 0` because `H` is the universal cover, and `π₂(H) = 0` for every Lie group (from Bott, Milnor, *Morse Theory*, 21.7; see `FluxCover.md`).
   The field asks for Lipschitz extensions of Lipschitz maps. That is the same condition, because a continuous extension into a compact
   manifold can be smoothed without changing a Lipschitz map on the boundary. No uniform constant is asked for. -/
 structure _root_.YangMills.FluxCover (g : GaugeGroup) where
