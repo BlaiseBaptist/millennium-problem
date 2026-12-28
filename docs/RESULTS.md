@@ -58,7 +58,8 @@ T3 does not give T2.
 
 **Continuum side**
 - The step from a passing lattice box to a continuum gap, `BoxTransferWithLaws`:
-  `MassGap/AssemblyAll.lean:17`. The passing box is its hypothesis, and it is open.
+  `MassGap/AssemblyAll.lean:17`. The passing box is its hypothesis, and it is open. It also
+  assumes a continuum limit with the published laws.
 - Euclidean correlations are matrix elements of `exp(-sH)`: `MassGap/SpectrumM.lean:293`.
 - The box test there is `D ≤ 0.058` here: `MassGap/AssemblySU2.lean:45`.
 - The published statement implies our restatements of it: `translation/Translation/Basic.lean:182`,
@@ -86,11 +87,13 @@ OpenAI-YM-20261104, restated in our definitions.
 | The same | published; `LocalDecay` for every group | `MassGap/StrongAssembly.lean:69` |
 | Strong goal for SU(2) | published; `SeedAlongCouplings` | `MassGap/StrongAssembly.lean:102` |
 | Former goal for SU(2) | published; T3; calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
+| Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
 | Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
 | The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
 | `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
 
 Notes:
+- `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the
   whole transfer operator, `PhysicalGap`, which is **expected to be false** for groups like SO(3) because of
