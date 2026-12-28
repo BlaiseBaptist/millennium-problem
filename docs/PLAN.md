@@ -599,3 +599,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   excluded, since the good set is any event of the torus. **This is now the main form of the clause. Open.**
 - Track RF (Opus 5.6, medium): second reader of this criterion: quantifiers, non-vacuity at strong coupling, a negative control, the massive free field with constants.
 - Running: AF, DP, AV, CP, SK, CAP, RF (all Opus 5.6).
+
+- **DP: SO(3) now rests on one open clause too** (`MassGap/GradedDefect.lean`, 3,084 lines in ten files). `CoreGrowth` is gone. Slices are labelled by their magnetic flux; inside one label two opposite slices are nearly
+  independent, so there is one light state for each flux, at most 8. This gives `PairDecay`, which is enough because each phase has one vacuum. Open: `RuleGradedCore`.
+- DP next: is there a box test for SO(3), so that contraction at one fixed size is enough there as well?
