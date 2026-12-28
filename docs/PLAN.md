@@ -375,3 +375,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **bigarch is out of use.** It reset itself at 04:31 with an uncorrected CPU error (core 5) while NB and TN used all 12 threads. Both
   tracks move: NB to littlearch, TN to the Mac. Numbers measured on bigarch count as provisional until points are repeated elsewhere;
   this includes the b = 3 results of NB. No Lean result depends on that machine.
+
+- **FX, third part: `PowerInsertions` is proved for the published family of every simple group**, from inside the compiled proof
+  (`translation/Translation/InsertionsWitness.lean`). The strong goal for SO(3) now needs three open clauses about one named family and no
+  other hypothesis: `CoreBox`, `CoreSmooth`, `RuleReached`. `RuleReached` waits for the referee RQ.
+- RW (Sonnet 5.6, low) checks every reference in `docs/RESULTS.md` and tidies it.
+- Running: NB, TN, CO, SL, BK, RQ (Opus 5.6), RW (Sonnet 5.6).
