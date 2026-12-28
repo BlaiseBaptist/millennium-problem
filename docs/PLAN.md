@@ -723,3 +723,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   confinement when the covering group has a centre. So **`yangMillsMassGapStrong_of_boxes` is the main theorem now.** Open: `OnePair` and `ClassSeed`. Unproved structure: `ClassBridge`. Assumed: the classical covers.
 - `ClassBridge` is split in three: DP the topology of the strips, AV the rarity of long lines, SK the operator with shifts and the assembly, for general covers.
 - Running: DP, AV, CP, SK, RM, IK (Opus 5.6), AS (Sonnet 5.6).
+
+- **AV: long monopole lines are rare on every torus with even, unequal sides, in Lean** (`MassGap/FluxRare.lean`, `good_rare`; `FluxRareDivide.lean`, `twisted_of_abs`; statements read by me). It is the clause DP asked for, word for word: at fixed period the bad weight is below
+  every power of the spacing, uniformly in the sides. Also the step from absolute errors to `Twisted` for ℤ/2. This closes one of the two weak points of `ClassBridge` on paper. DP reports the other one closed in Lean too (additivity of the strip
+  flux when lines cross slices, `FluxBridgeSlice.lean`, `exists_flux`), not yet read by me. Both land when DP's files are final.
+- AV next: `PowerRare` for the core of the bridge, then the same for general covers.
