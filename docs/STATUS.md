@@ -164,8 +164,10 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **TR** (tensor renormalization with error bounds, `docs/tracks/TR.md`): works in 2D, dead in 4D near `β = 2`. In the 2D O(4) model the box test passes up to correlation length about 2.4, and the untuned step from side 4 to 8 holds for every `β` in [1.2, 1.325] (computed in double precision with rounding bounds derived by hand; not interval arithmetic, not checked by Lean).
   That `D(L) ≤ 0.223` at one `L` gives a gap on all rings of `2^(k+1) L` sites is Lean (`uniform_gap_of_certificate`, `YangMills/TrackTR/Certificate.lean`); that the spin models fit its structure is paper. In 4D the cheapest known scheme misses by about 23 powers of ten in memory (estimate).
 
+- **RS** (the step in 2D O(3) and O(4), `docs/tracks/RS.md`): holds through the crossover for the defect itself, with no slack needed (computed). Put on the O(3) schedule, O(2) breaks it clearly; for the plain step O(2) was no working control. Weak support for 4D: in 2D the crossover helps the inequality, in 4D it hurts.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- On the step inequality: **NM** (attempt to refute it on larger boxes), **RS** (precise test in 2D spin models, with O(2) as control).
-- Others: **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card), **MR** (Monte Carlo on a graphics card: how large is the remainder of the true blocked SU(2) action, and does the block step contract? This decides whether a computer-assisted proof has a design).
+- On the step inequality: **NM** (attempt to refute it on larger boxes).
+- Others: **SX** (a certified side-2 box for SU(2) near `β = 1`, summing the boundary instead of bounding every boundary field), **SB** (search for a separating inequality on true 4D data, with a large U(1) control, on a graphics card), **MR** (Monte Carlo on a graphics card: how large is the remainder of the true blocked SU(2) action, and does the block step contract? This decides whether a computer-assisted proof has a design).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

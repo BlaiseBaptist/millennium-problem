@@ -1,0 +1,34 @@
+TRACK RS: CRITERIA. Written after the exact checks and one pilot (22 rows, used for timing), before the production runs.
+
+Objects. Bond weight f, f(1)=1, width k = d log f/dt at t=1 (t = s.s'). Plain step b: f -> (f^b)^(*b). Tuned step, slack M: f -> (f^z)^(*b),
+z <= 2b the largest power whose output width is at most k', Pot(k') = Pot(k) - log b, Pot = Psi + M Slk,
+Psi = (2 pi k - log(1+k))/(n-2), Slk = log(k/(1+k)) - 1/log(3+k) (TD.md's slack for beta -> infinity: the least margin).
+O(2) has no such Psi; it gets the plain step and, as a control, the O(3) schedule.
+f_n = weight of width k on the plain orbit, many steps after a cosine weight. Tuned orbits give the same weight at equal width (rms of log f below 2e-3).
+
+Test A, the defect itself. X = D(f_n,2L) - D(f_(n+1),L), L = 4, 8, 16; D from gluing Monte Carlo at L = 4, 8, 16, 32.
+  D(f_(n+1),L) is read off D(k,L) at k = k' by interpolation in k; its systematic error is the change between two interpolations.
+  The threshold delta is applied where D(f_n,2L) < 0.0385 (the inequality then holds without comparison).
+  Refuted at (k,L):   X > 3 sigma + sys, D(f_n,2L) > delta by 3 sigma, and again in a repeat with new seeds.
+  Supported at (k,L): X < -2 sigma - sys.    Undecided otherwise.
+  Power: 2 sigma + sys < |predicted X| = margin * |dD/dlog L|. Without it "supported" may still hold, "undecided" means nothing.
+Test B, the length. R(f,N) = second-moment length / N on N x N; s = log(N*/(bN)), R(f_n,N*) = R(f_(n+1),N). Needed: s <= 0. N = 8 .. 64, partner bN.
+  Same rules with s for X; sys = change between two interpolations in log N. Power: 2 sigma + sys < margin.
+  R is a proxy for D. If A and B disagree in sign at more than 3 sigma each, that is reported as such and A decides.
+Least slack: k* solves D(k*,L) = D(k,2L) (or the same with R); M* solves Pot_M(k*) = Pot_M(k) - log 2. M* <= 0: no slack needed.
+
+Overall, O(3) and O(4), for a given step (plain, M = 0, 1, 5):
+  refuted   if refuted at any (k,L) by test A;  supported if every k with power is supported by A at L = 8, 16 and by B at N >= 16.
+  "The inequality is not a general property": refuted for M = 5, or M* grows without bound as the box grows at fixed 2L/xi or as k grows.
+O(2): the test is alive if the plain step is refuted by A or B somewhere in the massless phase. If not, state the size it could have seen.
+A fixed-box violation that disappears with L at fixed 2L/xi is a lattice effect and is reported separately from one that stays.
+
+ADDENDUM (after test B, before any defect of O(2) and before the runs it describes). In the massless phase of O(2) R does not depend on N, so s does not exist.
+There test B uses Y = log R(f_n,2N) - log R(f_(n+1),N) directly: refuted if Y > 3 sigma at N = 64 and Y does not fall between N = 32 and 64 by more than 2 sigma;
+supported if Y < -2 sigma. Widths .7, .75, .8, .9; run length fixed beforehand for sigma of about 0.001. Expected signal: about 1.5 (k-k') = 0.006, 0.004, 0.002, 0.001 (the last without power).
+
+CORRECTION. The first set of defect rows (void_defects.txt) is void: a history-dependent move schedule biased D by up to -0.2 (found by comparing O(2) at k = 1, 2 with
+the exact Gaussian value). Those rows were seen before the rerun. The rerun uses a fixed schedule, new seeds and the same criteria. The rows of R were not affected.
+Extra statistics (seed 43) at O(3) k = 1.35 and O(4) k = 2.0, L = 16: chosen because 2 sigma + sys exceeded or was near the predicted |X| there; pooled with the first rows whatever the sign.
+O(2), plain step, k = .8: first sample gave Y(64) = +0.0011(6), undecided. A FRESH sample (seeds 45, 46; planned sigma 0.0003 at N = 64) decides alone, by the same rule.
+O(2) on the O(3) schedule: repeat of k = .65, .7, .8 with seed 44, with D measured directly at the stepped weight (rows_rep.txt); refuted if X > 3 sigma there too.

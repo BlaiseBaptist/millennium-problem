@@ -1,0 +1,17 @@
+TI O(3) cosine beta=1.4 L=4: D = 2.1334(0.0196)
+nice -n 10 /tmp/rsf ti 1.4 4 20000  46.38s user 0.04s system 294% cpu 15.741 total
+TI O(3) cosine beta=1.4 L=8: D = 1.5645(0.0551)
+D 3 1.4 w 4 8 60000 24 9 | 1.40000 2.14704 0.00389 9s
+D 3 1.4 w 8 16 60000 24 9 | 1.40000 1.59709 0.00437 31s
+O(2) k=1.5 w L=3 W=1 exact 0.64487 mc 0.64132(0.00214) pull -1.65 ring
+O(2) k=2 base L=6 W=1 exact 0.64987 mc 0.65570(0.00301) pull +1.94 ring
+O(2) k=1.2 base L=1 W=2 exact 2.04983 mc 2.04857(0.00220) pull -0.57 4-ring of doubled bonds
+O(3) k=1.5 w L=3 W=1 exact 0.44421 mc 0.44484(0.00177) pull +0.35 ring
+O(3) k=2 base L=6 W=1 exact 0.33471 mc 0.32975(0.00285) pull -1.74 ring
+O(3) k=1.2 base L=1 W=2 exact 2.88236 mc 2.88221(0.00187) pull -0.08 4-ring of doubled bonds
+O(4) k=1.5 w L=3 W=1 exact 0.30414 mc 0.30378(0.00221) pull -0.16 ring
+O(4) k=2 base L=6 W=1 exact 0.15905 mc 0.15522(0.00253) pull -1.51 ring
+O(4) k=1.2 base L=1 W=2 exact 3.43511 mc 3.43525(0.00212) pull +0.07 4-ring of doubled bonds
+O(2) k=1 w L=2 W=2 exact 1.13597 mc 1.13544(0.00138) pull -0.38 transfer matrix, grid change 7.6e-14
+O(2) k=1 base L=4 W=2 exact 0.90014 mc 0.89748(0.00211) pull -1.26 transfer matrix, grid change -5.3e-14
+O(2) k=0.8 base L=2 W=3 exact 1.52738 mc 1.52997(0.00240) pull +1.08 transfer matrix, grid change -2.5e-9
