@@ -734,5 +734,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - New track CV (Opus, high; the slot of AS): prove `CoversAssumed`, the only classical assumption left in the main theorem. Files `MassGap/Covers*`.
 - Landed: strip rule and rarity (f9a0f50; 573 declarations audited, `check.sh` ok).
 - IK finished: nanoda 0.4.33, unchanged, accepts seven of our theorems at 533fd46, among them the older main form and the refutations (ec5ce14, `translation/independent/OWN.md`; log read by me). `yangMillsMassGapStrong_of_boxes` is newer and not yet checked this way.
-- CP: **undecided**. U(1) at β = 2 does not clearly fail on the same boxes, so by the rule fixed before the runs SU(2) at β ≥ 2.2 is no evidence for contraction. A last recomputation from the raw data is running.
+- CP finished: **undecided**. U(1) at β = 2 does not clearly fail on the same boxes, so by the rule fixed before the runs SU(2) at β ≥ 2.2 is no evidence for contraction. The tables were recomputed from the raw data and match (`docs/tracks/CP.md`).
 - New track PW (Opus, medium; the slot of IK): matrix form of the finite covers (weak Peter-Weyl), files `MassGap/PeterWeyl*`. CV does the topology.

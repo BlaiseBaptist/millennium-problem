@@ -1,0 +1,10 @@
+tv beta=2.0 D=3 n=4 K=20 m=250 therm=60 gap=5 qs=0,1,2,3,5 group=u1 seed=11 secs=600 pairs=9999
+tv beta=2.0 D=3 n=4 K=20 m=250 therm=60 gap=5 qs=0,1,2,3,5 group=u1 seed=12 secs=600 pairs=9999
+tv beta=2.0 D=2 n=5 K=30 m=200 therm=100 gap=6 qs=0,1,2,3,5,8 group=u1 seed=11 secs=480 pairs=9999
+tv beta=2.0 D=2 n=5 K=30 m=200 therm=100 gap=6 qs=0,1,2,3,5,8 group=u1 seed=12 secs=480 pairs=9999
+tv beta=1.2 D=2 n=5 K=30 m=200 therm=100 gap=6 qs=0,1,2,3,5,8 group=u1 seed=11 secs=480 pairs=9999
+tv beta=2.0 D=1 n=4 K=40 m=150 qs=0,1,2,3,5,8,12 group=u1 seed=11 secs=380 pairs=9999
+tv beta=2.0 D=1 n=8 K=40 m=150 qs=0,1,2,3,5,8,12 group=u1 seed=11 secs=380 pairs=9999
+tv beta=1.2 D=1 n=8 K=40 m=150 qs=0,1,2,3,5,8,12 group=u1 seed=11 secs=380 pairs=9999
+tv beta=0.9 D=1 n=8 K=40 m=150 qs=0,1,2,3,5,8,12 group=u1 seed=11 secs=380 pairs=9999
+tv beta=0.9 D=2 n=5 K=30 m=200 therm=100 gap=6 qs=0,1,2,3,5,8 group=u1 seed=11 secs=380 pairs=9999
