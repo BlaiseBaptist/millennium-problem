@@ -94,6 +94,8 @@ import MassGap
 #print axioms YangMills.Certificate.Dom.tilted
 #print axioms YangMills.Certificate.indep_tilted
 #print axioms YangMills.Certificate.DomUpTo.step
+#print axioms YangMills.FiniteAll.massGapStrongFor_of_clauses
+#print axioms YangMills.FiniteAll.yangMillsMassGapStrong_of_finite_or_pairDecay
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

@@ -154,6 +154,7 @@ reading of compiled files. Details and scripts: [independent/](independent/READM
 | `Translation/GradedWitness.lean` | The same with the graded criterion, for every group with a `FluxCover`; for `SO(3)` the cover is proved. Needs the built proof. See `MassGap/FluxCover.md` |
 | `Translation/GradedAllWitness.lean` | The strong goal for all connected simple groups from the open graded clauses about one named family per group, with covers assumed outside the quotients of `SU(N)`. Needs the built proof. See `MassGap/GradedAll.lean` |
 | `Translation/AnyUnitWitness.lean` | The same with cells of any size (`FreeUnit`), for named families. The clause for groups that are not simply connected is expected to be false. Needs the built proof. See `MassGap/AnyUnit.md` |
+| `Translation/FiniteAllWitness.lean` | **Current main form.** The strong goal for all connected simple groups, for named families: `FiniteCriterion` for simply connected groups and `PairDecay` for the others, both open. No published hypothesis, no assumed covers. Needs the built proof. See `MassGap/FiniteAll.lean` |
 | `independent/` | The check with `nanoda` |
 | `PlugIn.lean` | The results applied to `YangMills.jointExistence` |
 | `Compare.lean` | The comparison of definitions |
