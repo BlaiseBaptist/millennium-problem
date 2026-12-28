@@ -48,6 +48,9 @@ coupling at a time and does not see this.
 
 ## Is the inequality believable for every published family?
 
+Only with `δ > 0` and `M ≥ 5`: on paper it is false for `δ ≤ 0`, and indirect numerics say it is false for `M ≤ 1`
+(Track RT in the lattice project; `RefereeTuned.lean` here). `k₁` gives no slack at fine spacings (`margin_le_along`).
+
 - **Slowly converging couplings: yes.** A bounded change of the couplings changes `drop` by `O(1/log D)`, which a larger `k₁` absorbs. In Lean:
   `Calibrated.shift`. The family in `Referee.md`, A1, is of this kind.
 - **Couplings too strong at unit scale: yes.** Then `drop` is smaller and the margin larger.
