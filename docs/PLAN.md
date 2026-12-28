@@ -266,3 +266,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   Read without running its code: `YangMills.jointExistence` has the challenge's statement, and its proof uses 182,104
   constants, none missing, with axioms `propext`, `Classical.choice`, `Quot.sound` only. Still running: the kernel replay
   of all 9,997 modules, and the plug-in into our reduction. Until both pass it counts as not verified by us.
+
+- **LB finished: `StepLoss` reaches the strong SU(2) goal for every scale factor b ≥ 2** (`MassGap/StepLoss.lean:156`), and
+  the tuned form with a bounded loss does too (`MassGap/StepLossTuned.lean:101`). Recommended: b = 3, margin 27%, which needs
+  the comparison of spacings with exponent above 1.51. b ≥ 4 needs more than a² lattice errors allow.
+- Track CR (Opus 5.6, high) splits the problem: stop the flow at a fixed weak coupling and treat the crossover by compactness.
+- NB: its old queue had stalled on useless 2D jobs; the b = 3 runs are going.
+- Running: BD, NB, WC, IP, SD, RT, CR (all Opus 5.6).
