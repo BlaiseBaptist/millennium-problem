@@ -586,3 +586,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   that the layers order is only a paper sketch). Repair: cells of any fixed number of units, `AnyUnit` (`ScepticUnit.lean`), which still gives SU(2). **Main form of the clause from now on.**
   For now this needs 2ℓ to divide the periods. SK next: remove that, and do the same for the other groups. UV keeps the cell size free. AF also measures the action per cell and noise.
 - Running: AF, UV, DP, AV, CP, SK, IR (all Opus 5.6).
+
+- **IR: ten classical tools against the clause, none proves it** (`MassGap/Infrared.md`). With typical boundaries and large cells the lattice-scale obstructions go, the infrared one stays: in a massless theory the typical
+  boundaries are the obstruction. No tool uses that the SU(2) flow does not stop at a coupling of order one. This agrees with NW. Two Lean results: a limit on methods (one observable against one shell is always
+  quiet somewhere), and near independence passes down the scales with typical coarse fields only. The clause then splits into a short-distance part (`Split`) and `Start` at one fixed level, which is still the gap.
+- Warning for CP: its test is close to that limit. Its result counts only if U(1) at weak coupling fails the same test.
+- Track CAP (Opus 5.6, high): the only known way to use the missing fact is a finite certified computation through the crossover. Find the cheapest complete chain, cost it, test the weakest link.
+- Running: AF, UV, DP, AV, CP, SK, CAP (all Opus 5.6).
