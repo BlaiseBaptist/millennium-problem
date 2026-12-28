@@ -147,4 +147,7 @@ import MassGap.Rough
 import MassGap.FluxCoverSUFill
 import MassGap.FluxCoverSU
 import MassGap.FluxCoverSUSimple
+import MassGap.AveragedCore
+import MassGap.Averaged
+import MassGap.AveragedModel
 import MassGap.Main

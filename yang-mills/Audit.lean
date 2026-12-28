@@ -41,6 +41,14 @@ import MassGap
 #print axioms YangMills.FluxCover.SUn.PSU.ruleReached
 #print axioms YangMills.FluxCover.SUn.PSU.isSimple
 #print axioms YangMills.FluxCover.SUn.PSU.massGapStrongFor_of_graded
+#print axioms YangMills.LocalBox.joint_rare
+#print axioms YangMills.Ultra.localDecay_of_averaged
+#print axioms YangMills.Ultra.su2_massGapStrong_of_averaged
+#print axioms YangMills.Ultra.averaged_of_vanishing
+#print axioms YangMills.Ultra.averaged_of_graded
+#print axioms YangMills.Ultra.averagedOn_of_contraction
+#print axioms YangMills.LocalBox.mean_bound_not_enough
+#print axioms YangMills.LocalBox.rare_set_is_charged
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
