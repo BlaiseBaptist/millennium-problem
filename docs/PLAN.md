@@ -743,3 +743,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Landed: the general rarity, flux and division files (9b8dd3c). DP and AV finished: with `FluxBridgeSigned.lean` (strip rule) and `FluxRareMoreSigned.lean` (`PowerRare`), both queued to land, every topological and probabilistic input of `ClassBridge` is in Lean for every finite central cover.
   What is left of `ClassBridge` is the operator part and the assembly (SK).
 - RF resumed: hostile reading of form C before it is adopted.
+- Landed: the signed strip rule (5b19eac). Queued: `FluxRareMoreSigned`, `PeterWeyl*`, `UnivCover*`.
+- PW finished: a finite cover of a matrix group is a matrix group (`exists_gaugeGroup`), and every closed subgroup of a unitary group is a `GaugeGroup` (`ofClosed`). UC finished: the universal covering group of every connected `g.image`, compact with finite central kernel if the
+  fundamental group is finite (`exists_univCover_image`, `exists_compact_univCover_image`). Statements read by me. Missing for the covers: Weyl's theorem, the fundamental group is finite (CV).
+- New track TH (Opus, high): the best threshold and the best shape for the box test, `MassGap/Threshold*`. A larger threshold makes the open clause weaker.
