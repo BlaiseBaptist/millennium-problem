@@ -695,3 +695,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **Track RM (Opus 5.6, high): the rotation mechanism in 4D**, or a precise reason why it cannot work. The most concrete lead on the infrared so far.
 - LT again: an outside paper (2612.40437) says that the published specification has clauses that force less than they seem to. Check our goal for the same.
 - Running: DP, AV, CP, SK, RF, RM, LT (all Opus 5.6). IK (independent kernel) waits for a free slot and for littlearch.
+
+- PD's work and the weaker main theorem are landed (`533fd46`).
+- **RF: no refutation of `ClassSeed` or `ClassBridge`** (`MassGap/FluxSeedReferee.lean`, `.md`; read by me). The argument that killed the one-cell clause does not apply. The factor 8 and the signs are right. The seed fails where it must: eight equal electric
+  states give defect log 8 (Lean, a model). `ClassSeed` asks for confinement, not only for a gap. `ClassBridge` survives on paper only and is still unproved.
+- IK runs: independent check of seven headline theorems on littlearch.
+- Running: DP, AV, CP, SK, RM, LT, IK (all Opus 5.6).

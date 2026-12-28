@@ -62,7 +62,8 @@ For these groups the main theorem reduces nothing.
 
 **A real reduction, with two unproved inputs.** For SO(3) and the other groups with a double cover by SU(2), it follows from `ClassSeed` and
 `ClassBridge` (`MassGap/FluxSeedGap.lean`): the first is one open inequality on one box in one flux class, the second is a structural statement
-argued on paper only. A hostile second reading of both is under way. The proofs from `RuleGradedCore` and from `FluxPaths` are vacuous, and the one
+argued on paper only. A hostile second reading refuted neither
+(`MassGap/FluxSeedReferee.md`). `ClassSeed` asks for confinement and not only for a gap. The proofs from `RuleGradedCore` and from `FluxPaths` are vacuous, and the one
 from `LabelledCore` uses a clause expected to be false.
 
 **Checks passed.** It implies the goal for one group (`Strong.Realizes.withMassGap_of_pairDecayAlong`). A second reading found the quantifiers of
@@ -111,7 +112,7 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **DP:** a Lean proof of `ClassBridge`.
-- **RF:** an attempt to refute `ClassSeed` or `ClassBridge`.
+- **IK:** a check of the headline theorems by an independent kernel.
 - **SK:** the one-box reduction for every group that is not simply connected.
 - **AV:** whether a version of `FluxPaths` with steps of a whole block is worth stating.
 - **RM:** the mechanism behind the 2026 proof of decay in the 2D O(n) model, tried on SU(2) in 4D (`docs/tracks/LT.md`, section 3).
