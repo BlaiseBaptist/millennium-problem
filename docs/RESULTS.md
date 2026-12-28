@@ -103,6 +103,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Conclusion | Hypotheses | Where |
 |---|---|---|
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
+| Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed | `MassGap/GradedFlux.lean:384` |
 | Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
 | Strong goal for SO(3) | `CoreBox`, `CoreSmooth`, `RuleReached` for one named family; the published theorem is used through its compiled proof | `translation/Translation/InsertionsWitness.lean:107` |
 | `LocalDecay` for one published family, any group | published; `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
@@ -159,6 +160,8 @@ Notes:
   `amplify R c₀ · B · φ₀ ≤ δ`. `amplify` grows like `R^4`, with a large constant. It is **open** for SU(2) at weak coupling (`MassGap/Graded.md`).
   The massive free field satisfies it uniformly in the spacing, for a very large box (on paper, `MassGap/FreeField.md`). For SU(2) this is no evidence: the box must
   exceed the confinement scale, and decay inside it is essentially the mass gap.
+- `GradedCore` is the graded criterion in every flux sector, plus `Calm`: any two sectors contain configurations of moderate roughness that agree
+  near the origin. **Open**; `Calm` is expected, not proved (`MassGap/GradedFlux.md`).
 - `SlabGrowth` replaces `SmoothInBoxes`, which implies it: conditional mean squares in a time slab may grow with the period, slower than every
   exponential. **Open.** A gap of the block dynamics alone does not give decay for general systems with reflection positivity (a counterexample on
   paper, its key identity in Lean, `MassGap/ClusterChain.lean:38`); for Wilson theories that is not decided. It holds at strong coupling (`MassGap/Excursion.lean:254`).

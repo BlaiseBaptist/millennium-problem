@@ -487,3 +487,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   should. The box is huge (about 10^18 at m = 1). For SU(2) the missing step is the decay of boundary data beyond the confinement scale, which is the mass gap itself.
 - Track UV (Opus 5.6, medium): which of the short-distance clauses (`SlabGrowth`, `SmoothInBoxes`, `CoreSmooth`, `Heals`) follow from the published proof?
 - Running: TN, HT, AF, DP, FX, IK, UV (all Opus 5.6).
+
+- **DP: SO(3) no longer needs `CoreBox`** (`MassGap/GradedFlux.lean:384`; 3 files, 1,276 lines). Left for SO(3): `GradedCore` (the graded criterion in each of the 64 flux
+  sectors, with a new condition `Calm` that compares sectors) and `CoreGrowth` (short distance); `PowerInsertions` is proved for the published family.
+- RQ referees `GradedCore`, `Calm` first.
+- IK, interim: nanoda_lib 0.4.33 passes its small tests and rejects false proofs; the full check of the published theorem is running on littlearch.
+- Running: TN, HT, AF, FX, IK, UV, RQ (all Opus 5.6).
