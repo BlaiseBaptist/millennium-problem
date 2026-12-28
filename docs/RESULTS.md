@@ -157,6 +157,8 @@ Notes:
   fails (`MassGap/RefereeExcursion.md`), and some configuration below `K` always exists (`RefereeExcursion.lean:260`).
 - `GradedCondition` replaces the level `K`: the box may contract less well in proportion to the roughness, with total sensitivity `φ₀` such that
   `amplify R c₀ · B · φ₀ ≤ δ`. `amplify` grows like `R^4`, with a large constant. It is **open** for SU(2) at weak coupling (`MassGap/Graded.md`).
+  The massive free field satisfies it uniformly in the spacing, for a very large box (on paper, `MassGap/FreeField.md`). For SU(2) this is no evidence: the box must
+  exceed the confinement scale, and decay inside it is essentially the mass gap.
 - `SlabGrowth` replaces `SmoothInBoxes`, which implies it: conditional mean squares in a time slab may grow with the period, slower than every
   exponential. **Open.** A gap of the block dynamics alone does not give decay for general systems with reflection positivity (a counterexample on
   paper, its key identity in Lean, `MassGap/ClusterChain.lean:38`); for Wilson theories that is not decided. It holds at strong coupling (`MassGap/Excursion.lean:254`).

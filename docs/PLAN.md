@@ -481,3 +481,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   other groups with several flux sectors need about 4,000 to 4,500 lines and one structure of classical facts per group (a simply connected compact
   cover, its finite centre in a torus, π₂ = 0). Approved, riskiest part first.
 - littlearch: the temperature limit is now 90 °C (the CPU is rated to 95 °C and runs near 83 °C with one boosted thread).
+
+- **MF finished: the massive free field satisfies `GradedCondition` uniformly in the spacing** (paper; one energy bound in Lean, `MassGap/FreeFieldEnergy.lean`). The roughness is a sum
+  over the 8 boundary layers of a cell of a negative-order norm with product weights; the usual isotropic norm fails. At m = 0 the criterion fails, as it
+  should. The box is huge (about 10^18 at m = 1). For SU(2) the missing step is the decay of boundary data beyond the confinement scale, which is the mass gap itself.
+- Track UV (Opus 5.6, medium): which of the short-distance clauses (`SlabGrowth`, `SmoothInBoxes`, `CoreSmooth`, `Heals`) follow from the published proof?
+- Running: TN, HT, AF, DP, FX, IK, UV (all Opus 5.6).
