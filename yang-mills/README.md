@@ -43,7 +43,7 @@ writes the theorem out in plain words.
 |---|---|---|
 | `published` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
 | `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
-| `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate, up to an error that vanishes as the period grows | **Open**. It follows from `BoxCriterion` ([LocalBox.md](MassGap/LocalBox.md)), which is open too; for `SO(3)` one of its three clauses is not a finite-box statement |
+| `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate, up to an error that vanishes as the period grows | **Open**. It follows from `BoxCriterion` ([LocalBox.md](MassGap/LocalBox.md)), which is open too; for `SO(3)` its sector clause is replaced by one statement about configurations and two ultraviolet ones, all open ([FluxSectors.md](MassGap/FluxSectors.md)) |
 
 An earlier version, `yangMillsMassGap_of_seed`, asks for a gap of the whole transfer operator for
 groups such as `SO(3)`. That is expected to be **false** because of magnetic flux sectors

@@ -50,4 +50,8 @@ import MassGap
 #print axioms YangMills.LocalBox.localDecay_of_box
 #print axioms YangMills.LocalBox.yangMillsMassGapStrong_of_boxCriterion
 #print axioms YangMills.LocalBox.yangMillsMassGapStrong_of_seed_or_boxCriterion
+#print axioms YangMills.LocalBox.localDecay_of_core
+#print axioms YangMills.LocalBox.localDecay_of_cover
+#print axioms YangMills.LocalBox.localDecay_of_fluxSectors
+#print axioms YangMills.LocalBox.massGapStrongFor_of_fluxSectors
 #print axioms YangMills.existenceAndMassGap

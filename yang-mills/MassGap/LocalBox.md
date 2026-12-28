@@ -91,7 +91,8 @@ The second reason applies to every criterion that takes the worst boundary condi
 boxes. Averages over boundary conditions avoid it, but I found no proof that averaged bounds at one scale
 give decay at all scales: information can travel in quantities that no single box sees, as flux does.
 
-So the lines must be excluded first. The intended sectors for `SO(3)` are the eight magnetic flux classes, among
+So the lines must be excluded first. The intended sectors for `SO(3)` are the 64 flux classes (six planes; an earlier version said eight, see
+[FluxSectors.md](FluxSectors.md)), among
 configurations without monopole lines longer than, say, half a unit. There the two obstructions are gone, and
 inside a box the theory is that of the covering group. **I believe the criterion for `SO(3)` with these
 sectors about as much as for SU(2)**, given the points below.

@@ -82,4 +82,9 @@ import MassGap.LocalBoxInfluence
 import MassGap.LocalBoxTorus
 import MassGap.LocalBoxWord
 import MassGap.LocalBox
+import MassGap.FluxSectorsMix
+import MassGap.FluxSectorsRule
+import MassGap.FluxSectorsCore
+import MassGap.FluxSectorsDecay
+import MassGap.FluxSectors
 import MassGap.Main
