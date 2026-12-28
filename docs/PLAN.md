@@ -512,3 +512,11 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - UV next: does the growth in the period of `HalfDefect` follow from the gap clause and its fixed-period form?
 - DP next: a form of `HalfDefect` for the flux sectors, to replace `CoreGrowth` for SO(3).
 - Running: HT, AF, FX, IK, UV, RH, DP (all Opus 5.6).
+
+- **HT finished: no verdict on the repair.** No simple roughness passes both tests (healing and threshold), and nothing refutes the repair (`docs/tracks/HT.md`).
+  - The plain action heals within one cell, but its thermal mean grows like D⁴, so it must be subtracted. The flow energy has a uniform mean but fails the ratio test; a bounded constant could absorb that.
+  - Typical thermal faces show no order at β = 20. A regularly thinned `-1` pattern still orders at an action of 200 per cell; the thermal 99% quantile is 91. The window is a factor of about 2,
+    while the form with a level K needs about R^48. So only the graded form is worth pursuing. One coupling and D = 2 only.
+  - The side-3 pin does respond (the layer avoids the axis). At β from 2.5 to 4 the full pattern shows no order.
+- RQ next: referee `HalfDefect`, and look for the weakest infrared statement that suffices beside it.
+- Running: AF, FX, IK, UV, RH, DP, RQ (all Opus 5.6).

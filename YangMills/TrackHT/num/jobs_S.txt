@@ -1,0 +1,124 @@
+resp bc=stripeface phi=1.5707963 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=1 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=stripeface phi=1.5707963 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=3 seed=1 bseed=1 start=cold therm=500 meas=2000
+heal beta=20 D=2 Nc=4 bc=stripeface seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=dashface seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=sparseface seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermal seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermalface seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.1 seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.3 seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.2 seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.5 seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.7 seed=1 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face seed=1 therm=1 meas=1 gap=1
+resp bc=stripeface phi=1.5707963 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=1 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=stripeface phi=1.5707963 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=3 seed=2 bseed=2 start=hot therm=500 meas=2000
+heal beta=20 D=2 Nc=4 bc=stripeface seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=dashface seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=sparseface seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermal seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermalface seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.1 seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.3 seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.2 seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.5 seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.7 seed=2 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face seed=2 therm=1 meas=1 gap=1
+resp bc=stripeface phi=1.5707963 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=1 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=stripeface phi=1.5707963 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=3 seed=3 bseed=3 start=cold therm=500 meas=2000
+heal beta=20 D=2 Nc=4 bc=stripeface seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=dashface seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=sparseface seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermal seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermalface seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.1 seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.3 seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.2 seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.5 seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.7 seed=3 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face seed=3 therm=1 meas=1 gap=1
+resp bc=stripeface phi=1.5707963 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=1 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=stripeface phi=1.5707963 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=stripeface phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=dashface phi=1.5707963 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=dashface phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=sparseface phi=1.5707963 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=sparseface phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp q=0.2 phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp q=0.5 phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=thermal phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+resp bc=thermalface phi=0.3 axis=3 seed=4 bseed=4 start=hot therm=500 meas=2000
+heal beta=20 D=2 Nc=4 bc=stripeface seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=dashface seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=sparseface seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermal seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=thermalface seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.1 seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face eps=0.3 seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.2 seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.5 seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face q=0.7 seed=4 therm=1 meas=1 gap=1
+heal beta=20 D=2 Nc=4 bc=face seed=4 therm=1 meas=1 gap=1

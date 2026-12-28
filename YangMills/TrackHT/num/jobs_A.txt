@@ -1,0 +1,128 @@
+resp beta=20 L=12 s=2 axis=3 start=cold seed=1 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=3 start=cold seed=1 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=3 start=cold seed=1 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=3 start=cold seed=1 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=1 start=cold seed=2 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=1 start=cold seed=2 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=1 start=cold seed=2 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=1 start=cold seed=2 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=3 start=cold seed=3 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=3 start=cold seed=3 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=3 start=cold seed=3 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=3 start=cold seed=3 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=1 start=cold seed=4 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=1 start=cold seed=4 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=1 start=cold seed=4 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=1 start=cold seed=4 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=3 start=hot seed=1 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=3 start=hot seed=1 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=3 start=hot seed=1 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=3 start=hot seed=1 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=1 start=hot seed=2 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=1 start=hot seed=2 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=1 start=hot seed=2 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=1 start=hot seed=2 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=3 start=hot seed=3 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=3 start=hot seed=3 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=3 start=hot seed=3 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=3 start=hot seed=3 therm=500 meas=2000
+resp beta=20 L=12 s=2 axis=1 start=hot seed=4 therm=300 meas=1500
+resp beta=40 L=8 s=2 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=12 s=3 axis=1 start=hot seed=4 therm=300 meas=1500
+resp beta=40 L=8 s=3 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=12 s=4 axis=1 start=hot seed=4 therm=300 meas=1500
+resp beta=40 L=8 s=4 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=0 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=1 off=1 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=0 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=2 off=1 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=0 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=3 off=1 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=0 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=4 off=1 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=0 axis=1 start=hot seed=4 therm=500 meas=2000
+resp beta=20 L=8 s=5 off=1 axis=1 start=hot seed=4 therm=500 meas=2000
