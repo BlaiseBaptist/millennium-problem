@@ -338,3 +338,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   theories stacked together break concavity but keep the gap. No more people on it.
 - Track SL (Opus 5.6, high) works beside CO on the comparison of spacings: the parts of `step_local` that do not need `copy`.
 - Running: NB, WC, TN, CO, BK, FX, SL (all Opus 5.6).
+
+- **FX finished its first part: for SO(3)-type groups the sector clause is replaced** by one statement about configurations and two
+  ultraviolet ones at fixed period (`MassGap/FluxSectors.lean:375`). All are open but have paper arguments. The torus has 64 flux
+  classes, not eight; corrected. FX continues with `PowerRare` and a real SO(3) gauge group.
+- NB, interim: **b = 3 holds at all six crossover steps on 24⁴ against 8⁴ too.** Tightest step -0.203(8) at κ = 2.25, down from about -0.28
+  on the smaller box, so part of the margin is lattice error; 30⁴ is running there.
+- Running: NB, WC, TN, CO, BK, SL, FX (all Opus 5.6).

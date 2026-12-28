@@ -101,6 +101,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family | `MassGap/StepLossTuned.lean:101` |
 | `LocalDecay` for one published family, any group | `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
 | Strong goal, all connected simple groups | published; `BoxCriterion` for every published family | `MassGap/LocalBox.lean:369` |
+| `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
 | Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
 | The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
 | `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
@@ -140,7 +141,8 @@ Notes:
   construction's own couplings. No method is known.
 - `LocalDecay` (`MassGap/OtherGroups.lean:137`).
 - `BoxCriterion` (`MassGap/LocalBox.lean`), for every group. Its third clause is proved when there is one sector, the case meant
-  for simply connected groups; for SO(3)-type groups it is open and not a finite-box statement.
+  for simply connected groups; for SO(3)-type groups three other statements replace it: `RuleReached` (configurations only), `PowerInsertions` and `PowerRare`
+  (ultraviolet, fixed period), all open (`MassGap/FluxSectors.lean:164`, `:257`, `:263`).
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
   The published proof does not give it either: it controls the one-loop slope with errors that do not sum. In Lean, with the
