@@ -192,3 +192,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   separate argument for strong coupling at a physical scale.
 - Slot refilled: RB (Opus 5.6, high), one reference box along the construction's couplings.
 - Running: BD, TR, GU, OS, RB (Opus 5.6); FA (Fable 5.2, finishing).
+
+- GU finished (124 declarations): a uniform gap gives the seed exactly when the vacuum energy per volume has no
+  finite-size part (`VacAdd`). Whether that follows from the gap is undecided.
+- Doubt raised by the lead: `openGap` in `MassGap/AssemblyAll.lean` may be FALSE for groups like SO(3), because
+  magnetic flux sectors can be nearly degenerate on a torus. Track OG (Opus 5.6, medium) checks and repairs it.
+- Running: BD, TR, OS, RB, OG (Opus 5.6); FA (Fable 5.2, finishing).
