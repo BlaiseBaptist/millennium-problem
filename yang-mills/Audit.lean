@@ -85,6 +85,11 @@ import MassGap
 #print axioms YangMills.Defect.massGapStrongFor_of_labelled
 #print axioms YangMills.Defect.pairDecay_of_labelled
 #print axioms YangMills.Strong.Realizes.withMassGap_of_pairDecay
+#print axioms YangMills.FiniteReferee.influence_count
+#print axioms YangMills.FiniteReferee.blocksGood_of_tiny
+#print axioms YangMills.FiniteReferee.boxIndep_of_tiny
+#print axioms YangMills.FiniteReferee.not_blocksGood_of_correlated
+#print axioms YangMills.FiniteReferee.not_blocksGood_Z2
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

@@ -47,7 +47,8 @@ The terms are finite speed, contraction and exceptional boundaries. The explicit
 | 110, 0.5 | 1.5·10⁶ | 5.4·10⁻²² | 49 | 2·10⁻³¹ |
 | 110, 0.1 | 8.3·10⁶ | 1.1·10⁻²⁵ | 58 | 4·10⁻³⁵ |
 
-The table is computed in floating point from the definitions. `R` near 110 is what `Sceptic.md` section 3 expects as a minimum.
+The table is computed in floating point from the definitions. **Correction** (`FiniteReferee.md`, section 3): the rows show the numbers only. In a continuum limit cells next
+to a changed boundary cell always differ, so `R` must be at least 107 for `δ` near 0, 119 for `δ = 0.1` and 215 for `δ = 0.5`. None of the three rows can occur there.
 
 So for each cell the size is about `δ⁵ R⁻⁴` up to logarithms. The guess `(R/δ)⁻⁹` in the task was too pessimistic in `R`.
 
@@ -70,7 +71,7 @@ So for each cell the size is about `δ⁵ R⁻⁴` up to logarithms. The guess `
 - The layers of `Sceptic.md` are typical cell by cell, but improbable jointly. A law of boundaries can be used against the criterion only if it
   charges `G i`. It surely does if each of its two marginals has density below `1 / (2 badBlock)`, about `10²¹`, on the whole torus. A pattern that costs a fixed
   factor in each of many cells has a much larger density, and `G i` may exclude it [paper].
-- **This does not settle the layers.** A pattern on few cells, with total cost below about 49 in the exponent, stays in `G i`. The criterion
+- **This does not settle the layers.** A pattern on few cells, with total cost below about 49 in the exponent (about 69 if it can sit at any place of the boundary, `FiniteReferee.md`, section 5), stays in `G i`. The criterion
   then needs its influence to be local [paper].
 
 ## 6. Tests [paper, none in Lean]
@@ -82,9 +83,8 @@ So for each cell the size is about `δ⁵ R⁻⁴` up to logarithms. The guess `
 | Z2 at weak coupling, SO(3) in one sector | must fail | Flux sectors keep the two slices dependent at every size |
 | Rings, that is, fields that wind around a short torus | must fail | They are ordered if the torus is shorter than the correlation length |
 
-*Massive free field.* A changed boundary cell moves the mean at distance `r` by at most `K exp(-m r)`, where `K` bounds the boundary field at
-the cell scale. Cells next to the boundary may differ always. They are a fraction of order `1/R` of the positions. So `R` of order `log K`
-plus a constant is enough. `K` fails with probability about `exp(-c K²)`, and `badBlock` depends on `R` only through a logarithm. So the choice closes.
+*Massive free field.* It meets the criterion, but with `R` of order `(log K)⁴`, not `log K`: each cell near the boundary is affected by many boundary cells. The choice still closes,
+because `badBlock` depends on `R` only through a logarithm. With cells of 15 correlation lengths, `R = 220` and `δ = 0.5` are enough. Calculation: `FiniteReferee.md`, section 4 [paper].
 
 ## 7. What must hold for typical boundaries
 
