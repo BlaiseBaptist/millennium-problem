@@ -865,3 +865,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **RS finished: the step holds in 2D O(3) and O(4)** with 20 to 24% to spare, against 3 to 5% in 4D. It gives no reason to leave the inequality and none to trust `M = 5` in 4D.
 - **NM, interim**: scale factor 3 from side 12 to 36 supported; direct defect from side 4 to 8 undecided, extended once; `TunedStep` at `M = 5` on larger boxes void (unstable flow step) and being repeated. Older flow data checked: no verdict changes, small corrections to TN.
 - **SX** started (Opus, high): a certified box of side 2 near `β = 1`. It is strong coupling, not the continuum. Reason: it would be a theorem past the point (about 0.94) where every estimate uniform in the boundary stops, and it tests the one technique we have for averaging over the boundary in 4D.
+- **Stop rule from Blaise (28 Dec): if both NM and MR fail, give up and commit the work.** Fixed before either result is in:
+  - NM fails if its own criteria refute the tuned step at `M = 5` on the larger boxes. "Undecided" is not a failure; it is reported to Blaise as undecided.
+  - MR fails if the remainder of the blocked action is too large, or does not shrink under blocking, so that no computer-assisted chain has a design.
+  - If both fail: stop the other tracks after saving what they have, audit, write the final state into STATUS and RESULTS, commit and push both branches, start nothing new. The repository stays private.
+  - No new tracks until both verdicts are in.
