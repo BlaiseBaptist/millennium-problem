@@ -98,4 +98,5 @@ import MassGap.ExcursionCore
 import MassGap.ExcursionRelax
 import MassGap.ExcursionTorus
 import MassGap.Excursion
+import MassGap.RefereeExcursion
 import MassGap.Main
