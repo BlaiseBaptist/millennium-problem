@@ -248,4 +248,5 @@ import MassGap.UniformReferee
 import MassGap.CoverSeedMain
 import MassGap.ThresholdModel
 import MassGap.ThresholdLimit
+import MassGap.AnomalyModel
 import MassGap.Main

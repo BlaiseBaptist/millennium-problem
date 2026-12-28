@@ -243,6 +243,9 @@ import MassGap
 #print axioms YangMills.Threshold.twisted_W
 #print axioms YangMills.Threshold.no_threshold
 #print axioms YangMills.Threshold.descent_false
+#print axioms YangMills.Anomaly.identity_and_sign_not_enough
+#print axioms YangMills.Anomaly.energy_strictAnti
+#print axioms YangMills.Anomaly.lowest_le
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
