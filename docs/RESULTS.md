@@ -105,8 +105,8 @@ OpenAI-YM-20261104, restated in our definitions.
 |---|---|---|
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
 | Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed | `MassGap/GradedFlux.lean:384` |
-| **Strong goal for SU(2), one open clause** | published; `GradedCondition` alone. No short-distance clause | `MassGap/UltraGraded.lean:164` |
-| `LocalDecay` for one published family, one sector, any group | published; `GradedCondition` alone | `MassGap/UltraGraded.lean:154` |
+| **Strong goal for SU(2), one open clause** | published; `GradedCondition` alone. No short-distance clause | `MassGap/UltraGraded.lean:165` |
+| `LocalDecay` for one published family, one sector, any group | published; `GradedCondition` alone | `MassGap/UltraGraded.lean:157` |
 | Thermal excess of one torus: `(1-η)² Z ≤ ‖T‖^(2h)` on the torus of side `2h` | two slices at distance `h` are independent up to `η` in total variation | `MassGap/UltraThermal.lean`, `partition_le_of_near_product` |
 | Strong goal for SU(2) | published; `OneBox`: on one torus of fixed physical side `4Q`, slice observables at distance `2Q` decorrelate with factor `η`, and the defect at time `Q` is at most `U`, with `η e^(3U) ≤ 2/10⁴`. Stronger than `SeedAlongCouplings` | `MassGap/RefereeDefect.lean:204` |
 | `LocalDecay` for one published family, any group | published; `HalfDecay`: connected word correlations at most `e^(-mP)` at half the period | `MassGap/RefereeDefect.lean:225` |

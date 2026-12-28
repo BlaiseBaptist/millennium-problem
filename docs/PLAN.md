@@ -541,3 +541,4 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   whole proof. The clause holds the long-distance problem and is open.
 - The proof uses the closeness to equilibrium only on average over the starting configuration. AV is told: an averaged criterion in total variation would be enough.
 - UV next: the one-number form. On a torus of time h and cross-section 2h, slices at distance h/2 independent up to about 0.014 should give the box test, with no other clause.
+- UB: reduced to a paper verdict, since SU(2) no longer needs a short-distance clause.
