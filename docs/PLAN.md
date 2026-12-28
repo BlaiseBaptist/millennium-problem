@@ -756,3 +756,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   `yangMillsMassGapStrong_of_two_boxes` has no `bridge` any more. Queued to land after `UnivCover`.
 - FC now builds form D as the main theorem: every group with its simply connected cover, one open clause `ClassSeed`.
 - New track TW (Opus, high): a box test that does not ask for confinement, `MassGap/Neutral*` (idea 3 of `docs/tracks/LT.md`).
+- **CV: Weyl's theorem is proved in Lean** for every connected simple `g` (`Covers.finite_fundamentalGroup`), and with UC and PW the simply connected finite central cover as a `GaugeGroup` (`Covers.exists_simplyConnected_cover`, `MassGap/CoversFundamental.lean:25`). No classification, nothing assumed; read by me; queued to land after the bridge.
+  So the covers assumption leaves the main theorem. (`CoversAssumed` as written, with the torus and the spheres, is not proved and not needed.)
+- **Expected main theorem after the merge (FC): the published theorem and one open clause, `ClassSeed` for the simply connected cover of each group. Nothing else.** For the named published families the clause alone.
+- RM, interim: the fixed frame is ruled out by a theorem. For covariant frames most of the contact term goes away on small boxes if the fast modes rotate along; no proof that the mechanism works in 4D. Its last run continues.
