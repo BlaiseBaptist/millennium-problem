@@ -1,0 +1,5 @@
+4x4: full move: worst excess -1.04e-6 at K=0.01 (r,x)=(1,1), failures 0;  one-direction move: worst -4.01e-8 at K=0.01 (r,x)=(1,0)
+4x8: full move: worst excess -7.07e-10 at K=0.01 (r,x)=(2,1), failures 0;  one-direction move: worst +9.41e-2 at K=0.47 (r,x)=(2,0)
+8x4: full move: worst excess -2.48e-5 at K=1.50 (r,x)=(1,2), failures 0;  one-direction move: worst -2.45e-5 at K=1.50 (r,x)=(0,1)
+8x8: full move: worst excess -2.48e-5 at K=1.50 (r,x)=(1,0), failures 0;  one-direction move: worst -6.48e-6 at K=0.10 (r,x)=(2,4)
+8x16: full move: worst excess -2.10e-7 at K=0.10 (r,x)=(4,2), failures 0;  one-direction move: worst +8.02e-3 at K=0.50 (r,x)=(4,0)

@@ -1,0 +1,50 @@
+check: worst relative error 2.2e-16  PASS
+fixed point K* = 0.304688931718, tanh = 0.295598, exp(-4K*) = 0.295598, mass(K*) = 0.6094; K'(Kc) = 0.5493
+
+per L: first failing K, failing range of K on the grid 0.00025..1.5, largest excess and where
+L=   1  fails for K in [0.38175, 1.50000]  max excess +0.05783 at K=0.48325
+L=   2  fails for K in [0.44575, 0.61975]  max excess +0.02067 at K=0.48150
+L=   3  fails for K in [0.42950, 0.64900]  max excess +0.05134 at K=0.45825
+L=   4  fails for K in [0.42675, 0.67550]  max excess +0.07188 at K=0.45000
+L=   5  fails for K in [0.42700, 0.69350]  max excess +0.08303 at K=0.44650
+L=   6  fails for K in [0.42800, 0.69275]  max excess +0.08897 at K=0.44475
+L=   7  fails for K in [0.42900, 0.66525]  max excess +0.09206 at K=0.44375
+L=   8  fails for K in [0.43025, 0.63700]  max excess +0.09359 at K=0.44325
+L=  16  fails for K in [0.43525, 0.53400]  max excess +0.09456 at K=0.44175
+L=  24  fails for K in [0.43725, 0.50150]  max excess +0.09439 at K=0.44150
+L=  32  fails for K in [0.43800, 0.48575]  max excess +0.09433 at K=0.44125
+L=  48  fails for K in [0.43900, 0.47050]  max excess +0.09421 at K=0.44100
+L=  64  fails for K in [0.43950, 0.46275]  max excess +0.09426 at K=0.44100
+L= 128  fails for K in [0.44025, 0.45150]  max excess +0.09352 at K=0.44075
+smallest failing K over all L: 0.38175; undecided points 3374
+
+D(Kc,L) and max over K of D(K,L); log 2 = 0.693147
+L=   1 D(Kc)=0.846456 max=0.846649 at K=0.45038 (K-Kc)*L=+0.0097
+L=   2 D(Kc)=0.881953 max=0.882000 at K=0.43838 (K-Kc)*L=-0.0046
+L=   4 D(Kc)=0.813542 max=0.814441 at K=0.44620 (K-Kc)*L=+0.0221
+L=   8 D(Kc)=0.790962 max=0.792954 at K=0.44494 (K-Kc)*L=+0.0340
+L=  16 D(Kc)=0.786451 max=0.788729 at K=0.44298 (K-Kc)*L=+0.0367
+L=  32 D(Kc)=0.785380 max=0.787729 at K=0.44184 (K-Kc)*L=+0.0369
+L=  64 D(Kc)=0.785115 max=0.787482 at K=0.44126 (K-Kc)*L=+0.0367
+L= 128 D(Kc)=0.785049 max=0.787421 at K=0.44098 (K-Kc)*L=+0.0375
+
+margin below the fixed point: max over K<=K* of log[D(K,2L)/D(K',L)]
+L=  1  -0.1621 at K=0.3045
+L=  2  -0.9239 at K=0.3045
+L=  3  -1.5611 at K=0.3045
+L=  4  -2.1662 at K=0.3045
+L=  6  -3.3693 at K=0.3045
+L=  8  -4.5774 at K=0.3045
+L= 12  -7.0022 at K=0.3045
+L= 16  -9.4331 at K=0.3045
+L= 24  -14.3025 at K=0.3045
+
+tuned step: largest w such that D(K,2L) <= D(K'',L), mass(K'') = w*2*mass(K), over L=1..64 / L=4..64
+xi=  0.5 K=0.10921: w_max 0.9149 (L=1), L>=4: 1.0218 (L=4), L>=8: 9.0000 (L=0);  plain MK has w=0.7454
+xi=    1 K=0.23440: w_max 0.9255 (L=1), L>=4: 1.0110 (L=13), L>=8: 1.0110 (L=13);  plain MK has w=0.6337
+xi=    2 K=0.32671: w_max 0.8401 (L=1), L>=4: 1.0026 (L=27), L>=8: 1.0026 (L=27);  plain MK has w=0.4260
+xi=    4 K=0.38095: w_max 0.0995 (L=1), L>=4: 1.0007 (L=54), L>=8: 1.0007 (L=54);  plain MK has w=0.0174
+xi=    8 K=0.41013: w_max 0.0200 (L=1), L>=4: 1.0003 (L=64), L>=8: 1.0003 (L=64);  plain MK has w=-0.7952
+xi=   16 K=0.42523: w_max 0.0200 (L=1), L>=4: 1.0002 (L=64), L>=8: 1.0002 (L=64);  plain MK has w=-2.4179
+xi=   32 K=0.43292: w_max 0.0200 (L=1), L>=4: 1.0001 (L=64), L>=8: 1.0001 (L=64);  plain MK has w=-5.6621
+xi=   64 K=0.43679: w_max 0.0200 (L=1), L>=4: 1.0002 (L=64), L>=8: 1.0002 (L=64);  plain MK has w=-12.1497
