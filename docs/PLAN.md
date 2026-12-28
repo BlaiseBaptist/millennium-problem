@@ -273,3 +273,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Track CR (Opus 5.6, high) splits the problem: stop the flow at a fixed weak coupling and treat the crossover by compactness.
 - NB: its old queue had stalled on useless 2D jobs; the b = 3 runs are going.
 - Running: BD, NB, WC, IP, SD, RT, CR (all Opus 5.6).
+
+- **IP finished (182 declarations): proving the step inequality by interpolating the plaquette moving does not work**, for b = 2
+  or 3, also with bounded losses (numerics and a paper argument, not a Lean refutation). The coupling dips halfway for every
+  group, by far more than the margin. Kept: the exact identities and `oneStep_iff` (`TrackIP/Main.lean:71`). The step inequality
+  itself stays open.
