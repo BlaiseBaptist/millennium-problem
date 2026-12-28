@@ -254,4 +254,7 @@ import MassGap.NeutralGap
 import MassGap.NeutralCover
 import MassGap.NeutralModel
 import MassGap.NeutralReferee
+import MassGap.LocalClause
+import MassGap.LocalClauseSectors
+import MassGap.LocalClauseTwist
 import MassGap.Main

@@ -266,6 +266,15 @@ import MassGap
 #print axioms YangMills.CoverSeed.NeutralReferee.alternating_neutral
 #print axioms YangMills.CoverSeed.NeutralReferee.alternating_fixed
 #print axioms YangMills.CoverSeed.NeutralReferee.no_box_of_persistent
+#print axioms YangMills.CoverSeed.LocalClause.log_clause_massless
+#print axioms YangMills.CoverSeed.LocalClause.free_integer
+#print axioms YangMills.CoverSeed.LocalClause.diluted
+#print axioms YangMills.CoverSeed.LocalClause.neutralSeed_flat
+#print axioms YangMills.CoverSeed.LocalClause.flat_seed
+#print axioms YangMills.CoverSeed.LocalClause.electric_light_of_box
+#print axioms YangMills.LocalClause.sector_settle
+#print axioms YangMills.LocalClause.energy_twist
+#print axioms YangMills.LocalClause.insertion_twist
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
