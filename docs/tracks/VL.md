@@ -95,3 +95,7 @@ V5 first: it is self-contained (an integral over `ℝ¹²` and the expansion of 
 ## Credit
 
 Torons and one loop around flat connections: González-Arroyo, Jurkiewicz, Korthals Altes, Coste, Lüscher (names from WC.md; no source opened here). The time product and all WC lemmas: Track WC.
+
+## Addendum: first half of V5 [Lean]
+
+`rho_expand` (`Expand.lean`): `log rho_N(φ)` differs from `log(φ₀² + Σ_j (N₀/N_j)² φ_j²)` by at most `K₅ |φ|²` for `0 < |φ|² ≤ 1/4`, with one constant for all boxes with sides in `[L, 2L]`, `L ≥ 4`. The integral over the constant modes (second half of V5) and V6 were not started. Stopped by the coordinator to free the slot.
