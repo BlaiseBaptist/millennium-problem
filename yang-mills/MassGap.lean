@@ -99,4 +99,7 @@ import MassGap.ExcursionRelax
 import MassGap.ExcursionTorus
 import MassGap.Excursion
 import MassGap.RefereeExcursion
+import MassGap.GradedCore
+import MassGap.GradedTorus
+import MassGap.Graded
 import MassGap.Main

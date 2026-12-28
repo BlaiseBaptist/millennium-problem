@@ -71,4 +71,10 @@ import MassGap
 #print axioms YangMills.LocalBox.excursionCondition_of_tiny
 #print axioms YangMills.LocalBox.exists_not_rough
 #print axioms YangMills.LocalBox.not_pairContracts_of_faceOrder
+#print axioms YangMills.LocalBox.localDecay_of_graded
+#print axioms YangMills.LocalBox.localDecay_of_graded_whole
+#print axioms YangMills.LocalBox.su2_massGapStrong_of_graded
+#print axioms YangMills.LocalBox.gradedCondition_of_level
+#print axioms YangMills.LocalBox.levelCondition_of_excursion
+#print axioms YangMills.LocalBox.gradedCondition_of_tiny
 #print axioms YangMills.existenceAndMassGap
