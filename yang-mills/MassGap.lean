@@ -242,4 +242,7 @@ import MassGap.BridgeOperatorBox
 import MassGap.BridgeOperatorClass
 import MassGap.BridgeOperator
 import MassGap.BridgeOperatorProof
+import MassGap.CoversFinite
+import MassGap.CoversWeyl
+import MassGap.CoversFundamental
 import MassGap.Main

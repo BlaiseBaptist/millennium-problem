@@ -232,6 +232,8 @@ import MassGap
 #print axioms YangMills.BridgeOp.classBridge_of_strips
 #print axioms YangMills.BridgeOp.classBridge
 #print axioms YangMills.BridgeOp.yangMillsMassGapStrong_of_two_boxes
+#print axioms YangMills.Covers.finite_fundamentalGroup
+#print axioms YangMills.Covers.exists_simplyConnected_cover
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
