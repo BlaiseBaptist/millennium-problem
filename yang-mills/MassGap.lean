@@ -259,4 +259,11 @@ import MassGap.LocalClauseSectors
 import MassGap.LocalClauseTwist
 import MassGap.VacuumConstantMix
 import MassGap.VacuumConstant
+import MassGap.LocalClauseBasis
+import MassGap.LocalClauseTrace
+import MassGap.LocalClauseSlice
+import MassGap.LocalClauseZ
+import MassGap.LocalClauseTorus
+import MassGap.LocalClauseSettle
+import MassGap.LocalClauseMain
 import MassGap.Main

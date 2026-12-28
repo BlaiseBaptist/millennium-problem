@@ -2,6 +2,8 @@
 
 **The mass gap is not proved.** Labels: [Lean], [paper] (argued here, not formalized), [computed], [guess].
 
+**Update:** the pieces called "Missing 1, 2, 3" below are now proved [Lean], see `LocalClauseMain.md`. If SU(2) confines, the second alternative passes on no large box (`docs/tracks/TZ.md` in the main project, [paper]).
+
 ## 1. Verdict
 
 - **A weaker clause exists, but only for extra states whose symmetry is named.** For SU(2): the box test may pass for the periodic torus **or** for the sum over all twisted tori. This is `NeutralSeed` for the exact twisted partition functions. It no longer asks for confinement.
