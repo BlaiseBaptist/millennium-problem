@@ -71,6 +71,10 @@ import MassGap
 #print axioms YangMills.Ultra.not_gradedCondition_of_layerOrder
 #print axioms YangMills.Ultra.not_averagedTight_of_layerOrder
 #print axioms YangMills.Ultra.su2_massGapStrong_of_anyUnit
+#print axioms YangMills.Infrared.wilson_exists_quiet
+#print axioms YangMills.Infrared.near_of_typical
+#print axioms YangMills.Infrared.Indep₂.chain
+#print axioms YangMills.Infrared.Indep₂.map
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

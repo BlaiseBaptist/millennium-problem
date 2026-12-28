@@ -160,4 +160,6 @@ import MassGap.AveragedCoreSet
 import MassGap.AveragedCoreSetGap
 import MassGap.Sceptic
 import MassGap.ScepticUnit
+import MassGap.Infrared
+import MassGap.InfraredScales
 import MassGap.Main
