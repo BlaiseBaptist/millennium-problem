@@ -278,3 +278,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   or 3, also with bounded losses (numerics and a paper argument, not a Lean refutation). The coupling dips halfway for every
   group, by far more than the margin. Kept: the exact identities and `oneStep_iff` (`TrackIP/Main.lean:71`). The step inequality
   itself stays open.
+- Track FB (Opus 5.6, high) looks for a finite-box test that works for every gauge group, SO(3)-type groups included.
+- Running: BD, NB, WC, SD, RT, CR, FB (all Opus 5.6).
