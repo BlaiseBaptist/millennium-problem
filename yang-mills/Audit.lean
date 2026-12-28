@@ -275,6 +275,9 @@ import MassGap
 #print axioms YangMills.LocalClause.sector_settle
 #print axioms YangMills.LocalClause.energy_twist
 #print axioms YangMills.LocalClause.insertion_twist
+#print axioms YangMills.VacuumConstant.TiltBox.near
+#print axioms YangMills.VacuumConstant.halfDecay_of_blocked
+#print axioms YangMills.VacuumConstant.su2_massGapStrong_of_blocked
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

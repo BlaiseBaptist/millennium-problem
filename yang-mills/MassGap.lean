@@ -257,4 +257,6 @@ import MassGap.NeutralReferee
 import MassGap.LocalClause
 import MassGap.LocalClauseSectors
 import MassGap.LocalClauseTwist
+import MassGap.VacuumConstantMix
+import MassGap.VacuumConstant
 import MassGap.Main
