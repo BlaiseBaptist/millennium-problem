@@ -280,3 +280,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   itself stays open.
 - Track FB (Opus 5.6, high) looks for a finite-box test that works for every gauge group, SO(3)-type groups included.
 - Running: BD, NB, WC, SD, RT, CR, FB (all Opus 5.6).
+
+- **BD finished: `PlaquetteBound` for SU(2) is equivalent to T2** (`TrackBD/Main.lean:128`), and so is its logarithmic window form.
+  No shortcut. Kept: the local bound `abs_deriv_defect_le` (`TrackBD/Local.lean:180`), every group. The Monte Carlo test up to
+  L = 8 is inconclusive.
