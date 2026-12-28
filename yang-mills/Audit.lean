@@ -220,6 +220,10 @@ import MassGap
 #print axioms YangMills.PeterWeyl.ofClosed
 #print axioms YangMills.PeterWeyl.exists_gaugeGroup
 #print axioms YangMills.PeterWeyl.textbookCover_of_cover
+#print axioms YangMills.exists_univCover
+#print axioms YangMills.exists_compact_univCover
+#print axioms YangMills.exists_univCover_image
+#print axioms YangMills.exists_compact_univCover_image
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

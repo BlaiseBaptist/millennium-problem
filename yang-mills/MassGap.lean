@@ -235,4 +235,6 @@ import MassGap.FluxRareMoreSigned
 import MassGap.PeterWeyl
 import MassGap.PeterWeylMatrix
 import MassGap.PeterWeylCover
+import MassGap.UnivCover
+import MassGap.UnivCoverGauge
 import MassGap.Main
