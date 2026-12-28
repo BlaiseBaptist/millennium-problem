@@ -114,6 +114,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `GradedCondition`, and `HalfDefect` for every `ε > 0`: `2 log Z(h × (2h)³) - log Z((2h)⁴) ≤ ε P` at half the period | `MassGap/Ultra.lean:314` |
 | `LocalDecay` for one published family, one sector, any group | published; `GapCondition` and `HalfDefect` for every `ε > 0` | `MassGap/Ultra.lean:304` |
 | Strong goal for a group with a `FluxCover` (a compact cover with finite central kernel and three filling properties) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for one published family, in the flux sectors. `RuleReached` and `PowerRare` are proved | `MassGap/FluxCoverGraded.lean:49` |
+| Strong goal for SU(N)/Z_N, every `N ≥ 2` | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for one published family. The cover is proved | `MassGap/FluxCoverSUSimple.lean:265` |
 | The same for the named published family | the cover; `GradedCore` and `CoreGrowth` for that family. The published theorem is used through its compiled proof | `translation/Translation/GradedWitness.lean` |
 | `LocalDecay` for one published family of a group doubly covered by SU(2) | published; `RuleGradedCore` (one criterion, no sectors), `CoreGrowth`, `PowerInsertions` | `MassGap/RefereeGraded.lean:490` |
 | Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
@@ -188,8 +189,9 @@ Notes:
   Two hypercubic tori suffice (`MassGap/Ultra.lean:202`). **Open**, and it does not follow from the published statement (`MassGap/Ultra.md`).
 - `OneBox` and `HalfDecay` speak only about expectations and partition functions on tori: no fixed boundary links, so the doubt about rough boundaries does not
   touch them. **Open.** They are forms of the gap itself, not weaker statements (`MassGap/RefereeDefect.md`, section 4).
-- `FluxCover` is proved for SO(3) only. `TextbookCover` (`MassGap/FluxCoverSmooth.lean`) states it in classical terms: the cover, and continuous extension of maps from
-  spheres of dimension 0, 1 and 2. Every compact connected simple group should have one; the references are not checked yet.
+- `FluxCover` is proved for SO(3) and for SU(N)/Z_N, every `N ≥ 2` (`MassGap/FluxCoverSU.lean:361`); SU(N)/Z_N is also proved simple and connected. `TextbookCover` (`MassGap/FluxCoverSmooth.lean`) states it in classical terms: the cover, and continuous extension of maps from
+  spheres of dimension 0, 1 and 2. Every compact connected simple group has one by classical theorems (references in
+  `MassGap/FluxCover.md`; most were read, some numbers are marked as unchecked).
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the

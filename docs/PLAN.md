@@ -553,3 +553,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   on one torus of side 2h, `defectAt h` is exactly the least log B with (joint law of two opposite slices) ≤ B · (product of two laws). So the box test is one number on one hypercubic torus. UV formalizes it.
 - Track SK (Opus 5.6, high): an independent sceptic tries to refute `GradedCondition` and `RoughCondition`, since SU(2) now rests on them alone.
 - Running: AF, FX, UV, DP, AV, CP, SK (all Opus 5.6).
+
+- **FX: SU(N)/Z_N is a proved case of `FluxCover` for every N ≥ 2** (`MassGap/FluxCoverSU.lean:361`, 1,194 lines): the cover, the filling property for SU(N), simple and connected. Left for these
+  groups: `GradedCore` and `CoreGrowth`. References for the general case are in `FluxCover.md`.
+- FX next: one theorem for the whole strong goal (all groups) from the graded clauses and the covers, then SU(N)/Z_d.
