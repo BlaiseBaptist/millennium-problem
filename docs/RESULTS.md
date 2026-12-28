@@ -160,7 +160,9 @@ Notes:
   (`MassGap/AssemblyAll.lean:30`) should not be used for those groups.
 - The comparison of spacings (track CO): the exact identity behind it is proved against the compiled published source, for a torus and
   its covers, given matching incoming activities (`translation/locality/CopyGas.lean:201`). Even when finished, this route gives `Carries`
-  only from a **non-explicit** spacing on, so it would not reach the explicit box at unit spacing below.
+  only from a **non-explicit** spacing on, so it would not reach the explicit box at unit spacing below. **Stopped on 2026-12-28:** the vacuum
+  constant can be compared (`translation/locality/CostOwn.lean:200`), but the outputs of a step cannot be paired label by label
+  (`LiftFail.lean:132` and a paper step), and their totals per address depend on the splitting (paper).
 - One reference box is enough given `Carries`, but it would be astronomically large. On a reading of the
   published source (a paper estimate, `MassGap/Reference.md`), `r ≥ 9·10⁵`, and a box of 1.3 fm has about
   `10^(10⁶)` sites on a side.
