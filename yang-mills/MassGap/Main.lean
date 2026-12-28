@@ -1,7 +1,7 @@
-import MassGap.Reduction
+import MassGap.Goal
 
 /-! The goal. This file holds the project's only `sorry`. The mass gap is NOT proved
 until `check.sh --final` passes. -/
 
-theorem YangMills.existenceAndMassGap : YangMills.ExistenceAndMassGap := by
+theorem YangMills.existenceAndMassGap : YangMills.YangMillsMassGap := by
   sorry

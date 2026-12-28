@@ -15,23 +15,38 @@ theorem depends on `sorry`.
 
 ## The theorem
 
-For every compact matrix group with simple nonabelian Lie algebra, there is a scaling
-limit of 4D Wilson lattice gauge theory that satisfies the Wightman axioms and has a
-mass gap: no energy spectrum in `(0, Δ)` for some `Δ > 0`, with a finite supremum of
-such `Δ`. See [Target.lean](MassGap/Target.lean) and [Gap.lean](MassGap/Gap.lean).
+For every connected compact matrix group with simple nonabelian Lie algebra, there is a
+scaling limit of 4D Wilson lattice gauge theory that satisfies the Wightman axioms in every
+phase, and whose selected phase has a mass gap: no energy spectrum in `(0, Δ)` for some
+`Δ > 0`, with a finite supremum of such `Δ`. See [Goal.lean](MassGap/Goal.lean) and
+[Gap.lean](MassGap/Gap.lean).
 
-It is the published existence statement, `JointExistence`, plus the gap clause.
+The first version of the goal, `ExistenceAndMassGap`, was the published existence statement
+plus the gap clause. [Sanity.lean](MassGap/Sanity.lean) shows that a theory unrelated to the
+lattice could satisfy it, and that it included groups such as `SU(2) × {1, -1}`. The repaired
+goal was approved by Blaise on 2026-12-28. [GoalSanity.lean](MassGap/GoalSanity.lean) checks
+that this counterexample is blocked; it does not prove that no other defect remains.
 
 ## What is left
 
-`existenceAndMassGap_of_inputs` proves the goal from three inputs
-([Reduction.lean](MassGap/Reduction.lean)). None is proved here.
+`yangMillsMassGap_of_seed` ([AssemblyAll.lean](MassGap/AssemblyAll.lean)) proves the goal from
+three hypotheses. None is proved here.
 
-| Input | What it says | State |
+| Hypothesis | What it says | State |
 |---|---|---|
-| `ConstructionPassingBox` | At one physical size, the box test holds as the spacing goes to 0 | **Open problem, no known method.** Existence without the box test is proved in Lean by OpenAI |
-| `BoxTransfer` | A passing box gives a gap in the continuum theory | Others claim versions of this in Lean, using extra facts about the construction. Our form may need those as hypotheses |
-| `ExcitedState` | The Hilbert space is larger than the vacuum line | Expected to follow from the trace test; not written |
+| `published` (`UpstreamExistence`) | The published existence theorem, restated in our definitions ([Existence.lean](MassGap/Existence.lean)) | Claimed by its authors. **Not verified by us** |
+| `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
+| `openGap` (`PhysicalGap`) | For the other connected groups, such as `SO(3)`, the lattice correlations decay at a positive physical rate | **Open** |
+
+For SU(2) alone, `su2_massGap` ([AssemblySU2.lean](MassGap/AssemblySU2.lean)) needs only the
+first two.
+
+The step from the lattice to the continuum, `BoxTransferWithLaws`, is proved
+(`boxTransferWithLaws` in [AssemblyAll.lean](MassGap/AssemblyAll.lean)): its lattice half
+is in the `Transfer*` files, and its field-theory half in the `Spectrum*` files.
+
+[Review.md](MassGap/Review.md) lists ways in which the goal is still weaker than the
+Jaffe–Witten problem text.
 
 This route is one option. Any proof of the goal counts.
 
@@ -43,9 +58,13 @@ This route is one option. Any proof of the goal counts.
   `3456e5e75cf8d4cd558955a5c7638fba2d68f464`, Apache-2.0
   ([license and notice](third_party/openai-ym)). Do not edit.
 - `MassGap/Gap.lean`: definition of the gap and proved lemmas.
-- `MassGap/Target.lean`: the statement to prove.
+- `MassGap/Goal.lean`: the statement to prove, and the reduction to three inputs.
+- `MassGap/Target.lean`: the first version of the goal, kept for `Sanity.lean`.
 - `MassGap/BoxTest.lean`: partition functions and the box test.
-- `MassGap/Reduction.lean`: the goal from the three inputs.
+- `MassGap/Reduction.lean`: the first version of the reduction.
+- `MassGap/Transfer*.lean`, `MassGap/Spectrum*.lean`: the box test gives a continuum gap.
+- `MassGap/Existence.lean`: the published theorem as a hypothesis, and what follows from it.
+- `MassGap/Assembly*.lean`: the goal from the remaining hypotheses.
 - `MassGap/Main.lean`: the goal, and the only `sorry`.
 
 The existence proof itself (about 9,500 modules) is not a dependency yet. Lean and
