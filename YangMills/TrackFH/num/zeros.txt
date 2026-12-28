@@ -1,0 +1,25 @@
+K_n, beta = infinity: zero in K = n kappa with the smallest angle; mean-field K_c = N
+SU(2) 4 K = 3.0210 + 5.4563 i   angle 61.03 deg
+SU(2) 8 K = 4.0474 + 3.7105 i   angle 42.51 deg
+SU(2) 16 K = 4.3575 + 2.5047 i   angle 29.89 deg
+SU(2) 32 K = 4.4003 + 1.6970 i   angle 21.09 deg
+SU(2) 64 K = 4.3518 + 1.1580 i   angle 14.90 deg
+SU(2) 128 K = 4.2814 + 0.7961 i   angle 10.53 deg
+U(1) 4 K = 1.7884 + 3.1909 i   angle 60.73 deg
+U(1) 8 K = 2.2872 + 2.0635 i   angle 42.06 deg
+U(1) 16 K = 2.3799 + 1.3403 i   angle 29.39 deg
+U(1) 32 K = 2.3436 + 0.8817 i   angle 20.62 deg
+U(1) 64 K = 2.2758 + 0.5883 i   angle 14.49 deg
+U(1) 128 K = 2.2098 + 0.3978 i   angle 10.21 deg
+one plaquette, four links: zeros in kappa, 0 < |kappa| < 9, Re >= 0, Im > 0
+SU(2) beta 0.5 0.813+3.116i 0.434+4.399i 0.587+6.280i 0.405+7.589i
+SU(2) beta 2.0 1.077+2.690i 0.881+4.425i 0.746+5.999i 0.646+7.578i
+SU(2) beta 8.0 1.160+2.399i 1.284+4.132i 1.265+5.801i 1.176+7.424i
+SU(2) beta 32.0 1.169+2.328i 1.377+4.000i 1.486+5.632i 1.540+7.248i 1.558+8.854i
+SU(2) beta inf 1.171+2.306i 1.403+3.955i 1.552+5.563i 1.663+7.157i 1.751+8.744i
+U(1) beta 0.5 0.605+1.701i 0.416+2.997i 0.485+4.830i 0.411+6.133i 0.460+7.975i
+U(1) beta 2.0 0.692+1.434i 0.626+3.059i 0.560+4.636i 0.513+6.197i 0.500+7.785i
+U(1) beta 8.0 0.702+1.351i 0.786+2.969i 0.775+4.567i 0.728+6.148i 0.676+7.719i
+U(1) beta 32.0 0.703+1.337i 0.824+2.932i 0.874+4.518i 0.892+6.101i 0.890+7.680i
+U(1) beta inf 0.703+1.333i 0.835+2.920i 0.908+4.497i 0.958+6.072i 0.996+7.645i
+timeout 118 uv run -q --no-project --with mpmath python zeros.py  25.73s user 0.12s system 96% cpu 26.797 total

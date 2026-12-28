@@ -1,0 +1,5 @@
+regression check of the edited code, must equal the value in pure3d.txt: su2 [3, 3, 3] beta 5 k 0 n 0  F 1.3765 +- 0.0243  B 8.1415
+cond [4, 4, 4] beta 2 k 0 n 0  F 0.0487 +- 0.0109  B 2.4595
+cond [4, 4, 4] beta 3 k 0 n 0  F 7.6784 +- 0.0598  B 3.6892
+cond [4, 4, 4] beta 5 k 0 n 0  F 19.5112 +- 0.0333  B 6.1487
+cond [4, 4, 4] beta 8 k 0 n 0  F 35.7422 +- 0.0398  B 9.8379

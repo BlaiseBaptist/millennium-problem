@@ -1,0 +1,16 @@
+su2 [2, 2, 2] beta 3 k 0.5 n 1  F 1.1348 +- 0.0277  B 7.0294
+su2 [2, 2, 2] beta 3 k 1 n 1  F 1.4977 +- 0.0294  B 7.0294
+su2 [2, 2, 2] beta 3 k 2 n 1  F 2.9596 +- 0.0384  B 7.0294
+su2 [2, 2, 2] beta 3 k 4 n 1  F 4.0519 +- 0.0489  B 7.0294
+su2 [4, 4, 4] beta 3 k 0.5 n 1  F 0.1069 +- 0.0391  B 3.6892
+su2 [4, 4, 4] beta 3 k 1 n 1  F 0.0076 +- 0.0448  B 3.6892
+su2 [4, 4, 4] beta 3 k 2 n 1  F 1.3150 +- 0.0818  B 3.6892
+su2 [4, 4, 4] beta 3 k 4 n 1  F 1.9809 +- 0.1231  B 3.6892
+su2 [4, 4, 4] beta 3 k 0.5 n 12  F -0.0425 +- 0.1083  B 3.6892
+su2 [4, 4, 4] beta 3 k 0.8 n 12  F 0.5951 +- 0.1399  B 3.6892
+su2 [4, 4, 4] beta 3 k 1.2 n 12  F 4.6608 +- 0.1891  B 3.6892
+confirmation, new seed, 4 times the sweeps
+su2 [4, 4, 4] beta 3 k 1.2 n 12  F 4.4329 +- 0.2017  B 3.6892
+that run gave 3.7 sigma, short of the 4 sigma rule, with an error that did not shrink (autocorrelation). Longer runs, fixed in advance: 40000 sweeps at k = 1.2, 20000 at k = 2
+su2 [4, 4, 4] beta 3 k 1.2 n 12  F 4.3740 +- 0.1194  B 3.6892
+su2 [4, 4, 4] beta 3 k 2 n 12  F 3.7155 +- 0.1574  B 3.6892

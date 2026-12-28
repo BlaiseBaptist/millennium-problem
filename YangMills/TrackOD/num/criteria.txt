@@ -1,0 +1,8 @@
+Written before the first run.
+Alignment: A = E[(F.WF')^2] / E[|F|^2 |F'|^2], F = traceless part of the block holonomy, W = transport.
+G1 (glue.rs) The form "drop >= c(1-A)" survives the glued hierarchical step if one c > 0 works for all
+   tested joint laws J = 1 + a P1(cos) + b P2(cos) and beta = 5, 10, 20, 40. It is refuted if at fixed
+   1-A >= 0.3 the coupling rises, by an amount that grows with beta.
+G2 (align.rs) "Weak coupling is disordered" holds if 1-A >= 0.3 at beta = 8, 16, 32, in 4D and in 5D, and
+   agrees at beta = 32 with the Gaussian value (gauss.rs) within 15%.
+G3 (gauss.rs) 1-A of the free field stays >= 0.3 for L = 1..8 in 4D and L = 1..6 in 5D.

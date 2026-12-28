@@ -123,9 +123,15 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 - **WG** (a witness for the gap: trial vacuum, coupling or certificate, `docs/tracks/WG.md`): dead (paper). The best witness has the value of the defect itself, so finding one restates the clause. O(2) and O(3) rings have equally good simple witnesses (computed).
 
+- **CL** (limit at large scale and contradiction, `docs/tracks/CL.md`): dead, with a strong no-go in Lean. `closed_class` (`YangMills/TrackCL/Embed.lean:454`): a property of partition functions that is closed under limits box by box and holds for all pure SU(2) theories with loops of at most
+  18 links on the periodic hypercubic lattice also holds for U(1). So a proof must use numbers of the one-plaquette Wilson weight, or weak coupling. Plateau values are not discrete (computed).
+
+- **HM, FH, FR, OD** (many-body methods; a path from a Higgs phase; 14 fresh mechanisms; colour orientation): all dead, see `docs/tracks/`.
+
+- **T3D** (three dimensions, `docs/tracks/T3D.md`): dead for the box test. 3D U(1) at side O(β) has heavy flux and a light photon. An open lemma on twist costs is left, for 3D only.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- Seven new infrared tracks, all long shots, each stops at its first fatal kill test: **OD** (is the drop per scale bounded below by the misalignment of colour directions?), **CL** (assume the clause fails, take a limit at large scale, look for a contradiction),
-  **SI** (computer search for an inequality that separates pure SU(2) from the theories that must fail), **FR** (new mechanisms written down before reading our list of dead ones),
-  **FH** (from the Higgs phase with a doublet to the pure theory), **T3D** (rehearsal in three dimensions), **HM** (gap proofs from quantum many-body theory).
+- Seven infrared tracks, all long shots: **SI** (computer search for a separating inequality), **OL** (best lift for the rotation inequality of RM), **LA** (ladder of models from the 2D O(n) proof), **PB** (weights with small extra loops), **PP** (positive weight plus asymptotic freedom, the one
+  combination no kill test covers), **AD** (twist costs in 3D, not the 4D clause), **LS** (newest literature).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). There is no surviving idea for the infrared clause yet.
