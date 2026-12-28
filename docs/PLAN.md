@@ -238,3 +238,7 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Slots: WC (Opus 5.6, high) proves the step inequality at a fixed box and weak coupling; TA (Opus 5.6, medium) tunes
   the flow to the construction itself, so that one inequality is left.
 - Running: BD, OS, NB, SC, TD, WC, TA (all Opus 5.6).
+
+- **SC finished (441 declarations): the SU(2) uniform gap is proved for 0 ≤ β ≤ 2/5** (`TrackSC/Seed.lean:91`),
+  before β < 1/3. Strong coupling only. The method stops at about 0.42.
+- Slot: IP (Opus 5.6, high) tries to prove the step inequality by interpolating the plaquette moving.
