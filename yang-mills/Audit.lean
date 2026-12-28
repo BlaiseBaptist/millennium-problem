@@ -300,6 +300,8 @@ import MassGap
 #print axioms YangMills.WilsonFamily.seedAlong_of_above
 #print axioms YangMills.WilsonFamily.above_of_tunedStepAlong
 #print axioms YangMills.su2_massGapStrong_of_above
+#print axioms YangMills.TunedCover.seed_of_tunedStepCover
+#print axioms YangMills.yangMillsMassGapStrong_of_tunedSteps
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
