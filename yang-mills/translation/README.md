@@ -120,6 +120,7 @@ enough: also replay the finished build with `leanchecker`, in the sandbox.
 | `translate.sh` | The whole procedure |
 | `Translation/Basic.lean`, `Full.lean` | Proofs of (a) and (b) |
 | `Translation/SU2.lean` | `su2_massGap` from the published statement |
+| `Translation/Calibration.lean`, `CalibrationWitness.lean` | The couplings of the published SU(2) family; needs the built proof and is not run by `translate.sh`. See `MassGap/Calibration.md` |
 | `PlugIn.lean` | The results applied to `YangMills.jointExistence` |
 | `Compare.lean` | The comparison of definitions |
 | `shims/`, `lakefile.toml` | Used in the copy only |
