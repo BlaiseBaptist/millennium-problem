@@ -461,3 +461,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   power of the action. The roughness must still see the sparse pattern found by RQ.
 - Track MF (Opus 5.6, medium): does the massive free field satisfy `GradedCondition` uniformly in the spacing? If not, the criterion is wrong.
 - Running: NB, TN, FX, HT, SB, AF, MF (all Opus 5.6).
+
+- **SB finished: `SmoothInBoxes` cannot be dropped by this argument, but it can be weakened a lot.** `SlabGrowth` (`MassGap/Cluster.lean:34`) lets the mean squares grow
+  with the period, slower than any exponential. My idea failed in general: independent rings along time have a uniform gap and reflection positivity
+  but no decay. They are not a Wilson theory. `MassGap/BoxRoute.lean` joins this with `GradedCondition`: the weakest form of the box route.
+- DP (Opus 5.6, high) next: the graded criterion for flux sectors, to replace the doubtful `CoreBox` for SO(3).
+- Running: NB, TN, FX, HT, AF, MF, DP (all Opus 5.6).

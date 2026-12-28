@@ -86,6 +86,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/StepLossTuned.lean:101` |
 | Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
 | Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
+| Strong goal for SU(2) | published; `GradedCondition`, and `SlabGrowth κ ε` for one `κ < 1/4` and every `ε > 0`, for each published family, one sector. The weakest form of the box route | `MassGap/BoxRoute.lean`, `su2_massGapStrong_of_graded_slabs` |
 | Strong goal for SU(2) | published; `GradedCondition` (weaker than `ExcursionCondition`) and `SmoothInBoxes` for each published family, one sector | `MassGap/Graded.lean`, `su2_massGapStrong_of_graded` |
 | Strong goal for SU(2) | published; `ExcursionCondition` and `SmoothInBoxes` for each published family, one sector | `MassGap/Excursion.lean`, `su2_massGapStrong_of_excursion` |
 
@@ -154,7 +155,10 @@ Notes:
   may still order the layer behind it. The referee found no refutation for every `h`, but the `h` first proposed probably
   fails (`MassGap/RefereeExcursion.md`), and some configuration below `K` always exists (`RefereeExcursion.lean:260`).
 - `GradedCondition` replaces the level `K`: the box may contract less well in proportion to the roughness, with total sensitivity `φ₀` such that
-  `amplify R c₀ · B · φ₀ ≤ δ`. `amplify` grows like `R^4`, with a large constant. It is **open** for SU(2) at weak coupling (`MassGap/Graded.md`). It holds at strong coupling (`MassGap/Excursion.lean:254`).
+  `amplify R c₀ · B · φ₀ ≤ δ`. `amplify` grows like `R^4`, with a large constant. It is **open** for SU(2) at weak coupling (`MassGap/Graded.md`).
+- `SlabGrowth` replaces `SmoothInBoxes`, which implies it: conditional mean squares in a time slab may grow with the period, slower than every
+  exponential. **Open.** A gap of the block dynamics alone does not give decay for general systems with reflection positivity (a counterexample on
+  paper, its key identity in Lean, `MassGap/ClusterChain.lean:38`); for Wilson theories that is not decided. It holds at strong coupling (`MassGap/Excursion.lean:254`).
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the
