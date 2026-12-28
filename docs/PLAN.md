@@ -358,3 +358,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   `diag_iff` the gap uses boxes near the correlation length, which this regime never reaches.
 - Track RQ (Opus 5.6, medium) reviews the finite-box criterion of FB and FX: satisfiable, false or vacuous?
 - Running: NB, TN, CO, SL, BK, FX, RQ (all Opus 5.6).
+
+- **SL finished its first part** (8 files, 2,462 lines, replayed): `step_local` cannot be proved as stated for the source's own states and step
+  data. Restated version in `MassGap/LocalityStep.md`; the glue is proved (`translation/locality/StepGlue.lean:190`, `:260`), and so are the cuts
+  by size and the transplant bounds. Left: 3,500 to 9,000 lines (a guess), without `cost_local`.
+- Decision: continue, one risk at a time. It would reduce the SU(2) goal to "the box passes in the continuum limit at some large physical
+  size", with no question about spacings left. That statement stays open. SL proves the change of `order` next; if it fails, the route stops.
