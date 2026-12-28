@@ -1,6 +1,8 @@
 # A clause for groups with flux: one-cell changes and paths
 
-**The mass gap is not proved.** The clause below is **open**. Labels: **[Lean]**, **[paper]**, **[guess]**.
+**The clause below is false** for the published families [Lean: `OneCellRefereeWilson.lean`, notes in `OneCellReferee.md`]: its part `Joins` fails at small spacing. The theorems are correct but vacuous.
+
+**The mass gap is not proved.** The text below was written before the refutation and calls the clause open. Labels: **[Lean]**, **[paper]**, **[guess]**.
 Axioms in all files: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## 1. The statement

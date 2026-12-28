@@ -128,6 +128,12 @@ import MassGap
 #print axioms YangMills.Converse.independent_not_blocksGood
 #print axioms YangMills.OnePairAll.onePair_of_finiteCriterion
 #print axioms YangMills.OnePairAll.yangMillsMassGapStrong_of_onePair_or_pairDecay
+#print axioms YangMills.OneCell.Referee.not_pathCore
+#print axioms YangMills.OneCell.Referee.not_fluxPaths
+#print axioms YangMills.OneCell.Referee.not_coverPaths
+#print axioms YangMills.OneCell.Referee.SO3_opens_false
+#print axioms YangMills.OneCell.Referee.steps_separate
+#print axioms YangMills.OneCell.Referee.not_joins_tied
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

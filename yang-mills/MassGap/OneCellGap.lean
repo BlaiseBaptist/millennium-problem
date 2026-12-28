@@ -4,7 +4,8 @@ import MassGap.GradedDefect
 
 /-! # The mass gap from the one-cell path clause, for groups with flux
 
-**The mass gap is not proved.** `PathCore` and `FluxPaths` are **open**. They replace the false clauses `RuleGradedCore` and `GradedCoreCalm`.
+**The mass gap is not proved.** `PathCore`, `FluxPaths` and `CoverPaths` are **false** for the published families (`OneCellRefereeWilson.lean`,
+`not_pathCore`, `not_fluxPaths`, `not_coverPaths`). So the reductions to the goal below are correct but say nothing. `exists_fluxLabels` is not affected.
 
 * `PathCore`: labels, and the path clause for the weight of every label that is not improbable, in cells of any size;
 * `pairDecay_of_paths`: `PairDecay`;
@@ -86,7 +87,7 @@ theorem trace_of_paths {S : LocalSectors C N p} {G : Set (Configuration g (side 
 
 /-! ## All tori -/
 
-/-- **OPEN at weak coupling. The path clause for the labels.** `R`, `δ`, `a`, `K` are uniform. The order of the others
+/-- **FALSE** for the published families (`not_pathCore`). **The path clause for the labels.** `R`, `δ`, `a`, `K` are uniform. The order of the others
 matters. `τ` bounds the probability of a bad path. `A` bounds the density of the paths and may depend on the period and on `τ`: without a bad event the
 density is not bounded. The probability `η` of an exceptional boundary condition comes last: at a fixed period it is reached at small spacing. Labels
 that are less probable than the square root of the exceptional set are left out. -/
@@ -348,7 +349,7 @@ def coverCore (C : WilsonFamily g) (κ : DoubleCover g) : ∀ N p, Set (Configur
 /-- The flux sectors of the cover. -/
 def coverSectors (C : WilsonFamily g) (κ : DoubleCover g) : ∀ N p, LocalSectors C N p := reachSectors C κ (coverSmall κ) (coverDefects κ)
 
-/-- **OPEN at weak coupling. The path clause for one magnetic flux `m`.** The weight is the sum over the flux classes whose slices have the flux `m`
+/-- **FALSE** for the published families (`not_fluxPaths`). **The path clause for one magnetic flux `m`.** The weight is the sum over the flux classes whose slices have the flux `m`
 (`lab` is determined by the second hypothesis: it is the flux of any member of the class). -/
 def FluxPaths (C : WilsonFamily g) (κ : DoubleCover g) : Prop :=
   ∃ (R : ℕ) (δ a : ℝ) (K : ℕ), 0 < δ ∧ 0 < a ∧ ∀ᶠ p : ℕ in atTop, ∀ τ : ℝ, 0 < τ → ∃ A : ℝ, 1 ≤ A ∧ ∀ η : ℝ, 0 < η → ∃ᶠ N : ℕ in atTop,
@@ -369,7 +370,7 @@ theorem pathCore_of_fluxPaths (κ : DoubleCover g) {C : WilsonFamily g} (h : Flu
   rintro N ⟨⟨Q, aQ, hQ, path⟩, -, Λ, eA, eL⟩
   exact ⟨Q, aQ, hQ, Λ, fun m hm o => path Λ.lab eL m hm (by rw [eA] at o; exact o)⟩
 
-/-- **The pair moments settle for a group with a double cover by `SU(2)`.** `paths` is **open**. `ins` is a theorem for the published family. -/
+/-- **The pair moments settle for a group with a double cover by `SU(2)`.** `paths` is **false**. `ins` is a theorem for the published family. -/
 theorem pairDecay_of_fluxPaths (κ : DoubleCover g) {C : WilsonFamily g} (real : Upstream.Realizes C) (paths : FluxPaths C κ)
     (ins : PowerInsertions C) : ∃ m : ℝ, 0 < m ∧ C.PairDecay m := by
   obtain ⟨hδ, hc, H⟩ := (exists_fluxLabels κ).choose_spec.choose_spec
@@ -381,7 +382,7 @@ theorem pairDecay_of_fluxPaths (κ : DoubleCover g) {C : WilsonFamily g} (real :
   filter_upwards [C.periodStrict.tendsto_atTop.eventually_ge_atTop 4] with p hp
   exact (H C p hp).mono fun N h => h.1
 
-/-- **The strong goal for a group with a double cover by `SU(2)`.** `published` is the published theorem. `opens` is **open**. -/
+/-- **The strong goal for a group with a double cover by `SU(2)`.** `published` is the published theorem. `opens` is **false**, so the theorem is vacuous. -/
 theorem massGapStrongFor_of_paths (κ : DoubleCover g)
     (published : ∃ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C ∧ PowerInsertions C)
     (opens : ∀ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C → FluxPaths C κ) :
@@ -389,7 +390,7 @@ theorem massGapStrongFor_of_paths (κ : DoubleCover g)
   obtain ⟨B, C, hC, ins⟩ := published
   exact ⟨B, C, hC.withMassGap_of_pairDecay (pairDecay_of_fluxPaths κ hC.upstream (opens B C hC) ins)⟩
 
-/-- The strong goal for `SO(3)`. `opens` is **open**. -/
+/-- The strong goal for `SO(3)`. `opens` is **false**, so the theorem is vacuous. -/
 theorem SO3_massGapStrong_of_paths
     (published : ∃ (B : Strong.Maxwell.Reference SO3.group) (C : WilsonFamily SO3.group), Strong.Realizes B C ∧ PowerInsertions C)
     (opens : ∀ (B : Strong.Maxwell.Reference SO3.group) (C : WilsonFamily SO3.group), Strong.Realizes B C → FluxPaths C SO3.cover) :
@@ -397,7 +398,7 @@ theorem SO3_massGapStrong_of_paths
 
 /-! ## All connected simple groups -/
 
-/-- **OPEN.** The path clause for a finite cover, with labels from a finite type. The labels are not proved for general covers. -/
+/-- **FALSE** for the published families of an infinite group (`not_coverPaths`). The path clause for a finite cover, with labels from a finite type. The labels are not proved for general covers. -/
 def CoverPaths (κ : YangMills.FluxCover g) (C : WilsonFamily g) : Prop :=
   ∃ (M : Type) (_ : Fintype M) (_ : DecidableEq M), PathCore C (AnyUnitAll.fluxSectors C κ)
     (fluxCoreBy (AnyUnitAll.defects κ) C (FluxCover.coverAt κ (AnyUnitAll.small κ))) M
@@ -412,8 +413,8 @@ theorem pairDecay_of_coverPaths (κ : YangMills.FluxCover g) {C : WilsonFamily g
     (fun N p Q hQ => CellRule.tiled _ _ hQ (even p)) core (coreCovered_of_reached (coreReached_of_rule (hr C)))
     (coreRare_of_power ins (FluxCover.powerRare κ hc real.construction.1 (fun p => even_iff_two_dvd.2 (even p)) hδ))
 
-/-- **The strong goal for all connected simple groups.** `published` is the published theorem. `covers` is assumed (classical). `one` and `flux` are
-**open**. -/
+/-- **The strong goal for all connected simple groups.** `published` is the published theorem. `covers` is assumed (classical). `one` is
+**open**. `flux` is **false** as soon as one such group exists, so the theorem is vacuous. -/
 theorem yangMillsMassGapStrong_of_paths (published : GradedAll.PublishedWithPowers) (covers : GradedAll.CoversAssumed)
     (one : ∀ g : GaugeGroup, g.IsSimple → SimplyConnectedSpace g.image → ∀ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g),
       Strong.Realizes B C → PowerInsertions C → Ultra.FreeUnit C)

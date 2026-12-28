@@ -204,4 +204,6 @@ import MassGap.FluxSeedGap
 import MassGap.ConversePair
 import MassGap.ConversePlanted
 import MassGap.OnePairAll
+import MassGap.OneCellReferee
+import MassGap.OneCellRefereeWilson
 import MassGap.Main
