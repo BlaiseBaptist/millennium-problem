@@ -223,3 +223,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   (`MassGap/StrongAssembly.lean`); translation tested on bigarch.
 - RW (Sonnet 5.6, low) updated `docs/RESULTS.md`.
 - Running: BD, OS, NB, SC, TS, CC, WL (all Opus 5.6).
+
+- TS finished (72 declarations): `TwoSpacing` is probably true and does not hide the infrared problem. The weaker
+  `Carry` is enough: `OneStep` + `Carry` ⇒ T3 (`TrackTS/Weak.lean:44`). A decimation whose box stays below K ξ would
+  need no comparison at all (`Cells.lean:114`). Track TD (Opus 5.6, high) builds such a tuned decimation.
+- Don't fund a proof of `TwoSpacing`/`Carry` before `OneStep` is settled.
