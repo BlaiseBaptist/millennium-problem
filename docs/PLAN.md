@@ -336,3 +336,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   D(L)·D(4L) ≤ D(2L)² above the threshold. New kill tests: very nonlinear plaquette weights are reported to have first-order
   transitions (van Enter-Shlosman), so an argument for all weights with positive characters is wrong; and two decoupled
   theories stacked together break concavity but keep the gap. No more people on it.
+- Track SL (Opus 5.6, high) works beside CO on the comparison of spacings: the parts of `step_local` that do not need `copy`.
+- Running: NB, WC, TN, CO, BK, FX, SL (all Opus 5.6).
