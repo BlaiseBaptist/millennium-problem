@@ -6,7 +6,10 @@ import MassGap.TransferMain
 Every connected simple group at once. Neither hypothesis is proved here: `published` is the
 published existence theorem, which we have not verified, and `openGap` is the open problem. For
 groups that are not simply connected the box test can fail because of flux sectors, so the open
-part is stated as the lattice gap itself, not as a box test. -/
+part is stated as the lattice gap itself, not as a box test.
+
+**Superseded for those groups.** `PhysicalGap` is expected to be false there, because of magnetic flux
+sectors. Use `yangMillsMassGap_of_seed_or_localDecay` in `OtherGroups.lean`. -/
 
 namespace YangMills
 

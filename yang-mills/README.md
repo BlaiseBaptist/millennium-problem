@@ -29,14 +29,18 @@ that this counterexample is blocked; it does not prove that no other defect rema
 
 ## What is left
 
-`yangMillsMassGap_of_seed` ([AssemblyAll.lean](MassGap/AssemblyAll.lean)) proves the goal from
-three hypotheses. None is proved here.
+`yangMillsMassGap_of_seed_or_localDecay` ([OtherGroups.lean](MassGap/OtherGroups.lean)) proves
+the goal from three hypotheses. None is proved here.
 
 | Hypothesis | What it says | State |
 |---|---|---|
-| `published` (`UpstreamExistence`) | The published existence theorem, restated in our definitions ([Existence.lean](MassGap/Existence.lean)) | Claimed by its authors. **Not verified by us** |
+| `published` (`UpstreamExistence`) | The published existence theorem, restated in our definitions ([Existence.lean](MassGap/Existence.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
 | `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
-| `openGap` (`PhysicalGap`) | For the other connected groups, such as `SO(3)`, the lattice correlations decay at a positive physical rate | **Open** |
+| `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate | **Open** |
+
+An earlier version, `yangMillsMassGap_of_seed`, asks for a gap of the whole transfer operator for
+groups such as `SO(3)`. That is expected to be **false** because of magnetic flux sectors
+([OtherGroups.md](MassGap/OtherGroups.md)), so that version should not be used for them.
 
 For SU(2) alone, `su2_massGap` ([AssemblySU2.lean](MassGap/AssemblySU2.lean)) needs only the
 first two.

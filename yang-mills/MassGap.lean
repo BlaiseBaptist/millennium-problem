@@ -51,4 +51,9 @@ import MassGap.HypothesisReview
 import MassGap.HypothesisReviewLattice
 import MassGap.UVAlong
 import MassGap.UVAlongSource
+import MassGap.OtherGroups
+import MassGap.OtherGroupsFlux
+import MassGap.Reference
+import MassGap.ReferenceSU2
+import MassGap.ReferenceSource
 import MassGap.Main

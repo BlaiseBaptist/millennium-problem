@@ -29,4 +29,8 @@ import MassGap
 #print axioms YangMills.HypothesisReview.su2_massGap_of_published
 #print axioms YangMills.WilsonFamily.seedAlongCouplings_of_uv_descent
 #print axioms YangMills.WilsonFamily.seedAlongCouplings_iff_descentAt
+#print axioms YangMills.yangMillsMassGap_of_localDecay
+#print axioms YangMills.yangMillsMassGap_of_seed_or_localDecay
+#print axioms YangMills.not_physicalGap_of_fluxSplitting
+#print axioms YangMills.su2_massGap_of_oneBox
 #print axioms YangMills.existenceAndMassGap
