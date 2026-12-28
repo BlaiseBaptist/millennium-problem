@@ -1,0 +1,56 @@
+== checks
+cube 2j=1: Some(Q(1, 16))  expected 1/16
+cube 2j=2: Some(Q(1, 81))  expected 1/81
+cube 2j=3: Some(Q(1, 256))  expected 1/256
+two cubes 1 1 shared 2: Some(Q(1, 256)) expected 1/256 (0 if not admissible)
+two cubes 2 2 shared 2: Some(Q(1, 6561)) expected 1/6561 (0 if not admissible)
+two cubes 1 2 shared 1: Some(Q(1, 1296)) expected 1/1296 (0 if not admissible)
+two cubes 1 1 shared 1: Some(Q(0, 1)) expected 1/256 (0 if not admissible)
+flat torus 2x2 2j=1: Some(Q(1, 16)) expected 1/16
+flat torus 2x2 2j=2: Some(Q(1, 81)) expected 1/81
+flat torus 2x2 2j=3: Some(Q(1, 256)) expected 1/256
+== 1. spin-1/2 surfaces in 4D boxes, at most two plaquettes per link
+box [1, 1, 1, 1]: all 2^7 surfaces, 127 with degree <= 2, 0 with odd Euler number
+box [2, 1, 1, 1]: all 2^13 surfaces, 2979 with degree <= 2, 0 with odd Euler number
+box [2, 2, 1, 1]: all 2^24 surfaces, 568315 with degree <= 2, 24000 with odd Euler number
+  smallest F=24 W=Some(Q(-1, 8388608)): 0000xy:1 0000xt:1 0000yt:1 1000xz:1 1000xt:1 1000yz:1 2000yz:1 2000yt:1 0100xy:1 0100yz:1 0100zt:1 1100xy:1 1100xt:1 1100zt:1 2100yz:1 0200xz:1 1200xz:1 1010xy:1 0110xy:1 0110xt:1 1110xy:1 0001xy:1 1001xy:1 0101xz:1
+box [2, 2, 2, 1], annealing: odd surface F=24 chi=1 W=Some(Q(-1, 8388608))
+  0100xz:1 0100xt:1 0100zt:1 1100yz:1 1100yt:1 1200zt:1 0110xt:1 1110yz:1 1110zt:1 1210zt:1 1120yt:1 0001xy:1 0001xz:1 0001yz:1 1001yz:1 1101yz:1 0011xz:1 0011yz:1 1011yz:1 0111xy:1 0111yz:1 0211xz:1 0021xy:1 0121xy:1
+box [2, 2, 2, 2], annealing: odd surface F=24 chi=1 W=Some(Q(-1, 8388608))
+  1010xy:1 1010xt:1 1010yt:1 2010yt:1 0110xz:1 0110xt:1 0110zt:1 1110xz:1 2110zt:1 0120xt:1 1120xt:1 0001xy:1 0001xz:1 0001yz:1 1001xy:1 1001xz:1 2001yz:1 0101xz:1 1101xz:1 0011xz:1 0011yz:1 1011yz:1 1111xz:1 0021xy:1
+== 2. random admissible spins (2j <= max); signs of W; smallest negative by number of plaquettes
+cube, 2j<=1: distinct 2 positive 2 zero 0 NEGATIVE 0 skipped 0
+cube, 2j<=2: distinct 3 positive 3 zero 0 NEGATIVE 0 skipped 0
+cube, 2j<=3: distinct 4 positive 4 zero 0 NEGATIVE 0 skipped 0
+box 2x1x1, 2j<=1: distinct 4 positive 4 zero 0 NEGATIVE 0 skipped 0
+box 2x1x1, 2j<=2: distinct 11 positive 11 zero 0 NEGATIVE 0 skipped 0
+box 2x1x1, 2j<=3: distinct 23 positive 23 zero 0 NEGATIVE 0 skipped 0
+box 2x2x1, 2j<=1: distinct 16 positive 16 zero 0 NEGATIVE 0 skipped 0
+box 2x2x1, 2j<=2: distinct 182 positive 182 zero 0 NEGATIVE 0 skipped 0
+box 2x2x1, 2j<=3: distinct 1160 positive 1160 zero 0 NEGATIVE 0 skipped 0
+box 2x2x2, 2j<=1: distinct 246 positive 246 zero 0 NEGATIVE 0 skipped 0
+box 2x2x2, 2j<=2: distinct 23285 positive 20188 zero 960 NEGATIVE 2137 skipped 0
+  F=30 W=-1/264479053824 = -3.781e-12: 000xy:2 000xz:2 000yz:2 100xy:2 100xz:2 200yz:2 010xy:1 010xz:1 010yz:1 110xz:2 110yz:1 020xz:1 001xy:1 001xz:1 001yz:1 101xy:2 101xz:2 101yz:1 201yz:2 011xz:2 011yz:1 111xy:2 111yz:1 211yz:2 021xz:1 121xz:2 002xy:1 102xy:2 012xy:1 112xy:2
+box 2x2x2, 2j<=3: distinct 2911 positive 2565 zero 14 NEGATIVE 331 skipped 1
+  F=31 W=-11/704482010726400 = -1.561e-14: 100xy:1 100xz:1 100yz:1 200yz:1 010xy:3 010xz:3 010yz:3 110xy:3 110xz:2 110yz:2 210yz:3 020xz:3 120xz:3 001xy:1 001xz:1 001yz:1 101xz:1 201yz:1 011xy:2 011xz:2 011yz:3 111xy:1 111xz:3 111yz:3 211yz:2 021xz:3 121xz:2 002xy:1 102xy:1 012xy:3 112xy:2
+torus 2x2x2, 2j<=1: distinct 1020 positive 1020 zero 0 NEGATIVE 0 skipped 0
+torus 2x2x2, 2j<=2: distinct 3229 positive 2772 zero 87 NEGATIVE 370 skipped 0
+  F=16 W=-1/17006112 = -5.880e-8: 000xz:2 000yz:1 100xy:1 100yz:1 010xy:2 010yz:1 110xy:1 110yz:1 001xy:1 001xz:2 101xz:2 101yz:2 011xy:1 011xz:2 111xy:2 111xz:2
+torus 2x2x2, 2j<=3: distinct 313 positive 258 zero 4 NEGATIVE 51 skipped 0
+  F=20 W=-5143819/835884417024000000 = -6.154e-12: 000xy:3 000xz:3 000yz:2 100xy:3 100yz:2 010xy:3 010yz:3 110xy:3 110xz:1 110yz:3 001xy:1 001xz:3 101xy:1 101xz:2 101yz:2 011xy:1 011yz:3 111xy:3 111xz:3 111yz:3
+torus 2x2x3, 2j<=1: distinct 9439 positive 9439 zero 0 NEGATIVE 0 skipped 0
+torus 2x2x3, 2j<=2: distinct 1513 positive 1108 zero 67 NEGATIVE 338 skipped 0
+  F=24 W=-365/52242776064 = -6.987e-9: 000xy:1 000xz:1 100xy:1 010xy:1 010xz:1 010yz:1 110xy:1 110yz:1 001xy:2 001yz:2 101xy:2 011xy:1 011yz:2 111xy:2 002xy:1 002xz:1 002yz:2 102xy:1 102yz:2 012xz:1 012yz:1 112xy:1 112xz:2 112yz:1
+torus 2x2x3, 2j<=3: distinct 186 positive 135 zero 3 NEGATIVE 46 skipped 2
+  F=31 W=-4873816249/315892089221441126400000000 = -1.543e-17: 000xy:3 000xz:3 000yz:1 100xy:2 100xz:3 010xy:2 010xz:1 010yz:1 110xy:1 110xz:1 110yz:2 001xy:1 001xz:2 001yz:3 101xy:1 101xz:1 011xz:2 011yz:2 111xy:1 111xz:3 111yz:3 002xy:3 002yz:2 102xy:2 102xz:2 102yz:3 012xy:1 012xz:2 012yz:2 112xy:3 112yz:3
+hypercube, 2j<=1: distinct 128 positive 128 zero 0 NEGATIVE 0 skipped 0
+hypercube, 2j<=2: distinct 30025 positive 23618 zero 0 NEGATIVE 6407 skipped 0
+  F=18 W=-1/1119744 = -8.931e-7: 0000xy:2 0000xt:2 0000yz:1 0000yt:1 0000zt:1 1000yt:2 0100xz:1 0100xt:1 0100zt:2 1100zt:1 0010yt:1 0110xt:1 0001xy:1 0001xz:1 0001yz:2 1001yz:1 0101xz:2 0011xy:1
+hypercube, 2j<=3: distinct 33016 positive 20518 zero 0 NEGATIVE 12498 skipped 0
+  F=18 W=-5/20155392 = -2.481e-7: 0000xy:3 0000xz:2 0000xt:1 0000yz:2 0000yt:1 0000zt:2 1000yz:2 1000yt:1 0100xz:3 0100xt:2 0100zt:1 1100zt:1 0010xy:2 0010yt:2 0110xt:1 0001xy:1 0001yz:2 0101xz:1
+two hypercubes, 2j<=1: distinct 7467 positive 7467 zero 0 NEGATIVE 0 skipped 0
+two hypercubes, 2j<=2: distinct 14471 positive 9054 zero 428 NEGATIVE 4989 skipped 0
+  F=31 W=-1/117546246144 = -8.507e-12: 0000xy:1 0000xz:1 0000yz:1 1000xz:1 1000xt:1 1000yz:1 1000zt:1 2000yz:1 2000yt:1 2000zt:2 0100xz:1 0100xt:2 0100zt:2 1100xz:2 1100xt:2 1100zt:2 2100zt:1 0010xy:1 0010xt:2 0010yt:2 1010xy:2 1010xt:1 2010yt:1 1110xt:2 1001xy:1 1001yz:1 2001yz:2 0101xz:2 1101xz:1 0011xy:2 1011xy:1
+two hypercubes, 2j<=3: distinct 3845 positive 2096 zero 11 NEGATIVE 1738 skipped 0
+  F=36 W=-11/101085468550861160448 = -1.088e-19: 0000yz:2 0000yt:2 0000zt:2 1000xy:3 1000xz:3 1000xt:2 1000yz:3 1000zt:2 2000yz:1 2000yt:2 2000zt:2 0100xz:3 0100xt:3 0100zt:1 1100xz:2 1100xt:3 1100zt:2 2100zt:1 0010xy:2 0010xt:2 0010yt:2 1010xy:2 1010xt:1 1010yt:3 2010yt:3 0110xt:1 1110xt:2 0001xy:2 0001xz:2 0001yz:2 1001xy:2 2001yz:2 0101xz:3 1101xz:3 0011xy:2 1011xy:1
+timeout 170 /tmp/ds  75.43s user 0.08s system 98% cpu 1:16.31 total

@@ -1,0 +1,36 @@
+== checks
+cube 2j=1: Some(Q(1, 16))  expected 1/16
+cube 2j=2: Some(Q(1, 81))  expected 1/81
+cube 2j=3: Some(Q(1, 256))  expected 1/256
+two cubes 1 1 shared 2: Some(Q(1, 256)) expected 1/256 (0 if not admissible)
+two cubes 2 2 shared 2: Some(Q(1, 6561)) expected 1/6561 (0 if not admissible)
+two cubes 1 2 shared 1: Some(Q(1, 1296)) expected 1/1296 (0 if not admissible)
+two cubes 1 1 shared 1: Some(Q(0, 1)) expected 1/256 (0 if not admissible)
+flat torus 2x2 2j=1: Some(Q(1, 16)) expected 1/16
+flat torus 2x2 2j=2: Some(Q(1, 81)) expected 1/81
+flat torus 2x2 2j=3: Some(Q(1, 256)) expected 1/256
+== 2. random admissible spins (2j <= max); signs of W; smallest negative by number of plaquettes
+cube, 2j<=2: distinct 2 positive 2 zero 0 NEGATIVE 0 skipped 0
+cube, 2j<=4: distinct 3 positive 3 zero 0 NEGATIVE 0 skipped 0
+box 2x1x1, 2j<=2: distinct 5 positive 5 zero 0 NEGATIVE 0 skipped 0
+box 2x1x1, 2j<=4: distinct 15 positive 15 zero 0 NEGATIVE 0 skipped 0
+box 2x2x1, 2j<=2: distinct 39 positive 39 zero 0 NEGATIVE 0 skipped 0
+box 2x2x1, 2j<=4: distinct 772 positive 772 zero 0 NEGATIVE 0 skipped 0
+box 2x2x2, 2j<=2: distinct 3045 positive 3004 zero 41 NEGATIVE 0 skipped 0
+box 2x2x2, 2j<=4: distinct 323 positive 248 zero 0 NEGATIVE 71 skipped 4
+  F=33 W=-1/140126044921875000 = -7.136e-18: 000xy:2 000xz:2 000yz:2 100xy:2 100xz:2 200yz:2 010xy:2 010yz:2 110xy:4 110xz:4 110yz:4 210yz:4 020xz:2 120xz:4 001xy:2 001xz:2 001yz:2 101xy:2 101xz:2 101yz:4 201yz:2 011xy:4 011xz:2 011yz:4 111xz:2 111yz:4 211yz:4 021xz:4 121xz:4 002xy:2 102xy:2 012xy:4 112xy:4
+torus 2x2x2, 2j<=2: distinct 390 positive 370 zero 19 NEGATIVE 1 skipped 0
+  F=18 W=-1/88159684608 = -1.134e-11: 000xy:2 000xz:2 100xy:2 100xz:2 100yz:2 010xy:2 010xz:2 110xy:2 110xz:2 001xy:2 001xz:2 001yz:2 101xy:2 101xz:2 011xy:2 011yz:2 111xz:2 111yz:2
+torus 2x2x2, 2j<=4: distinct 85 positive 72 zero 1 NEGATIVE 10 skipped 2
+  F=20 W=-1789/218700000000000000 = -8.180e-15: 000xz:2 000yz:4 100xy:4 100xz:4 100yz:2 010xy:2 010xz:4 110xz:4 110yz:4 001xy:2 001xz:2 001yz:4 101xz:2 101yz:4 011xy:2 011xz:2 011yz:2 111xy:4 111xz:4 111yz:2
+torus 2x2x3, 2j<=2: distinct 121 positive 110 zero 8 NEGATIVE 1 skipped 2
+  F=26 W=-1/2892078453565440 = -3.458e-16: 000xy:2 000xz:2 100xy:2 100yz:2 010xz:2 010yz:2 110xy:2 110xz:2 001xy:2 001xz:2 001yz:2 101xz:2 011xy:2 011xz:2 111xy:2 111xz:2 111yz:2 002xy:2 002xz:2 002yz:2 102xy:2 012xy:2 012xz:2 112xy:2 112xz:2 112yz:2
+torus 2x2x3, 2j<=4: distinct 42 positive 24 zero 1 NEGATIVE 7 skipped 10
+  F=31 W=-3840551/241061637600000000000000000 = -1.593e-20: 000xy:2 000yz:2 100xy:4 100xz:2 100yz:4 010xy:2 010yz:2 110xy:4 110xz:2 110yz:2 001xy:4 001xz:2 001yz:4 101xy:2 101xz:4 101yz:4 011xy:2 011xz:2 011yz:4 111xy:2 111xz:2 111yz:4 002xy:2 002xz:2 002yz:4 102xz:4 102yz:2 012xy:2 012yz:4 112xy:2 112xz:2
+hypercube, 2j<=2: distinct 3027 positive 3027 zero 0 NEGATIVE 0 skipped 0
+hypercube, 2j<=4: distinct 15006 positive 7998 zero 0 NEGATIVE 7008 skipped 0
+  F=20 W=-1/1771470000 = -5.645e-10: 0000xz:2 0000xt:2 0000yz:4 0000yt:4 0000zt:4 1000yz:2 1000yt:2 0100xz:2 0100xt:2 0100zt:2 0010xt:2 0010yt:4 1010yt:2 0110xt:2 0001xy:4 0001xz:2 0001yz:2 1001yz:2 0101xz:2 0011xy:2
+two hypercubes, 2j<=2: distinct 3707 positive 3641 zero 57 NEGATIVE 9 skipped 0
+  F=34 W=-1/3904305912313344 = -2.561e-16: 0000xy:2 0000xz:2 0000xt:2 0000yz:2 0000zt:2 1000xy:2 1000xt:2 1000yz:2 1000yt:2 1000zt:2 2000yz:2 2000zt:2 0100xz:2 1100xt:2 1100zt:2 2100zt:2 0010xy:2 0010xt:2 0010yt:2 1010xy:2 1010xt:2 1010yt:2 2010yt:2 0110xt:2 1110xt:2 0001xy:2 0001yz:2 1001xy:2 1001xz:2 1001yz:2 2001yz:2 0101xz:2 0011xy:2 1011xy:2
+two hypercubes, 2j<=4: distinct 829 positive 417 zero 11 NEGATIVE 401 skipped 0
+  F=38 W=-49/2391484500000000000000000 = -2.049e-23: 0000xy:4 0000xz:2 0000xt:4 0000yz:4 0000yt:2 0000zt:4 1000xz:4 1000xt:4 1000yz:4 1000zt:4 2000yz:2 2000yt:2 2000zt:4 0100xz:2 0100xt:2 0100zt:4 1100xz:2 1100xt:2 1100zt:2 2100zt:2 0010xy:2 0010yt:4 1010xy:2 1010xt:4 1010yt:2 0110xt:2 1110xt:2 0001xy:2 0001xz:4 0001yz:4 1001xy:4 1001xz:2 1001yz:4 2001yz:4 0101xz:4 1101xz:4 0011xy:4 1011xy:4

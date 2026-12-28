@@ -1,0 +1,10 @@
+Track DS, plan fixed before the first run (2026-12-28).
+W(j) = integral over all links of prod_p chi_{j_p}(U_p), exact rationals.
+Checks that must pass before anything is believed:
+  one cube, all faces spin j: (2j+1)^(2-6);  two cubes, outer discs j1, j2, shared face j3: (2 j1+1)^-4 (2 j2+1)^-4;
+  flat torus 2x2, all spins j: (2j+1)^-4.
+Question: is W(j) >= 0 always?  FAIL (positivity dead) = one spin assignment with W(j) < 0, exact, in a box that embeds in Z^3 or Z^4.
+A failure in 4D kills the lens for 4D. Scans that find nothing are not a proof.
+1. all closed surfaces of spin 1/2 with at most two plaquettes per link, 4D boxes: look for odd Euler number (projective plane).
+2. random admissible spins 0, 1/2, 1 (then 3/2) on: cube, 2x1x1, 2x2x1, 2x2x2 boxes, tori 2^3 and 2x2x3, one and two hypercubes.
+Added after the first run: 3. the same scan with integer spins only (ds integer), to see whether the sign sits on the parity surface.

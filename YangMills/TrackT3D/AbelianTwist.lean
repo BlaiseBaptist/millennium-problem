@@ -10,7 +10,7 @@ of plaquette `p` multiplied by `m p`. A centre twist is a sign `m`.
   `Ztw1 Γ β m ≥ exp (-β ∑ (1 - cos (f p))) * Ztw1 Γ β 1`. Every finite graph.
 * `box`, `sgn`, `u1_box_lower`: on a periodic three-dimensional box with sides `A, B, C` and one twisted
   `01`-plaquette in each layer, the cost of the twist for U(1) is at most `β π² C / (2 A B)`.
-* `AbelianDomination`: the **open** lemma, SU(2) pays at most what U(1) pays, at the same coupling.
+* `AbelianDomination`: SU(2) pays at most what U(1) pays, at the same coupling, on every box. **Numerically false** on long boxes (`docs/tracks/AD.md`); use `TrackAD.FamilyBound`.
 * `su2_onset`: it gives a small SU(2) twist cost on `2L × 4L × 4L` as soon as `L ≥ π² β / (4 δ)`.
 -/
 

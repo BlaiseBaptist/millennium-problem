@@ -130,8 +130,13 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 - **T3D** (three dimensions, `docs/tracks/T3D.md`): dead for the box test. 3D U(1) at side O(β) has heavy flux and a light photon. An open lemma on twist costs is left, for 3D only.
 
+- **PB, PP, LA, AD, DS, GF** (small extra loops; positivity plus asymptotic freedom; a ladder from 2D; twist costs in 3D; dual spin foams; gradient flow): all dead, see `docs/tracks/`. PP shows that the clause asks for more than the goal: SU(2) times a flat Z2 gauge field has the same local gap and fails the test.
+
+- **What survives: the step inequality** (`TunedStep`, `docs/tracks/TD.md`, `RT.md`, `TN.md`; or scale factor 3, `NB.md`). It is open and at least as hard as the seed. Numerics support it at the sizes measured, and for SU(2) it gives the goal with the published theorem alone (`su2_massGapStrong_of_tunedStepAlong`, Lean).
+  Proved so far: weak coupling, boxes up to a power of `log β` (`docs/tracks/WC.md`).
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- Seven infrared tracks, all long shots: **DS** (dual spin-foam form), **OL** (best lift for the rotation inequality of RM), **LA** (ladder of models from the 2D O(n) proof), **PB** (weights with small extra loops), **PP** (positive weight plus asymptotic freedom, the one
-  combination no kill test covers), **AD** (twist costs in 3D, not the 4D clause), **GF** (exact identities of the gradient flow).
-- `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). There is no surviving idea for the infrared clause yet.
+- On the step inequality: **VL** (weak coupling, boxes up to a power of β), **FK** (reduction to one ultraviolet statement and a finite check), **NM** (attempt to refute it on larger boxes).
+- Others: **LC** (a clause that asks only for a local gap), **MM** (extend the proved range `β ≤ 11/20`), **QG** (SU(2) at a root of unity), **OL** (best lift, runs going).
+- `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

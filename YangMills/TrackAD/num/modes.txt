@@ -1,0 +1,4 @@
+2 2 E(0,0) 5.8179 min over t2 at t0=pi/2 6.7608 global min 5.8179
+2 4 E(0,0) 12.5787 min over t2 at t0=pi/2 13.8118 global min 12.5787
+2 8 E(0,0) 25.5639 min over t2 at t0=pi/2 27.637 global min 25.5639
+4 8 E(0,0) 53.2009 min over t2 at t0=pi/2 53.714 global min 53.2009

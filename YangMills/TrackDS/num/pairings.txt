@@ -1,0 +1,5 @@
+cube 1/2 1/16 expected 1/16
+cube 1 1/81 expected 1/81
+projective plane, 24 plaquettes: -1/8388608
+hypercube, 18 plaquettes: -1/1119744
+timeout 110 python3 YangMills/TrackDS/num/pairings.py   0.25s user 0.01s system 97% cpu 0.262 total

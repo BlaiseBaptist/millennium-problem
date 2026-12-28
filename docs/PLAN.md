@@ -799,3 +799,15 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - New track **DS** (Opus, high) in its slot: the dual spin-foam form, where the numbers of the Wilson weight stand in the open. First question: are the weights nonnegative?
 - **LS finished** (`docs/tracks/LS.md`): nothing new that touches the clause. One 2D result for a locally Z2-invariant observable (RP^2 models, not refereed) was passed to LA.
 - New track **GF** (Opus, high): the gradient flow of the Wilson action used for a proof. At flow time 0 the dissipation is an exact number of the one-plaquette weight.
+- **Second round, seven results, no lead from the new ideas** (all audits pass; notes read by me):
+  - **PB** (small extra loops): keeps the must-fail SU(2) theories out, but nothing in it forces a drop, and the same class around U(1) is massless.
+  - **PP** (positive weight plus asymptotic freedom): two new kill tests that have both and fail the box test: SU(2) times a flat Z2 gauge field (T1), and SU(2) with instanton number a multiple of p (T2; `exists_all_fail`, Lean, abstract form). They keep their local gap, so they show that **our clause asks for more than the goal**.
+  - **LA** (ladder from 2D): the 4D spin model orders (computed); with no charge left the 2D proof gives nothing (Lean).
+  - **AD**: the 3D twist comparison is **false as stated** (computed, `2×32×4`, β = 8). My earlier remark that it would give 3D confinement was wrong twice: false, and too weak.
+  - **DS** (dual spin foams): weights with fixed plaquette spins are negative in 3D and 4D (exact computation).
+  - **GF** (gradient flow): dead; a large flow coupling does not give a gap (stacking).
+  - **OL** (best lift): interim, runs going. Best cost = r²/Var (Lean); probably the lemma holds in every theory and separates nothing.
+- **Change of priority.** The step inequality (`TunedStep`; or `StepTo` with b = 3) was never refuted: numerics support it, U(1) does not contradict it, and with the published theorem it gives SU(2). It is at least as hard as the seed, but it has parts that can be proved. New tracks:
+  **VL** (extend the weak-coupling theorem to boxes of side a power of β), **FK** (reduce the clause to one ultraviolet statement plus finitely many inequalities on finite lattices), **NM** (try to refute the step on larger boxes, on littlearch), **LC** (a clause that asks only for a local gap),
+  **MM** (extend the proved range beyond 11/20), **QG** (SU(2) at a root of unity, gapped at both ends).
+

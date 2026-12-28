@@ -1,0 +1,14 @@
+Track PB, criteria fixed before the runs.
+
+P1 (chain, exact transfer matrix). Unit adjoint probe on a chain where each pair of neighbours is joined by
+   two links (a periodic lattice with side 2 does this). Background: transports 1 and Ad(i sigma_3).
+   Claim "a background never raises the correlation length of a unit adjoint probe" is REFUTED
+   if the decay rate factor lambda_1/lambda_0 of the z component exceeds the flat one, coth K - 1/K, K = 2 kappa,
+   by more than 1e-8.
+P2 (4D Monte Carlo). Background: diagonal SU(2) links with independent uniform angles.
+   R = [chi/L^2](L=8) / [chi/L^2](L=4), chi = V <m^2> (vector m if flat, z component in the background).
+   Claim "no background orders the unit probe below the flat kappa_c" is REFUTED if at one common kappa
+   R_background > 1.3 and R_flat < 1, each by 5 sigma. Otherwise undecided.
+P3 (norm). Strength per site of the loops of n massless Gaussian adjoint scalars on a sublattice of spacing b,
+   weight exp(mu * length). If finite at mu = 0 and going to 0 with b, a norm without exponential weight
+   does not keep light matter out.

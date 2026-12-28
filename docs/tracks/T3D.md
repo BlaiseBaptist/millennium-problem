@@ -2,6 +2,8 @@
 
 2026-12-28. Labels: [Lean], [paper] (argued here), [computed], [read] (in our notes or a source opened), [memory], [guess]. **The mass gap is not proved, and the 3D box test is not proved either.**
 
+**Correction, same day: Lemma AD is false as stated** (computed, `AD.md`): it fails on boxes that are long in one direction of the twisted plane. On the boxes `2L × (4L)²` it is still open (`FamilyBound` in `YangMills/TrackAD/BoxTwist.lean`). `su2_onset` rests on the false form; use `family_onset`.
+
 ## 1. Verdict
 
 1. **Dead as a route to the box test.** The fatal kill is U(1) itself, in 3D. A box of side about `β` is in its photon window: the defect there is about 0.47 [computed, continuum modes], not 0.05. All that power counting gives is shared with U(1).

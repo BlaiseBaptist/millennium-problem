@@ -1,0 +1,10 @@
+Track GF, fixed before the first run. 12^4, pure SU(2) at beta = 10, 6, 2.5 and SU(2) with one unit adjoint scalar, beta = 6, hopping 3.
+S = sum (1 - half trace), flow dU/dt = -grad S (unit quaternion metric), g2 = (4/beta) E(t)/E_tree(t).
+1. t = 0 identity: beta <|grad S|^2>/V + kappa <grad S . grad S_H>/V = 12 (6 - E(0)). Pass: within 3 sigma.
+2. Identity |D.F|^2 = |DF|^2/2 + K, K = <F_mn,[F_am,F_an]>: printed as a check of the sign of K. Pass: residual below 10% of |D.F|^2 at t = 2.
+3. Commutator term. "Visible and of fixed sign": K < 0 by 4 sigma at t = 1, 1.5, 2 in every pure run.
+   "Is the 8 of 8 - 2/3": -tK/(E g2) within 20% of 8/(16 pi^2) = 0.0507 at t = 2, beta = 10 and 6. Otherwise: not the same number.
+4. Shift: del = R_tree - R, R = t <|grad S|^2>/<S>; one loop says del/g2 = (22/3)/(16 pi^2) = 0.0464 (finite volume and a^2 errors not controlled).
+5. Higgs phase: the inequality G' > 0 fails if del < 0 by 4 sigma at some t.
+Changed after a smoke test on 6^4 (20 configurations, too small a box: constant modes dominate), before the real runs: 16^4 instead of 12^4, times 0.5, 1, 2, 3, 4.
+Tests 2 and 3 are read at t = 3 and 4 (clover errors fall like 1/t; at t = 2 on 6^4 the residual was 16%), the sign of K at t = 1 to 4.

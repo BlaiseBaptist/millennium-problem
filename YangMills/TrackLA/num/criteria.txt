@@ -1,0 +1,9 @@
+Fixed before the first run (2026-12-28).
+Model: O(3) spins on L^4, periodic, weight exp(-beta/2 sum |Lap s|^2 + J sum_nn s.s').
+Y = second derivative at q=0 of the free energy per site for a uniform twist q, averaged over 3 axes and 4 directions.
+Y0(L) = finite-volume one-loop value, (2/3) mean over nonzero p of (4 sin^2 p1 + 2 cos p1 E)/E^2, E = sum 2(1-cos p).
+A twist over distance N then costs about Y N^2/2 in total. A log-type (marginal) theory needs Y -> 0 like 1/L^2.
+R0 code: heat-bath field and S', S'' agree with finite differences of the action to 1e-5 relative.
+R1 one-loop: at beta=8, J=0, Y/Y0 in [0.8,1.2] for L=4,6,8.
+R2 rung A dead at beta if Y(12) >= 0.75 Y(6) and Y(12) > 0 by 5 sigma, J=0, beta=2,4,8. Alive if Y(12) <= 0.4 Y(6).
+R3 tuning: at beta=2, L=8, Y falls with J<0 and reaches 0 (within 3 sigma) for some J in [-1,0).

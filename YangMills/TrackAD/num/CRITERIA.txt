@@ -1,0 +1,9 @@
+Track AD. Fixed before the first run, 2026-12-28.
+Program: YangMills/TrackT3D/num/twist.rs, unchanged. Box [L0,L1,L2], twist in the plane 01.
+Prediction: for L0 << beta and L1 > about 2 sqrt(beta L0) the SU(2) twist becomes a wall between the two signs of the
+loop in direction 0, with a cost per length L2 that does not fall with L1. For U(1) the cost falls like 1/L1.
+Points: beta 8, L0 = 2, L2 = 4 and 8, L1 = 4, 8, 16, 24, 32.
+VIOLATION of AD at a point: F_SU2 - B > 4 sigma, B the proved upper bound for U(1); confirmed with a new seed and 4 times the sweeps.
+NO VIOLATION: F_SU2 below B by 4 sigma at every L1. Else undecided.
+Second batch, fixed before it ran: (i) repeats, seed 2, 12000 sweeps, same rule; a third seed at 48000 for 2x32x4. (ii) U(1) at the same points.
+(iii) Boxes 2L x (4L)^2, L = 2, beta 3 to 25: same rule. This is the family that su2_onset uses.
