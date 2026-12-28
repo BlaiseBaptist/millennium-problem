@@ -389,3 +389,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Track DP (Opus 5.6, high) tries a finite-box repair in the manner of Dobrushin and Pechersky: contraction only for boundaries of bounded
   roughness, plus a drift bound that makes rough boundaries heal. `RuleReached` waits for it.
 - Running: NB, TN, CO, SL, BK, RQ, DP (all Opus 5.6).
+
+- **BK finished (594 declarations): the SU(2) lattice gap now holds for 0 ≤ β ≤ 11/20** (`TrackBK/Seed.lean:73`, `:90`; before: 9/20). The influence of
+  each link is taken from its marginal law, and the kernel checks the certificate (`Cert.lean`, about 6 minutes, 11 GB). Fixed spacing only.
+  Not continued: the method ends near 0.6 and the gain does not bear on the continuum.
+- FX resumes with `RuleReached` for SO(3): configurations only, and RQ's draft found nothing against it.
+- Running: NB, TN, CO, SL, RQ, DP, FX (all Opus 5.6).
