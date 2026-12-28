@@ -135,6 +135,9 @@ Notes:
 - `LocalDecay` (`MassGap/OtherGroups.lean:137`).
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
+  The published proof does not give it either: it controls the one-loop slope with errors that do not sum. In Lean, with the
+  proof itself imported (`translation/Translation/CalibrationWitness.lean`): its SU(2) family satisfies our hypotheses, and it is
+  calibrated if and only if an explicit sum of step errors is bounded above. Expected, not proved (`MassGap/Calibration.md`).
 - The goal itself (`MassGap/GoalStrong.lean:105`).
 
 The goal still differs from Jaffe and Witten's text (`MassGap/GoalStrong.md`, section D), for example: the

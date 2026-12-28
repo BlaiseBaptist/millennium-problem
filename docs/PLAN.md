@@ -307,3 +307,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Assessment: every reduction ends at the same uniform infrared statement. Track NW (Opus 5.6, high) looks for a new
   mechanism, with the dead ends and kill tests as constraints.
 - Running: NB, WC, SD, FB, KL, TN, NW (all Opus 5.6).
+
+- **KL finished: calibration of the published SU(2) family is undetermined.** Its proof has the one-loop slope only, with errors that do
+  not sum, and no two-loop coefficient. Proving it is a project of its own (at least 30,000 lines, a guess), so it is not funded.
+  Gained: the family has a name in Lean (`witness_realizes`), checked against the compiled proof.
+- Track CO (Opus 5.6, high) resumes the comparison of spacings, now for that one family. With it the SU(2) goal would follow from one
+  inequality for one box at one coupling (`MassGap/ReferenceSU2.lean:45`). First target: `copy` for stores, the largest missing part.
+- Running: NB, WC, SD, FB, TN, NW, CO (all Opus 5.6).
