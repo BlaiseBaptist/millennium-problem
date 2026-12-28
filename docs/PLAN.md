@@ -242,3 +242,13 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **SC finished (441 declarations): the SU(2) uniform gap is proved for 0 ≤ β ≤ 2/5** (`TrackSC/Seed.lean:91`),
   before β < 1/3. Strong coupling only. The method stops at about 0.42.
 - Slot: IP (Opus 5.6, high) tries to prove the step inequality by interpolating the plaquette moving.
+
+- **TA finished (112 declarations): the SU(2) goal follows from the published theorem and one open inequality**,
+  `TunedStepAlong` (`MassGap/TunedAlong.lean:529`). Believable only for families that follow the two-loop length.
+- **TD finished (128 declarations): T3 follows from `TunedStep` alone** (`TrackTD/Main.lean:248`). It is about as
+  plausible as `OneStep` with `Carry`, but harder to prove: it needs two-loop accuracy with bounded total error.
+  `OneStep` stays the first target. Z₂ and (given its Coulomb phase) U(1) violate `TunedStep`, as they must.
+- NB: interim only; its large-coupling, 5D, U(1) and L = 8 runs are queued on bigarch.
+- Slots: SD (Opus 5.6, medium) extends the SU(2) range past 2/5; RT (Opus 5.6, high) tries to break the two
+  one-inequality theorems.
+- Running: BD, OS, NB, WC, IP, SD, RT (all Opus 5.6).
