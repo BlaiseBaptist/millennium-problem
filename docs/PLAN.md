@@ -287,3 +287,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Track KL (Opus 5.6, high) looks inside the compiled published proof: do its SU(2) couplings follow the two-loop law? The
   published statement does not say so, and the step inequality is believable only if they do.
 - Running: NB, WC, SD, RT, CR, FB, KL (all Opus 5.6).
+
+- **The real published theorem is plugged in** (`translation/translate-strong.sh` with `SOLUTION=1`, on littlearch, exit 0).
+  `su2_strongGoal_of_openSeed`: the strong SU(2) goal follows from `SeedAlongCouplings` for the published constructions, which
+  is open, and nothing else. `strongGoal_of_openSeed_or_openDecay` does the same for all connected simple groups. Axioms:
+  `propext`, `Classical.choice`, `Quot.sound`. Definitions compared: 440 constants, 0 different. Our modules were replayed in
+  the kernel; the replay of the 9,997 published modules is still running (800 passed, none failed). The mass gap is not proved.
