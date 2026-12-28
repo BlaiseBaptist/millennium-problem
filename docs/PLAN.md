@@ -325,3 +325,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   strict, no open hypothesis (`TrackWC/Main.lean:115` for b = 2, `:121` for b = 3, `L₀ ≥ 8`). The threshold in β depends on the bound.
   U(1) is expected to satisfy the same, so it carries no confinement. WC continues with explicit errors, to let the bound grow with β.
 - Running: NB, WC, FB, TN, NW, CO, BK (all Opus 5.6).
+
+- **FB finished: a finite-box criterion implies `LocalDecay`, for every group** (`MassGap/LocalBox.lean:362`), and with it the strong goal
+  (`:369`). The criterion is open for every group. For SO(3)-type groups its clause about flux sectors is not finite-box. No method
+  is known for the influence condition at weak coupling.
+- Track FX (Opus 5.6, medium) tries to prove the sector clause for SO(3)-type groups, so that only finite-box conditions remain.
+- Running: NB, WC, TN, NW, CO, BK, FX (all Opus 5.6).

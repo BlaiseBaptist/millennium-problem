@@ -99,6 +99,8 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `TunedStepAlong k₀ k₁ M δ L₀` for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/TunedAlong.lean:529` |
 | Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
 | Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family | `MassGap/StepLossTuned.lean:101` |
+| `LocalDecay` for one published family, any group | `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
+| Strong goal, all connected simple groups | published; `BoxCriterion` for every published family | `MassGap/LocalBox.lean:369` |
 | Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
 | The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
 | `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
@@ -137,6 +139,8 @@ Notes:
 - `SeedAlongCouplings` (`MassGap/AssemblyGap.lean:77`): boxes of bounded physical size pass at the
   construction's own couplings. No method is known.
 - `LocalDecay` (`MassGap/OtherGroups.lean:137`).
+- `BoxCriterion` (`MassGap/LocalBox.lean`), for every group. Its third clause is proved when there is one sector, the case meant
+  for simply connected groups; for SO(3)-type groups it is open and not a finite-box statement.
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
   The published proof does not give it either: it controls the one-loop slope with errors that do not sum. In Lean, with the
