@@ -8,6 +8,9 @@ step data. `lift_dist` is not needed: `Carry` (`StepRun.lean:26`) is a weaker st
 (`su2_massGap_of_carry_box`, `StepRun.lean:536`). It keeps the live states of the source, needs no renumbering of labels, and one `order`
 serves all periods. What is left is the copy itself with its error bounds. The mass gap is not proved, and neither is `step_local`.
 
+**Status, 28 December 2026: stopped.** The copy of a published step fails in the form used here; see "Where it stopped". The sections "Left" and
+"One definition of the transplant" describe the plan before that.
+
 ## What is wrong with the first statement
 
 1. **Live states.** The published live states have norm at most 1/8. One label with a large support gives such a state that a
@@ -92,8 +95,41 @@ a step, whose numbers are chosen anew on each torus. So `W` has to be chosen for
 **Not proved:** that `liftS W` maps `Home T` into some `Home T'`, and that the pairing of the outputs exists as one `Covering` for all fields and states.
 `smiles_match` (`FlagCopy.lean`) gives it for one ball and one field.
 
-**Largest risks:** path letters and the coupling correction, where outputs on two tori agree only up to small errors; and that the Lipschitz bound of the vacuum
-constant (`cost_near`) and its convergence (`cost_cauchy`) are hypotheses that the source does not state.
+## Where it stopped
+
+**Lipschitz bound of the vacuum constant (`cost_near`): proved in Lean.** `cost_lip` and `cost_near_units` (`StepCost.lean:452`, `:516`), for any two states in one
+`Home`, with a constant (`couplingRate`) that depends only on the block, the kernel and the group. Not yet put into a `OneTorus`.
+
+**Convergence of the vacuum constant (`cost_cauchy`): a plan on paper, not in Lean.** At a fixed level and torus:
+
+1. The new constant is `log (push 1) / sites`. It has a lower bound uniform in the cutoff, from `weighty_below` (`StepCost.lean:205`, Lean) and `line_cost`
+   (`:292`, Lean). Still to show: the number `ground` in `line_cost` is zero.
+2. `Winter` (`FullVolume/Glide/Vac.lean`) gives convergence of couplings, activities and paths. With `Flux.fanned` (`FullVolume/Fields/Cement.lean`) and `account`
+   (`Fields/Basin.lean`) the integrals `push 1` should converge, and by step 1 their logarithms too.
+3. Uniform in the offset: by contradiction, with compactness of the offset interval.
+
+The other fields of `OneTorus`, `Runs` and `ReadsLimits` have not been checked against the source one by one.
+
+**Path letters and coupling correction: not proved.** I only read the source. The letters made when the coupling is reset (`fresh`, `loan`) depend on `delta`,
+and `delta` differs between two tori through labels that wrap around. `delta_cut` bounds a tail of `delta`; there is no statement that compares two tori.
+
+**What stops the route** (found in `LocalityCopy.md`, on paper except for the first):
+
+- No pairing of labels fits the averaged outputs (`LiftFail.lean`, Lean). So the advice above to choose `W` for each level does not work.
+- Adding up labels with the same address does not repair it. The site of an output label is chosen separately on each torus (`locate`), so totals per address
+  depend on how the labels were split.
+- Equal densities at one level do not stay equal at the next, because the couplings then differ slightly.
+
+For the last point I know no lemma in the source. A search of lemma names in four folders found none. `drum_lip` and `out_lip` (`StepHome.lean:228`, `:193`)
+bound the change by the coupling difference and the distance of the activities. Two runs with equal density need not be close in that distance, so they do not close the gap.
+
+**A restart needs:**
+
+1. A step of our own whose output sites are fixed by the support and agree with covers, with the published bounds proved again for it.
+2. With that step: totals per address of the output depend only on those of the input. Then `drum_lip` and `out_lip` could control many steps, since the
+   comparison is in norm and not only in density. This is a guess.
+3. The comparison of `delta` and the path letters on two tori, with the wrapping error.
+4. `cost_cauchy` in Lean by the plan above, and the remaining rows of "Left".
 
 ## What it would give
 
