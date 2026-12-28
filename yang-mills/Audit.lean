@@ -25,6 +25,11 @@ import MassGap
 #print axioms YangMills.FluxCover.SO3.ruleReached
 #print axioms YangMills.FluxCover.massGapStrongFor_of_graded
 #print axioms YangMills.FluxCover.cubeExt_of_sphere
+#print axioms YangMills.LocalBox.joint_mixing
+#print axioms YangMills.Ultra.partition_le_of_near_product
+#print axioms YangMills.Ultra.localDecay_of_periodGap
+#print axioms YangMills.Ultra.localDecay_of_graded_only
+#print axioms YangMills.Ultra.su2_massGapStrong_of_graded_only
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

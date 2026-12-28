@@ -5,22 +5,24 @@ Lean source, path from `repo/lean/YM/`, commit c1bb5a55, read but not run), **[g
 
 ## Verdict
 
-1. None of the four clauses follows from the published statement. I found no result in the published source that gives one.
-2. `SlabGrowth` and `SmoothInBoxes` can be avoided for one sector [Lean]. The gap clause and one new clause, `HalfDefect`, give
-   `PhysicalGap` and `LocalDecay`. `HalfDefect` speaks about two partition functions. It has no words, no given boundary links and no
-   coinciding points.
-3. `HalfDefect` is open. So two clauses are left, not one. At fixed period it is ultraviolet; its growth in the period is not.
+1. **For one sector, the graded gap clause alone gives `LocalDecay` [Lean].** `localDecay_of_graded_only` needs no `HalfDefect`, no
+   `SmoothInBoxes` and no `SlabGrowth`. So for SU(2) one open clause is left beside the published theorem: `GradedCondition`
+   (`su2_massGapStrong_of_graded_only`). That clause is open. See section 6.
+2. The weaker `GapCondition` (relaxation in mean square) does not do this. It needs a second clause, for example `HalfDefect` [Lean].
+   Whether a fixed-period bound can replace `HalfDefect` there is not decided. A version with a small enough constant works
+   [paper sketch], section 6.
+3. None of the four clauses below follows from the published statement. I found no result in the published source that gives one.
 4. `SlabGrowth` for `κ < 1/4` is not proved.
 
 | clause | follows from the source? | still needed? |
 |---|---|---|
-| `SlabGrowth` | no | no, if `HalfDefect` holds [Lean] |
-| `SmoothInBoxes` | no | no for one sector, if `HalfDefect` holds [Lean] |
+| `SlabGrowth` | no | no, if `GradedCondition` or `HalfDefect` holds [Lean] |
+| `SmoothInBoxes` | no | no for one sector, if `GradedCondition` or `HalfDefect` holds [Lean] |
 | `CoreSmooth` | no | yes, for several sectors (SO(3)) |
 | `Heals` | no | yes, inside the graded gap clause |
-| `HalfDefect` (new) | no | yes |
+| `HalfDefect` | no | only with `GapCondition`; not with `GradedCondition` [Lean] |
 
-## 1. The theorem
+## 1. The theorem with `HalfDefect`
 
 `defectAt h = 2 log Z(h × (2h)³) - log Z((2h)⁴)`, at one bare coupling.
 
@@ -133,24 +135,60 @@ For the second attempt a bounded ratio is not enough. It also needs a fourth mom
 ## 5. Checks of the new clause
 
 - Massive free field: the defect tends to 0. The clause should hold [paper].
-- Free photon: the defect stays bounded and the gap clause fails [paper]. So `HalfDefect` alone does not contain the gap.
+- Free photon, as compact U(1): the gap clause fails. A gas of photons gives a bounded defect, but the compact zero modes add about
+  `(3/2) log β`. So the defect is bounded only at bounded `β`. If `β → ∞` with `N` at fixed `p`, it is unbounded and the clause fails
+  [paper, `RefereeDefect.md` section 1]. An earlier version of this file said "bounded" without that condition.
+- Conformal theory: the defect tends to a positive constant, so `HalfDefect` holds, and the gap clause fails [paper, `RefereeDefect.md`].
+  So `HalfDefect` has no infrared content. It never gives a gap alone.
 - SO(3): the gap clause for the whole measure fails because of flux sectors. This route needs one sector.
 - SU(2): I expect the clause to be true [guess]. No simulation was run.
 
-## 6. The smallest useful new estimate
+## 6. Growth in the period
 
-For SU(2), for each `ε > 0`, at large `P` and then small spacing, at one bare coupling:
+**Question.** Does the growth in `P` of `HalfDefect` follow from the gap clause and a bound at one fixed period?
 
-`16 log Z((P/2)⁴) - log Z(P⁴) ≤ ε P`.
+### With the graded clause: no second clause is needed [Lean]
 
-It splits into two parts.
+| step | Lean name | file |
+|---|---|---|
+| The graded coupling brings iterated heat baths close to the mean at every allowed configuration. So the slices at times `0` and `P/2` are independent up to `η` in total variation | `joint_mixing`, `two_slices_of_graded` | `UltraJoint`, `UltraGraded` |
+| The joint density is `K(x,y)² / Z`, `K` the kernel of `T^(P/2)`. Closeness to the product of the marginals gives `(1-η)² Z ≤ ‖T‖^P` | `trace_le_of_near_product`, `partition_le_of_near_product` | `UltraAffinity`, `UltraThermal` |
+| This bound at time length `P` gives the gap of `T` and the clustering of words. `LatticeGap` asks for it at all lengths above `3P/4`; that is not needed | `localDecay_of_periodGap` | `UltraClustering` |
+| Conclusion | `physicalPeriodGap_of_graded`, `localDecay_of_graded_only`, `su2_massGapStrong_of_graded_only` | `UltraGraded` |
 
-1. **Fixed `P`, uniform in `a`.** This is ultraviolet. The bulk terms must cancel between the two tori. The route is `step_local` with
-   `cost_local`, as in `LocalityStep.md` and `Winding.md`. `step_local` is not finished.
-2. **Growth in `P`.** The source gives `O(P⁴)` at unit scale. The bound `εP` needs more. The gap clause may supply it, by comparing local
-   ratios of partition functions on the two tori [guess]. If so, one long-distance clause would be left, plus part 1.
+`η = jointError` is a polynomial in `P` times `e^(-λP/2)`, `λ = boxRate R (healRate δ c₀)`. The rate of the gap is `λ/4`.
+Short-distance singular parts never appear: no ratio of partition functions of two tori is formed.
+This does not bound `HalfDefect` itself, which speaks about time length `P/2`. It shows that the clause is not needed.
 
-Part 2 should be tried first. It decides whether `HalfDefect` is a separate clause or a consequence of the gap clause and part 1.
+Tests [paper]:
+- Massive free field: the thermal excess tends to 0. It meets the graded clause with an unbounded roughness (`FreeField.md`), as expected.
+- Free photon: the gap clause fails, so nothing is claimed.
+- Independent rings: they satisfy `GapCondition`, since the largest correlation of a product is that of one factor. But there are about
+  `P³/a³` rings, so the total variation distance of the slice pair from the product tends to 1 as `a → 0`. So they fail the graded clause.
+  This is why mean square relaxation does not suffice for the first step.
+
+### With `GapCondition` only [paper sketch]
+
+Fixed-period clause, at coupling `beta N p`, `p` large, then `N` large. Let `F(t; w) = log Z(t × w³) - t log ‖T_w‖` be the thermal excess.
+`Fixed(L₀, U)`: `F ≤ U` on all tori with sides between `L₀` and `2L₀`, for one fixed physical `L₀`.
+
+- **Enough:** `U ≤ c λ L₀` with `c` a small absolute constant and `L₀` large depending on `R` and `δ`. Doubling a side multiplies the excess by at most
+  a constant, and the gap clause then gives `F(2t) ≤ 4 η e^(2F(t))`. So the excess becomes small and stays small. The constant must
+  not grow with the period and must be uniform in the spacing. The sketch also assumes block relaxation on tori of other sizes at the same coupling.
+- **Not decided:** an arbitrary constant `U` at one fixed `L₀`. The crude growth may beat `λ L₀`. I have neither a proof nor a counterexample.
+- **Too strong:** a defect at most `0.058` at one size. That is the box test, and it already gives the gap
+  (`YangMills/TrackA/Purity.lean` in the main project).
+- The rings fail `Fixed`, as they must. The free photon meets it for bounded `β` only, and fails the gap clause.
+
+Relation to other clauses. `UVAt R U` (`UVAlong.lean`) is the same kind of bound for one shape of torus. `UVAlong` allows any `U` and any
+bounded size, so by the above it is not known to suffice with `GapCondition`. `YangMills/TrackBH/Ladder.lean` takes its descent as a
+hypothesis, so it does not help. The bound at one fixed `P` is the subject of track UB. `step_local` is not a route to it: that work
+was stopped. The step data are chosen by `Classical.choice` separately on each torus, so nothing ties the choices on two tori together
+(`LocalityStep.md`, `LocalityCopy.md:45-47`).
+
+### What is left
+
+`GradedCondition C (whole C)` for SU(2). It is a statement about one block with given boundary links, uniform in the spacing. It includes `Heals`.
 
 ## 7. `Heals` and `CoreSmooth`
 
@@ -163,12 +201,15 @@ the natural replacement [guess].
 
 ## 8. Limits
 
-- `./check.sh`, a full `lake build` and `leanchecker` were not run on these files. Each file was checked alone with `lake env lean`.
-- I wrote `.olean` and `.ilean` files for `UltraCore` and `UltraSlice` into `.lake/build`.
-- Sections 4 and 5 are paper arguments without a numerical check.
+- `./check.sh`, a full `lake build` and `leanchecker` were not run on the five new files. Each was checked alone with `lake env lean`.
+- I wrote their `.olean` and `.ilean` files into `.lake/build`.
+- `UltraClustering.lean` repeats proofs of `TransferSpectral`, `TransferMoment` and `TransferClustering` with a weaker hypothesis. The old
+  files could be derived from it later.
+- Sections 4 and 5, and the parts of section 6 marked [paper], are paper arguments without a numerical check.
 
 ## To add elsewhere
 
-- `MassGap.lean`: `import MassGap.Ultra`.
+- `MassGap.lean`: `import MassGap.UltraGraded` (it imports the other `Ultra` files).
 - `Audit.lean`: `YangMills.Ultra.physicalGap_of_halfDefect`, `localDecay_of_halfDefect`, `halfDefect_of_cubes`,
-  `su2_massGapStrong_of_graded_defect`.
+  `su2_massGapStrong_of_graded_defect`, `partition_le_of_near_product`, `localDecay_of_periodGap`, `localDecay_of_graded_only`,
+  `su2_massGapStrong_of_graded_only`; and `YangMills.LocalBox.joint_mixing`.

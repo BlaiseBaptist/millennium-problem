@@ -136,4 +136,9 @@ import MassGap.FluxCoverRef
 import MassGap.FluxCoverMain
 import MassGap.FluxCoverGraded
 import MassGap.FluxCoverSmooth
+import MassGap.UltraJoint
+import MassGap.UltraAffinity
+import MassGap.UltraThermal
+import MassGap.UltraClustering
+import MassGap.UltraGraded
 import MassGap.Main
