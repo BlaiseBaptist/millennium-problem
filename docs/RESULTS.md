@@ -104,6 +104,9 @@ OpenAI-YM-20261104, restated in our definitions.
 |---|---|---|
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
 | Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed | `MassGap/GradedFlux.lean:384` |
+| Strong goal for SU(2) | published; `GradedCondition`, and `HalfDefect` for every `ε > 0`: `2 log Z(h × (2h)³) - log Z((2h)⁴) ≤ ε P` at half the period | `MassGap/Ultra.lean:314` |
+| `LocalDecay` for one published family, one sector, any group | published; `GapCondition` and `HalfDefect` for every `ε > 0` | `MassGap/Ultra.lean:304` |
+| `LocalDecay` for one published family of a group doubly covered by SU(2) | published; `RuleGradedCore` (one criterion, no sectors), `CoreGrowth`, `PowerInsertions` | `MassGap/RefereeGraded.lean:490` |
 | Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
 | Strong goal for SO(3) | `CoreBox`, `CoreSmooth`, `RuleReached` for one named family; the published theorem is used through its compiled proof | `translation/Translation/InsertionsWitness.lean:107` |
 | `LocalDecay` for one published family, any group | published; `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
@@ -161,10 +164,13 @@ Notes:
   The massive free field satisfies it uniformly in the spacing, for a very large box (on paper, `MassGap/FreeField.md`). For SU(2) this is no evidence: the box must
   exceed the confinement scale, and decay inside it is essentially the mass gap.
 - `GradedCore` is the graded criterion in every flux sector, plus `Calm`: any two sectors contain configurations of moderate roughness that agree
-  near the origin. **Open**; `Calm` is expected, not proved (`MassGap/GradedFlux.md`).
+  near the origin. **Open**. `Calm` is proved for every roughness that is bounded on flat configurations (`MassGap/RefereeGraded.lean:448`), and the sectors add nothing:
+  `RuleGradedCore`, the criterion for one density, implies `GradedCore` for all 64 (`:490`). It is **open**, and may be strictly stronger.
 - `SlabGrowth` replaces `SmoothInBoxes`, which implies it: conditional mean squares in a time slab may grow with the period, slower than every
   exponential. **Open.** A gap of the block dynamics alone does not give decay for general systems with reflection positivity (a counterexample on
   paper, its key identity in Lean, `MassGap/ClusterChain.lean:38`); for Wilson theories that is not decided. It holds at strong coupling (`MassGap/Excursion.lean:254`).
+- `HalfDefect` replaces `SlabGrowth` when there is one sector. It compares two partition functions at one coupling: no words, no fixed boundary links.
+  Two hypercubic tori suffice (`MassGap/Ultra.lean:202`). **Open**, and it does not follow from the published statement (`MassGap/Ultra.md`).
 - `SeedAlongCouplings` and `LocalDecay` are asked of **every** published family, not of one.
 - `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
 - `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the

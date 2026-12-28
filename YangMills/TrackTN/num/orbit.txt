@@ -1,0 +1,49 @@
+  su2 M 5 start 19.926 n 47 kappa 8.0000 -> 7.7521 (reached 7.7521) zeta 4.00212 margin 0.0377
+  su2 M 10 start 19.875 n 48 kappa 8.0000 -> 7.7649 (reached 7.7649) zeta 4.00850 margin 0.0715
+  su2 M 5 start 29.938 n 86 kappa 8.0000 -> 7.7521 (reached 7.7521) zeta 4.00212 margin 0.0377
+  k 8: rms log f difference: M 5 vs 10 2.4e-7; start 20 vs 30 4.1e-9
+  fit error 1.1e-2 (f > -12), 2.9e-4 (f > -6), rms 8.5e-5, fit max in the tail -1.20e1
+  su2 M 5 start 19.887 n 55 kappa 6.0000 -> 5.7587 (reached 5.7587) zeta 4.00765 margin 0.0583
+  su2 M 10 start 19.954 n 57 kappa 6.0000 -> 5.7773 (reached 5.7773) zeta 4.02009 margin 0.1074
+  su2 M 5 start 29.900 n 94 kappa 6.0000 -> 5.7587 (reached 5.7587) zeta 4.00765 margin 0.0583
+  k 6: rms log f difference: M 5 vs 10 8.0e-7; start 20 vs 30 1.6e-10
+  fit error 2.7e-2 (f > -12), 1.5e-3 (f > -6), rms 3.0e-4, fit max in the tail -1.20e1
+  su2 M 5 start 20.064 n 62 kappa 4.5000 -> 4.2685 (reached 4.2685) zeta 4.01983 margin 0.0883
+  su2 M 10 start 19.968 n 64 kappa 4.5000 -> 4.2945 (reached 4.2945) zeta 4.04289 margin 0.1560
+  su2 M 5 start 30.077 n 101 kappa 4.5000 -> 4.2685 (reached 4.2685) zeta 4.01983 margin 0.0883
+  k 4.5: rms log f difference: M 5 vs 10 2.5e-6; start 20 vs 30 8.7e-12
+  fit error 2.0e-2 (f > -12), 1.3e-3 (f > -6), rms 1.8e-4, fit max in the tail -1.20e1
+  su2 M 5 start 19.961 n 66 kappa 3.5000 -> 3.2806 (reached 3.2806) zeta 4.04053 margin 0.1237
+  su2 M 10 start 19.958 n 69 kappa 3.5000 -> 3.3134 (reached 3.3134) zeta 4.07806 margin 0.2088
+  su2 M 5 start 29.974 n 105 kappa 3.5000 -> 3.2806 (reached 3.2806) zeta 4.04053 margin 0.1237
+  k 3.5: rms log f difference: M 5 vs 10 6.4e-6; start 20 vs 30 1.2e-12
+  fit error 1.8e-2 (f > -12), 1.1e-3 (f > -6), rms 1.3e-4, fit max in the tail -1.20e1
+  su2 M 5 start 20.090 n 70 kappa 2.7500 -> 2.5455 (reached 2.5455) zeta 4.07529 margin 0.1664
+  su2 M 10 start 19.910 n 73 kappa 2.7500 -> 2.5844 (reached 2.5844) zeta 4.13193 margin 0.2665
+  su2 M 5 start 30.103 n 109 kappa 2.7500 -> 2.5455 (reached 2.5455) zeta 4.07529 margin 0.1664
+  k 2.75: rms log f difference: M 5 vs 10 1.5e-5; start 20 vs 30 1.4e-13
+  fit error 3.3e-2 (f > -12), 7.5e-4 (f > -6), rms 1.1e-4, fit max in the tail -9.90e1
+  su2 M 5 start 19.963 n 72 kappa 2.2500 -> 2.0604 (reached 2.0604) zeta 4.12100 margin 0.2080
+  su2 M 10 start 19.875 n 76 kappa 2.2500 -> 2.1032 (reached 2.1032) zeta 4.19723 margin 0.3175
+  su2 M 5 start 29.976 n 111 kappa 2.2500 -> 2.0604 (reached 2.0604) zeta 4.12100 margin 0.2080
+  k 2.25: rms log f difference: M 5 vs 10 2.8e-5; start 20 vs 30 5.0e-14
+  fit error 1.2e-2 (f > -12), 1.1e-3 (f > -6), rms 1.0e-4, fit max in the tail -9.90e1
+  su2 M 5 start 20.033 n 75 kappa 1.7500 -> 1.5815 (reached 1.5815) zeta 4.20929 margin 0.2662
+  su2 M 10 start 19.972 n 80 kappa 1.7500 -> 1.6270 (reached 1.6270) zeta 4.31342 margin 0.3812
+  su2 M 5 start 30.046 n 114 kappa 1.7500 -> 1.5815 (reached 1.5815) zeta 4.20929 margin 0.2662
+  k 1.75: rms log f difference: M 5 vs 10 5.8e-5; start 20 vs 30 5.6e-14
+  fit error 2.4e-3 (f > -12), 1.2e-3 (f > -6), rms 6.0e-5, fit max in the tail -9.90e1
+  su2 M 5 start 19.912 n 77 kappa 1.3500 -> 1.2051 (reached 1.2051) zeta 4.35098 margin 0.3298
+  su2 M 10 start 20.102 n 84 kappa 1.3500 -> 1.2502 (reached 1.2502) zeta 4.48531 margin 0.4429
+  su2 M 5 start 29.924 n 116 kappa 1.3500 -> 1.2051 (reached 1.2051) zeta 4.35098 margin 0.3298
+  k 1.35: rms log f difference: M 5 vs 10 1.2e-4; start 20 vs 30 4.9e-15
+  fit error 3.5e-4 (f > -12), 3.5e-4 (f > -6), rms 2.2e-5, fit max in the tail -9.90e1
+  su2 M 5 start 20.025 n 80 kappa 1.0000 -> 0.8824 (reached 0.8824) zeta 4.60506 margin 0.4020
+  su2 M 10 start 19.885 n 87 kappa 1.0000 -> 0.9239 (reached 0.9239) zeta 4.77224 margin 0.5047
+  su2 M 5 start 30.038 n 119 kappa 1.0000 -> 0.8824 (reached 0.8824) zeta 4.60506 margin 0.4020
+  k 1: rms log f difference: M 5 vs 10 2.3e-4; start 20 vs 30 6.0e-14
+  fit error 2.8e-5 (f > -12), 2.8e-5 (f > -6), rms 3.6e-6, fit max in the tail -9.90e1
+  u1 M 5 start 19.926 n 47 kappa 8.0000 -> 7.7521 (reached 7.7521) zeta 3.87607 margin 0.0377
+  u1 M 5 start 20.064 n 62 kappa 4.5000 -> 4.2685 (reached 4.2685) zeta 3.79427 margin 0.0883
+  u1 M 5 start 20.090 n 70 kappa 2.7500 -> 2.5455 (reached 2.5455) zeta 3.70258 margin 0.1664
+  u1 M 5 start 20.033 n 75 kappa 1.7500 -> 1.5815 (reached 1.5815) zeta 3.61484 margin 0.2662

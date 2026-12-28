@@ -498,3 +498,17 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   It still names `CoreBox`; FX adds the version with `GradedCore`.
 - FX, other groups: the filling with uniform constants and the flux with signed cochains are proved (`MassGap/FluxCover*.lean`, 1,687 lines). The assumed facts sit in one
   structure, `FluxCover` (`FluxCoverGroup.lean`), which SU(2) → SO(3) satisfies with nothing assumed. `RuleReached` for these groups is not proved yet.
+
+- **RQ: no flaw found in the graded criterion for SO(3), and `Calm` is proved** for every roughness bounded on flat fields (`MassGap/RefereeGraded.lean:448`). The 64 sectors are no
+  separate difficulty: `RuleGradedCore`, one criterion for one density, gives all of them (`:490`). It is open. The roughness must not contain the bare action.
+- Track RH (Opus 5.6, medium): replace "there is a roughness" by one named function, prove its easy clauses in Lean, and leave two explicit inequalities.
+- Running: TN, HT, AF, FX, IK, UV, RH (all Opus 5.6).
+
+- **UV: no short-distance clause follows from the published proof** (pattern search of the source), but for one sector they can all be avoided: the gap clause and `HalfDefect`
+  give `LocalDecay` (`MassGap/Ultra.lean:304`, `:314`). `HalfDefect` compares log Z on two tori at one coupling and allows an error `ε P`. It excludes the independent-rings counterexample.
+  For SU(2) two open clauses remain: `GradedCondition` and `HalfDefect`.
+- **TN finished: the tuned step at scale factor 2 is not refuted** at any width. Supported for boxes 8 against 16 at M = 5 (widths 4.5 to 1) and M = 10 (6 to 1). For larger boxes the sign
+  is open at M = 5; M = 10 stays negative. U(1) fails the test, as it should. I recomputed the table from the raw rows. No N = 24 run: M is free in the theorem and M = 10 has the room.
+- UV next: does the growth in the period of `HalfDefect` follow from the gap clause and its fixed-period form?
+- DP next: a form of `HalfDefect` for the flux sectors, to replace `CoreGrowth` for SO(3).
+- Running: HT, AF, FX, IK, UV, RH, DP (all Opus 5.6).
