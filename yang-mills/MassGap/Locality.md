@@ -9,6 +9,9 @@ with constants that know neither the period nor the step. What is missing is exa
 for polymers below the period that contain large-field stores, warnings or the input `K`.
 The mass gap is not proved, and neither is `cost_local`.
 
+**Update:** the identity `copy` is now proved for a torus and its covers, given matching incoming activities. See
+[LocalityCopy.md](LocalityCopy.md), which also corrects the plan: the comparison would hold only from a non-explicit spacing on.
+
 ## Proved
 
 | Statement | Where | Checked |
