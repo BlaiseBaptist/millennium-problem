@@ -87,9 +87,9 @@ OpenAI-YM-20261104, restated in our definitions.
 | Strong goal for SU(2) | published; `TunedLossAlong` (the tuned inequality with a bounded total loss) for each published family, with `M > 0`, `δ ≤ 0.058`, `L₀ ≥ 2` | `MassGap/StepLossTuned.lean:101` |
 | Strong goal for SU(2) | published; `StepLoss b δ L₀ A J` with `b, L₀ ≥ 2`, `δ ≤ 0.058`, any `J`, `A > 3/(1 - b⁻²)`; `CarriesUpTo σ 0.05` for each published family, with `A log b < (1+σ) c₀` | `MassGap/StepLoss.lean:156` |
 | Strong goal for SU(2) | published; `OneStep δ L₀ A` with `A > 4`, `δ ≤ 0.058`, `L₀ ≥ 2`; `CarriesUpTo σ 0.05` for each published family, with `A log 2 < (1+σ) c₀` | `MassGap/DecimationStrong.lean:16` |
-| Strong goal for SU(2) | published; `GradedCondition`, and `SlabGrowth κ ε` for one `κ < 1/4` and every `ε > 0`, for each published family, one sector. The weakest form of the box route | `MassGap/BoxRoute.lean`, `su2_massGapStrong_of_graded_slabs` |
-| Strong goal for SU(2) | published; `GradedCondition` (weaker than `ExcursionCondition`) and `SmoothInBoxes` for each published family, one sector | `MassGap/Graded.lean`, `su2_massGapStrong_of_graded` |
-| Strong goal for SU(2) | published; `ExcursionCondition` and `SmoothInBoxes` for each published family, one sector | `MassGap/Excursion.lean`, `su2_massGapStrong_of_excursion` |
+| Strong goal for SU(2) | published; `GradedCondition`, and `SlabGrowth κ ε` for one `κ < 1/4` and every `ε > 0`, for each published family, one sector. The weakest form of the box route (An earlier form; superseded by `FiniteCriterion`.) | `MassGap/BoxRoute.lean`, `su2_massGapStrong_of_graded_slabs` |
+| Strong goal for SU(2) | published; `GradedCondition` (weaker than `ExcursionCondition`) and `SmoothInBoxes` for each published family, one sector (An earlier form; superseded by `FiniteCriterion`.) | `MassGap/Graded.lean`, `su2_massGapStrong_of_graded` |
+| Strong goal for SU(2) | published; `ExcursionCondition` and `SmoothInBoxes` for each published family, one sector (An earlier form; superseded by `FiniteCriterion`.) | `MassGap/Excursion.lean`, `su2_massGapStrong_of_excursion` |
 
 ### Strong goal for all connected simple groups
 
@@ -104,15 +104,15 @@ OpenAI-YM-20261104, restated in our definitions.
 | Conclusion | Hypotheses | Where |
 |---|---|---|
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
-| Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed | `MassGap/GradedFlux.lean:384` |
+| Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed (`GradedCore` is expected to be false.) | `MassGap/GradedFlux.lean:384` |
 | **Strong goal, all connected simple groups (current main theorem)** | for one named published family per group, both **open**: `FiniteCriterion` if the group is simply connected, `PairDecay` if not. No hypothesis about the published theorem and no assumed covers | `translation/Translation/FiniteAllWitness.lean`; with the published theorem as a hypothesis `MassGap/FiniteAll.lean:38` |
-| **Strong goal for SU(2), finite criterion (current main form)** | published; `FiniteCriterion C R δ ℓ`: on **one** torus of fixed physical size, blocks contract between any two boundaries outside an event of fixed probability `badBlock R δ` (about `10⁻²²` at `δ = 1/2`). The cell size is free, the event may depend on the whole torus, no roughness, no healing, no growing period | `MassGap/FiniteCriterion.lean`, `su2_massGapStrong_of_finiteCriterion` |
+| **Strong goal for SU(2), finite criterion (current form for SU(2))** | published; `FiniteCriterion C R δ ℓ`: on **one** torus of fixed physical size, blocks contract between any two boundaries outside an event of fixed probability `badBlock R δ` (about `10⁻²²` at `δ = 1/2`). The cell size is free, the event may depend on the whole torus, no roughness, no healing, no growing period | `MassGap/FiniteCriterion.lean`, `su2_massGapStrong_of_finiteCriterion` |
 | The finite criterion can hold and can fail: `BlocksGood` is true for every group at tiny `β` (explicit, shrinking like `D⁻⁴`), and false for ℤ₂ at large `β` for every `R`, `δ`, `D` and every good set | nothing | `MassGap/FiniteReferee.lean`, `blocksGood_of_tiny`; `MassGap/FiniteRefereeControl.lean`, `not_blocksGood_Z2` |
 | The same for all connected simple groups | the finite criterion for simply connected groups, `LocalDecay` for the others | `MassGap/FiniteCriterion.lean`, `yangMillsMassGapStrong_of_finiteCriterion_or_localDecay` |
-| **Strong goal for SU(2), one open clause** | published; `GradedCondition` alone. No short-distance clause | `MassGap/UltraGraded.lean:165` |
+| **Strong goal for SU(2), one open clause** | published; `GradedCondition` alone. No short-distance clause (Superseded by `FiniteCriterion`; false if `LayerOrder` holds.) | `MassGap/UltraGraded.lean:165` |
 | **Strong goal for SU(2), improbable boundaries dropped** | published; `AveragedCondition`: the graded criterion only for boundaries in a set `G` whose complement has probability at most `e^(-θP)` on the torus, and bounded mean roughness | `MassGap/Averaged.lean:365` |
 | **Strong goal for SU(2), calm boundaries only** | published; `CoreCondition`: boxes contract and heal for *calm* boundary conditions (in every window the `n`-th largest plaquette action is at most about `(K log D / n + c log β)/β`). No probability and no mean roughness is assumed; rarity of the rest is proved (`MassGap/AveragedCoreSet.lean:54`) | `MassGap/AveragedCoreSetGap.lean:207` |
-| **Strong goal for SU(2), any unit of length** | published; `AnyUnit`: `AveragedCondition` for cells of some fixed number `ℓ` of units. Weaker than the clause for `ℓ = 1`, and the form most likely to be true | `MassGap/ScepticUnit.lean`, `su2_massGapStrong_of_anyUnit` |
+| **Strong goal for SU(2), any unit of length** | published; `AnyUnit`: `AveragedCondition` for cells of some fixed number `ℓ` of units. Weaker than the clause for `ℓ = 1`, and superseded by the finite criterion | `MassGap/ScepticUnit.lean`, `su2_massGapStrong_of_anyUnit` |
 | **Warning:** `GradedCondition` and `AveragedCondition` with `M ≤ B/(1-c₀)` are false | the hypothesis `LayerOrder`: boundary patterns that are typical cell by cell, up to a factor `10^13`, and steer too many cells. Expected if one unit of the family is much shorter than the correlation length; not proved | `MassGap/Sceptic.lean`, `not_gradedCondition_of_layerOrder`, `not_averagedTight_of_layerOrder` |
 | What a certified coarse box would have to deliver: a box certified up to `e^a`, an action error `r` on each of `n` sites and a dominated refinement `e^b` give the box test if `a + 2nr + b ≤ 0.058` | all three inputs are open; with known methods they are out of reach (`docs/tracks/CAP.md`) | `MassGap/Certificate.lean`, `dominated_of_certificate` |
 | Near independence of two slabs passes from a coarse field to a finer one, and the errors add. A bound for *typical* coarse fields is enough | abstract; not yet applied to the Wilson family | `MassGap/InfraredScales.lean:72`, `:151` |
@@ -134,14 +134,14 @@ OpenAI-YM-20261104, restated in our definitions.
 | The per-sector criterion (`GradedCoreCalm`) is false too | two unproved hypotheses, `Reglues` and `TwoWeights`, both expected. So `GradedCore`, `LabelledCore` and `CoreAnyUnit` are expected to be false for these groups | `MassGap/AveragedSectorGlue.lean`, `not_gradedCoreCalm` |
 | Strong goal, all connected simple groups, no unit of length | published, covers assumed; `FreeUnit` for simply connected groups; for the others `FluxAnyUnit` (**expected to be false**) or any other clause that gives the gap (`_of_method`) | `MassGap/AnyUnitAll.lean` |
 | Strong goal for SU(2), cells of any size | published; `FreeUnit`. No divisibility of the periods | `MassGap/AnyUnit.lean`, `su2_massGapStrong_of_freeUnit` |
-| Strong goal for one group, any number of flux sectors | published; `PairDecay`: the pair moments at two distances come exponentially close, to a limit that is not named. Weaker than `LocalDecay` | `MassGap/GradedDefectPhase.lean`, `withMassGap_of_pairDecay` |
-| Strong goal for a group with a `FluxCover` | published, with `PowerInsertions`; `LabelledCore`: the graded criterion in the sectors, and labels of slices (labels proved only for double covers) | `MassGap/GradedDefectCover.lean`, `massGapStrongFor_of_labelled` |
-| Strong goal for SU(N)/Z_N, every `N ≥ 2` | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for one published family. The cover is proved | `MassGap/FluxCoverSUSimple.lean:265` |
-| **Strong goal, all connected simple groups, graded clauses only** | published, with `PowerInsertions`; covers **assumed** for groups that are neither simply connected nor quotients of some SU(N) (`CoversAssumed`, classical); **open**: `GradedCondition` for simply connected groups, `GradedCore` and `CoreGrowth` for the others | `MassGap/GradedAll.lean`, `yangMillsMassGapStrong_of_graded` |
+| Strong goal for one group, any number of flux sectors | published; `PairDecay`: the pair moments at two distances come exponentially close, to a limit that is not named. Meant to be weaker than `LocalDecay`; that implication is not proved | `MassGap/GradedDefectPhase.lean`, `withMassGap_of_pairDecay` |
+| Strong goal for a group with a `FluxCover` | published, with `PowerInsertions`; `LabelledCore`: the graded criterion in the sectors, and labels of slices (labels proved only for double covers) (`LabelledCore` is expected to be false.) | `MassGap/GradedDefectCover.lean`, `massGapStrongFor_of_labelled` |
+| Strong goal for SU(N)/Z_N, every `N ≥ 2` | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for one published family. The cover is proved (`GradedCore` is expected to be false.) | `MassGap/FluxCoverSUSimple.lean:265` |
+| **Strong goal, all connected simple groups, graded clauses only** | published, with `PowerInsertions`; covers **assumed** for groups that are neither simply connected nor quotients of some SU(N) (`CoversAssumed`, classical); **open**: `GradedCondition` for simply connected groups, `GradedCore` and `CoreGrowth` for the others (`GradedCore` is expected to be false.) | `MassGap/GradedAll.lean`, `yangMillsMassGapStrong_of_graded` |
 | The same for one named published family per group | the covers and the open clauses for that family. The published theorem and `PowerInsertions` are used through the compiled proof | `translation/Translation/GradedAllWitness.lean` |
-| The same for the named published family | the cover; `GradedCore` and `CoreGrowth` for that family. The published theorem is used through its compiled proof | `translation/Translation/GradedWitness.lean` |
+| The same for the named published family | the cover; `GradedCore` and `CoreGrowth` for that family. The published theorem is used through its compiled proof (`GradedCore` is expected to be false.) | `translation/Translation/GradedWitness.lean` |
 | `LocalDecay` for one published family of a group doubly covered by SU(2) | published; `RuleGradedCore` (**false**, so vacuous; one criterion, no sectors), `CoreGrowth`, `PowerInsertions` | `MassGap/RefereeGraded.lean:490` |
-| Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
+| Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved (`CoreBox` is doubtful.) | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
 | Strong goal for SO(3) | `CoreBox`, `CoreSmooth`, `RuleReached` for one named family; the published theorem is used through its compiled proof | `translation/Translation/InsertionsWitness.lean:107` |
 | `LocalDecay` for one published family, any group | published; `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
 
@@ -189,7 +189,7 @@ Notes:
   contraction under every boundary, however improbable, and that a rough boundary can order the layer behind a face at weak
   coupling. This rests on a paper argument and a small simulation, not a proof. The implications stay proved, but their
   hypotheses may be impossible to meet. `ExcursionCondition` below is the repair.
-- `ExcursionCondition` asks for contraction only when a roughness `h` is at most `K`, and that roughness heals on average. `K` must be at least
+- Historical: `ExcursionCondition` asks for contraction only when a roughness `h` is at most `K`, and that roughness heals on average. `K` must be at least
   `healing R δ c₀ · B`, which grows like `R^48`. **It is open whether any `R` and `K` meet both demands for SU(2)**: a strong constant field on a face
   may still order the layer behind it. The referee found no refutation for every `h`, but the `h` first proposed probably
   fails (`MassGap/RefereeExcursion.md`), and some configuration below `K` always exists (`RefereeExcursion.lean:260`).
@@ -205,7 +205,7 @@ Notes:
   paper, its key identity in Lean, `MassGap/ClusterChain.lean:38`); for Wilson theories that is not decided. It holds at strong coupling (`MassGap/Excursion.lean:254`).
 - **The graded criterion alone suffices for one sector.** It makes two opposite time slices nearly independent in total variation, and that bounds the trace of the transfer
   operator by its top eigenvalue. So `SlabGrowth`, `SmoothInBoxes` and `HalfDefect` are no longer needed for SU(2). `GradedCondition` is still **open**, and it contains the
-  long-distance problem (`MassGap/Ultra.md`, section 6).
+  long-distance problem (`MassGap/Ultra.md`, section 6). It is false if `LayerOrder` holds; the current clause is `FiniteCriterion`.
 - `AveragedCondition` is weaker than `GradedCondition` (`MassGap/Averaged.lean:379`). It is enough that the excluded boundaries become improbable as the spacing tends to zero, at
   any speed (`:373`). So patterns at the lattice scale can be excluded; strong fields at a fixed physical scale cannot. Healing cannot be replaced by a bound on the mean roughness:
   counterexample in Lean (`MassGap/AveragedModel.lean:212`). **Open.**
@@ -245,6 +245,8 @@ Notes:
 
 ## 3. Open
 
+- **The two clauses the main theorem now rests on:** `FiniteCriterion` (`MassGap/FiniteCriterion.lean`), for every simply connected simple group, and `PairDecay`
+  (`MassGap/GradedDefectPhase.lean`), for the other connected simple groups. Both contain the long-distance problem. One page on them: `docs/STATUS.md`.
 - T2 and T3 for SU(2), and the seed at any `β > 11/20` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).

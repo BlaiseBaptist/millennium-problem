@@ -637,3 +637,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **AS: the whole goal in one theorem with clauses that may be true** (`MassGap/FiniteAll.lean:27`, `:38`; named families in `translation/Translation/FiniteAllWitness.lean`, compiled and replayed on littlearch):
   `FiniteCriterion` for simply connected groups, `PairDecay` for the others. No assumed covers. `LocalDecay` does not give `PairDecay` directly, since the good spacings may differ at two distances.
 - Track ST (Sonnet 5.6, low): a one-page status report, `docs/STATUS.md`, and a list of outdated lines in RESULTS.md.
+
+- The assembled theorem is landed (`105893f` on `yang-mills-continuum`, `./check.sh` ok; the main theorem is still open).
+- **ST: status page** `docs/STATUS.md`, read by me. Its list of outdated lines in RESULTS.md is applied: the two current clauses now come first under "Open", and clauses expected to be false are marked.
+- Track PD (Opus 5.6) takes the slot: second reading and negative control for `PairDecay`, the clause the non-simply-connected groups rest on. It has had neither.
+- Running: DP, AV, CP, SK, RF, UB, PD (all Opus 5.6).
