@@ -593,3 +593,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - Warning for CP: its test is close to that limit. Its result counts only if U(1) at weak coupling fails the same test.
 - Track CAP (Opus 5.6, high): the only known way to use the missing fact is a finite certified computation through the crossover. Find the cheapest complete chain, cost it, test the weakest link.
 - Running: AF, UV, DP, AV, CP, SK, CAP (all Opus 5.6).
+
+- **UV: the finite criterion works** (`MassGap/FiniteCriterion.lean`, `Finite.md`). SU(2) follows from contraction of blocks between typical boundaries on **one** torus of fixed physical size, uniformly in the spacing.
+  Exceptional boundaries may have a fixed probability per block, about 10^-22. The cell size is free, so the sceptic's short-unit problem and the divisibility of periods do not arise. Jointly improbable layers may be
+  excluded, since the good set is any event of the torus. **This is now the main form of the clause. Open.**
+- Track RF (Opus 5.6, medium): second reader of this criterion: quantifiers, non-vacuity at strong coupling, a negative control, the massive free field with constants.
+- Running: AF, DP, AV, CP, SK, CAP, RF (all Opus 5.6).
