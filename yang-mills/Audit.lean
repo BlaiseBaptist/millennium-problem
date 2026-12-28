@@ -30,6 +30,11 @@ import MassGap
 #print axioms YangMills.Ultra.localDecay_of_periodGap
 #print axioms YangMills.Ultra.localDecay_of_graded_only
 #print axioms YangMills.Ultra.su2_massGapStrong_of_graded_only
+#print axioms YangMills.LocalBox.Roughness.rough_flat
+#print axioms YangMills.LocalBox.Roughness.rough_wall
+#print axioms YangMills.LocalBox.Roughness.gradedCondition_of_rough
+#print axioms YangMills.LocalBox.Roughness.ruleGradedCore_of_rough
+#print axioms YangMills.LocalBox.Roughness.su2_massGapStrong_of_rough
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs

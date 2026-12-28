@@ -141,4 +141,7 @@ import MassGap.UltraAffinity
 import MassGap.UltraThermal
 import MassGap.UltraClustering
 import MassGap.UltraGraded
+import MassGap.RoughCore
+import MassGap.RoughSeen
+import MassGap.Rough
 import MassGap.Main
