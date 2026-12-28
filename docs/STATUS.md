@@ -123,6 +123,7 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- Four new infrared tracks, all long shots, each stops at its first fatal kill test: **WG** (search for a witness of the gap and read off its form), **CL** (assume the clause fails, take a limit at large scale, look for a contradiction),
-  **SI** (computer search for an inequality that separates pure SU(2) from the theories that must fail), **FR** (new mechanisms written down before reading our list of dead ones).
+- Seven new infrared tracks, all long shots, each stops at its first fatal kill test: **WG** (search for a witness of the gap and read off its form), **CL** (assume the clause fails, take a limit at large scale, look for a contradiction),
+  **SI** (computer search for an inequality that separates pure SU(2) from the theories that must fail), **FR** (new mechanisms written down before reading our list of dead ones),
+  **FH** (from the Higgs phase with a doublet to the pure theory), **T3D** (rehearsal in three dimensions), **HM** (gap proofs from quantum many-body theory).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). There is no surviving idea for the infrared clause yet.
