@@ -23,10 +23,10 @@ T3 does not give T2.
 "No hypothesis" means Lean reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 **The main lattice result**
-- For SU(2) and `0 ≤ β ≤ 2/5`, one `m > 0` is a gap of the transfer operator on every periodic slice
-  `(ℤ/n)³`: `TrackSC/Seed.lean:91` (first for `β < 1/3`: `TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in
+- For SU(2) and `0 ≤ β ≤ 9/20`, one `m > 0` is a gap of the transfer operator on every periodic slice
+  `(ℤ/n)³`: `TrackSD/Seed.lean:91` (before: `β ≤ 2/5`, `TrackSC/Seed.lean:91`, and `β < 1/3`, `TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in
   `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
-- The seed behind it: `TrackSC/Seed.lean:72` (before: `TrackCA/Seed.lean:51`). For every gauge group, `β < artanh(1/12) ≈ 0.0835`:
+- The seed behind it: `TrackSD/Seed.lean:74` (before: `TrackSC/Seed.lean:72`, `TrackCA/Seed.lean:51`). For every gauge group, `β < artanh(1/12) ≈ 0.0835`:
   `TrackC/StrongCoupling.lean:69`.
 - Its partition function is the usual SU(2) one: `TrackBJ/Match.lean:83`.
 
@@ -121,7 +121,7 @@ Notes:
 
 ## 3. Open
 
-- T2 and T3 for SU(2), and the seed at any `β > 2/5` in this project.
+- T2 and T3 for SU(2), and the seed at any `β > 9/20` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
 - `StepLoss` (`TrackOS/Loss.lean:23`). Indirect numerics indicate that `OneStep` is **false** at `L₀ = 8`, `δ = 0.02`,
@@ -145,14 +145,14 @@ coupling may drift with the volume (`MassGap/GoalStrongSanity.lean:97`), and onl
 
 ## 4. Priority and credit
 
-**No priority is claimed for the range `β ≤ 2/5`.** Outside preprints claim more for SU(2): `β ≤ 0.8123`
+**No priority is claimed for the range `β ≤ 9/20`.** Outside preprints claim more for SU(2): `β ≤ 0.8123`
 and `0.419` (Rajabu), `0.6725` (Yan), `0.6246` (da Silva Junior), `0.56` (Kang). We have not checked them.
 Links and status: `docs/tracks/CA.md`.
 
 - One-box purity theorem: SYLforge.
 - Lean transfer operator, Dobrushin comparison, purity proof and the vendored files in `vendor/seed-bridge`:
   José Cláudio da Silva Junior (MIT).
-- The constant `1/4` behind both ranges, the idea of integrating out a quarter of the links (behind `2/5`), and the flow through the ball: H. T. Rajabu. The proof here differs.
+- The constant `1/4` behind all three ranges, the idea of integrating out a quarter of the links (behind `2/5`), and the flow through the ball: H. T. Rajabu. The proof here differs.
 - Continuum definitions, and the existence theorem used as a hypothesis: the OpenAI construction (Apache-2.0).
 - Step scaling: Lüscher, Weisz and Wolff. Flux criterion: 't Hooft. Decimation: Migdal, Kadanoff, Tomboulis.
 - Others are credited in `docs/tracks/`.
