@@ -216,3 +216,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **SF finished (97 declarations): `SharpFlow` is proved** for every A > 4 (`TrackSF/Flow.lean:136`); on paper 4 is
   optimal. T3 now follows from `OneStep` and `TwoSpacing` alone (`TrackSF/Flow.lean:156`). Both are open.
 - Slot refilled: TS (Opus 5.6, high) examines, weakens or refutes `TwoSpacing`.
+
+- VD finished (215 declarations): `CouplingMatch` and `VacuumDifference` follow from one-step locality on two tori
+  (`MassGap/Winding.lean`), which the source does not prove. Track WL (Opus 5.6, high) tests the first case.
+- SG finished (10): the present goal follows from the published theorem and the open lattice hypotheses
+  (`MassGap/StrongAssembly.lean`); translation tested on bigarch.
+- RW (Sonnet 5.6, low) updated `docs/RESULTS.md`.
+- Running: BD, OS, NB, SC, TS, CC, WL (all Opus 5.6).

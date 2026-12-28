@@ -1,20 +1,22 @@
 # What is proved, what is conditional, what is open
 
 As of 2026-12-28. **The mass gap is not proved**, neither on the lattice at all couplings nor in the
-continuum.
+continuum. The goal is now `YangMillsMassGapStrong` (`MassGap/GoalStrong.lean:105`): every property of the
+published existence theorem, and a mass gap in the selected phase. It implies the former goal
+`YangMillsMassGap` (`GoalStrong.lean:169`).
 
-Paths `Track…` are under `YangMills/`. Paths `MassGap/…` are under
-`/Users/blaise/.t3/worktrees/millennium-problem/ym-cloud/yang-mills/`, where `Main.lean:7` still has a
-deliberate `sorry` for the final goal. Coupling: `β = 4/g²`, action `β Σ_p (1 - ½ Re tr U_p)`. "Strong
+Paths `Track…` are under `YangMills/`. Paths `MassGap/…` and `translation/…` are under
+`/Users/blaise/.t3/worktrees/millennium-problem/ym-cloud/yang-mills/`, where `MassGap/Main.lean:10` still
+has a deliberate `sorry` for the goal. Coupling: `β = 4/g²`, action `β Σ_p (1 - ½ Re tr U_p)`. "Strong
 coupling" is small `β`; the continuum limit is `β → ∞`.
 
 The **defect** is `D(β,L) = 2 log Z(L × (2L)³) - log Z((2L)⁴)`. A **seed** is `D(β,L) ≤ 0.058` at one
 `L ≥ 256` (`Target.lean:30`).
 
 - **T2**: a seed at every `β ≥ 0` for SU(2) (`Target.lean:38`).
-- **T3**: for large `β`, a seed at a length bounded in physical units (`Target.lean:48`).
+- **T3**: for large `β`, a seed at a length bounded in physical units (`Target.lean:47`).
 
-T3 speaks only of large `β`, so it does not give T2.
+T3 does not give T2.
 
 ## 1. Proved with no hypothesis
 
@@ -23,77 +25,99 @@ T3 speaks only of large `β`, so it does not give T2.
 **The main lattice result**
 - For SU(2) and `0 ≤ β < 1/3`, one `m > 0` is a gap of the transfer operator on every periodic slice
   `(ℤ/n)³`: `TrackBJ/Match.lean:209`. All definitions in the statement are written from Mathlib in
-  `TrackBJ/Defs.lean`. No value of `m` is given. The lattice spacing is fixed; no infinite-volume or
-  continuum limit is taken.
+  `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
 - The seed behind it: `TrackCA/Seed.lean:51`. For every gauge group, `β < artanh(1/12) ≈ 0.0835`:
   `TrackC/StrongCoupling.lean:69`.
-- The vendored partition function is the usual SU(2) one: `TrackBJ/Match.lean:83`.
+- Its partition function is the usual SU(2) one: `TrackBJ/Match.lean:83`.
 
-**From one box to all volumes, every gauge group, every `β ≥ 0`** (the seed is a hypothesis)
-- A seed at `L` makes the defect decay exponentially at larger scales: `TrackA/Purity.lean:58`.
-- It gives the gap `1/(200 L)` for `n ≥ 2200 L`, and one positive gap for all `n`:
-  `TrackA/Gap.lean:131`, `:161`.
+**The seed and the gap, every gauge group, `β ≥ 0`** (equivalences; neither side is proved in general)
+- A seed exists iff there is one gap on all slices and `SubUV`, a sublinear bound on the hypercube
+  defect: `TrackCV/Seed.lean:177`. T3 iff `ScalingGap` and `ScalingUV`: `:284`.
+- A seed exists iff there is one gap on all slices and `VacAdd`, no finite-size part in the vacuum energy
+  per volume: `TrackGU/Main.lean:211`. T3 iff `ScalingGap`, `ScalingVac` and `UVOne`: `:389`.
+  Whether the gap implies `VacAdd` is not decided.
 
 **Limits on possible proofs**
 - At fixed `L ≥ 2` the SU(2) defect tends to infinity with `β`, so `L` must grow: `TrackE/SU2.lean:129`.
 - ℤ₂ has no seed at any `L` for `β ≥ 1`: `TrackBF/Seed.lean:244`. So T2 is false for general groups
   (`TrackBF/Control.lean:26`), and a proof must use a property that ℤ₂ lacks.
 - The structural facts collected in `WilsonLike` do not imply T2, nor T3 from T2: `TrackJ/Main.lean:20`, `:31`.
+- Curvature route: for `β ≥ 27/2` no Poincaré constant serves all tori and all frozen links:
+  `TrackPF/Conditional.lean:351`. The extension to the plain heat flow is a paper argument.
+- Vortex route: at a fixed box a twist separates SU(2) from abelian groups with `-1`:
+  `TrackFA/Separation.lean:253`. The bounds have an error `C L⁴ (1 + log β)` (`:237`, `:242`), **not uniform
+  in the volume**, so they say nothing about the seed. That no uniform bound follows is a paper judgement.
 
 **Other**
 - Large plaquettes are exponentially rare for `β ≥ 1` on even tori: `TrackBI/LargeField.lean:120`.
 - `D ≤ C L³ + 36 L² log β` for SU(2), `β ≥ 1`: `TrackBI/Defect.lean:135`. Far from what T3 needs.
-- In the hierarchical model, not the real theory, SU(2) reaches strong coupling in a number of steps
-  linear in `β`, and U(1) does not: `TrackBE/Linear.lean:104`, `TrackBE/Slow.lean:242`.
+- In the hierarchical (decimation) model, not the real theory, SU(2) reaches strong coupling in a number of
+  steps linear in `β`, and U(1) does not: `TrackBE/Linear.lean:104`, `TrackBE/Slow.lean:242`.
+- There `SharpFlow A ε L₀` holds for every `A > 4`, `ε > 0` and box `L₀`: `TrackSF/Flow.lean:136`. That 4 is
+  optimal is a paper computation with numerics.
 
 **Continuum side**
-- If a box of fixed physical size passes along a Wilson family with `ConstructionLaws`, the continuum
-  theory has a mass gap: `boxTransferWithLaws` in `MassGap/AssemblyAll.lean`. The passing box is a
-  hypothesis.
-- Euclidean correlations are matrix elements of `exp(-sH)`: `MassGap/SpectrumM.lean:293`. It was an
-  assumption in `TransferMain.lean` and is now a theorem.
+- The step from a passing lattice box to a continuum gap, `BoxTransferWithLaws`:
+  `MassGap/AssemblyAll.lean:17`. The passing box is its hypothesis, and it is open.
+- Euclidean correlations are matrix elements of `exp(-sH)`: `MassGap/SpectrumM.lean:293`.
 - The box test there is `D ≤ 0.058` here: `MassGap/AssemblySU2.lean:45`.
+- The published statement implies our restatements of it: `translation/Translation/Basic.lean:182`,
+  `Full.lean:254`. The published proof is still being built and is **not verified by us**.
 
 ## 2. Conditional
 
-Each line is a proved implication. The hypotheses are not proved.
+Each line is a proved implication. The hypotheses are not proved. "Published" is the existence theorem of
+OpenAI-YM-20261104, restated in our definitions.
 
 | Conclusion | Hypotheses | Where |
 |---|---|---|
+| Exponential decay of the defect; gap `1/(200 L)` for `n ≥ 2200 L`; one gap for all `n` (any group, `β ≥ 0`) | a seed at `L` | `TrackA/Purity.lean:58`, `TrackA/Gap.lean:131`, `:161` |
 | Gap uniform in volume at every `β` | T2 | `TrackA/Gap.lean:185` |
 | Gap at least `c / twoLoopLength β` on large slices | T3 | `TrackA/Gap.lean:192` |
-| T3 | `UV` (the defect falls to some bound `U` by the physical scale) and `Descent` (from `U`, the seed is boundedly many doublings away) | `TrackBH/Ladder.lean:135` |
-| T2 | `TwistOnset` and `NeutralGap` | `TrackBF/VortexDouble.lean:240` |
+| T3 | `UV` and `Descent` | `TrackBH/Ladder.lean:135` |
+| T3 | `TwoSpacing`, and one box at one coupling with defect plus error `≤ 0.0385` | `TrackME/Reference.lean:47` |
+| T3 | `OneStep δ L₀ A` and `TwoSpacing C α b K`, with `δ ≤ 0.02`, `L₀ ≥ 8`, `C ≥ 0`, `K, b > 0`, `A > 4`, `A log 2 < (1+α/4) c₀`, `c₀ = 3π²/11` | `TrackSF/Flow.lean:156` |
+| T2 | `TwistOnset` and `NeutralGap`, with small enough constants | `TrackBF/VortexDouble.lean:240` |
 | T2 | complex zeros of `Z` stay away from each real interval | `TrackY/Propagation.lean:174` |
 | T2 | a comparison with the decimation model | `TrackF/Comparison.lean:201` |
 | T3 | a reference box, and closeness of blocked densities | `TrackG/Reduction.lean:127` |
 | `UV` | `SplitH2`, about the averaging kernel | `TrackBI/UV.lean:86` |
-| The continuum construction, without a gap | the published existence theorem, restated | `MassGap/Existence.lean:507` |
-| Existence and mass gap for SU(2), in the form of `Goal.lean` | the published existence theorem, and `SeedAlongCouplings` for its families | `MassGap/AssemblySU2.lean:280` |
-| The same | the published theorem, T3, and calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
-| The full goal, all connected simple groups | the published theorem; `SeedAlongCouplings` for simply connected groups; the lattice gap itself for the others | `yangMillsMassGap_of_seed` in `MassGap/AssemblyAll.lean` |
-| `SeedAlongCouplings` | `UVAlong` and descent along the same couplings; the published source does not contain `UVAlong` as it stands (`MassGap/UVAlong.md`) | `seedAlongCouplings_of_uv_descent` in `MassGap/UVAlong.lean` |
+| **Strong goal**, all connected simple groups | published; `SeedAlongCouplings` for simply connected groups; `LocalDecay` for the others | `MassGap/StrongAssembly.lean:79` |
+| The same | published; `LocalDecay` for every group | `MassGap/StrongAssembly.lean:69` |
+| Strong goal for SU(2) | published; `SeedAlongCouplings` | `MassGap/StrongAssembly.lean:102` |
+| Former goal for SU(2) | published; T3; calibration of its couplings | `MassGap/AssemblySU2.lean:296` |
+| Former goal for SU(2), one reference box | published; `Carries R 0 e`; the box inequality `su2Cube r R + e ≤ 0.058`, `r` the published coupling at unit spacing | `MassGap/ReferenceSU2.lean:45` |
+| The continuum construction, without a gap | published | `MassGap/Existence.lean:507` |
+| `SeedAlongCouplings` | `UVAlong`, and descent along the same couplings | `MassGap/UVAlong.lean:138` |
 
 Notes:
-- The published existence theorem (OpenAI-YM-20261104) is a hypothesis. We have not built or checked it.
+- `translation/Translation/Strong.lean:56`: the same reduction from the published statement itself.
+- `LocalDecay` (correlations of the lattice fields decay at a positive physical rate) replaces a gap of the
+  whole transfer operator, `PhysicalGap`, which is **expected to be false** for groups like SO(3) because of
+  magnetic flux sectors. This is a physical argument; Lean proves only that a flux-splitting hypothesis
+  refutes `PhysicalGap` (`MassGap/OtherGroupsFlux.lean:91`). So `yangMillsMassGap_of_seed`
+  (`MassGap/AssemblyAll.lean:30`) should not be used for those groups.
+- One reference box is enough given `Carries`, but it would be astronomically large. On a reading of the
+  published source (a paper estimate, `MassGap/Reference.md`), `r ≥ 9·10⁵`, and a box of 1.3 fm has about
+  `10^(10⁶)` sites on a side.
 - `PlaquetteBound` (`TrackZ/Plaquette.lean:63`) is not progress towards T2: it is equivalent to T2
   (`TrackBD/Main.lean:128`).
 
 ## 3. Open
 
 - T2 and T3 for SU(2), and the seed at any `β ≥ 1/3` in this project.
+- `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `UV`, `Descent` (`TrackBH/Ladder.lean:40`, `:35`), `TwistOnset`, `NeutralGap`
   (`TrackBF/VortexDouble.lean:174`, `:178`), `SplitH2` (`TrackBI/UV.lean:53`).
 - `SeedAlongCouplings` (`MassGap/AssemblyGap.lean:77`): boxes of bounded physical size pass at the
-  construction's own couplings. This is the lattice problem that remains for SU(2).
+  construction's own couplings. No method is known.
+- `LocalDecay` (`MassGap/OtherGroups.lean:137`).
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
-- Groups that are not simply connected (`MassGap/Goal.lean:60`), and the box test for other simple groups.
-- The final goal itself (`MassGap/Goal.lean:31`).
+- The goal itself (`MassGap/GoalStrong.lean:105`).
 
-The formal goal is weaker than Jaffe and Witten's text (`MassGap/Review.md`). The fields need not be all
-local gauge-invariant ones, the trace field is not tied to `Tr F²`, the slope of the coupling is free
-(`MassGap/ReviewTrivial.lean:36`), and there is no stress tensor.
+The goal still differs from Jaffe and Witten's text (`MassGap/GoalStrong.md`, section D), for example: the
+coupling may drift with the volume (`MassGap/GoalStrongSanity.lean:97`), and only one phase needs a gap.
 
 ## 4. Priority and credit
 
@@ -112,7 +136,10 @@ Links and status: `docs/tracks/CA.md`.
 ## 5. How this was checked
 
 - On 2026-12-28 `scripts/audit` passed for TrackBJ (79 declarations), TrackCA (141), TrackA (52) and
-  TrackBD (134). For other tracks this file relies on the audits recorded in `docs/PLAN.md`.
-- On the continuum side the axioms of the theorems cited from `TransferMain`, `SpectrumM`, `Existence:507`,
-  `Existence:656`, `AssemblySU2` and `Goal:84` were printed again: only the three standard ones.
-- Tracks BB, BC and BG are partial and unaudited, and nothing here uses them.
+  TrackBD (134). For PF, CV, GU, ME, FA and SF this file relies on `docs/PLAN.md` and the track notes.
+- On the continuum side, `docs/PLAN.md` records audits of the transfer, spectrum, assembly, existence and
+  strong-goal files. The reference-box (95 declarations), `SO(3)` (34), `StrongAssembly` (10) and `Winding`
+  (215) files passed the same audit. The translation was built and its axioms printed on another machine
+  by the script in `translation/`, against the published statement with its proof left out.
+- The cited statements were reread for this update. Nothing was built.
+- Tracks BB, BC, BG, OS, SC and TS are partial or in progress, and nothing here uses them.
