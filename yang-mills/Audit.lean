@@ -46,4 +46,8 @@ import MassGap
 #print axioms YangMills.su2_massGapStrong_of_stepLossAlong
 #print axioms YangMills.su2_massGapStrong_of_stepLoss_three
 #print axioms YangMills.su2_massGapStrong_of_tunedLossAlong
+#print axioms YangMills.LocalBox.localDecay_of_boxCriterion
+#print axioms YangMills.LocalBox.localDecay_of_box
+#print axioms YangMills.LocalBox.yangMillsMassGapStrong_of_boxCriterion
+#print axioms YangMills.LocalBox.yangMillsMassGapStrong_of_seed_or_boxCriterion
 #print axioms YangMills.existenceAndMassGap

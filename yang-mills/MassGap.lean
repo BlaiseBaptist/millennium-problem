@@ -76,4 +76,10 @@ import MassGap.TunedAlongGroups
 import MassGap.StepLoss
 import MassGap.StepLossTuned
 import MassGap.RefereeTuned
+import MassGap.LocalBoxCone
+import MassGap.LocalBoxHeat
+import MassGap.LocalBoxInfluence
+import MassGap.LocalBoxTorus
+import MassGap.LocalBoxWord
+import MassGap.LocalBox
 import MassGap.Main
