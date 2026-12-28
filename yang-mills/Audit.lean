@@ -215,6 +215,11 @@ import MassGap
 #print axioms YangMills.BridgeSigned.class_of_good
 #print axioms YangMills.BridgeSigned.good_subset_sameMag
 #print axioms YangMills.FluxRare.Signed.powerRare_sameMag
+#print axioms YangMills.PeterWeyl.exists_unitary_ne_one
+#print axioms YangMills.PeterWeyl.exists_injective
+#print axioms YangMills.PeterWeyl.ofClosed
+#print axioms YangMills.PeterWeyl.exists_gaugeGroup
+#print axioms YangMills.PeterWeyl.textbookCover_of_cover
 #print axioms YangMills.existenceAndMassGap_of_inputs
 #print axioms YangMills.WilsonFamily.physicalGap_of_passes
 #print axioms YangMills.yangMillsMassGap_of_inputs
