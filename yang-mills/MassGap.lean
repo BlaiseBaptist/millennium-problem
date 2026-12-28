@@ -93,4 +93,9 @@ import MassGap.FluxSectorsLarge
 import MassGap.FluxSectorsClean
 import MassGap.FluxSectorsRare
 import MassGap.RefereeBox
+import MassGap.ExcursionPair
+import MassGap.ExcursionCore
+import MassGap.ExcursionRelax
+import MassGap.ExcursionTorus
+import MassGap.Excursion
 import MassGap.Main
