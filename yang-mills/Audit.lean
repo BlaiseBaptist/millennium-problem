@@ -33,4 +33,7 @@ import MassGap
 #print axioms YangMills.yangMillsMassGap_of_seed_or_localDecay
 #print axioms YangMills.not_physicalGap_of_fluxSplitting
 #print axioms YangMills.su2_massGap_of_oneBox
+#print axioms YangMills.YangMillsMassGapStrong.weaken
+#print axioms YangMills.yangMillsMassGapStrong_of_inputs
+#print axioms YangMills.UpstreamFullExistence.partial
 #print axioms YangMills.existenceAndMassGap

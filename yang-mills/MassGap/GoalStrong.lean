@@ -1,8 +1,9 @@
 import MassGap.GoalStrongLaws
 
-/-! # Proposed stronger goal
+/-! # The goal
 
-A PROPOSAL, not the approved goal. The approved goal is `YangMillsMassGap` (`Goal.lean`).
+Approved by Blaise on 2026-12-28 as the project's goal. It replaces `YangMillsMassGap`
+(`Goal.lean`), called "the approved goal" below, and implies it.
 Nothing here is proved about Yang–Mills theory: `YangMillsMassGapStrong` is a statement, and
 the mass gap is not proved. See `GoalStrong.md` for the comparison with `Review.md`.
 
@@ -86,7 +87,7 @@ A statement. Its proof upstream was not built or checked here. -/
 def UpstreamFullExistence : Prop := ∀ g : GaugeGroup, g.IsSimple →
   ∃ (B : Strong.Maxwell.Reference g) (C : WilsonFamily g), Strong.Realizes B C
 
-/-- **THE PROPOSED GOAL.** For every connected compact group with simple nonabelian Lie algebra
+/-- **THE GOAL.** For every connected compact group with simple nonabelian Lie algebra
 there are a free reference theory and a Wilson family, with one trajectory of couplings and one
 set of lattice fields, such that every sequence of volumes has a refinement with a continuum
 limit that has every property of the published existence theorem, and whose selected theory has

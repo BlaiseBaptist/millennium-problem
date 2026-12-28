@@ -1,3 +1,7 @@
+> **Adopted.** Blaise approved this goal on 2026-12-28, after the published statement was proved to
+> imply `UpstreamFullExistence` (`translation/`). The coupling's possible drift with the volume is left as
+> it is, because removing it would go beyond the published theorem.
+
 # Proposal: a stronger goal, `YangMillsMassGapStrong` (2026-12-28)
 
 A proposal for Blaise to accept or reject. The approved goal is still `YangMillsMassGap`

@@ -18,19 +18,26 @@ theorem depends on `sorry`.
 For every connected compact matrix group with simple nonabelian Lie algebra, there is a
 scaling limit of 4D Wilson lattice gauge theory that satisfies the Wightman axioms in every
 phase, and whose selected phase has a mass gap: no energy spectrum in `(0, Δ)` for some
-`Δ > 0`, with a finite supremum of such `Δ`. See [Goal.lean](MassGap/Goal.lean) and
-[Gap.lean](MassGap/Gap.lean).
+`Δ > 0`, with a finite supremum of such `Δ`. The limit must also have every other property of the
+published existence theorem: a stress tensor with its Ward identities, the one-loop running of the
+coupling, and short-distance agreement with free Maxwell fields, which fixes the field content. See
+[GoalStrong.lean](MassGap/GoalStrong.lean) and [Gap.lean](MassGap/Gap.lean).
+
+This goal, `YangMillsMassGapStrong`, was approved by Blaise on 2026-12-28. It implies the second of the
+two earlier versions below. [GoalStrong.md](MassGap/GoalStrong.md) compares it with the Jaffe–Witten problem text and lists
+what still differs.
 
 The first version of the goal, `ExistenceAndMassGap`, was the published existence statement
 plus the gap clause. [Sanity.lean](MassGap/Sanity.lean) shows that a theory unrelated to the
-lattice could satisfy it, and that it included groups such as `SU(2) × {1, -1}`. The repaired
-goal was approved by Blaise on 2026-12-28. [GoalSanity.lean](MassGap/GoalSanity.lean) checks
+lattice could satisfy it, and that it included groups such as `SU(2) × {1, -1}`. The second,
+`YangMillsMassGap` ([Goal.lean](MassGap/Goal.lean)), repaired that. [GoalSanity.lean](MassGap/GoalSanity.lean) checks
 that this counterexample is blocked; it does not prove that no other defect remains.
 
 ## What is left
 
 `yangMillsMassGap_of_seed_or_localDecay` ([OtherGroups.lean](MassGap/OtherGroups.lean)) proves
-the goal from three hypotheses. None is proved here.
+the second goal from three hypotheses. None is proved here. For the present goal the reduction is
+`yangMillsMassGapStrong_of_inputs`; the version with the hypotheses below is in progress.
 
 | Hypothesis | What it says | State |
 |---|---|---|
@@ -49,8 +56,8 @@ The step from the lattice to the continuum, `BoxTransferWithLaws`, is proved
 (`boxTransferWithLaws` in [AssemblyAll.lean](MassGap/AssemblyAll.lean)): its lattice half
 is in the `Transfer*` files, and its field-theory half in the `Spectrum*` files.
 
-[Review.md](MassGap/Review.md) lists ways in which the goal is still weaker than the
-Jaffe–Witten problem text.
+[Review.md](MassGap/Review.md) lists the ways in which the second goal was weaker than the
+Jaffe–Witten problem text; the present goal fixes most of them.
 
 This route is one option. Any proof of the goal counts.
 

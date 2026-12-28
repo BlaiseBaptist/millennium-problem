@@ -56,4 +56,8 @@ import MassGap.OtherGroupsFlux
 import MassGap.Reference
 import MassGap.ReferenceSU2
 import MassGap.ReferenceSource
+import MassGap.GoalStrongFree
+import MassGap.GoalStrongLaws
+import MassGap.GoalStrong
+import MassGap.GoalStrongSanity
 import MassGap.Main
