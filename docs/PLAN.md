@@ -546,3 +546,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **RH: the roughness is now one explicit function** (`MassGap/RoughCore.lean`, `Roughness.md`). SU(2) follows from two inequalities about it, `Contracts` and `HealsUp` (`MassGap/Rough.lean`), and
   nothing else beside the published theorem. A subtracted threshold cannot work: a seam lifts fields just below it by about log D, so the threshold must divide. This also rules out "action minus thermal mean".
   Both inequalities are open. The most likely failure is a pattern at fixed physical scale, such as the abelian layer (AF is simulating it).
+- Track CP (Opus 5.6, medium): first direct simulation of the contraction clause: couple two copies with different typical boundaries and count the cells that disagree.
+- Running: AF, FX, UV, DP, AV, UB, CP (all Opus 5.6).
