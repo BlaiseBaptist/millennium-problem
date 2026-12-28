@@ -814,4 +814,8 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   and (U) is far from proved there; no certified method comes near. The decimation steps are not needed for it.
 - **QG finished: dead.** SU(2) at a root of unity has a gap at both ends, but the braiding adds a θ term, and the ends are different phases (paper). Rule: a gap at both ends of a path means nothing unless both ends respond alike to 't Hooft flux.
 - New tracks (Opus, high): **VC** the ultraviolet half (U), or a way around the vacuum constant through blocked fields; **SP** the step inequality one direction at a time, and as a statement about the purity of the slice state.
+- **OL, interim: the best lift separates pure SU(2) from the Higgs theory** (computed, criteria fixed first). Its cost for the slow curl on smeared links falls with N for SU(2) (0.81, 0.64, 0.55, 0.46 at N = 4, 6, 8, 12, β = 2.6) and grows for the Higgs theory (1.25, 1.49, 2.05, 3.69). Not yet a lead: on bare links with local frames it may stay bounded in both, no explicit lift is good
+  enough, and it concerns flux only.
+- **LC: a weaker clause for SU(2) exists that does not ask for confinement** (`MassGap/LocalClause.md`; statements read by me): the box test for the periodic torus **or** for the normalized sum over all centre twists. Proved: if the twisted sum passes, each electric sector has one light state on all larger boxes (`electric_light_of_box`), and pair moments then settle sector by
+  sector (`sector_settle`). Missing: three pieces of lattice structure, no gap hidden in them [paper]. LC is resumed to prove them. Dead: tests that allow `m` unnamed light states (`log_clause_massless`, Lean). The infrared problem is unchanged.
 

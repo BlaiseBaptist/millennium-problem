@@ -142,5 +142,5 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - On the step inequality: **VL** (weak coupling, boxes up to a power of β), **SP** (a proof one direction at a time, or through the purity of the slice state), **NM** (attempt to refute it on larger boxes).
-- Others: **LC** (a clause that asks only for a local gap), **MM** (extend the proved range `β ≤ 11/20`), **VC** (the ultraviolet statement behind the finite check), **OL** (best lift, runs going).
+- Others: **LC** (a clause for SU(2) that does not ask for confinement: main step proved, three structural pieces missing, `MassGap/LocalClause.md`), **MM** (extend the proved range `β ≤ 11/20`), **VC** (the ultraviolet statement behind the finite check), **OL** (best lift: its cost separates pure SU(2) from the Higgs theory in simulations; flux only, last tests running).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
