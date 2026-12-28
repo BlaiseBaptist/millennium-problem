@@ -345,3 +345,10 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - NB, interim: **b = 3 holds at all six crossover steps on 24⁴ against 8⁴ too.** Tightest step -0.203(8) at κ = 2.25, down from about -0.28
   on the smaller box, so part of the margin is lattice error; 30⁴ is running there.
 - Running: NB, WC, TN, CO, BK, SL, FX (all Opus 5.6).
+
+- **CO finished: `copy` is proved** (14 files, 3,820 lines, checked against the compiled source and replayed), for every polymer type and
+  every coarse field, on a torus and its covers, given matching inputs. Left for `cost_local`: 750 to 1,600 lines (a guess).
+- **Correction:** the route does not give `Carries R 0 e`. The comparison holds only from a non-explicit spacing on, so it would reduce the
+  SU(2) goal to "the box passes at some physical size in the continuum limit", not to one explicit box. `step_local` must be restated,
+  since the source chooses its step data separately for each period. SL settles the restatement first; no long proof of it until then.
+- CO continues with `cost_local`.

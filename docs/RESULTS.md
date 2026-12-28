@@ -114,6 +114,9 @@ Notes:
   magnetic flux sectors. This is a physical argument; Lean proves only that a flux-splitting hypothesis
   refutes `PhysicalGap` (`MassGap/OtherGroupsFlux.lean:91`). So `yangMillsMassGap_of_seed`
   (`MassGap/AssemblyAll.lean:30`) should not be used for those groups.
+- The comparison of spacings (track CO): the exact identity behind it is proved against the compiled published source, for a torus and
+  its covers, given matching incoming activities (`translation/locality/CopyGas.lean:201`). Even when finished, this route gives `Carries`
+  only from a **non-explicit** spacing on, so it would not reach the explicit box at unit spacing below.
 - One reference box is enough given `Carries`, but it would be astronomically large. On a reading of the
   published source (a paper estimate, `MassGap/Reference.md`), `r ≥ 9·10⁵`, and a box of 1.3 fm has about
   `10^(10⁶)` sites on a side.
