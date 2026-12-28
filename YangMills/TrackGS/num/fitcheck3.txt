@@ -1,0 +1,5 @@
+h4_1.8.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): none, every climb ends at 1
+h5_1.6.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(-1.6, (0.309, nan))]
+h5_1.8.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(7.33, (0.309, nan)), (2.19, (0.917, nan))]
+h6_1.6.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(384.21, (-0.036, nan)), (319.38, (-0.57, nan)), (254.63, (0.773, nan))]
+h6_1.8.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(367.47, (0.5, nan)), (237.03, (-0.147, nan)), (132.96, (0.796, nan))]

@@ -1,0 +1,5 @@
+h5_1.6.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): none, every climb ends at 1
+h5_1.65.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): none, every climb ends at 1
+h5_1.7.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): none, every climb ends at 1
+h5_1.75.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): none, every climb ends at 1
+h5_1.8.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): none, every climb ends at 1

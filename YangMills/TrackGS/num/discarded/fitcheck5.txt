@@ -1,0 +1,5 @@
+5_1.6.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(49.91, (0.309, nan)), (9.28, (0.839, nan)), (1.18, (-0.597, nan))]
+5_1.65.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(41.74, (0.309, nan)), (5.1, (0.86, nan))]
+5_1.7.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(34.67, (0.309, nan)), (4.08, (0.869, nan))]
+5_1.75.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(32.09, (0.309, nan)), (2.75, (0.885, nan)), (-9.06, (-0.535, nan))]
+5_1.8.txt: F at false or side maxima relative to F(1), with (Re tr/N, true log K): [(26.02, (0.309, nan)), (1.78, (0.9, nan))]

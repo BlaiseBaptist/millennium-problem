@@ -1,0 +1,8 @@
+SU(2) k 1.3 t C_F-normalised 0.61224: rms difference 0.0022, rms fluctuation of log f 0.7071
+SU(2) k 1.8 t C_F-normalised 0.46875: rms difference 0.0014, rms fluctuation of log f 0.8288
+SU(2) k 2.4 t C_F-normalised 0.36585: rms difference 0.0009, rms fluctuation of log f 0.9174
+SU(3) k 1.3 t C_F-normalised 0.91837: rms difference 0.0035, rms fluctuation of log f 1.1486
+SU(3) k 1.8 t C_F-normalised 0.70313: rms difference 0.0022, rms fluctuation of log f 1.3521
+SU(3) k 2.4 t C_F-normalised 0.54878: rms difference 0.0014, rms fluctuation of log f 1.4979
+SU(4) k 1.3 t C_F-normalised 1.22449: rms difference 0.0048, rms fluctuation of log f 1.5697
+SU(4) k 1.8 t C_F-normalised 0.93750: rms difference 0.0029, rms fluctuation of log f 1.8509

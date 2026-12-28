@@ -859,3 +859,4 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **SB** and **NM**: production running, no results yet.
 - **Blaise asked to go down to 4 agents smoothly**: the next three to finish are not replaced.
 - **S3 finished: dead as a rehearsal** (first of the three; 6 agents left). The untuned step is false in 3D SU(2); the tuned one is not refuted. The remainder has no certified method. Lesson for 4D: the order `1/κ` of the step is a lattice number and need not favour SU(2) over U(1), and small boxes are passed by U(1) too. A certified upper bound on a slice whose cost is not exponential in its area would reopen this.
+- **GS finished: the tuned step stays alive for other groups** (second of three slots not refilled; 5 agents left). Next question from it: SU(3) from side 6 to 12, which decides whether the slack needed keeps growing with the box. NM answers the same for SU(2) first.

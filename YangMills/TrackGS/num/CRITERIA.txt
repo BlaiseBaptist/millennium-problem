@@ -1,0 +1,36 @@
+Track GS. Criteria, written 2026-12-28 before any run that counts (only code checks: Wilson plaquettes at beta 2.3 / 5.7, and three 500-sweep timing runs on 4^4).
+
+QUANTITY. On the box L x (2L)^3 of the clause: Q = <|P|^2>^2 / <|P|^4>, P the Polyakov loop along L. Q runs from 1/3 (SU(2)) or 1/2 (N >= 3) on the
+strong side to 1 on the weak side. Up to lattice errors it depends only on L / (physical length), so Q = Q* fixes a width k_L (k = kappa/lam, lam = N^2/4).
+Weights: the orbit f_k (one curve, whatever M is). k_{2L} - k_L is the true change of k for one doubling. This is a proxy for the length, not the defect.
+Q* = 0.75 (primary); 0.65 and 0.85 give the systematic error.
+
+NUMBERS PER PAIR (N, L -> 2L).
+  M_min = the slack at which the tuned step lands exactly on k_L: M_min = (log 2 - [Psi(k_2L) - Psi(k_L)]) / (Slk(k_2L) - Slk(k_L)), limit beta -> infinity.
+  s_plain = [k_L - k'(k_2L)] log 2 / (k_2L - k_L), k' the plain step. Positive = against the inequality, in units of the logarithm of the length.
+  error = 2 sigma (statistical) + sys (half the spread over the three Q*).
+VERDICTS.
+  plain step refuted by the proxy: s_plain > error. Supported: s_plain < -error. Else undecided.
+  tuned step at slack M supported at this pair: M_min + error < M. Refuted at M: M_min - error > M. Else undecided.
+  no slack can work at this pair: k_2L - k_L < error (a jump). That is the only outcome that would count against the group itself, and then only if D(f, 2 L0) > delta there.
+POWER. A pair has power if the error of M_min is below 2.5. Pairs without power are reported as undecided whatever the sign.
+CONTROL. SU(2) must agree with Track RT: least M between about 1 and 3 for 4 -> 8 (they have 1.2-1.7 at k = 2.25 from the flow coupling). A disagreement by more than the errors means that the proxies differ, and no
+verdict is drawn for other groups beyond the comparison with SU(2) in the same proxy.
+PAIRS. SU(2), SU(3): 2->4, 3->6, 4->8. SU(4): 2->4, 3->6. SU(5): 2->4, more if time allows.
+STAGE A: short runs only to find where Q crosses Q*. STAGE B: new seeds, at least four values of k per L; fit logit((Q - Q0)/(1 - Q0)) linear in k, Q0 = 1/3 or 1/2.
+
+BULK TRANSITION (N >= 5). On 6^4: hot and cold start, 300 sweeps, then 300 measured, over a grid of k that covers the crossover.
+  First order on the orbit: at some k the two plaquettes differ by more than 5 sigma and by more than 0.02. Control: the Wilson weight for the same N or the next one must show it at its known transition, else no power.
+
+CHANGE 11:30, before any stage B row was written: the machine is shared and slow, so the L = 8 runs were cut from 5 values of k to 4 and from 4000/8000 to 2400/6400 sweeps.
+CHANGE 11:40, after the L = 6 rows, before any L = 8 row and before any pair was computed: logit Q is not linear in k where Q saturates (chi2/dof 3.9 and 3.6). The fit now uses only 0.1 above Q0 < Q < 0.93, needs a point
+on each side of Q* or within 0.02 in k of it, and new points are added near the crossings. The verdict rules are unchanged. The L = 8 values of k were moved down for the same reason.
+ADDED 12:12, after the first complete pairs: more values of k near the crossings of L = 6 and 8 (SU(2), SU(3)) and SU(4) at L = 6, new seeds, all rows are used together. No rule changed.
+PREDICTION 12:55, before any SU(5) run for k_L. The change of k for 2 -> 4 is about 0.383, 0.307, 0.268 for N = 2, 3, 4. A line in 1/N^2 through N = 3 and 4 gives 0.250 for N = 5 and 0.22 for N = infinity.
+  Test: SU(5) (heat-kernel weight) must give 0.250 within its error (2 sigma + sys) + 0.01. If the change falls well below that, the least M grows with N and no bound uniform in N should be expected.
+FAULT FOUND 13:05. The heat-kernel fits for N = 4, 5, 6 (hkfit.rs) saw only points near 1 and have false maxima above F(1) (fitcheck.txt). All rows with those weights are void: the SU(4) crossings, the SU(5) and SU(6) bulk rows,
+and the 12:55 prediction, which used SU(4). They are kept in discarded/. Rule from now on: a weight may be used only if fitcheck.py finds no maximum away from 1 above F(1) - 3, and the fit rms is below 0.01. SU(2) and SU(3) weights are checked by the same rule.
+CHANGE 13:32, after seeing most rows of SU(2) and SU(3). The logit fit has chi2/dof up to 7.6 for SU(2) and cannot be used for SU(3), SU(4), where Q jumps between neighbouring k. New estimator, the same for all groups and all L:
+  weighted isotonic regression of Q(k), linear interpolation to Q*, errors of Q doubled (long autocorrelations), error of k_L from 500 Gaussian resamplings, and at least 1/4 of the distance between the two neighbouring k.
+The verdict rules are unchanged. The old fit is kept in an.py for comparison (option -old).
+NOTE 14:40. SU(5) weights: refitted with points at all central elements; fit rms 0.006, no maximum away from 1 (fitcheck5.txt). SU(6) and larger: no usable weight, not tested.

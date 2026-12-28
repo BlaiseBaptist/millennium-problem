@@ -1,0 +1,5 @@
+SU(5) heat kernel k 1.6 t 0.2069: fit rms 0.0058, fluctuation of log K 2.229
+SU(5) heat kernel k 1.65 t 0.2017: fit rms 0.0057, fluctuation of log K 2.263
+SU(5) heat kernel k 1.7 t 0.1967: fit rms 0.0055, fluctuation of log K 2.318
+SU(5) heat kernel k 1.75 t 0.1920: fit rms 0.0059, fluctuation of log K 2.332
+SU(5) heat kernel k 1.8 t 0.1875: fit rms 0.0052, fluctuation of log K 2.337

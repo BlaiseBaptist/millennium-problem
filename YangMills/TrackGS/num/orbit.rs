@@ -1,0 +1,67 @@
+// Track GS (evidence only): the tuned Migdal-Kadanoff orbit of class functions on SU(N), N = 2..5, exactly by Fourier transform on the maximal torus.
+// f -> (f^z)^{*4}, normalized. F[k] = Fourier coefficient of f * Delta (Delta = Weyl denominator) in the angles th_1..th_{N-1}; F[k] = sign * (character coefficient), so one step is F -> F^4 / d^3.
+// Width kappa = -(log f)'' at 1 for tr X^2 = N (Schur: the same in all directions, simple group). k = kappa/lam, lam = N^2/4 (couplingScale).
+// Build: rustc -C opt-level=3 -C target-cpu=native orbit.rs
+//   orbit scan N n start        plain and one-loop data: drop of k in a plain step, powers of the tuned step, global width check
+//   orbit weights N n start k1,k2,..   polynomial fits of log f on the orbit at the given k, written to w/N_k.txt
+use std::f64::consts::PI;
+type C = (f64, f64);
+fn mul(a: C, b: C) -> C { (a.0*b.0-a.1*b.1, a.0*b.1+a.1*b.0) }
+fn fft1(a: &mut [C], tw: &[C], inv: bool) { let n = a.len(); let mut j = 0; for i in 1..n { let mut b = n>>1; while j & b != 0 { j ^= b; b >>= 1; } j |= b; if i < j { a.swap(i, j); } }
+    let mut l = 2; while l <= n { let s = n/l; for i in (0..n).step_by(l) { for q in 0..l/2 { let mut w = tw[q*s]; if inv { w.1 = -w.1; } let u = a[i+q]; let v = mul(a[i+q+l/2], w); a[i+q] = (u.0+v.0, u.1+v.1); a[i+q+l/2] = (u.0-v.0, u.1-v.1); } } l *= 2; } }
+struct Grid { nn: usize, r: usize, n: usize, size: usize, th: Vec<Vec<f64>>, tw: Vec<C>, off: Vec<f64>, delta: Vec<C>, haar: Vec<f64>, dim: Vec<f64>, cas: Vec<f64>, dom: Vec<usize>, lam: f64 }
+impl Grid {
+    fn new(nn: usize, n: usize) -> Grid { let r = nn-1; let size = n.pow(r as u32); let h = 2.0*PI/n as f64;
+        let off: Vec<f64> = (0..r).map(|j| h*[0.2763932, 0.7320508, 0.4142136, 0.6180340][j]).collect(); let tw = (0..n/2).map(|i| { let a = -2.0*PI*i as f64/n as f64; (a.cos(), a.sin()) }).collect();
+        let mut g = Grid { nn, r, n, size, th: vec![], tw, off, delta: vec![(0.0,0.0); size], haar: vec![0.0; size], dim: vec![0.0; size], cas: vec![0.0; size], dom: vec![usize::MAX; size], lam: (nn*nn) as f64/4.0 };
+        let fact: f64 = (1..nn).map(|i| (1..=i).map(|x| x as f64).product::<f64>()).product(); // prod_{i<N} i!
+        for i in 0..size { let m = g.idx(i); let mut t: Vec<f64> = (0..r).map(|j| h*m[j] as f64+g.off[j]).collect(); let s: f64 = t.iter().sum(); t.push(-s);
+            // Delta = prod_{a<b} (e^{i t_a} - e^{i t_b}); sum t = 0, so exponents of e^{i t} run over l = perm of (N-1..0)
+            let mut d = (1.0, 0.0); for a in 0..nn { for b in a+1..nn { d = mul(d, (t[a].cos()-t[b].cos(), t[a].sin()-t[b].sin())); } } g.delta[i] = d; g.haar[i] = d.0*d.0+d.1*d.1;
+            let mut l: Vec<f64> = (0..r).map(|j| if m[j] >= n/2 { m[j] as f64-n as f64 } else { m[j] as f64 }).collect(); l.push(0.0); if l.iter().any(|x| *x == -(n as f64)/2.0) { continue; }
+            let mut p = 1.0; for a in 0..nn { for b in a+1..nn { p *= l[a]-l[b]; } } g.dim[i] = p/fact; let mut o = l.clone(); o.sort_by(|a, b| b.total_cmp(a)); let z = o[nn-1]; if p != 0.0 && o[0]-z < n as f64/2.0 { g.dom[i] = (0..r).map(|j| (o[j]-z) as usize*n.pow(j as u32)).sum(); } let mean = l.iter().sum::<f64>()/nn as f64; let rho2: f64 = (0..nn).map(|j| (j as f64-(nn as f64-1.0)/2.0).powi(2)).sum();
+            g.cas[i] = l.iter().map(|x| (x-mean).powi(2)).sum::<f64>()-rho2; }
+        g }
+    fn idx(&self, mut i: usize) -> Vec<usize> { let mut m = vec![0; self.r]; for j in 0..self.r { m[j] = i % self.n; i /= self.n; } m }
+    fn angles(&self, i: usize) -> Vec<f64> { let h = 2.0*PI/self.n as f64; let m = self.idx(i); let mut t: Vec<f64> = (0..self.r).map(|j| h*m[j] as f64+self.off[j]).collect(); let s: f64 = t.iter().sum(); t.push(-s); t }
+    fn fft(&self, a: &mut Vec<C>, inv: bool) { let n = self.n; let mut buf = vec![(0.0,0.0); n]; let mut st = 1; for _ in 0..self.r { for base in 0..self.size { if (base/st) % n != 0 { continue; } for q in 0..n { buf[q] = a[base+q*st]; } fft1(&mut buf, &self.tw, inv); for q in 0..n { a[base+q*st] = buf[q]; } } st *= n; } }
+    fn phase(&self, a: &mut Vec<C>, sgn: f64) { for i in 0..self.size { let m = self.idx(i); let mut p = 0.0; for j in 0..self.r { let k = if m[j] >= self.n/2 { m[j] as f64-self.n as f64 } else { m[j] as f64 }; p += k*self.off[j]; } a[i] = mul(a[i], ((sgn*p).cos(), (sgn*p).sin())); } }
+    // coefficients of f^z after convolution to the fourth power; the trivial one is 1
+    fn step(&self, lf: &[f64], z: f64) -> Vec<f64> { let mut a: Vec<C> = (0..self.size).map(|i| { let w = (z*lf[i]).exp(); (w*self.delta[i].0, w*self.delta[i].1) }).collect(); self.fft(&mut a, false); self.phase(&mut a, -1.0);
+        let q0 = a[self.triv()].0/self.dim[self.triv()]; (0..self.size).map(|i| if self.dom[i] == usize::MAX { 0.0 } else { let j = self.dom[i]; let x = a[j].0/q0/self.dim[j]; x.powi(4)*self.dim[i] }).collect() } // read at the dominant weight: keeps the Weyl antisymmetry exact
+    fn triv(&self) -> usize { let mut i = 0; let mut st = 1; for j in 0..self.r { i += (self.nn-1-j)*st; st *= self.n; } i } // l = (N-1, .., 1, 0)
+    fn kappa(&self, c: &[f64]) -> f64 { let cf = ((self.nn*self.nn-1) as f64)/self.nn as f64; let (mut a, mut b) = (0.0, 0.0); for i in 0..self.size { let w = c[i]*self.dim[i]; a += w*self.cas[i]; b += w; } a/b/cf }
+    fn logf(&self, c: &[f64]) -> Vec<f64> { let mut a: Vec<C> = c.iter().map(|x| (*x, 0.0)).collect(); self.phase(&mut a, 1.0); self.fft(&mut a, true); let nf: f64 = (1..=self.nn).map(|x| x as f64).product(); let top = (0..self.size).map(|i| c[i]*self.dim[i]).sum::<f64>()/nf; let v: Vec<f64> = (0..self.size).map(|i| { let d = self.delta[i]; let x = (a[i].0*d.0+a[i].1*d.1)/self.haar[i]; x }).collect(); v.iter().map(|x| (x/top).max(1e-13).ln()).collect() }
+    fn wilson(&self, b: f64) -> Vec<f64> { (0..self.size).map(|i| b*(self.angles(i).iter().map(|x| x.cos()).sum::<f64>()/self.nn as f64-1.0)).collect() }
+}
+pub fn psi(k: f64) -> f64 { 3.0*PI*PI/11.0*k-51.0/121.0*(1.0+k).ln() }
+pub fn slk(k: f64) -> f64 { (k/(1.0+k)).ln()-1.0/(3.0+k).ln() }
+pub fn pot(k: f64, m: f64) -> f64 { psi(k)+m*slk(k) }
+pub fn solve(p: f64, m: f64) -> f64 { let (mut a, mut b) = (1e-9, 400.0); for _ in 0..200 { let c = 0.5*(a+b); if pot(c, m) > p { b = c } else { a = c } } 0.5*(a+b) }
+// power whose output has width t (secant in 1/kappa')
+fn tune(g: &Grid, lf: &[f64], t: f64) -> (f64, Vec<f64>) { let (mut z0, mut z1) = (4.0, 3.9); let mut c = g.step(lf, z0); let mut e0 = (g.kappa(&c)/g.lam/t).ln(); for _ in 0..12 { c = g.step(lf, z1); let e1 = (g.kappa(&c)/g.lam/t).ln(); if e1.abs() < 1e-10 { break; } let z = z1-e1*(z1-z0)/(e1-e0); z0 = z1; e0 = e1; z1 = z.clamp(0.2, 8.0); } (z1, c) }
+// largest width over all points and directions, in units of the width at 1
+fn width_all(g: &Grid, lf: &[f64], k: f64) -> (f64, f64) { let nn = g.nn; let n = g.n; let h = 2.0*PI/n as f64; let st: Vec<usize> = (0..g.r).map(|j| n.pow(j as u32)).collect(); let at = |i: usize, mv: &[(usize, i64)]| -> f64 { let mut m = g.idx(i); for &(j, s) in mv { m[j] = ((m[j] as i64+s).rem_euclid(n as i64)) as usize; } lf[(0..g.r).map(|j| m[j]*st[j]).sum::<usize>()] };
+    let (mut tor, mut tra) = (-9e9f64, -9e9f64); for i in 0..g.size { if lf[i] < -12.0 { continue; } let t = g.angles(i);
+        for a in 0..nn { for b in a+1..nn { let p: Vec<(usize, i64)> = if b < g.r { vec![(a, 1), (b, -1)] } else { vec![(a, 1)] }; let q: Vec<(usize, i64)> = p.iter().map(|&(j, s)| (j, -s)).collect(); let (u, d) = (at(i, &p), at(i, &q));
+            tor = tor.max(-(u+d-2.0*lf[i])/(h*h)*nn as f64/2.0); let x = 0.5*(t[a]-t[b]); if x.sin().abs() > 0.15 { tra = tra.max(-(u-d)/(2.0*h)*x.cos()/x.sin()*nn as f64/2.0); } } }
+        // other torus directions: e_a + e_b - 2 e_c (rank 2 and more)
+        if nn >= 3 { for c in 0..nn { let o: Vec<usize> = (0..nn).filter(|x| *x != c).collect(); let (a, b) = (o[0], o[1]); let mut p: Vec<(usize, i64)> = vec![]; for (j, s) in [(a, 1i64), (b, 1), (c, -2)] { if j < g.r { p.push((j, s)); } } let q: Vec<(usize, i64)> = p.iter().map(|&(j, s)| (j, -s)).collect(); tor = tor.max(-(at(i, &p)+at(i, &q)-2.0*lf[i])/(h*h)*nn as f64/6.0); } } }
+    (tor/k, tra/k) }
+// basis for log f in p1 = tr U/N, p2 = tr U^2/N: monomials in x = Re p1, w = (Im p1)^2, and for N >= 4 also u = Re p2, v = Im p1 Im p2, y = (Im p2)^2
+fn expo(nn: usize) -> Vec<[u32; 5]> { let mut e = vec![]; let deg = match nn { 2 => 10, 3 => 9, 4 => 6, _ => 5 }; for a in 0..=deg { for b in 0..=deg { for c in 0..=deg { for d in 0..=deg { for f in 0..=deg { if a+2*b+c+2*d+2*f > deg { continue; } if nn == 2 && b+c+d+f > 0 { continue; } if nn == 3 && c+d+f > 0 { continue; } e.push([a as u32, b as u32, c as u32, d as u32, f as u32]); } } } } } e }
+fn basis(e: &[[u32; 5]], t: &[f64]) -> Vec<f64> { let n = t.len() as f64; let (x, y, u, v) = (t.iter().map(|a| a.cos()).sum::<f64>()/n, t.iter().map(|a| a.sin()).sum::<f64>()/n, t.iter().map(|a| (2.0*a).cos()).sum::<f64>()/n, t.iter().map(|a| (2.0*a).sin()).sum::<f64>()/n); let g = [x, y*y, u, y*v, v*v]; e.iter().map(|p| (0..5).map(|i| g[i].powi(p[i] as i32)).product()).collect() }
+fn fit(g: &Grid, lf: &[f64]) -> (Vec<[u32; 5]>, Vec<f64>, f64, f64, f64) { let e = expo(g.nn); let m = e.len(); let mut a = vec![vec![0.0f64; m+1]; m]; let mut rows = vec![]; let stride = (g.size/40000).max(1) | 1; let mut i = 0; while i < g.size { let w = g.haar[i]*(lf[i].exp()+1e-4); if lf[i] > -25.0 && (g.nn < 5 || g.haar[i] > 1e-3 && lf[i] > -18.0) { rows.push((basis(&e, &g.angles(i)), lf[i], w)); } i += stride; }
+    for (b, y, w) in &rows { for p in 0..m { let q = w*b[p]; for s in 0..m { a[p][s] += q*b[s]; } a[p][m] += q*y; } } let tr: f64 = (0..m).map(|p| a[p][p]).sum::<f64>(); for p in 0..m { a[p][p] += 1e-13*tr; }
+    for p in 0..m { let q = (p..m).max_by(|&i, &j| a[i][p].abs().total_cmp(&a[j][p].abs())).unwrap(); a.swap(p, q); for i in 0..m { if i != p { let r = a[i][p]/a[p][p]; for s in p..=m { let v = a[p][s]; a[i][s] -= r*v; } } } } let c: Vec<f64> = (0..m).map(|p| a[p][m]/a[p][p]).collect();
+    let (mut s0, mut s2, mut mx, mut mean) = (0.0, 0.0, 0.0f64, 0.0); for (b, y, _) in &rows { let d = b.iter().zip(&c).map(|(x, y)| x*y).sum::<f64>()-y; let _ = d; let _ = b; if *y > -6.0 { mx = mx.max(d.abs()); } } let mut j = 0; for (b, y, w) in &rows { let d = b.iter().zip(&c).map(|(x, y)| x*y).sum::<f64>()-y; let q = w*y.exp()/(y.exp()+1e-4); s0 += q; s2 += q*d*d; mean += q*d; j += 1; } let _ = j; (e, c, (s2/s0).sqrt(), mx, mean/s0) }
+fn orbit_to(g: &Grid, k: f64, m: f64, start: f64) -> Vec<f64> { let n = ((pot(start, m)-pot(k, m))/2f64.ln()).round() as i32; let b = solve(pot(k, m)+n as f64*2f64.ln(), m); let mut lf = g.wilson(b*g.lam); let mut q = b; for _ in 0..n { let t = solve(pot(q, m)-2f64.ln(), m); let (_, c) = tune(g, &lf, t); lf = g.logf(&c); q = t; } lf }
+fn main() { let a: Vec<String> = std::env::args().collect(); let nn: usize = a[2].parse().unwrap(); let n: usize = a[3].parse().unwrap(); let start: f64 = a[4].parse().unwrap(); let g = Grid::new(nn, n);
+    match a[1].as_str() {
+        "scan" => { println!("SU({nn}) grid {n}, start k = {start} (Wilson), lam = {}", g.lam); println!("plain step (z = 4): k, drop of k, drop of log(length) at two loops / log 2, largest width over torus / root directions relative to the width at 1");
+            let mut lf = g.wilson(start*g.lam); let mut k = start; while k > 0.6 { let c = g.step(&lf, 4.0); let q = g.kappa(&c)/g.lam; let lg = g.logf(&c); let (t, r) = width_all(&g, &lg, q*g.lam); println!("{k:8.4} drop {:.5} ratio {:.4}  widths {t:.5} {r:.5}", k-q, (psi(k)-psi(q))/2f64.ln()); lf = lg; k = q; }
+            println!("tuned step M = 5: k, k', power z, (z-4)k, margin"); let mut lf = g.wilson(start*g.lam); let mut k = start; while k > 0.8 { let t = solve(pot(k, 5.0)-2f64.ln(), 5.0); let (z, c) = tune(&g, &lf, t); lf = g.logf(&c); println!("{k:8.4} {t:8.4} z {z:.5} {:+.4} margin {:.4}", (z-4.0)*k, 2f64.ln()-psi(k)+psi(t)); k = t; } }
+        // distance of the orbit weight from the heat kernel of the same width: rms of the difference of log f under the plaquette law of f
+        "hk" => for k in a[5].split(',').map(|x| x.parse::<f64>().unwrap()) { let lf = orbit_to(&g, k, 5.0, start); let (mut lo, mut hi) = (1e-4, 5.0); let co = |t: f64| -> Vec<f64> { (0..g.size).map(|i| if g.dom[i] == usize::MAX { 0.0 } else { g.dim[i]*(-t*g.cas[i]).exp() }).collect() }; for _ in 0..60 { let t = 0.5*(lo+hi); if g.kappa(&co(t))/g.lam > k { lo = t } else { hi = t } }
+            let h = g.logf(&co(0.5*(lo+hi))); let (mut s, mut m, mut q, mut v, mut l1) = (0.0, 0.0, 0.0, 0.0, 0.0); for i in 0..g.size { let w = g.haar[i]*lf[i].exp(); let d = h[i]-lf[i]; s += w; m += w*d; q += w*d*d; l1 += w*lf[i]; v += w*lf[i]*lf[i]; } println!("SU({nn}) k {k} t C_F-normalised {:.5}: rms difference {:.4}, rms fluctuation of log f {:.4}", 0.5*(lo+hi)*g.lam, (q/s-(m/s).powi(2)).sqrt(), (v/s-(l1/s).powi(2)).sqrt()); }
+        _ => { std::fs::create_dir_all("w").unwrap(); for k in a[5].split(',').map(|x| x.parse::<f64>().unwrap()) { let lf = orbit_to(&g, k, 5.0, start); let c4 = g.step(&lf, 4.0); let kp = g.kappa(&c4)/g.lam; let (e, c, rms, mx, _) = fit(&g, &lf); let mut s = format!("{} {}\n", nn, e.len()); for (p, v) in e.iter().zip(&c) { s += &format!("{} {} {} {} {} {v:.12e}\n", p[0], p[1], p[2], p[3], p[4]); } std::fs::write(format!("w/{nn}_{k}.txt"), s).unwrap(); println!("SU({nn}) k {k} plain step to {kp:.5} fit rms {rms:.1e} max (log f > -6) {mx:.1e}"); } } } }

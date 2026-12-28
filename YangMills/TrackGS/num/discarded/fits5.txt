@@ -1,0 +1,5 @@
+SU(5) k 1.6 plain step to 1.33910 fit rms 1.5e-2 max (log f > -6) 2.1e-1
+SU(5) k 1.65 plain step to 1.38945 fit rms 1.1e-2 max (log f > -6) 1.1e-1
+SU(5) k 1.7 plain step to 1.43978 fit rms 9.1e-3 max (log f > -6) 8.4e-2
+SU(5) k 1.75 plain step to 1.49009 fit rms 7.1e-3 max (log f > -6) 5.4e-2
+SU(5) k 1.8 plain step to 1.54038 fit rms 5.5e-3 max (log f > -6) 4.7e-2
