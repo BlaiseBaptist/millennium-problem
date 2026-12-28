@@ -77,4 +77,9 @@ import MassGap
 #print axioms YangMills.LocalBox.gradedCondition_of_level
 #print axioms YangMills.LocalBox.levelCondition_of_excursion
 #print axioms YangMills.LocalBox.gradedCondition_of_tiny
+#print axioms YangMills.LocalBox.localDecay_of_slabGrowth
+#print axioms YangMills.LocalBox.localDecay_of_gap_slabs
+#print axioms YangMills.LocalBox.slabGrowth_of_smooth
+#print axioms YangMills.LocalBox.localDecay_of_graded_slabs
+#print axioms YangMills.LocalBox.su2_massGapStrong_of_graded_slabs
 #print axioms YangMills.existenceAndMassGap
