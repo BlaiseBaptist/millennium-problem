@@ -467,3 +467,12 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   but no decay. They are not a Wilson theory. `MassGap/BoxRoute.lean` joins this with `GradedCondition`: the weakest form of the box route.
 - DP (Opus 5.6, high) next: the graded criterion for flux sectors, to replace the doubtful `CoreBox` for SO(3).
 - Running: NB, TN, FX, HT, AF, MF, DP (all Opus 5.6).
+
+- **FX: `RuleReached` is proved for SO(3) and every group doubly covered by SU(2)** (9 files, 634 declarations; `MassGap/FluxReachMain.lean:519`, `:559`). The constant 100
+  of the core becomes a larger c, which makes the core smaller and the other clauses easier. `PowerRare` holds for it too. SO(3) is left with `CoreBox`
+  (doubtful, to be replaced by DP's graded form) and `CoreSmooth`; `PowerInsertions` is proved for the published family.
+- FX next: the named published family with these constants, then on paper all other groups with several flux sectors.
+- **NB finished:** b = 3 holds on every box measured; tightest step -0.168(8) at N = 10, limit about -0.10 to -0.13 with 1/N² errors. N = 12 is not run: the two error laws
+  would differ there by about 0.012, close to the error. A clear answer needs N = 16, many hours. Five of the six steps at N = 6 and 8 come from bigarch only.
+- Track IK (Opus 5.6, medium): check the published theorem, with the Mathlib part it uses, by a checker independent of Lean's kernel, on littlearch.
+- Running: TN, HT, AF, MF, DP, FX, IK (all Opus 5.6).

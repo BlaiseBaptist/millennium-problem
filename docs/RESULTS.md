@@ -103,6 +103,7 @@ OpenAI-YM-20261104, restated in our definitions.
 | Conclusion | Hypotheses | Where |
 |---|---|---|
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
+| Strong goal for SO(3) | published; `CoreBox`, `CoreSmooth`, `PowerInsertions` for each published family, sectors with suitable constants `δ`, `c`. `RuleReached` and `PowerRare` are proved | `MassGap/FluxReachRare.lean`, `SO3_massGapStrong` |
 | Strong goal for SO(3) | `CoreBox`, `CoreSmooth`, `RuleReached` for one named family; the published theorem is used through its compiled proof | `translation/Translation/InsertionsWitness.lean:107` |
 | `LocalDecay` for one published family, any group | published; `BoxCriterion`: a finite-box influence condition, an ultraviolet bound in boxes, and invisible sectors | `MassGap/LocalBox.lean:362` |
 
@@ -190,6 +191,8 @@ Notes:
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).
 - `StepLoss` (`TrackOS/Loss.lean:23`). Indirect numerics indicate that `OneStep` is **false** at `L₀ = 8`, `δ = 0.02`,
   `A > 4`; this is not proved. Larger `L₀` and the bounded-loss form are not contradicted (`docs/tracks/OS.md`).
+- The step at scale factor 3, numerically (`docs/tracks/NB.md`): it holds at all six crossover steps on 18⁴ and 24⁴. At the tightest one the logarithmic margin is
+  -0.17 on 30⁴ and about -0.10 to -0.13 in the limit if lattice errors fall as 1/N², as expected; with 1/N its sign would be open. Evidence, not proof.
 - `Carry` (`TrackCR/Split.lean:45`), `LimitGap` (`TrackCR/Stop.lean:139`). The split removes the uniformity from the
   crossover and nothing else: by `diag_iff` (`Split.lean:144`) `Carry` still says that every weak orbit weight has a gap.
 - `UV`, `Descent` (`TrackBH/Ladder.lean:40`, `:35`), `TwistOnset`, `NeutralGap`
@@ -201,7 +204,8 @@ Notes:
   for simply connected groups; for SO(3)-type groups three other statements replace it: `RuleReached` (configurations only), `PowerInsertions` and `PowerRare`
   (ultraviolet, fixed period). `PowerRare` is **proved** for the published families (`MassGap/FluxSectorsRare.lean:314`), and
   `PowerInsertions` for the family in the published proof, for every simple group (`translation/Translation/InsertionsWitness.lean`,
-  with the compiled proof imported). `RuleReached` is open (`MassGap/FluxSectors.lean:165`). SO(3) itself is a gauge group in Lean, simple and connected
+  with the compiled proof imported). `RuleReached` is **proved** for every group doubly covered by SU(2), with a larger constant than 100
+  in the core (`MassGap/FluxReachMain.lean:519`, SO(3) at `:559`); for 100 itself there is a sketch. Other groups with several sectors are not covered. SO(3) itself is a gauge group in Lean, simple and connected
   (`MassGap/FluxSectorsSO3.lean`).
 - Calibration: the published clauses about the couplings do not give two-loop accuracy
   (`MassGap/Existence.lean:656`), so T3 alone does not reach the construction.
