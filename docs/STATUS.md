@@ -121,9 +121,11 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
   as the hopping grows (`su2_defect_tendsto`, `higgs_fails`, `YangMills/TrackEN/HiggsGauge.lean`). So no inequality that holds for every SU(2) theory on every graph can give the clause; a proof must name the step where these
   loops are excluded.
 
+- **WG** (a witness for the gap: trial vacuum, coupling or certificate, `docs/tracks/WG.md`): dead (paper). The best witness has the value of the defect itself, so finding one restates the clause. O(2) and O(3) rings have equally good simple witnesses (computed).
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- Seven new infrared tracks, all long shots, each stops at its first fatal kill test: **WG** (search for a witness of the gap and read off its form), **CL** (assume the clause fails, take a limit at large scale, look for a contradiction),
+- Seven new infrared tracks, all long shots, each stops at its first fatal kill test: **OD** (is the drop per scale bounded below by the misalignment of colour directions?), **CL** (assume the clause fails, take a limit at large scale, look for a contradiction),
   **SI** (computer search for an inequality that separates pure SU(2) from the theories that must fail), **FR** (new mechanisms written down before reading our list of dead ones),
   **FH** (from the Higgs phase with a doublet to the pure theory), **T3D** (rehearsal in three dimensions), **HM** (gap proofs from quantum many-body theory).
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). There is no surviving idea for the infrared clause yet.
