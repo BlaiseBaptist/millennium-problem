@@ -766,3 +766,4 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - AS resumed: compile `BoxesWitness` in its new form against the published proof, and nanoda on the new main theorem, `classBridge`, the covers and `classSeed_iff_onePair`.
 - Pushed: the new main theorem (4cac0b8), second full check ok.
 - **TH finished: no useful gain in the threshold.** The best number for the present argument is between 0.0594 (paper) and about 0.166 (numerics); 0.19 is excluded in Lean by a massless free field that has every property the argument uses (`no_threshold`, `descent_false`). `L × (2L)³` was the best of six shapes. Files landing.
+- Two short infrared tracks with lenses that no earlier track used, both told to stop at the first fatal kill test: **EN** (Opus, high): information in space, edge modes, approximate Markov properties; **AN** (Opus, high): exact identities from the trace anomaly.
