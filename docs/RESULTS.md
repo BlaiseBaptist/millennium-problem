@@ -106,7 +106,8 @@ OpenAI-YM-20261104, restated in our definitions.
 | `LocalDecay` for one published family of a group doubly covered by SU(2), such as SO(3) | published; the two finite-box clauses on flux sectors (`CoreBox`, `CoreSmooth`), `RuleReached`, `PowerInsertions`, `PowerRare` | `MassGap/FluxSectors.lean:375` |
 | Strong goal for SO(3) | published; `GradedCore`, `CoreGrowth` and `PowerInsertions` for each published family, in the flux sectors. `CoreBox` is not needed (`GradedCore` is expected to be false.) | `MassGap/GradedFlux.lean:384` |
 | **Strong goal, all connected simple groups (current main theorem)** | for one named published family per group, both **open**: `FiniteCriterion` if the group is simply connected, `PairDecay` if not. No hypothesis about the published theorem and no assumed covers | `translation/Translation/FiniteAllWitness.lean`; with the published theorem as a hypothesis `MassGap/FiniteAll.lean:38` |
-| **Strong goal, all connected simple groups (current main form)** | published; **open:** `OnePair` for simply connected groups (two typical first slices give nearly the same law of the opposite slice, on one box; equivalent to the seed), `PairDecayAlong` for the others (next row: the gap itself) | `MassGap/OnePairAll.lean`, `yangMillsMassGapStrong_of_onePair_or_pairDecay` |
+| **Strong goal, all connected simple groups, one box for each group (main theorem)** | published, with `PowerInsertions`; classical covers **assumed**; **open:** `OnePair` for simply connected groups, `ClassSeed` for the others; **not proved:** `ClassBridge` for the others, a structural statement | `MassGap/CoverSeedAll.lean:21`, `yangMillsMassGapStrong_of_boxes` |
+| **Strong goal, all connected simple groups (older form)** | published; **open:** `OnePair` for simply connected groups (two typical first slices give nearly the same law of the opposite slice, on one box; equivalent to the seed), `PairDecayAlong` for the others (next row: the gap itself) | `MassGap/OnePairAll.lean`, `yangMillsMassGapStrong_of_onePair_or_pairDecay` |
 | **What the decay clause means**: for a published family, `PairDecayAlong` holds exactly if every sequence of volumes has a refinement with a published limit in which every phase has a gap. The same with one rate for `PairDecay` | published (`Strong.Realizes`) | `MassGap/PairReferee.lean`, `pairDecayAlong_iff`, `pairDecay_iff` |
 | The block condition of `FiniteCriterion` fails in a spin model whose cells are exactly independent at distance 3, for every `R` and `δ` | nothing | `MassGap/ConversePlanted.lean`, `independent_not_blocksGood` |
 | **Strong goal for SU(2), finite criterion (sufficient, stronger than a gap)** | published; `FiniteCriterion C R δ ℓ`: on **one** torus of fixed physical size, blocks contract between any two boundaries outside an event of fixed probability `badBlock R δ` (about `10⁻²²` at `δ = 1/2`). The cell size is free, the event may depend on the whole torus, no roughness, no healing, no growing period | `MassGap/FiniteCriterion.lean`, `su2_massGapStrong_of_finiteCriterion` |
@@ -252,8 +253,8 @@ Notes:
 
 ## 3. Open
 
-- **The two clauses the main theorem now rests on:** `OnePair` (`MassGap/ConversePair.lean`), for every simply connected simple group, and `PairDecayAlong`
-  (`MassGap/PairReferee.lean`), for the other connected simple groups. Both contain the long-distance problem; the second is the gap itself, in all phases. One page on them: `docs/STATUS.md`.
+- **What the main theorem rests on:** `OnePair` (`MassGap/ConversePair.lean`), for every simply connected simple group, and `ClassSeed` (`MassGap/CoverSeedGap.lean`), for the
+  others. Both contain the long-distance problem. `ClassBridge` (same file) is structure and not proved. One page on them: `docs/STATUS.md`.
 - T2 and T3 for SU(2), and the seed at any `β > 11/20` in this project.
 - `OneStep`, `TwoSpacing` (`TrackME/Orbit.lean:30`, `TrackME/Reference.lean:31`).
 - `TunedStep` (`TrackTD/Main.lean:66`), `TunedStepAlong` (`MassGap/TunedAlong.lean:278`).

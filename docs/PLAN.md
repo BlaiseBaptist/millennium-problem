@@ -717,3 +717,9 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
   inserted field, and that its boundary clause can hold for no reason, since Lean's integral of a non-integrable function is 0. Our strong goal states both missing clauses, and adding the repairs gives an equivalent goal (Lean). No change to the goal is needed.
 - Track AS (Sonnet 5.6, low): the one-box theorem for the named published families, without an existence hypothesis.
 - Running: DP, AV, CP, RF, RM, IK (Opus 5.6), AS (Sonnet 5.6).
+
+- Landed: the one-box reduction for every group (`52105a9`), the goal check (`84c3541`).
+- **RF: no refutation of the one-box theorem or of its five hypotheses together** (`MassGap/CoverSeedReferee.lean`, `.md`; read by me). Signs, sheets, characters and branching lines are right for every cover. Both one-box tests ask for more than a gap: one vacuum, and
+  confinement when the covering group has a centre. So **`yangMillsMassGapStrong_of_boxes` is the main theorem now.** Open: `OnePair` and `ClassSeed`. Unproved structure: `ClassBridge`. Assumed: the classical covers.
+- `ClassBridge` is split in three: DP the topology of the strips, AV the rarity of long lines, SK the operator with shifts and the assembly, for general covers.
+- Running: DP, AV, CP, SK, RM, IK (Opus 5.6), AS (Sonnet 5.6).

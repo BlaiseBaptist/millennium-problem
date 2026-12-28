@@ -19,19 +19,19 @@ priority is claimed: unchecked preprints claim larger ranges (`docs/tracks/CA.md
 
 ## 2. The current main theorem
 
-`yangMillsMassGapStrong_of_onePair_or_pairDecay` (`MassGap/OnePairAll.lean`). Hypotheses:
+`yangMillsMassGapStrong_of_boxes` (`MassGap/CoverSeedAll.lean:21`): the whole goal from one box of fixed physical size for each group. Hypotheses:
 
-1. The published full existence theorem (`UpstreamFullExistence`), restated by hand in our definitions.
-2. **Open.** For every simple, simply connected group and every lattice family realizing the published statement: there is a physical
-   size `Q` with `OnePair C Q 0.01 0.001`.
-3. **Open, and a restatement of the gap.** For every other connected simple group and every such family: `PairDecayAlong`.
+1. The published existence theorem together with its property `PowerInsertions` (`PublishedWithPowers`), restated by hand in our definitions.
+2. **Assumed, classical.** A finite cover for each group that is neither simply connected nor a quotient of some SU(N) (`CoversAssumed`).
+3. **Open.** `OnePair C Q 0.01 0.001` at some physical size `Q`, for every simply connected simple group.
+4. **Open.** `ClassSeed` for every other connected simple group.
+5. **Not proved.** `ClassBridge` for the same groups: structure of the theory, no gap in it. A sketch exists on paper; three tracks are proving it.
 
-Conclusion: `YangMillsMassGapStrong`.
+Clauses 3 to 5 are asked of every lattice family that realizes the published statement and has `PowerInsertions`. Conclusion:
+`YangMillsMassGapStrong`. A hostile second reading refuted none of them, alone or together (`MassGap/CoverSeedReferee.md`).
 
-An earlier form asks for `FiniteCriterion` in clause 2 (`MassGap/FiniteAll.lean:38`). That clause implies `OnePair`
-(`onePair_of_finiteCriterion`). For the earlier form there is also a version for one named published family per group, without an existence
-hypothesis (`translation/Translation/FiniteAllWitness.lean`). It imports the compiled published proof, so it was compiled and replayed on
-another machine.
+An older form needs no covers and no `ClassBridge` (`yangMillsMassGapStrong_of_onePair_or_pairDecay`, `MassGap/OnePairAll.lean`), but its clause for
+the groups that are not simply connected, `PairDecayAlong`, is the gap itself.
 
 ## 3. The two open clauses
 
@@ -44,32 +44,32 @@ that differ by at most 0.01 (means of functions bounded by 1).
 **Why it might hold.** With a gap, opposite slices of a large enough box should be nearly independent. It is equivalent, in Lean, to the seed of
 the box test (`seedAlongCouplings_iff_onePair`), so it is the weakest clause that acts through the seed.
 
-**Why doubt it.** Only as one doubts the gap itself: it contains the whole infrared problem, and nothing proves it at weak coupling.
+**Why doubt it.** It contains the whole infrared problem, and nothing proves it at weak coupling. It also asks for more than a gap: one vacuum, and
+confinement if the group has a centre (paper).
 
 **Sufficient for it: `FiniteCriterion`** (`MassGap/FiniteCriterion.lean:214`): on one torus, blocks of radius `R` cells contract between any two
 boundaries outside an event of fixed small probability (about `10^-22` at `delta = 1/2`). It can hold (massive free field, on paper), and it
 fails for Z2 at large coupling, as it should. But it is **stronger than a gap**: a spin model with exactly independent cells at distance 3 fails
 its block condition for every `R` and `delta` (`independent_not_blocksGood`, Lean). Whether SU(2) meets it is open.
 
-### `PairDecayAlong` (groups that are not simply connected; `MassGap/PairReferee.lean`)
+### `ClassSeed` (groups that are not simply connected; `MassGap/CoverSeedGap.lean`)
 
-**Says.** Every sequence of volumes has a refinement and a rate `m > 0` such that, for every word of observables, the lattice pair correlations at
-time separations `s <= s'` differ by at most `K exp(-m s)`, up to an arbitrarily small error. `PairDecay m` is the form with one rate for all
-sequences, and it implies this one.
+**Says.** Write `A` for the kernel of the cover and `Z0(T; S)` for the partition function of the class without flux on a torus of time length `T`
+and cross-section `S^3`. For all large `p` and infinitely many `N` there is a size `L`, between one and `K` physical units, with
+`3 log |A| + 2 log Z0(2L; 4L) - log Z0(4L; 4L) <= 0.05`.
 
-**What it means.** For a published family it holds exactly if every sequence of volumes has a refinement with a published limit in which **every**
-phase has a gap (`Strong.Realizes.pairDecayAlong_iff`, Lean). So it is the conclusion itself, asked of all phases and not only of the selected one.
-For these groups the main theorem reduces nothing.
+**Why it might hold.** The left side is 0 if one state dominates, for every `A` (`seed_const`, Lean). A theory with a gap, one vacuum and a string
+tension should pass on a large enough box (paper).
 
-**A real reduction, with two unproved inputs.** For SO(3) and the other groups with a double cover by SU(2), it follows from `ClassSeed` and
-`ClassBridge` (`MassGap/FluxSeedGap.lean`): the first is one open inequality on one box in one flux class, the second is a structural statement
-argued on paper only. A hostile second reading refuted neither
-(`MassGap/FluxSeedReferee.md`). `ClassSeed` asks for confinement and not only for a gap. The proofs from `RuleGradedCore` and from `FluxPaths` are vacuous, and the one
-from `LabelledCore` uses a clause expected to be false.
+**Why doubt it.** It contains the infrared problem, and it asks for confinement: equal energies in all electric sectors give `3 log |A|` and fail
+(`not_seed_free`, Lean).
 
-**Checks passed.** It implies the goal for one group (`Strong.Realizes.withMassGap_of_pairDecayAlong`). A second reading found the quantifiers of
-`PairDecay` sound. It fails for a family with power-law correlations and holds for another, with the real definition; both have coupling 0 and
-nonlocal insertions, so neither is a published family (`MassGap/PairReferee.md`).
+**It needs `ClassBridge`**, a structural statement: each flux class comes from a positive operator in every direction, up to very rare long monopole
+lines. It is argued on paper only. Two hostile readings found no error (`MassGap/FluxSeedReferee.md`, `MassGap/CoverSeedReferee.md`).
+
+**What it replaces.** `PairDecayAlong` (`MassGap/PairReferee.lean`) holds for a published family exactly if every sequence of volumes has a
+refinement with a published limit in which every phase has a gap (`Strong.Realizes.pairDecayAlong_iff`, Lean). So it reduces nothing. The routes
+through `RuleGradedCore` and `FluxPaths` are vacuous, and the one through `LabelledCore` uses a clause expected to be false.
 
 ## 4. Refuted or doubtful clauses
 
@@ -112,7 +112,8 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- **DP:** a Lean proof of `ClassBridge`.
+- **DP, AV, SK:** a Lean proof of `ClassBridge`: the topology of the strips between slices, the rarity of long monopole lines, and the operator.
+- **AS:** the main theorem for the named published families, without the existence hypothesis.
 - **IK:** a check of the headline theorems by an independent kernel.
 - **SK:** the one-box reduction for every group that is not simply connected.
 - **AV:** the analytic half of `ClassBridge`: long monopole lines are rare on tori with unequal sides. The path route of `FluxPaths` is closed.
