@@ -611,3 +611,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **SK: cells of any size, with no divisibility** (`MassGap/AnyUnit*.lean`): `FreeUnit` gives SU(2). The published periods are 4(M+i+1), so unequal cells were needed. Also for the named families
   (`translation/Translation/AnyUnitWitness.lean`, compiled and replayed on littlearch).
 - DP now: repair for flux groups, by lifting each flux class to SU(2) with a fixed background of signs, or by comparing pairs that differ in one cell only.
+- AV next: a clause for flux groups that compares only pairs differing in one cell. SK next: is the finite criterion implied by the gap, or stronger in a dangerous way? If so, find the weakest box criterion that is implied.
+- Running: AF, DP, AV, CP, SK, CAP, RF (all Opus 5.6).
