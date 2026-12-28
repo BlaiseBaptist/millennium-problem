@@ -41,7 +41,7 @@ writes the theorem out in plain words.
 
 | Hypothesis | What it says | State |
 |---|---|---|
-| `existence` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
+| `published` (`UpstreamFullExistence`) | The published existence theorem, restated in our definitions ([GoalStrong.lean](MassGap/GoalStrong.lean)). [translation/](translation/README.md) proves that the published statement implies it | Claimed by its authors. **Its proof is not verified by us** |
 | `openSeed` (`SeedAlongCouplings`) | For simply connected groups, boxes of bounded physical size pass the box test at the construction's own couplings | **Open problem, no known method** |
 | `openDecay` (`LocalDecay`) | For the other connected groups, such as `SO(3)`, correlations of the lattice fields decay exponentially at a positive physical rate | **Open** |
 
