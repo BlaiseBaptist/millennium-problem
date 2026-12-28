@@ -1,0 +1,26 @@
+Track CB pilots, 28 December 2026, bigarch, 3 threads, double precision (clarabel 0.11.1). NOT certified.
+Bracket [min, max] of the mean plaquette W = <1/2 tr U_p> from loop equations and Gram positivity.
+Family = open paths from a link by LEVEL edge replacements, length <= MAXLEN.
+
+dim level maxlen  family loops eqs largest-block  seconds (both ends)
+ 2    2     9       39     72    38     15          0.1
+ 2    3     9      203   1854   669     60          19
+ 2    3    13      427   4907  3074    123          no answer in 200
+ 4    2     9      475    895   196     33          2.5
+family sizes at maxlen 9: 2D 1 5 39 203 487 723 (levels 0-5); 4D 1 13 475 10303 (levels 0-3)
+
+dim level  beta   low          high         width
+ 2    2    0.5    0.122033135  0.125436507  3.403e-03   exact 0.123717928
+ 2    2    1.0    0.228952029  0.251556577  2.260e-02   exact 0.240193724
+ 2    3    0.5    0.123246607  0.123993977  7.474e-04
+ 2    3    1.0    0.236568196  0.242669145  6.101e-03
+ 4    2    0.1    0.024914999  0.025232381  3.174e-04
+ 4    2    0.2    0.049332738  0.051867554  2.535e-03
+ 4    2    0.3    0.072815479  0.081329976  8.514e-03
+ 4    2    0.5    0.115750071  0.153815478  3.807e-02
+ 4    2    0.64   0.142075868  0.216775487  7.470e-02
+ 4    2    0.8    0.168347065  0.295662513  1.273e-01
+ 4    2    1.0    0.195945178  0.390413359  1.945e-01
+ 4    2    1.2    0.218575623  0.470838776  2.523e-01
+Most 4D runs at beta >= 0.5 ended "AlmostSolved" (reduced accuracy).
+Wrong equations (Casimir 2 for 3), 2D level 2: infeasible at beta 0.2, 0.5, 1.0, as they should be.

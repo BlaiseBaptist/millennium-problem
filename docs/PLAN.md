@@ -854,3 +854,6 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **CB** started (Opus, high): certified computation beyond `β = 16/25`.
 - **AS finished: the new main theorem holds for the named published families with only the open seeds left** (`translation/Translation/TwistWitness.lean`; build and replay exit 0; source hashes compared by me). `nanoda`, unchanged, accepts `yangMillsMassGapStrong_split` (79,417 declarations) and `SU2_massGapStrong_of_two` (76,839). The machine touched 95 °C once, with another job running; one heavy CPU job at a time there from now on.
 - **SB** started (Opus, high), on littlearch's graphics card.
+- **CB finished: no extension of the proved range.** Limits: 0.68 (MM's system), 0.822 (walk bounds and the polymer expansion claimed to 0.8123 by Rajabu), about 0.94 for anything uniform in the boundary fields. Formalizing Rajabu's preprint could give about 0.8; not done, because it is strong coupling and does not touch the continuum.
+- **TR** started (Opus, high): certified tensor renormalization in 2D O(4), how its cost grows with the correlation length, and the price in 4D. It sums the boundary exactly, which is what CB says is needed.
+- **SB** and **NM**: production running, no results yet.
