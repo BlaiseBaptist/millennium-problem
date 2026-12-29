@@ -174,7 +174,13 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **SB** (the search for a separating inequality, on real 4D data, `docs/tracks/SB.md`): dead (computed). Of 167,496 fixed forms and 200 genetic runs none is a candidate; the 23 left by the kill tests mostly restate how the coupling runs inside one box. Not simulated: 5D, conformal window, stacked theories, field `W`.
   Near its transition, SU(2) with an adjoint Higgs field looks like pure SU(2) in a small box and stops descending in a larger one, so no strict inequality at a single scale can promise the next steps (paper). Kept: the data table `YangMills/TrackSB/num/features.csv`, with `D` for SU(2) integrated up to the box `8 × 16³` against `16⁴`.
 
+- **NM** (an attempt to refute the step on larger boxes, `docs/tracks/NM.md`): not refuted (computed). `TunedStep` with `M = 5`: supported at width 2.75 and undecided at 4.5 by the flow coupling (sides 12 and 24). By the defect itself (sides 4 and 8) supported at 2.25, after an extension chosen when the first data were undecided, and undecided at 2.75, where U(1) would pass too. Scale factor 3 (12 and 36) supported.
+  The fits behind the large-box limits are poor, so their errors are too small. A direct test at sides 8 and 16, where U(1) has to fail, is missing.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
-- On the step inequality: **NM** (attempt to refute it on larger boxes).
+- **VW**: prove `ValleyLaw`, so that the step inequality holds on boxes up to a power of `β` (Lean).
+- **GD**: the defect itself along the tuned orbit at sides 8 and 16, on littlearch's graphics card, with U(1) as a control that must fail.
+- **HK**: the chain with heat-kernel weights in place of the decimated ones, so that every step compares one coupling with another.
+- **MS**: rules that use two neighbouring scales and carry themselves to the next one; one-scale rules are ruled out by SB.
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

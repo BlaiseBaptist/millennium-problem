@@ -874,3 +874,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **SX finished: no certificate.** The design would reach about `β = 0.84` in a day, which would extend the proved lattice range but not touch the continuum. Not started, because nothing new starts before NM's verdict. 2 agents left: NM, SB.
 - **SB finished: dead**, with a reusable data table and a cheap new kill test (Higgs, `β = 2.7`, hopping 0.68, box 16). Only NM is left.
 - **NM, Test B finished**: `TunedStep` at `M = 5` on larger boxes supported at width 2.75, undecided at 4.5; scale factor 3 supported; nothing refuted. The direct test (side 4 to 8) is still running and is the last thing that can trigger the stop rule.
+- **NM finished: not refuted, so the stop rule does not apply** (MR failed, NM did not). Work goes on with 4 agents.
+- Started: **VW** (`ValleyLaw`, Lean), **GD** (defect at sides 8 and 16 on the graphics card), **HK** (one-coupling chain with heat-kernel weights; GS found the orbit equal to it within 0.3%), **MS** (two-scale rules that reproduce themselves). All Opus, high.

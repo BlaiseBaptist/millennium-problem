@@ -1,0 +1,20 @@
+side 8, fit: b = 0.013 +- 0.027, chi2 2.0 (3 dof)
+D(s5_2.75n, 4) = 10.79 +- 0.13, after removing bias 0.09
+D(s5_2.25n, 4) = 9.04 +- 0.13, after removing bias 0.08
+D(s5_2n, 4) = 2.93 +- 0.10, after removing bias 0.03
+D(s5_1.75n, 4) = -0.00 +- 0.06, after removing bias 0.01
+width 2.25: D(8) = 7.03 +- 0.31 (sys 0.19); without the fit, slowest runs only (M=16000) 6.88 +- 0.31
+   against s5_2.25n: Delta = -2.01, sigma 0.33, sys 0.28: supported; Delta + 3.275 = +1.26 not significant
+   against s5_2n: Delta = +4.10, sigma 0.32, sys 0.22: control fails as it must
+   against s5_1.75n: Delta = +7.03, sigma 0.31, sys 0.20: control fails as it must
+width 2.75: D(8) = 9.87 +- 0.35 (sys 0.24); without the fit, slowest runs only (M=16000) 10.07 +- 0.36
+   against s5_2.75n: Delta = -0.93, sigma 0.37, sys 0.33: undecided; Delta + 3.275 = +2.35 passes only by lattice errors
+   against s5_2.25n: Delta = +0.83, sigma 0.37, sys 0.32: control (no clear sign)
+   against s5_2n: Delta = +6.94, sigma 0.36, sys 0.26: control fails as it must
+   against s5_1.75n: Delta = +9.87, sigma 0.35, sys 0.25: control fails as it must
+s5_2.25   d=4 L=8 M=2000  D = 7.259 +- 0.693   raw 5.841 +- 1.009   dissipated 23.169 +- 0.717   lanes 24 cycles 96 sd/cycle 6.23  cv means/err max 3.5
+s5_2.25   d=4 L=8 M=8000  D = 7.659 +- 0.497   raw 8.028 +- 0.503   dissipated 6.906 +- 0.463   lanes 64 cycles 64 sd/cycle 3.98  cv means/err max 2.9
+s5_2.25   d=4 L=8 M=16000  D = 6.884 +- 0.308   raw 6.997 +- 0.376   dissipated 3.687 +- 0.322   lanes 64 cycles 64 sd/cycle 2.46  cv means/err max 2.4
+s5_2.75   d=4 L=8 M=2000  D = 10.181 +- 0.701   raw 10.307 +- 0.796   dissipated 25.541 +- 0.745   lanes 24 cycles 96 sd/cycle 6.83  cv means/err max 3.3
+s5_2.75   d=4 L=8 M=8000  D = 9.707 +- 0.480   raw 10.497 +- 0.558   dissipated 6.947 +- 0.560   lanes 64 cycles 64 sd/cycle 3.84  cv means/err max 2.9
+s5_2.75   d=4 L=8 M=16000  D = 10.074 +- 0.355   raw 10.104 +- 0.387   dissipated 4.533 +- 0.392   lanes 64 cycles 64 sd/cycle 2.84  cv means/err max 2.4

@@ -1,5 +1,7 @@
 # Track TN: a numerical test of `TunedStep` on a fully tuned orbit
 
+**Correction (Track NM, 28 December 2026).** The flow step used here was slightly too coarse below `t = 1`. No verdict changes, but several large-box limits at `M = 5` are weaker than printed below. Corrected values: `NM.md`, section on the flow step.
+
 ## Criterion (written before any run)
 
 `s = [ln u(f_(n+1), N) - ln u(f_n, 2N)] / (d ln u / d ln L)`, `u = E(t)/E_tree(t)` at `sqrt(8t) = cN`, both sizes with the same `c`; the slope comes from `f_n` at sizes up to `2N`.
