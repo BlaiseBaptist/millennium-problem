@@ -1,0 +1,119 @@
+import YangMills.TrackBG.Shapes
+import YangMills.TrackA.Gap
+
+/-!
+# Track BG, part 2: the seed controls the excited weight on slices of any shape
+
+`excited_any_shape`: from the seed at one scale `L`, for every spatial torus `S` with all sides
+at least `n₀`, the ratios `r_j = μ_j / ‖T‖` of the transfer operator satisfy `r_j ≤ e^{-m}` and
+`Σ_{j ≠ 0} r_j^t ≤ e^{-m t}` for all `t ≥ max S / 4`, with `m = 1/(800 L)`. No bound on the ratios
+of the sides is needed.
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace YangMills.TrackBG
+
+open YangMillsMassGap YangMillsMassGap.E8 YangMillsMassGap.RPrime YangMills.TrackA
+
+variable {d : ℕ} {G : G5A.UGroup d}
+
+theorem Fw_comm12 (β : ℝ) (t x y z : ℕ) : R5.FwG G β t x y z = R5.FwG G β t y x z := by
+  rw [R5.Fw_swap1 β x t y z |>.symm, R5.Fw_swap2 β x t y z, R5.Fw_swap1 β y t x z]
+
+theorem Fw_comm23 (β : ℝ) (t x y z : ℕ) : R5.FwG G β t x y z = R5.FwG G β t x z y := by
+  rw [R5.Fw_swap2 β y x t z |>.symm, R5.Fw_swap3 β y x t z, R5.Fw_swap2 β z x t y]
+
+theorem Fw_last (β : ℝ) (x y z t : ℕ) : R5.FwG G β x y z t = R5.FwG G β t x y z := by
+  rw [R5.Fw_swap3 β x y z t, Fw_comm23, Fw_comm12]
+
+/-- Sorting the three spatial sides. -/
+theorem exists_sorted (S : Fin 3 → ℕ) : ∃ s s' s'' : ℕ, s ≤ s' ∧ s' ≤ s'' ∧ (∃ k, s = S k) ∧
+    (∃ k, s'' = S k) ∧ (∀ k, S k ≤ s'') ∧
+    ∀ (β : ℝ) (t : ℕ), R5.FwG G β s s' s'' t = R5.FwG G β t (S 0) (S 1) (S 2) := by
+  rcases le_total (S 0) (S 1) with h1 | h1 <;> rcases le_total (S 1) (S 2) with h2 | h2 <;>
+    rcases le_total (S 0) (S 2) with h3 | h3
+  · exact ⟨S 0, S 1, S 2, h1, h2, ⟨0, rfl⟩, ⟨2, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => Fw_last β _ _ _ _⟩
+  · exact ⟨S 0, S 1, S 2, h1, h2, ⟨0, rfl⟩, ⟨2, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => Fw_last β _ _ _ _⟩
+  · exact ⟨S 0, S 2, S 1, h3, h2, ⟨0, rfl⟩, ⟨1, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => by rw [Fw_last, Fw_comm23]⟩
+  · exact ⟨S 2, S 0, S 1, h3, h1, ⟨2, rfl⟩, ⟨1, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => by rw [Fw_last, Fw_comm12, Fw_comm23]⟩
+  · exact ⟨S 1, S 0, S 2, h1, h3, ⟨1, rfl⟩, ⟨2, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => by rw [Fw_last, Fw_comm12]⟩
+  · exact ⟨S 1, S 2, S 0, h2, h3, ⟨1, rfl⟩, ⟨0, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => by rw [Fw_last, Fw_comm23, Fw_comm12]⟩
+  · exact ⟨S 2, S 1, S 0, h2, h1, ⟨2, rfl⟩, ⟨0, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => by rw [Fw_last, Fw_comm12, Fw_comm23, Fw_comm12]⟩
+  · exact ⟨S 2, S 1, S 0, h2, h1, ⟨2, rfl⟩, ⟨0, rfl⟩, fun k => by fin_cases k <;> simp <;> omega,
+      fun β t => by rw [Fw_last, Fw_comm12, Fw_comm23, Fw_comm12]⟩
+
+/-- What the seed gives for the spectrum `μ` of the transfer operator on the slice `S`. -/
+def Excited {ι : Type} (S : Fin 3 → ℕ) (μ : ι → ℝ) (j0 : ι) (m : ℝ) : Prop :=
+  (∀ j, R5.exRatio μ j0 j ≤ Real.exp (-m)) ∧
+    ∀ t : ℕ, 2 ≤ t → (∀ k, S k ≤ 4 * t) → X (R5.exRatio μ j0) t ≤ Real.exp (-(m * t))
+
+theorem exRatio_nonneg {ι : Type} {μ : ι → ℝ} {j0 : ι} (h0 : ∀ i, 0 ≤ μ i) (hpos : 0 < μ j0)
+    (j : ι) : 0 ≤ R5.exRatio μ j0 j := by
+  unfold R5.exRatio; split_ifs
+  · exact le_rfl
+  · exact div_nonneg (h0 j) hpos.le
+
+theorem exRatio_le_one {ι : Type} {μ : ι → ℝ} {j0 : ι} (hmax : ∀ i, μ i ≤ μ j0) (hpos : 0 < μ j0)
+    (j : ι) : R5.exRatio μ j0 j ≤ 1 := by
+  unfold R5.exRatio; split_ifs
+  · exact zero_le_one
+  · exact (div_le_one hpos).2 (hmax j)
+
+theorem exRatio_summable {ι : Type} {μ : ι → ℝ} {j0 : ι} (h0 : ∀ i, 0 ≤ μ i) (hpos : 0 < μ j0)
+    {t : ℕ} (ht : 1 ≤ t) (hs : Summable fun i => μ i ^ t) :
+    Summable fun j => R5.exRatio μ j0 j ^ t := by
+  refine Summable.of_nonneg_of_le (fun j => pow_nonneg (exRatio_nonneg h0 hpos j) t) (fun j => ?_)
+    (hs.div_const (μ j0 ^ t))
+  unfold R5.exRatio; split_ifs
+  · rw [zero_pow (by omega)]; exact div_nonneg (pow_nonneg (h0 j) t) (pow_pos hpos t).le
+  · rw [div_pow]
+
+/-- The excited weight is non-increasing in time. -/
+theorem X_anti {ι : Type} {r : ι → ℝ} (h0 : ∀ j, 0 ≤ r j) (h1 : ∀ j, r j ≤ 1) {t t' : ℕ}
+    (h : t ≤ t') (hs : Summable fun j => r j ^ t) (hs' : Summable fun j => r j ^ t') :
+    X r t' ≤ X r t :=
+  hs'.tsum_le_tsum (fun j => pow_le_pow_of_le_one (h0 j) (h1 j) h) hs
+
+/-- **Seed ⟹ excited weight on every slice shape.** -/
+theorem excited_any_shape {β : ℝ} (hβ : 0 ≤ β) {L : ℕ} (h : SeedAt G β L) :
+    ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ S : Fin 3 → ℕ, (∀ k, n₀ ≤ S k) →
+      ∀ {ι : Type} (μ : ι → ℝ) (j0 : ι), (∀ i, 0 ≤ μ i) → (∀ i, μ i ≤ μ j0) → 0 < μ j0 →
+        (∀ t, 2 ≤ t → HasSum (fun i => μ i ^ t) (R5.ZqG G β (Fin.cons t S))) →
+        Excited S μ j0 (1 / (800 * L)) := by
+  have hL := h.1
+  have hLR : (0 : ℝ) < L := by exact_mod_cast (by omega : 0 < L)
+  have hyp := hyp_of_ordSpectral (R5.ordSpectralRep_wilson (G := G) hβ)
+  have hmono := monoSite_of_spectral (R5.ordSpectralRep_wilson (G := G) hβ).toSpectralRep
+  set m : ℝ := 1 / (100 * L) with hm
+  have hmp : 0 < m := by positivity
+  have hD : ∀ p, 1100 * L ≤ p →
+      Ddef (R5.FwG G β) (2 * p) ≤ 312 * Real.exp (-(m * ((2 * p : ℕ) : ℝ))) := by
+    intro p hp
+    have hd := defect_decay hβ h (S := p) (by omega)
+    have h8 := small_defect (L := L) (b := p) (by omega) hp
+    have hd' : seed0 (R5.FwG G β) p ≤ _ := hd
+    have := E8_step2 hyp p (by omega) h8 hd (by rw [seed1_eq]; exact hd) (by rw [seed2_eq]; exact hd)
+      (by rw [seed3_eq]; exact hd)
+    refine this.trans (le_of_eq ?_)
+    rw [mul_pow, ← Real.exp_nat_mul, hm]
+    rw [show ((2 : ℕ) : ℝ) * -((p : ℝ) / (100 * L)) = -(1 / (100 * (L : ℝ)) * ((2 * p : ℕ) : ℝ)) by
+      push_cast; ring]
+    ring
+  obtain ⟨n1, H⟩ := defect_any_shape hyp hmono hmp hD
+  obtain ⟨n2, hn2⟩ := poly_exp_le 12 0 (by positivity : 0 < m / 8)
+  refine ⟨n1 + 8 * n2 + 8, by omega, fun S hS ι μ j0 h0 hmax hpos hsum => ?_⟩
+  obtain ⟨s, s', s'', hs1, hs2, ⟨k1, hk1⟩, ⟨k2, hk2⟩, hSle, hF⟩ := exists_sorted (G := G) S
+  -- run the shape theorem from a larger start, so that `t` is large
+  sorry
+
+end YangMills.TrackBG

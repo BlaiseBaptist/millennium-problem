@@ -1,0 +1,328 @@
+import YangMills.TrackBC.Tower
+
+/-!
+# Track BC: real mixing implies a zero-free complex neighbourhood
+
+`zeroFree_of_mixing`. A local bounded Hamiltonian on a finite product of compact spaces. Suppose
+that at the real coupling `c`, for every set `A` of fixed spins and every `i ∈ A`, there is a set
+`B` of at most `b` spins such that, once all spins outside `B` are fixed too, the ratio
+`Z(u_i ↦ x) / Z(u)` depends on the newly fixed spins by a factor at most `1 + η`. If `η` and
+`|z − c|` are small against `1/m`, `m` the number of spins within reach of `B`, then the partition
+function has no zero at `z`. No constant depends on the number of spins.
+
+The induction is on the number of integrated spins. It is the argument "contraction of the real
+recursion carries over to a complex neighbourhood" of Liu–Sinclair–Srivastava and
+Peters–Regts, done with conditional partition functions in place of a tree recursion.
+-/
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+open MeasureTheory Function
+
+noncomputable section
+
+namespace YangMills.TrackBC
+
+variable {I : Type*} [Fintype I] [DecidableEq I] {S : Type*}
+
+/-- `H` is local with range `N` and `Δ`-bounded variation per spin. -/
+structure Loc (H : (I → S) → ℝ) (N : Finset I → Finset I) (Δ : ℝ) (n₀ : ℕ) : Prop where
+  loc : ∀ (Q : Finset I) (w w' W W' : I → S), (∀ k ∈ N Q, w k = w' k) → (∀ k ∉ Q, W k = w k) →
+    (∀ k ∉ Q, W' k = w' k) → (∀ k ∈ Q, W k = W' k) → H W - H w = H W' - H w'
+  osc : ∀ (Q : Finset I) (w W : I → S), (∀ k ∉ Q, W k = w k) → |H W - H w| ≤ Δ * Q.card
+  card : ∀ Q, (N Q).card ≤ n₀ * Q.card
+  nonneg : 0 ≤ Δ
+
+variable [TopologicalSpace S] [CompactSpace S] [T2Space S] [SecondCountableTopology S]
+  [MeasurableSpace S] [BorelSpace S]
+variable (σ : Measure S) [IsProbabilityMeasure σ]
+
+/-- With all spins outside `B` fixed, the effect of changing the fixed spin `i` depends on the
+spins outside `A` by a factor at most `1 + η`. -/
+def MixAt (H : (I → S) → ℝ) (c η : ℝ) (A B : Finset I) (i : I) : Prop :=
+  ∀ w w' : I → S, (∀ k ∈ A, w k = w' k) → ∀ x,
+    ZR σ H (A ∪ Bᶜ) c (update w i x) * ZR σ H (A ∪ Bᶜ) c w'
+      ≤ (1 + η) * (ZR σ H (A ∪ Bᶜ) c (update w' i x) * ZR σ H (A ∪ Bᶜ) c w)
+
+variable {H : (I → S) → ℝ} {N : Finset I → Finset I} {Δ : ℝ} {n₀ : ℕ}
+
+/-- In a bounded volume the complex partition function is near the real one. -/
+theorem near (hH : Continuous H) (hL : Loc H N Δ n₀) {A' Q : Finset I} (hQ : ∀ k ∉ Q, k ∈ A')
+    {z : ℂ} {c K : ℝ} (hK : Δ * Q.card ≤ K) (hz : ‖z - c‖ * K ≤ 1) (w W : I → S)
+    (hW : ∀ k ∉ Q, W k = w k) :
+    ‖ZC σ H A' z W * Complex.exp ((z - c) * (H w : ℂ)) - (ZR σ H A' c W : ℂ)‖
+      ≤ 2 * (‖z - c‖ * K) * ZR σ H A' c W := by
+  have hm := continuous_merge_right (S := S) A' W
+  have hcC := (continuous_expC hH z).comp hm
+  have hcR := (continuous_expR hH c).comp hm
+  have e1 : ZC σ H A' z W * Complex.exp ((z - c) * (H w : ℂ)) - (ZR σ H A' c W : ℂ)
+      = ∫ v, (Complex.exp (-(z * (H (A'.piecewise W v) : ℂ))) * Complex.exp ((z - c) * (H w : ℂ))
+          - (Real.exp (-(c * H (A'.piecewise W v))) : ℂ)) ∂(Measure.pi fun _ : I => σ) := by
+    have i1 : Integrable (fun v => Complex.exp (-(z * (H (A'.piecewise W v) : ℂ)))
+        * Complex.exp ((z - c) * (H w : ℂ))) (Measure.pi fun _ : I => σ) :=
+      integrable_cont (hcC.mul continuous_const)
+    have i2 : Integrable (fun v => ((Real.exp (-(c * H (A'.piecewise W v))) : ℝ) : ℂ))
+        (Measure.pi fun _ : I => σ) := integrable_cont (Complex.continuous_ofReal.comp hcR)
+    rw [integral_sub i1 i2, integral_mul_const, integral_complex_ofReal]; rfl
+  have e2 : 2 * (‖z - c‖ * K) * ZR σ H A' c W
+      = ∫ v, 2 * (‖z - c‖ * K) * Real.exp (-(c * H (A'.piecewise W v)))
+          ∂(Measure.pi fun _ : I => σ) := by rw [integral_const_mul]; rfl
+  rw [e1, e2]
+  refine norm_integral_le_of_norm_le (integrable_cont (continuous_const.mul hcR))
+    (Filter.Eventually.of_forall fun v => ?_)
+  set y := A'.piecewise W v with hy
+  have hyw : ∀ k ∉ Q, y k = w k := fun k hk => by
+    rw [hy, Finset.piecewise_eq_of_mem _ _ _ (hQ k hk), hW k hk]
+  have ho := (hL.osc Q w y hyw).trans hK
+  have hn : ‖-((z - c) * ((H y - H w : ℝ) : ℂ))‖ ≤ ‖z - c‖ * K := by
+    rw [norm_neg, norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left ho (norm_nonneg _)
+  have e3 : Complex.exp (-(z * (H y : ℂ))) * Complex.exp ((z - c) * (H w : ℂ))
+      - ((Real.exp (-(c * H y)) : ℝ) : ℂ)
+      = ((Real.exp (-(c * H y)) : ℝ) : ℂ)
+        * (Complex.exp (-((z - c) * ((H y - H w : ℝ) : ℂ))) - 1) := by
+    rw [mul_sub, mul_one, Complex.ofReal_exp, ← Complex.exp_add, ← Complex.exp_add]
+    congr 2; push_cast; ring
+  rw [e3, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, mul_comm]
+  refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+  exact (Complex.norm_exp_sub_one_le (hn.trans hz)).trans (by linarith)
+
+/-- Quotient of two quantities each near a positive real. -/
+theorem quot_near {p q : ℂ} {P Q ε : ℝ} (hP : 0 < P) (hQ : 0 < Q) (hε : ε ≤ 1 / 2)
+    (hp : ‖p - P‖ ≤ ε * P) (hq : ‖q - Q‖ ≤ ε * Q) :
+    q ≠ 0 ∧ ‖p / q - ((P / Q : ℝ) : ℂ)‖ ≤ 4 * ε * (P / Q) := by
+  have hε0 : 0 ≤ ε := by
+    by_contra h; push Not at h
+    have := (norm_nonneg _).trans hp; nlinarith
+  have hqn : Q / 2 ≤ ‖q‖ := by
+    have h1 := norm_sub_norm_le (Q : ℂ) q
+    rw [Complex.norm_real, Real.norm_of_nonneg hQ.le, norm_sub_rev] at h1
+    nlinarith
+  have hq0 : q ≠ 0 := norm_pos_iff.1 (by linarith)
+  refine ⟨hq0, ?_⟩
+  have hQc : (Q : ℂ) ≠ 0 := by exact_mod_cast hQ.ne'
+  have e : p / q - ((P / Q : ℝ) : ℂ) = ((p - P) * Q - P * (q - Q)) / (q * Q) := by
+    push_cast; field_simp; ring
+  rw [e, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg hQ.le,
+    div_le_iff₀ (mul_pos (by linarith) hQ)]
+  have h1 : ‖(p - P) * Q - P * (q - Q)‖ ≤ 2 * ε * P * Q := by
+    refine (norm_sub_le _ _).trans ?_
+    rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg hQ.le,
+      Real.norm_of_nonneg hP.le]
+    have := mul_le_mul_of_nonneg_right hp hQ.le
+    have := mul_le_mul_of_nonneg_left hq hP.le
+    linarith
+  refine h1.trans ?_
+  have h2 : 4 * ε * (P / Q) * (‖q‖ * Q) = 4 * ε * P * ‖q‖ := by field_simp
+  rw [h2]
+  have : 0 ≤ 4 * ε * P := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left hqn this]
+
+/-- **Induction step.** -/
+theorem ratP_step (hH : Continuous H) (hL : Loc H N Δ n₀) {z : ℂ} {c η θ K : ℝ} {b m : ℕ}
+    (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hθ1 : θ < 1) (hθ0 : 0 ≤ θ)
+    (hK : Δ * (b + 1) ≤ K) (hm : n₀ * (b + 1) ≤ m) (hz : ‖z - c‖ * K ≤ 1 / 4)
+    (hsm : 2 * η + 16 * (‖z - c‖ * K) ≤ θ * (1 - θ) ^ m)
+    {A : Finset I} (hP : ∀ A', A ⊂ A' → RatP σ H A' z c θ)
+    {i : I} (hi : i ∈ A) {B : Finset I} (hB : B.card ≤ b) (hmix : MixAt σ H c η A B i)
+    (u : I → S) (x : S) :
+    ‖ZC σ H A z (update u i x) * ZR σ H A c u - ZC σ H A z u * ZR σ H A c (update u i x)‖
+      ≤ θ * (‖ZC σ H A z u‖ * ZR σ H A c (update u i x)) := by
+  set A' := A ∪ Bᶜ with hA'
+  have hAA : A ⊆ A' := Finset.subset_union_left
+  have hiA' : i ∈ A' := hAA hi
+  set Q := insert i B with hQ
+  have hQA : ∀ k ∉ Q, k ∈ A' := fun k hk => by
+    have : k ∉ B := fun h => hk (Finset.mem_insert_of_mem h)
+    exact Finset.mem_union_right _ (Finset.mem_compl.2 this)
+  have hQc : Q.card ≤ b + 1 := (Finset.card_insert_le _ _).trans (by omega)
+  have hQc' : (Q.card : ℝ) ≤ b + 1 := by exact_mod_cast hQc
+  have hKQ : Δ * Q.card ≤ K := (mul_le_mul_of_nonneg_left hQc' hL.nonneg).trans hK
+  set ε := 2 * (‖z - c‖ * K) with hε
+  have hK0 : 0 ≤ K := le_trans (mul_nonneg hL.nonneg (by positivity)) hK
+  have hε0 : 0 ≤ ε := by positivity
+  have R0 : ∀ w, 0 < ZR σ H A' c w := ZR_pos σ hH A' c
+  set G : (I → S) → ℂ := fun w => ZC σ H A' z (update w i x) / ZC σ H A' z w with hG
+  -- each ratio in the small volume is near the real one
+  have hq : ∀ w, ZC σ H A' z w ≠ 0 ∧
+      ‖G w - ((ZR σ H A' c (update w i x) / ZR σ H A' c w : ℝ) : ℂ)‖
+        ≤ 4 * ε * (ZR σ H A' c (update w i x) / ZR σ H A' c w) := by
+    intro w
+    have n1 := near σ hH hL hQA hKQ (by linarith) w (update w i x) fun k hk =>
+      update_of_ne (fun h => hk (h ▸ Finset.mem_insert_self _ _)) _ _
+    have n0 := near σ hH hL hQA hKQ (by linarith) w w fun k _ => rfl
+    obtain ⟨h1, h2⟩ := quot_near (R0 (update w i x)) (R0 w) (by rw [hε]; linarith) n1 n0
+    refine ⟨left_ne_zero_of_mul h1, ?_⟩
+    rwa [mul_div_mul_right _ _ (Complex.exp_ne_zero _)] at h2
+  have hGc : Continuous G := by
+    refine Continuous.div ?_ (continuous_ZC σ hH A' z) fun w => (hq w).1
+    exact (continuous_ZC σ hH A' z).comp (continuous_id.update i continuous_const)
+  -- locality of the ratio
+  have hGl : ∀ w w', (∀ k ∈ A ∪ N Q, w k = w' k) → G w = G w' := by
+    intro w w' h
+    have key : ∀ y y' : I → S, (∀ k ∉ Q, y k = w k) → (∀ k ∉ Q, y' k = w' k) →
+        (∀ k ∈ A', k ∈ Q → y k = y' k) →
+        ZC σ H A' z y * Complex.exp (z * (H w : ℂ)) = ZC σ H A' z y' * Complex.exp (z * (H w' : ℂ)) := by
+      intro y y' hy hy' hyy
+      unfold ZC
+      rw [← integral_mul_const, ← integral_mul_const]
+      congr 1; funext v
+      rw [← Complex.exp_add, ← Complex.exp_add]
+      have := hL.loc Q w w' (A'.piecewise y v) (A'.piecewise y' v)
+        (fun k hk => h k (Finset.mem_union_right _ hk))
+        (fun k hk => by rw [Finset.piecewise_eq_of_mem _ _ _ (hQA k hk), hy k hk])
+        (fun k hk => by rw [Finset.piecewise_eq_of_mem _ _ _ (hQA k hk), hy' k hk])
+        (fun k hk => by
+          by_cases hkA : k ∈ A'
+          · rw [Finset.piecewise_eq_of_mem _ _ _ hkA, Finset.piecewise_eq_of_mem _ _ _ hkA,
+              hyy k hkA hk]
+          · rw [Finset.piecewise_eq_of_notMem _ _ _ hkA, Finset.piecewise_eq_of_notMem _ _ _ hkA])
+      have h2 : ((H (A'.piecewise y v) : ℂ)) - H w = (H (A'.piecewise y' v) : ℂ) - H w' := by
+        exact_mod_cast this
+      congr 1
+      linear_combination (-z) * h2
+    have hAQ : ∀ k ∈ A', k ∈ Q → w k = w' k := by
+      intro k hk hkQ
+      refine h k (Finset.mem_union_left _ ?_)
+      rcases Finset.mem_insert.1 hkQ with rfl | hkB
+      · exact hi
+      · exact (Finset.mem_union.1 hk).resolve_right fun hc => Finset.mem_compl.1 hc hkB
+    have k0 := key w w' (fun _ _ => rfl) (fun _ _ => rfl) hAQ
+    have hne : ∀ k ∉ Q, k ≠ i := fun k hk h => hk (h ▸ Finset.mem_insert_self _ _)
+    have k1 := key (update w i x) (update w' i x) (fun k hk => update_of_ne (hne k hk) _ _)
+      (fun k hk => update_of_ne (hne k hk) _ _) (fun k hk hkQ => by
+        by_cases hki : k = i
+        · subst hki; simp
+        · rw [update_of_ne hki, update_of_ne hki]; exact hAQ k hk hkQ)
+    show _ / _ = _ / _
+    rw [← mul_div_mul_right _ _ (Complex.exp_ne_zero (z * (H w : ℂ))), k0, k1,
+      mul_div_mul_right _ _ (Complex.exp_ne_zero _)]
+  -- the real ratio, averaged
+  set R := ZR σ H A c u
+  set R1 := ZR σ H A c (update u i x)
+  have hR : 0 < R := ZR_pos σ hH A c u
+  have hR1 : 0 < R1 := ZR_pos σ hH A c _
+  have hpw : ∀ v, update (A.piecewise u v) i x = A.piecewise (update u i x) v := by
+    intro v; funext k
+    by_cases hki : k = i
+    · subst hki; simp [hi]
+    · by_cases hk : k ∈ A <;> simp [hki, hk]
+  have cR : ∀ y, Continuous fun v => ZR σ H A' c (A.piecewise y v) := fun y =>
+    (continuous_ZR σ hH A' c).comp (continuous_merge_right A y)
+  have av1 : ∀ w, (∀ k ∈ A, w k = u k) →
+      R1 * ZR σ H A' c w ≤ (1 + η) * (ZR σ H A' c (update w i x) * R) ∧
+      ZR σ H A' c (update w i x) * R ≤ (1 + η) * (R1 * ZR σ H A' c w) := by
+    intro w hw
+    have hag : ∀ v, ∀ k ∈ A, A.piecewise u v k = w k := fun v k hk => by simp [hk, hw k hk]
+    constructor
+    · have := integral_mono (μ := Measure.pi fun _ : I => σ)
+        (integrable_cont ((cR (update u i x)).mul continuous_const))
+        (integrable_cont (continuous_const.mul (continuous_const.mul (cR u))))
+        (fun v => by
+          have := hmix (A.piecewise u v) w (hag v) x
+          rw [hpw] at this; exact this)
+      simp only [Pi.mul_apply] at this
+      rwa [integral_mul_const, integral_const_mul, integral_const_mul, ← ZR_tower σ hH hAA,
+        ← ZR_tower σ hH hAA] at this
+    · have := integral_mono (μ := Measure.pi fun _ : I => σ)
+        (integrable_cont (continuous_const.mul (cR u)))
+        (integrable_cont (continuous_const.mul ((cR (update u i x)).mul continuous_const)))
+        (fun v => by
+          have := hmix w (A.piecewise u v) (fun k hk => (hag v k hk).symm) x
+          rw [hpw] at this; exact this)
+      simp only [Pi.mul_apply] at this
+      rwa [integral_const_mul, integral_const_mul, integral_mul_const, ← ZR_tower σ hH hAA,
+        ← ZR_tower σ hH hAA] at this
+  set a := R1 / R with ha
+  have ha0 : 0 < a := div_pos hR1 hR
+  have hGa : ∀ w, (∀ k ∈ A, w k = u k) → ‖G w - (a : ℂ)‖ ≤ (2 * η + 8 * ε) * a := by
+    intro w hw
+    obtain ⟨h1, h2⟩ := av1 w hw
+    set r := ZR σ H A' c (update w i x) / ZR σ H A' c w with hr
+    have hr0 : 0 < r := div_pos (R0 _) (R0 _)
+    have h1' : a ≤ (1 + η) * r := by
+      rw [ha, hr, ← mul_div_assoc, div_le_div_iff₀ hR (R0 w)]; linarith
+    have h2' : r ≤ (1 + η) * a := by
+      rw [ha, hr, ← mul_div_assoc, div_le_div_iff₀ (R0 w) hR]; linarith
+    have h3 : |r - a| ≤ 2 * η * a := by
+      rw [abs_le]; constructor <;> nlinarith [mul_nonneg hη0 ha0.le, mul_le_mul_of_nonneg_left h2' hη0,
+        mul_nonneg (mul_nonneg hη0 ha0.le) (sub_nonneg.2 hη1)]
+    have h4 : r ≤ 2 * a := by nlinarith
+    have h5 : ‖((r : ℝ) : ℂ) - (a : ℂ)‖ = |r - a| := by
+      rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+    have h6 := norm_sub_le_norm_sub_add_norm_sub (G w) (r : ℂ) (a : ℂ)
+    have h7 := (hq w).2
+    have h8 : 4 * ε * r ≤ 4 * ε * (2 * a) := mul_le_mul_of_nonneg_left h4 (by positivity)
+    linarith
+  -- the complex average of `G` is the complex ratio
+  have hGav : ∫ v, G (A.piecewise u v) * Complex.exp (-(z * (H (A.piecewise u v) : ℂ)))
+      ∂(Measure.pi fun _ : I => σ) = ZC σ H A z (update u i x) := by
+    have hf : Continuous fun w => G w * Complex.exp (-(z * (H w : ℂ))) :=
+      hGc.mul (continuous_expC hH z)
+    rw [tower σ hAA hf u, ZC_tower σ hH hAA z (update u i x)]
+    congr 1; funext v
+    rw [← hpw]
+    set y := A.piecewise u v
+    have e : ∀ v', G (A'.piecewise y v') = G y := fun v' => by
+      have h1 : ∀ k ∈ A', A'.piecewise y v' k = y k := fun k hk => by simp [hk]
+      show _ / _ = _ / _
+      rw [ZC_congr σ z h1, ZC_congr σ z (u := update (A'.piecewise y v') i x)
+        (u' := update y i x)]
+      intro k hk
+      by_cases hki : k = i
+      · subst hki; simp
+      · simp [hki, hk]
+    simp only [e]
+    rw [integral_const_mul]
+    exact div_mul_cancel₀ _ (hq y).1
+  have hDm : (N Q \ A).card ≤ m :=
+    ((Finset.card_le_card Finset.sdiff_subset).trans (hL.card Q)).trans
+      ((Nat.mul_le_mul_left _ hQc).trans hm)
+  have hb := avg_bound σ hH (z := z) (c := c) hθ1 (g := fun w => G w - (a : ℂ))
+    (hGc.sub continuous_const) (N Q) _ A rfl hP (fun w w' h => by simp only [hGl w w' h]) u _ hGa
+  have hsub : ∫ v, (G (A.piecewise u v) - (a : ℂ))
+        * Complex.exp (-(z * (H (A.piecewise u v) : ℂ))) ∂(Measure.pi fun _ : I => σ)
+      = ZC σ H A z (update u i x) - a * ZC σ H A z u := by
+    have hm := continuous_merge_right (S := S) A u
+    have i1 : Integrable (fun v => G (A.piecewise u v)
+        * Complex.exp (-(z * (H (A.piecewise u v) : ℂ)))) (Measure.pi fun _ : I => σ) :=
+      integrable_cont ((hGc.comp hm).mul ((continuous_expC hH z).comp hm))
+    have i2 : Integrable (fun v => (a : ℂ)
+        * Complex.exp (-(z * (H (A.piecewise u v) : ℂ)))) (Measure.pi fun _ : I => σ) :=
+      integrable_cont (continuous_const.mul ((continuous_expC hH z).comp hm))
+    simp only [sub_mul]
+    rw [integral_sub i1 i2, hGav, integral_const_mul]; rfl
+  rw [hsub] at hb
+  set X := ‖ZC σ H A z (update u i x) - a * ZC σ H A z u‖
+  have h1θ : 0 < 1 - θ := by linarith
+  have hpm : (1 - θ) ^ m ≤ (1 - θ) ^ (N Q \ A).card :=
+    pow_le_pow_of_le_one h1θ.le (by linarith) hDm
+  have hX : X ≤ θ * a * ‖ZC σ H A z u‖ := by
+    have h1 : (1 - θ) ^ m * X ≤ (θ * (1 - θ) ^ m * a) * ‖ZC σ H A z u‖ := by
+      refine (mul_le_mul_of_nonneg_right hpm (norm_nonneg _)).trans (hb.trans ?_)
+      refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ ha0.le) (norm_nonneg _)
+      rw [hε]; linarith
+    have h2 : 0 < (1 - θ) ^ m := pow_pos h1θ _
+    refine le_of_mul_le_mul_left (h1.trans (le_of_eq ?_)) h2
+    ring
+  have hRc : (R : ℂ) ≠ 0 := by exact_mod_cast hR.ne'
+  have e : ZC σ H A z (update u i x) * (R : ℂ) - ZC σ H A z u * (R1 : ℂ)
+      = (ZC σ H A z (update u i x) - a * ZC σ H A z u) * (R : ℂ) := by
+    rw [ha]; push_cast; field_simp
+  rw [e, norm_mul, Complex.norm_real, Real.norm_of_nonneg hR.le]
+  refine (mul_le_mul_of_nonneg_right hX hR.le).trans (le_of_eq ?_)
+  rw [ha]; field_simp
+
+/-- **Real mixing implies no complex zeros nearby.** All sets `A ⊇ F` of fixed spins at once. -/
+theorem ratP_of_mixing (hH : Continuous H) (hL : Loc H N Δ n₀) {z : ℂ} {c η θ K : ℝ} {b m : ℕ}
+    (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hθ1 : θ < 1) (hθ0 : 0 ≤ θ)
+    (hK : Δ * (b + 1) ≤ K) (hm : n₀ * (b + 1) ≤ m) (hz : ‖z - c‖ * K ≤ 1 / 4)
+    (hsm : 2 * η + 16 * (‖z - c‖ * K) ≤ θ * (1 - θ) ^ m) (F : Finset I)
+    (hmix : ∀ A, F ⊆ A → ∀ i ∈ A, ∃ B : Finset I, B.card ≤ b ∧ MixAt σ H c η A B i) :
+    ∀ A, F ⊆ A → RatP σ H A z c θ := by
+  intro A
+  induction A using Finset.strongInductionOn_compl with
+  | _ => sorry
+
+end YangMills.TrackBC

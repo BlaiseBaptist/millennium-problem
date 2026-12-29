@@ -1,4 +1,6 @@
-# Attack plan
+# Attack plan and working log
+
+**Closed on 28 December 2026.** This is the raw log, kept for the record: early entries may be out of date. Read `STATUS.md` first.
 
 Target: `YangMills/Target.lean`. T1 (`SeedUpTo`), T2 (`SU2AllCouplings`) and T3 (`SU2ScalingSeed`)
 are the lattice targets. T3 covers only large β, so it does not give T2. T2 and T3 are open problems.
@@ -880,3 +882,4 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **BX** started (Opus, high): carry out SX's certified side-2 box near `β = 0.83`. It uses idle machine time for a definite result at strong coupling; it is not on the main line.
 - **HK finished: the reduction to one coupling works, its structure gives no proof.** The open part is now also stated as `HeatStep` plus `FirstStep`. To the leading order at weak coupling the whole difference between SU(2) and U(1) is the term `-0.386 t`; a proof has to produce it at `t` of order one.
 - **HE** started (Opus, medium): the strong-coupling end of `HeatStep` with MM's comparison, expected to reach about `t = 1.25` (the coupling that matches `β = 16/25`).
+- **Blaise ended the project on 28 December, without a proof, and asked to publish the work as it is.** The four running tracks were stopped: **VW** had just proved its goal, **HE** moved the strong-coupling end to width 1/8 (heat kernel: `t = 2`), **BX** and **GD** saved what they had, without a result.

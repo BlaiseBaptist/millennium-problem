@@ -6,7 +6,7 @@ published existence theorem, and a mass gap in the selected phase. It implies th
 `YangMillsMassGap` (`GoalStrong.lean:169`).
 
 Paths `Track…` and `Target.lean` are under `YangMills/`. Paths `MassGap/…` and `translation/…` are under
-`/Users/blaise/.t3/worktrees/millennium-problem/ym-cloud/yang-mills/`, where `MassGap/Main.lean:10` still
+[`yang-mills/`](../yang-mills), where `MassGap/Main.lean:10` still
 has a deliberate `sorry` for the goal. Coupling: `β = 4/g²`, action `β Σ_p (1 - ½ Re tr U_p)`. "Strong
 coupling" is small `β`; the continuum limit is `β → ∞`.
 
@@ -26,7 +26,10 @@ T3 does not give T2.
 - For SU(2) and `0 ≤ β ≤ 16/25`, one `m > 0` is a gap of the transfer operator on every periodic slice
   `(ℤ/n)³`: `TrackMM/SeedM.lean:64`. Earlier ranges: `β ≤ 11/20` (`TrackBK/Seed.lean:90`), `β ≤ 9/20` (`TrackSD/Seed.lean:91`), `β ≤ 2/5` (`TrackSC/Seed.lean:91`), `β < 1/3`
   (`TrackBJ/Match.lean:209`). All definitions in the statement are written from Mathlib in `TrackBJ/Defs.lean`. No value of `m` is given, and no infinite-volume or continuum limit is taken.
-- **The decimation step inequality at weak coupling, for boundedly many steps.** For SU(2) in four dimensions, scale factor 2 or 3,
+- **The decimation step inequality at weak coupling, on boxes up to a power of `β`.** For SU(2) in four dimensions, scale factor 2 or 3 and
+  every `L₀ ≥ 8` there is `c > 0` such that for all large `β` and all `n, m ≤ c log β` the defect of `f_n` on the box `b^(m+1) L₀` is strictly
+  below that of `f_(n+1)` on `b^m L₀` (`TrackVW/Main.lean:612`, `:605`). This is the untuned step. The boxes are far below the correlation length, so it says nothing about confinement.
+- **An earlier, weaker form, for boundedly many steps.** For SU(2) in four dimensions, scale factor 2 or 3,
   every `L₀ ≥ 8` and every `K`: for all large `β` and all `n, m ≤ K`, the defect of `f_n` on the box `b^(m+1) L₀` is strictly
   below that of `f_(n+1)` on `b^m L₀` (`TrackWC/Main.lean:115`, `:121`). The bound may also grow with `β`, extremely slowly: `K = ⌊log log β / 500⌋`,
   for even `L₀ ≥ 8` (`TrackWC/Growth.lean`). T3 needs `n, m` up to order `β`, so this does not reach the correlation length and

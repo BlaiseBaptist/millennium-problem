@@ -1,0 +1,295 @@
+import DobGibbs
+
+/-!
+# Track BC: partition functions with some spins fixed
+
+`ZC σ H A z u` is the partition function at complex coupling `z` with the spins in `A` fixed to
+their values in `u` and all others integrated; `ZR` is the same at real coupling.
+`tower`: integrating in two stages. `RatP A`: `ZC A` has no zero and changing one fixed spin
+multiplies `ZC / ZR` by a factor within `θ` of `1`.
+-/
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+open MeasureTheory Function
+
+noncomputable section
+
+namespace YangMills.TrackBC
+
+variable {I : Type*} [Fintype I] [DecidableEq I] {S : Type*}
+variable [TopologicalSpace S] [CompactSpace S] [T2Space S] [SecondCountableTopology S]
+  [MeasurableSpace S] [BorelSpace S]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem integrable_cont {μ : Measure (I → S)} [IsFiniteMeasure μ] {g : (I → S) → E}
+    (hg : Continuous g) : Integrable g μ := by
+  obtain ⟨C, hC⟩ := (isCompact_univ.image hg).isBounded.exists_norm_le
+  exact Integrable.of_bound hg.aestronglyMeasurable C
+    (Filter.Eventually.of_forall fun x => hC _ ⟨x, trivial, rfl⟩)
+
+theorem continuous_merge (A : Finset I) :
+    Continuous fun p : (I → S) × (I → S) => A.piecewise p.1 p.2 := by
+  apply continuous_pi; intro k
+  by_cases hk : k ∈ A
+  · simp only [Finset.piecewise_eq_of_mem _ _ _ hk]; fun_prop
+  · simp only [Finset.piecewise_eq_of_notMem _ _ _ hk]; fun_prop
+
+theorem continuous_merge_right (A : Finset I) (u : I → S) :
+    Continuous fun v : I → S => A.piecewise u v :=
+  (continuous_merge A).comp (continuous_const.prodMk continuous_id)
+
+variable (σ : Measure S) [IsProbabilityMeasure σ]
+
+theorem measurePreserving_merge (A : Finset I) :
+    MeasurePreserving (fun p : (I → S) × (I → S) => A.piecewise p.1 p.2)
+      ((Measure.pi fun _ : I => σ).prod (Measure.pi fun _ : I => σ))
+      (Measure.pi fun _ : I => σ) := by
+  have hm := (continuous_merge (S := S) A).measurable
+  refine ⟨hm, ?_⟩
+  symm
+  apply Measure.pi_eq
+  intro s hs
+  rw [Measure.map_apply hm (MeasurableSet.univ_pi hs)]
+  have hpre : (fun p : (I → S) × (I → S) => A.piecewise p.1 p.2) ⁻¹' Set.univ.pi s
+      = (Set.univ.pi (A.piecewise s fun _ => Set.univ))
+        ×ˢ (Set.univ.pi (A.piecewise (fun _ => Set.univ) s)) := by
+    ext ⟨x, y⟩
+    simp only [Set.mem_preimage, Set.mem_univ_pi, Set.mem_prod, ← forall_and]
+    refine forall_congr' fun k => ?_
+    by_cases hk : k ∈ A <;> simp [hk]
+  rw [hpre, Measure.prod_prod, Measure.pi_pi, Measure.pi_pi, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun k _ => ?_
+  by_cases hk : k ∈ A <;> simp [hk]
+
+/-- **Integration in two stages.** -/
+theorem tower {A A' : Finset I} (hA : A ⊆ A') {f : (I → S) → E} (hf : Continuous f)
+    (u : I → S) :
+    ∫ v, f (A.piecewise u v) ∂(Measure.pi fun _ : I => σ)
+      = ∫ v, ∫ v', f (A'.piecewise (A.piecewise u v) v') ∂(Measure.pi fun _ : I => σ)
+          ∂(Measure.pi fun _ : I => σ) := by
+  have e : ∀ v v' : I → S, A'.piecewise (A.piecewise u v) v' = A.piecewise u (A'.piecewise v v') := by
+    intro v v'; funext k
+    by_cases hk : k ∈ A
+    · simp [hk, hA hk]
+    · by_cases hk' : k ∈ A' <;> simp [hk, hk']
+  simp only [e]
+  have hmp := measurePreserving_merge σ A'
+  have hc1 : Continuous fun v => f (A.piecewise u v) := hf.comp (continuous_merge_right A u)
+  have hc : Continuous fun p : (I → S) × (I → S) => f (A.piecewise u (A'.piecewise p.1 p.2)) :=
+    hc1.comp (continuous_merge A')
+  have hint : Integrable (fun p : (I → S) × (I → S) => f (A.piecewise u (A'.piecewise p.1 p.2)))
+      ((Measure.pi fun _ : I => σ).prod (Measure.pi fun _ : I => σ)) := by
+    obtain ⟨C, hC⟩ := (isCompact_univ.image hc).isBounded.exists_norm_le
+    exact Integrable.of_bound hc.aestronglyMeasurable C
+      (Filter.Eventually.of_forall fun x => hC _ ⟨x, trivial, rfl⟩)
+  rw [← integral_prod _ hint]
+  conv_lhs => rw [← hmp.map_eq]
+  rw [integral_map hmp.measurable.aemeasurable hc1.aestronglyMeasurable]
+
+/-- Partition function with the spins in `A` fixed to `u`, complex coupling. -/
+def ZC (H : (I → S) → ℝ) (A : Finset I) (z : ℂ) (u : I → S) : ℂ :=
+  ∫ v, Complex.exp (-(z * (H (A.piecewise u v) : ℂ))) ∂(Measure.pi fun _ : I => σ)
+
+/-- The same at real coupling. -/
+def ZR (H : (I → S) → ℝ) (A : Finset I) (c : ℝ) (u : I → S) : ℝ :=
+  ∫ v, Real.exp (-(c * H (A.piecewise u v))) ∂(Measure.pi fun _ : I => σ)
+
+variable {H : (I → S) → ℝ}
+
+theorem pw_congr {A : Finset I} {u u' : I → S} (h : ∀ k ∈ A, u k = u' k) (v : I → S) :
+    A.piecewise u v = A.piecewise u' v := by
+  funext k
+  by_cases hk : k ∈ A
+  · simp [hk, h k hk]
+  · simp [hk]
+
+theorem ZC_congr {A : Finset I} (z : ℂ) {u u' : I → S} (h : ∀ k ∈ A, u k = u' k) :
+    ZC σ H A z u = ZC σ H A z u' := by
+  unfold ZC; simp only [pw_congr h]
+
+theorem ZR_congr {A : Finset I} (c : ℝ) {u u' : I → S} (h : ∀ k ∈ A, u k = u' k) :
+    ZR σ H A c u = ZR σ H A c u' := by
+  unfold ZR; simp only [pw_congr h]
+
+theorem continuous_expC (hH : Continuous H) (z : ℂ) :
+    Continuous fun u => Complex.exp (-(z * (H u : ℂ))) :=
+  (continuous_const.mul (Complex.continuous_ofReal.comp hH)).neg.cexp
+
+theorem continuous_expR (hH : Continuous H) (c : ℝ) :
+    Continuous fun u => Real.exp (-(c * H u)) := (continuous_const.mul hH).neg.rexp
+
+theorem continuous_ZC (hH : Continuous H) (A : Finset I) (z : ℂ) :
+    Continuous (ZC σ H A z) := by
+  have hF : Continuous (fun u v : I → S =>
+      Complex.exp (-(z * (H (A.piecewise u v) : ℂ)))).uncurry :=
+    (continuous_expC hH z).comp (continuous_merge A)
+  have := continuous_parametric_integral_of_continuous
+    (μ := (Measure.pi fun _ : I => σ)) hF isCompact_univ
+  simp only [Measure.restrict_univ] at this
+  exact this
+
+theorem continuous_ZR (hH : Continuous H) (A : Finset I) (c : ℝ) :
+    Continuous (ZR σ H A c) := by
+  have hF : Continuous (fun u v : I → S => Real.exp (-(c * H (A.piecewise u v)))).uncurry :=
+    (continuous_expR hH c).comp (continuous_merge A)
+  have := continuous_parametric_integral_of_continuous
+    (μ := (Measure.pi fun _ : I => σ)) hF isCompact_univ
+  simp only [Measure.restrict_univ] at this
+  exact this
+
+theorem ZR_pos (hH : Continuous H) (A : Finset I) (c : ℝ) (u : I → S) : 0 < ZR σ H A c u :=
+  integral_exp_pos (integrable_cont ((continuous_expR hH c).comp (continuous_merge_right A u)))
+
+theorem ZC_tower (hH : Continuous H) {A A' : Finset I} (hA : A ⊆ A') (z : ℂ) (u : I → S) :
+    ZC σ H A z u = ∫ v, ZC σ H A' z (A.piecewise u v) ∂(Measure.pi fun _ : I => σ) :=
+  tower σ hA (continuous_expC hH z) u
+
+theorem ZR_tower (hH : Continuous H) {A A' : Finset I} (hA : A ⊆ A') (c : ℝ) (u : I → S) :
+    ZR σ H A c u = ∫ v, ZR σ H A' c (A.piecewise u v) ∂(Measure.pi fun _ : I => σ) :=
+  tower σ hA (continuous_expR hH c) u
+
+/-- No zeros, and one fixed spin changes `ZC / ZR` by a factor within `θ` of `1`. -/
+def RatP (H : (I → S) → ℝ) (A : Finset I) (z : ℂ) (c θ : ℝ) : Prop :=
+  ∀ u, ZC σ H A z u ≠ 0 ∧ ∀ i ∈ A, ∀ x,
+    ‖ZC σ H A z (update u i x) * ZR σ H A c u - ZC σ H A z u * ZR σ H A c (update u i x)‖
+      ≤ θ * (‖ZC σ H A z u‖ * ZR σ H A c (update u i x))
+
+/-- Integrating one more spin loses at most a factor `1 − θ` against the real theory. -/
+theorem reveal (hH : Continuous H) {A : Finset I} {e : I} {z : ℂ} {c θ : ℝ}
+    (hP : RatP σ H (insert e A) z c θ) (u : I → S) (x : S) :
+    (1 - θ) * (‖ZC σ H (insert e A) z (update u e x)‖ * ZR σ H A c u)
+      ≤ ‖ZC σ H A z u‖ * ZR σ H (insert e A) c (update u e x) := by
+  set A' := insert e A with hA'
+  have hAA : A ⊆ A' := Finset.subset_insert _ _
+  set w := update u e x with hw
+  set a := ZC σ H A' z w
+  set b := ZR σ H A' c w
+  have hb : 0 < b := ZR_pos σ hH A' c w
+  have hpt : ∀ v, ‖ZC σ H A' z (A.piecewise u v) * (b : ℂ) - a * (ZR σ H A' c (A.piecewise u v) : ℂ)‖
+      ≤ θ * (‖a‖ * ZR σ H A' c (A.piecewise u v)) := by
+    intro v
+    have hag : ∀ k ∈ A', A.piecewise u v k = update w e (A.piecewise u v e) k := by
+      intro k hk
+      by_cases hke : k = e
+      · subst hke; simp
+      · have hkA : k ∈ A := (Finset.mem_insert.1 hk).resolve_left hke
+        simp [hke, hkA, hw]
+    rw [ZC_congr σ z hag, ZR_congr σ c hag]
+    exact (hP w).2 e (Finset.mem_insert_self _ _) _
+  have hcc : Continuous fun v => ZC σ H A' z (A.piecewise u v) :=
+    (continuous_ZC σ hH A' z).comp (continuous_merge_right A u)
+  have hcr : Continuous fun v => ZR σ H A' c (A.piecewise u v) :=
+    (continuous_ZR σ hH A' c).comp (continuous_merge_right A u)
+  have hint : ‖ZC σ H A z u * (b : ℂ) - a * (ZR σ H A c u : ℂ)‖ ≤ θ * (‖a‖ * ZR σ H A c u) := by
+    have e1 : ZC σ H A z u * (b : ℂ) - a * (ZR σ H A c u : ℂ)
+        = ∫ v, (ZC σ H A' z (A.piecewise u v) * (b : ℂ)
+            - a * (ZR σ H A' c (A.piecewise u v) : ℂ)) ∂(Measure.pi fun _ : I => σ) := by
+      have i1 : Integrable (fun v => ZC σ H A' z (A.piecewise u v) * (b : ℂ))
+          (Measure.pi fun _ : I => σ) := integrable_cont (hcc.mul continuous_const)
+      have i2 : Integrable (fun v => a * (ZR σ H A' c (A.piecewise u v) : ℂ))
+          (Measure.pi fun _ : I => σ) :=
+        integrable_cont (continuous_const.mul (Complex.continuous_ofReal.comp hcr))
+      rw [integral_sub i1 i2, integral_mul_const, integral_const_mul, integral_complex_ofReal,
+        ← ZC_tower σ hH hAA, ← ZR_tower σ hH hAA]
+    have e2 : θ * (‖a‖ * ZR σ H A c u)
+        = ∫ v, θ * (‖a‖ * ZR σ H A' c (A.piecewise u v)) ∂(Measure.pi fun _ : I => σ) := by
+      rw [integral_const_mul, integral_const_mul, ← ZR_tower σ hH hAA]
+    rw [e1, e2]
+    exact norm_integral_le_of_norm_le
+      (integrable_cont (continuous_const.mul (continuous_const.mul hcr)))
+      (Filter.Eventually.of_forall hpt)
+  have h1 : ‖a * (ZR σ H A c u : ℂ)‖ = ‖a‖ * ZR σ H A c u := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (ZR_pos σ hH A c u).le]
+  have h2 : ‖ZC σ H A z u * (b : ℂ)‖ = ‖ZC σ H A z u‖ * b := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hb.le]
+  have h3 := norm_sub_norm_le (a * (ZR σ H A c u : ℂ)) (ZC σ H A z u * (b : ℂ))
+  rw [norm_sub_rev, h1, h2] at h3
+  linarith
+
+/-- **Complex averages of local observables.** If `g` depends on the fixed spins and exactly `n`
+others, its unnormalized complex average is at most `(1 − θ)^(−n) sup|g| |Z|`. -/
+theorem avg_bound (hH : Continuous H) {z : ℂ} {c θ : ℝ} (hθ1 : θ < 1)
+    {g : (I → S) → ℂ} (hg : Continuous g) (D : Finset I) (n : ℕ) :
+    ∀ A : Finset I, (D \ A).card = n → (∀ A', A ⊂ A' → RatP σ H A' z c θ) →
+      (∀ w w', (∀ k ∈ A ∪ D, w k = w' k) → g w = g w') → ∀ (u : I → S) (M : ℝ),
+      (∀ w, (∀ k ∈ A, w k = u k) → ‖g w‖ ≤ M) →
+      (1 - θ) ^ n * ‖∫ v, g (A.piecewise u v) * Complex.exp (-(z * (H (A.piecewise u v) : ℂ)))
+          ∂(Measure.pi fun _ : I => σ)‖ ≤ M * ‖ZC σ H A z u‖ := by
+  have h0 : 0 < 1 - θ := by linarith
+  -- if `g` depends on `A` only
+  have base : ∀ A : Finset I, D \ A = ∅ →
+      (∀ w w', (∀ k ∈ A ∪ D, w k = w' k) → g w = g w') → ∀ (u : I → S) (M : ℝ),
+      (∀ w, (∀ k ∈ A, w k = u k) → ‖g w‖ ≤ M) →
+      ‖∫ v, g (A.piecewise u v) * Complex.exp (-(z * (H (A.piecewise u v) : ℂ)))
+          ∂(Measure.pi fun _ : I => σ)‖ ≤ M * ‖ZC σ H A z u‖ := by
+    intro A hD hloc u M hM
+    have hDA : D ⊆ A := Finset.sdiff_eq_empty_iff_subset.1 hD
+    have e : ∀ v, g (A.piecewise u v) = g u := fun v => hloc _ _ fun k hk => by
+      have : k ∈ A := (Finset.mem_union.1 hk).elim id fun h => hDA h
+      simp [this]
+    simp only [e]
+    rw [integral_const_mul, norm_mul]
+    exact mul_le_mul_of_nonneg_right (hM u fun _ _ => rfl) (norm_nonneg _)
+  induction n with
+  | zero =>
+    intro A hD _ hloc u M hM
+    rw [pow_zero, one_mul]
+    exact base A (Finset.card_eq_zero.1 hD) hloc u M hM
+  | succ n ih =>
+    intro A hD hP hloc u M hM
+    have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM u fun _ _ => rfl)
+    obtain ⟨e, he⟩ : (D \ A).Nonempty := Finset.card_pos.1 (by omega)
+    obtain ⟨heD, heA⟩ := Finset.mem_sdiff.1 he
+    set A1 := insert e A with hA1
+    have hAA : A ⊆ A1 := Finset.subset_insert _ _
+    have hss : A ⊂ A1 := Finset.ssubset_insert heA
+    have hD1 : (D \ A1).card = n := by
+      rw [hA1, Finset.sdiff_insert, Finset.card_erase_of_mem he, hD]; rfl
+    have hf : Continuous fun w => g w * Complex.exp (-(z * (H w : ℂ))) :=
+      hg.mul (continuous_expC hH z)
+    rw [tower σ hAA hf u]
+    set Z := ‖ZC σ H A z u‖
+    set R := ZR σ H A c u with hR
+    have hR0 : 0 < R := ZR_pos σ hH A c u
+    have hpow : 0 < (1 - θ) ^ (n + 1) := pow_pos h0 _
+    have hcr : Continuous fun v => ZR σ H A1 c (A.piecewise u v) :=
+      (continuous_ZR σ hH A1 c).comp (continuous_merge_right A u)
+    have hpt : ∀ v, ‖∫ v', g (A1.piecewise (A.piecewise u v) v') *
+          Complex.exp (-(z * (H (A1.piecewise (A.piecewise u v) v') : ℂ)))
+          ∂(Measure.pi fun _ : I => σ)‖
+        ≤ M * Z / ((1 - θ) ^ (n + 1) * R) * ZR σ H A1 c (A.piecewise u v) := by
+      intro v
+      set y := A.piecewise u v with hy
+      have h1 := ih A1 hD1 (fun A' h => hP A' (hss.trans h))
+        (fun w w' h => hloc w w' fun k hk => h k (Finset.union_subset_union_left hAA hk)) y M
+        (fun w h => hM w fun k hk => by rw [h k (hAA hk), hy, Finset.piecewise_eq_of_mem _ _ _ hk])
+      have hag : ∀ k ∈ A1, y k = update u e (v e) k := by
+        intro k hk
+        by_cases hke : k = e
+        · subst hke; simp [hy, heA]
+        · have hkA : k ∈ A := (Finset.mem_insert.1 hk).resolve_left hke
+          simp [hke, hkA, hy]
+      have h2 := reveal σ hH (hP A1 hss) u (v e)
+      rw [← ZC_congr σ z hag, ← ZR_congr σ c hag] at h2
+      set T := ‖∫ v', g (A1.piecewise y v') * Complex.exp (-(z * (H (A1.piecewise y v') : ℂ)))
+          ∂(Measure.pi fun _ : I => σ)‖
+      rw [div_mul_eq_mul_div, le_div_iff₀ (mul_pos hpow hR0)]
+      calc T * ((1 - θ) ^ (n + 1) * R) = ((1 - θ) ^ n * T) * ((1 - θ) * R) := by ring
+        _ ≤ (M * ‖ZC σ H A1 z y‖) * ((1 - θ) * R) :=
+            mul_le_mul_of_nonneg_right h1 (mul_pos h0 hR0).le
+        _ = M * ((1 - θ) * (‖ZC σ H A1 z y‖ * R)) := by ring
+        _ ≤ M * (Z * ZR σ H A1 c y) := mul_le_mul_of_nonneg_left h2 hM0
+        _ = _ := by ring
+    have i3 : Integrable (fun v => M * Z / ((1 - θ) ^ (n + 1) * R)
+        * ZR σ H A1 c (A.piecewise u v)) (Measure.pi fun _ : I => σ) :=
+      integrable_cont (continuous_const.mul hcr)
+    have h3 := norm_integral_le_of_norm_le i3 (Filter.Eventually.of_forall hpt)
+    rw [integral_const_mul, ← ZR_tower σ hH hAA, ← hR] at h3
+    have e3 : M * Z / ((1 - θ) ^ (n + 1) * R) * R = M * Z / (1 - θ) ^ (n + 1) := by
+      field_simp
+    rw [e3, le_div_iff₀ hpow] at h3
+    linarith
+
+end YangMills.TrackBC

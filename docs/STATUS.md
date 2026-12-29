@@ -1,7 +1,8 @@
 # Status, 2026-12-28
 
-`MassGap/...` and `translation/...` are under `/Users/blaise/.t3/worktrees/millennium-problem/ym-cloud/yang-mills/`.
-`YangMills/...` and `docs/...` are in the main project. "Lean" means machine checked; "paper" means argued but not formalized.
+**Final state. Work stopped on 28 December 2026 without a proof of the mass gap.**
+
+`MassGap/...` and `translation/...` are under [`yang-mills/`](../yang-mills). `YangMills/...` and `docs/...` are at the top of the repository. "Lean" means machine checked; "paper" means argued but not formalized.
 
 ## 1. What is proved and what is not
 
@@ -143,7 +144,7 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **QG** (SU(2) at a root of unity, `docs/tracks/QG.md`): dead (paper). The two gapped ends are different phases.
 
 - **What survives: the step inequality** (`TunedStep`, `docs/tracks/TD.md`, `RT.md`, `TN.md`; or scale factor 3, `NB.md`). It is open and at least as hard as the seed. Numerics support it at the sizes measured, and for SU(2) it gives the goal with the published theorem alone (`su2_massGapStrong_of_tunedStepAlong`, Lean).
-  Proved so far: weak coupling, boxes up to a power of `log β` (`docs/tracks/WC.md`). Boxes up to a small power of `β` follow from one open one-loop law, `ValleyLaw` (`step_power_two`, `step_power_three`, Lean; `docs/tracks/VL.md`). Both ranges are far below the correlation length.
+  Proved so far at weak coupling: the untuned step on boxes up to a small power of `β`, with no hypothesis (`step_beta_two`, `step_beta_three`, `YangMills/TrackVW/Main.lean`, Lean; `docs/tracks/VW.md`). That is far below the correlation length, which grows like `e^(cβ)`.
 
 - **ES** (`docs/tracks/ES.md`): the strong-coupling end of the step inequality is a theorem. It is needed only for weights wider than 1/14 (`TunedStepAbove`, `su2ScalingSeed_of_tunedStepAbove_14`, `YangMills/TrackCN/Main.lean`, Lean; ES had 1/50). The crossover and weak coupling are untouched.
 - **LN** (`docs/tracks/LN.md`): in the N = ∞ limit of the 2D O(N) model, which is asymptotically free, the plain step holds for all boxes `L ≥ 2` tested (computed) and is proved in infinite volume and in the continuum limit (paper, core in Lean, one interval check). The proof works because at N = ∞ every weight can be replaced by one coupling at no cost. SU(2) has no such reduction.
@@ -183,10 +184,17 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **HK** (the chain inside the heat-kernel family, `docs/tracks/HK.md`): a second form of the open problem for SU(2), proved in Lean (`su2ScalingSeed_of_heatStep`, `YangMills/TrackHK/Main.lean`). T3 follows from `HeatStep` (`F(t, 2L) ≤ max(F(t', L), δ)`, one function of one coupling and the box, no `β`) and `FirstStep` (Wilson against the heat kernel on one box).
   `FirstStep` is not small: given `HeatStep` it is equivalent to T3. The exact structure of the heat kernel gives no sign, because it holds for U(1) too, where the step is false at weak coupling (paper, closed form). SU(2) differs by one term, the vacuum polarization.
 
-## 6. Running or next (end of `docs/PLAN.md`)
+- **VW** (`docs/tracks/VW.md`): the weak-coupling end of the step inequality, boxes up to a power of `β` (Lean, see above). It replaces the hypothesis `ValleyLaw` of VL, which stays open and is no longer needed.
+- **HE** (`docs/tracks/HE.md`): the strong-coupling end moved. The step inequality is now needed only for weights wider than 1/8 (`su2ScalingSeed_of_tunedStepAbove_8`, `YangMills/TrackHE/Width.lean`, Lean; CN had 1/14), and inside the heat-kernel family only for `t < 2` (`su2ScalingSeed_of_heatStepTo`, `YangMills/TrackHE/Main.lean`, Lean; HK had 2.7), on boxes from side 4096 on.
+- **BX** (`docs/tracks/BX.md`): SX's certified box was started and stopped early. Nothing is certified. It found a gap in SX's design: lower bounds for twisted traces are needed as well.
+- **GD** (`docs/tracks/GD.md`): the direct test of the step at sides 8 and 16 was stopped after four minutes. Nothing is decided. The program, the plan and the resume steps are kept.
 
-- **VW**: prove `ValleyLaw`, so that the step inequality holds on boxes up to a power of `β` (Lean).
-- **GD**: the defect itself along the tuned orbit at sides 8 and 16, on littlearch's graphics card, with U(1) as a control that must fail.
-- **HE**: prove the strong-coupling end of `HeatStep` from about `t = 1.25` on instead of 2.7 (Lean), and the same for the tuned orbit if it goes through.
-- **BX**: a computed certificate for the box of side 2 at `β` about 0.83, with SX's design. It would widen the range of the lattice gap at strong coupling; it says nothing about the continuum.
-- `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
+## 6. Where to resume
+
+Nothing is running. In order of value:
+
+1. **An idea for the middle range.** The step inequality at coupling of order one, on boxes up to the correlation length, is the whole problem. A proof has to name the step that fails for each theory in the kill tests (U(1) at weak coupling, Z2, SU(2) with an adjoint Higgs field near its transition, a second vacuum), and it cannot rest on finitely many scales and general structure alone (`no_rule`).
+2. **The direct test at sides 8 and 16** (`docs/tracks/GD.md`), about 12 hours on a graphics card. It is the cheapest way to refute the main lemma.
+3. **A lattice gap past `β = 16/25`**: check and formalize the polymer expansion that a preprint claims to 0.8123 (`docs/tracks/CB.md`). Strong coupling only.
+
+`nanoda`, unchanged, accepts the main theorem and its SU(2) case at commit 6cad50f (`translation/independent/OWN.md`).
