@@ -1,0 +1,28 @@
+check A t 0.3: closed 12.6486036475 exact 12.6486036475 diff +0.00e0 allowed 1.03e-13
+check A t 0.5: closed 10.3498883566 exact 10.3498883566 diff -1.78e-15 allowed 5.35e-8
+check A t 1: closed 7.2310363511 exact 7.2310363832 diff -3.21e-8 allowed 1.03e-3
+L   2  h(2L)-h(L) -2.319726  times L^2 -9.279
+L   3  h(2L)-h(L) -1.955093  times L^2 -17.596
+L   4  h(2L)-h(L) -1.091605  times L^2 -17.466
+L   6  h(2L)-h(L) -0.367480  times L^2 -13.229
+L   8  h(2L)-h(L) -0.178269  times L^2 -11.409
+L  10  h(2L)-h(L) -0.107526  times L^2 -10.753
+L  12  h(2L)-h(L) -0.072591  times L^2 -10.453
+L  16  h(2L)-h(L) -0.039786  times L^2 -10.185
+L  20  h(2L)-h(L) -0.025173  times L^2 -10.069
+L  24  h(2L)-h(L) -0.017375  times L^2 -10.008
+L  32  h(2L)-h(L) -0.009715  times L^2 -9.948
+L  40  h(2L)-h(L) -0.006201  times L^2 -9.921
+L  48  h(2L)-h(L) -0.004299  times L^2 -9.906
+M 0 t 0.5 t' 0.57884  F(t,2L)-max(F(t',L),d): 4:-0.8720 8:+0.0414 16:+0.1799 32:+0.2099 48:+0.2153  F(t,2L=96) 7.821  first failure L 8  5.1/sqrt t 7.2  V e^(-pi^2/t) 2.8e-3 ok true
+M 0 t 0.35 t' 0.38635  F(t,2L)-max(F(t',L),d): 4:-0.9434 8:-0.0300 16:+0.1084 32:+0.1385 48:+0.1439  F(t,2L=96) 8.356  first failure L 10  5.1/sqrt t 8.6  V e^(-pi^2/t) 1.5e-6 ok true
+M 0 t 0.25 t' 0.26781  F(t,2L)-max(F(t',L),d): 4:-0.9884 8:-0.0750 16:+0.0635 32:+0.0935 48:+0.0990  F(t,2L=96) 8.860  first failure L 12  5.1/sqrt t 10.2  V e^(-pi^2/t) 3.8e-11 ok true
+M 0 t 0.1 t' 0.10268  F(t,2L)-max(F(t',L),d): 4:-1.0519 8:-0.1386 16:-0.0001 32:+0.0300 48:+0.0354  F(t,2L=96) 10.235  first failure L 20  5.1/sqrt t 16.1  V e^(-pi^2/t) 5.6e-36 ok true
+M 0 t 0.05 t' 0.05066  F(t,2L)-max(F(t',L),d): 4:-1.0720 8:-0.1587 16:-0.0202 32:+0.0099 48:+0.0153  F(t,2L=96) 11.275  first failure L 24  5.1/sqrt t 22.8  V e^(-pi^2/t) 1.6e-78 ok true
+M 0 t 0.02 t' 0.02010  F(t,2L)-max(F(t',L),d): 4:-1.0838 8:-0.1705 16:-0.0320 32:-0.0019 48:+0.0035  F(t,2L=96) 12.649  first failure L 40  5.1/sqrt t 36.1  V e^(-pi^2/t) 3.2e-206 ok true
+M 5 t 0.5 t' 0.55573  F(t,2L)-max(F(t',L),d): 4:-0.9331 8:-0.0197 16:+0.1187 32:+0.1488 48:+0.1542  F(t,2L=96) 7.821  first failure L 10  5.1/sqrt t 7.2  V e^(-pi^2/t) 6.8e-3 ok false
+M 5 t 0.35 t' 0.38007  F(t,2L)-max(F(t',L),d): 4:-0.9680 8:-0.0546 16:+0.0838 32:+0.1139 48:+0.1193  F(t,2L=96) 8.356  first failure L 10  5.1/sqrt t 8.6  V e^(-pi^2/t) 1.5e-6 ok true
+M 5 t 0.25 t' 0.26607  F(t,2L)-max(F(t',L),d): 4:-0.9982 8:-0.0848 16:+0.0536 32:+0.0837 48:+0.0891  F(t,2L=96) 8.860  first failure L 12  5.1/sqrt t 10.2  V e^(-pi^2/t) 3.8e-11 ok true
+M 5 t 0.1 t' 0.10264  F(t,2L)-max(F(t',L),d): 4:-1.0526 8:-0.1393 16:-0.0008 32:+0.0293 48:+0.0347  F(t,2L=96) 10.235  first failure L 20  5.1/sqrt t 16.1  V e^(-pi^2/t) 5.6e-36 ok true
+M 5 t 0.05 t' 0.05065  F(t,2L)-max(F(t',L),d): 4:-1.0721 8:-0.1588 16:-0.0203 32:+0.0098 48:+0.0152  F(t,2L=96) 11.275  first failure L 24  5.1/sqrt t 22.8  V e^(-pi^2/t) 1.6e-78 ok true
+M 5 t 0.02 t' 0.02010  F(t,2L)-max(F(t',L),d): 4:-1.0838 8:-0.1705 16:-0.0320 32:-0.0020 48:+0.0035  F(t,2L=96) 12.649  first failure L 40  5.1/sqrt t 36.1  V e^(-pi^2/t) 3.2e-206 ok true

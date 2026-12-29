@@ -180,10 +180,13 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **MS** (rules over two or more scales, `docs/tracks/MS.md`): dead as a route. Adding one state with energy proportional to the volume hardly changes the defects at any finite number of scales and stops the descent later. So no rule over finitely many scales follows from the spectral form and the symmetry of the box alone (`no_rule`, `YangMills/TrackMS/Shadow.lean`, Lean; that SU(2) itself meets its hypothesis is not proved).
   Concavity of the defect in the scale, as a statement about SU(2), is not refuted (computed; one break at `β = 3.0`, probably a lattice effect).
 
+- **HK** (the chain inside the heat-kernel family, `docs/tracks/HK.md`): a second form of the open problem for SU(2), proved in Lean (`su2ScalingSeed_of_heatStep`, `YangMills/TrackHK/Main.lean`). T3 follows from `HeatStep` (`F(t, 2L) ≤ max(F(t', L), δ)`, one function of one coupling and the box, no `β`) and `FirstStep` (Wilson against the heat kernel on one box).
+  `FirstStep` is not small: given `HeatStep` it is equivalent to T3. The exact structure of the heat kernel gives no sign, because it holds for U(1) too, where the step is false at weak coupling (paper, closed form). SU(2) differs by one term, the vacuum polarization.
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **VW**: prove `ValleyLaw`, so that the step inequality holds on boxes up to a power of `β` (Lean).
 - **GD**: the defect itself along the tuned orbit at sides 8 and 16, on littlearch's graphics card, with U(1) as a control that must fail.
-- **HK**: the chain with heat-kernel weights in place of the decimated ones, so that every step compares one coupling with another.
+- **HE**: prove the strong-coupling end of `HeatStep` from about `t = 1.25` on instead of 2.7 (Lean), and the same for the tuned orbit if it goes through.
 - **BX**: a computed certificate for the box of side 2 at `β` about 0.83, with SX's design. It would widen the range of the lattice gap at strong coupling; it says nothing about the continuum.
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.
