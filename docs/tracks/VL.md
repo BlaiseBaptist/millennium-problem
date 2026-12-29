@@ -1,5 +1,7 @@
 # Track VL: one loop along the whole valley of flat connections
 
+**Superseded (Track VW).** The step inequality up to a power of `β` is now proved without `ValleyLaw`: `YangMills/TrackVW/Main.lean`.
+
 Status: **step 1 is proved, with no hypothesis: twisted lattice determinants agree between a box and the box enlarged by any
 `b`, up to `K₃ |φ|²/L²`, for all holonomies. The growth `K(β) = c log β` is NOT proved. It follows from `gap_two`, `gap_three` and one
 named hypothesis, `ValleyLaw` (step 2, open).**
