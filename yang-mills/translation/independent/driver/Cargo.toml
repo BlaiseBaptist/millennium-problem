@@ -1,0 +1,13 @@
+[package]
+name = "driver"
+version = "0.1.0"
+edition = "2021"
+
+# as in nanoda: overflow checks matter for its 16-bit counters
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = true
+
+[dependencies]
+nanoda_lib = { path = "../nanoda-src" }
