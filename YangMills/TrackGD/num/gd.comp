@@ -1,0 +1,190 @@
+#version 460
+// Track GD. Pairs of systems on one (2L)^4 array: even system = one ring of length 2L in time ("glued"), odd system = two rings of length L ("swapped").
+// Both use the same random numbers (CPL 1), so that short waves agree and cancel in the difference. Weight log f(p) = c p + r(p), r a polynomial of degree 11.
+// Defines: GRP 0 SU(2), 1 U(1); LL log2(2L); NTT = systems * volume; MU, KIND (0 heat bath, 1 overrelaxation), CPL; kernels K_UPD, K_ALN, K_DUP, K_MEAS, K_FLS, K_FLA, K_HIG.
+// HIG 1: unit adjoint Higgs field, hopping par.w, time hops across the interface also carry the weight a. PLN 1: only the plane (0,3), that is (2L)^2 independent 2D tori.
+#extension GL_EXT_shader_explicit_arithmetic_types_float64 : enable
+#extension GL_KHR_shader_subgroup_arithmetic : enable
+#extension GL_KHR_shader_subgroup_basic : enable
+#extension GL_EXT_control_flow_attributes : enable
+layout(local_size_x=64) in;
+#if GRP==0
+#define G vec4
+#define DIM 3.0
+#else
+#define G vec2
+#define DIM 1.0
+#endif
+layout(std430,binding=0) buffer B0 { G u[]; };
+layout(std430,binding=1) buffer B1 { vec4 hf[]; };
+layout(std430,binding=4) readonly buffer B4 { float fl[]; }; // sector moves accepted by the host: 4 per system
+layout(std430,binding=3) buffer B3 { double acc[]; };
+layout(std430,binding=5) readonly buffer B5 { vec4 par[]; }; // per system: (c, weight a of the two interface slices, swapped?, hopping), then 12 x (r_k, f'_k, h_k, -)
+#define NP 13u
+layout(push_constant) uniform PC { uint sweep, parity, off, gx; float a, b; uint pmask, seed; uvec4 lp[4]; };
+const uint V=1u<<(4*LL), S1=1u<<LL, TU=1u<<(3*LL), HT=S1/2u;
+uint base, TM; // TM: bits of the time coordinate that take part in the step
+#define UN(m) (1u<<(uint(m)*LL))
+#define MK(m) ((m)==3?TM:((S1-1u)*UN(m)))
+uint up(uint s,int m){ return (s&~MK(m))|((s+UN(m))&MK(m)); }
+uint dn(uint s,int m){ return (s&~MK(m))|((s-UN(m))&MK(m)); }
+G U(int m,uint s){ return u[uint(m)*NTT+base+s]; }
+#if GRP==0
+G mul(G a,G b){ return vec4(a.x*b.x-dot(a.yzw,b.yzw), a.x*b.yzw+b.x*a.yzw+cross(a.yzw,b.yzw)); }
+G cj(G a){ return vec4(a.x,-a.yzw); }
+G one(){ return vec4(1,0,0,0); }
+#else
+G mul(G a,G b){ return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x); }
+G cj(G a){ return vec2(a.x,-a.y); }
+G one(){ return vec2(1,0); }
+#endif
+const float PI=3.14159265358979;
+uvec4 philox(uvec4 c,uvec2 k){ [[unroll]] for(int i=0;i<7;i++){ uint h0,l0,h1,l1; umulExtended(0xD2511F53u,c.x,h0,l0); umulExtended(0xCD9E8D57u,c.z,h1,l1);
+  c=uvec4(h1^c.y^k.x,l1,h0^c.w^k.y,l0); k+=uvec2(0x9E3779B9u,0xBB67AE85u);} return c; }
+uint rs; vec4 rnd(uint i,uint tag){ uvec4 r=philox(uvec4(rs,sweep,tag,i),uvec2(seed,0x5bd1e995u)); return min((vec4(r)+0.5)*2.3283064365386963e-10,0.99999994); }
+shared vec4 sh[64];
+vec4 redu(vec4 v){ vec4 s=subgroupAdd(v); if(subgroupElect()) sh[gl_SubgroupID]=s; barrier(); vec4 r=vec4(0); if(gl_LocalInvocationIndex==0u) for(uint i=0u;i<gl_NumSubgroups;i++) r+=sh[i]; barrier(); return r; }
+uint gid(){ return gl_WorkGroupID.y*gx+gl_WorkGroupID.x; }
+vec3 dir(vec2 r){ float c=2.0*r.x-1.0,s=sqrt(max(0.0,1.0-c*c)),p=2.0*PI*r.y; return vec3(c,s*cos(p),s*sin(p)); }
+#if GRP==1
+bool hb(float k,uint tag,out G a){ // von Mises angle, Best-Fisher
+  float ta=1.0+sqrt(1.0+4.0*k*k); float rho=(ta-sqrt(2.0*ta))/(2.0*k); float r=(1.0+rho*rho)/(2.0*rho); a=one();
+  for(uint i=0u;i<12u;i++){ vec4 q=rnd(i,tag); float zz=cos(PI*q.x); float f=(1.0+r*zz)/(r+zz); float c=k*(r-f);
+    if(c*(2.0-c)>q.y||log(c/q.y)+1.0-c>=0.0){ f=clamp(f,-1.0,1.0); a=vec2(f,sqrt(1.0-f*f)*(q.z<0.5?-1.0:1.0)); return true; } } return false; }
+#else
+bool hb(float al,uint tag,out G a){ // Kennedy-Pendleton: density sqrt(1-a0^2) exp(al a0)
+  a=one(); for(uint i=0u;i<10u;i++){ vec4 r=rnd(i,tag); float c=cos(2.0*PI*r.y); float d=-(log(r.x)+c*c*log(r.z))/al;
+    if(r.w*r.w<=1.0-0.5*d){ vec4 q=rnd(64u,tag); a=vec4(1.0-d,sqrt(max(0.0,d*(2.0-d)))*dir(q.xy)); return true; } } return false; }
+#endif
+
+#ifdef K_UPD
+void main(){
+  uint g=gid(); uint h=g*64u+gl_LocalInvocationIndex; uint rep=h/(V/2u); h-=rep*(V/2u); base=rep*V; vec4 pr=par[NP*rep]; TM=(pr.z>0.5?HT-1u:S1-1u)*TU;
+  uint hi=h>>(LL-1), lo=h&((1u<<(LL-1))-1u); uint c1=hi&(S1-1u),c2=(hi>>LL)&(S1-1u),c3=hi>>(2*LL);
+  uint s=(hi<<LL)|(2u*lo+((c1+c2+c3+parity)&1u));
+#if CPL
+  rs=(rep/2u)*V+s;
+#else
+  rs=base+s;
+#endif
+  uint tag=uint(MU)|(parity<<2)|(uint(KIND)<<3);
+  vec4 co[12]; [[unroll]] for(uint k=0u;k<12u;k++) co[k]=par[NP*rep+1u+k];
+  G x=U(MU,s); uint xm=up(s,MU); G si[6]; float wt[6]; float ifc[6]; int ns=0; const int NS=PLN==1?2:6; bool ls=(c3&(HT-1u))==HT-1u;
+  [[unroll]] for(int n=0;n<4;n++){ if(n==MU) continue;
+#if PLN
+    if(n==1||n==2) continue;
+#endif
+    uint y=dn(s,n);
+    si[ns]=cj(mul(mul(U(n,xm),cj(U(MU,up(s,n)))),cj(U(n,s)))); si[ns+1]=cj(mul(mul(cj(U(n,dn(xm,n))),cj(U(MU,y))),U(n,y)));
+    bool i0=(MU==3||n==3)&&ls, i1=MU==3?ls:(n==3&&((y/TU)&(HT-1u))==HT-1u);
+    ifc[ns]=i0?1.0:0.0; ifc[ns+1]=i1?1.0:0.0; ns+=2; }
+  G st=G(0.0),gl=G(0.0),g1=G(0.0),g2=G(0.0); float po[6]; float r0=0.0,E=0.0,z1=0.0,z2=0.0,I=0.0,dh=0.0; vec4 hx,hy; float hw=0.0;
+  [[unroll]] for(int i=0;i<NS;i++){ float w=ifc[i]>0.5?pr.y:1.0; wt[i]=w; float p=dot(x,si[i]); po[i]=p; vec3 P=vec3(0),Q=vec3(0);
+    [[unroll]] for(int k=11;k>0;k--){ vec3 t=2.0*p*P-Q+co[k].xyz; Q=P; P=t; } P=p*P-Q+co[0].xyz; G e=si[i]-p*x;
+    r0+=w*P.x; E+=w*P.z; I+=ifc[i]*(P.x+pr.x*p); z1-=DIM*p; z2-=ifc[i]*DIM*p; gl+=(w*P.y)*e; g1+=e; g2+=ifc[i]*e; st+=w*si[i]; }
+  z1+=dot(gl,g1); z2+=dot(gl,g2);
+#if HIG
+  hx=hf[base+s]; hy=cj(hf[base+xm]); hw=pr.w*((MU==3&&ls)?pr.y:1.0); { float h0=dot(x,mul(mul(hx,x),hy)); dh=-hw*h0; if(MU==3&&ls) I+=4.0*pr.w*h0; z1=0.0; z2=0.0; } // each plaquette is seen by 4 links, a hop by one
+#endif
+  float k=sqrt(max(dot(st,st),1e-12)); G v=st/k; G y=x; bool ok=true; float ku=max(pr.x*k,0.5), corr=pr.x*k-ku;
+#if KIND==0
+  G a; ok=hb(ku,tag,a); y=normalize(mul(a,v));
+#else
+  corr=pr.x*k; corr=0.0; y=normalize(2.0*dot(x,v)*v-x);
+#endif
+  float r1=0.0; [[unroll]] for(int i=0;i<NS;i++){ float p=dot(y,si[i]); float P=0.0,Q=0.0; [[unroll]] for(int j=11;j>0;j--){ float t=2.0*p*P-Q+co[j].x; Q=P; P=t; } r1+=wt[i]*(p*P-Q+co[0].x); }
+  #if HIG
+  dh+=hw*dot(y,mul(mul(hx,y),hy));
+#endif
+  float ds=dh+r1-r0+corr*(dot(y,v)-dot(x,v)); if(ok&&(ds>=0.0||rnd(80u,tag).x<exp(ds))) x=y;
+  u[uint(MU)*NTT+base+s]=x;
+  vec4 r=redu(vec4(E,z1,z2,I)); if(gl_LocalInvocationIndex==0u) [[unroll]] for(uint i=0u;i<4u;i++) acc[4u*g+i]+=double(r[i]);
+}
+#endif
+
+#ifdef K_ALN
+// gauge rotation of the odd system that brings it close to its even partner; parity of the sites as in K_UPD
+void main(){
+  uint g=gid(); uint h=g*64u+gl_LocalInvocationIndex; uint pair=h/(V/2u); h-=pair*(V/2u); base=(2u*pair+1u)*V; TM=(par[NP*(2u*pair+1u)].z>0.5?HT-1u:S1-1u)*TU;
+  uint hi=h>>(LL-1), lo=h&((1u<<(LL-1))-1u); uint c1=hi&(S1-1u),c2=(hi>>LL)&(S1-1u),c3=hi>>(2*LL); uint s=(hi<<LL)|(2u*lo+((c1+c2+c3+parity)&1u));
+  G m=G(0.0); G b0[4]; G b1[4]; uint yy[4];
+  [[unroll]] for(int d=0;d<4;d++){ uint y=dn(s,d); yy[d]=y; b0[d]=U(d,s); b1[d]=U(d,y); uint k=uint(d)*NTT+base-V; m+=mul(u[k+s],cj(b0[d]))+mul(cj(u[k+y]),b1[d]); }
+  float n=length(m); if(n>1e-3){ m/=n; [[unroll]] for(int d=0;d<4;d++){ uint k=uint(d)*NTT+base; u[k+s]=normalize(mul(m,b0[d])); u[k+yy[d]]=normalize(mul(b1[d],cj(m))); }
+#if HIG
+    hf[base+s]=mul(mul(m,hf[base+s]),cj(m));
+#endif
+  }
+}
+#endif
+
+#ifdef K_DUP
+// second half in time = first half, in every system; odd system = even system if b > 0
+void main(){ uint s=gid()*64u+gl_LocalInvocationIndex; uint q=s%NTT; uint l=s/NTT; uint t=q%V; uint src=(b>0.5)?((q/V)&~1u):(q/V); if(b<1.5) t=t&~(HT*TU); u[s]=u[l*NTT+src*V+t];
+#if HIG
+  if(l==0u) hf[s]=hf[src*V+t];
+#endif
+}
+#endif
+
+#ifdef K_MEAS
+// per 64 sites: sum of plaquettes, of |A-B|^2 of the links (even system: 0), time-slice independent
+void main(){ uint g=gid(); uint s=g*64u+gl_LocalInvocationIndex; uint rep=s/V; s-=rep*V; base=rep*V; TM=(par[NP*rep].z>0.5?HT-1u:S1-1u)*TU; vec4 r=vec4(0);
+  [[unroll]] for(int m=0;m<4;m++){ G a=U(m,s); G e=a-u[uint(m)*NTT+(rep&~1u)*V+s]; r.z+=dot(e,e); [[unroll]] for(int n=m+1;n<4;n++){ float t=dot(mul(a,U(n,up(s,m))),mul(U(n,s),U(m,up(s,n)))); if(n==3) r.y+=t; else r.x+=t; } }
+  r=redu(r); if(gl_LocalInvocationIndex==0u) [[unroll]] for(uint i=0u;i<4u;i++) acc[off+4u*g+i]=double(r[i]); }
+#endif
+
+#if defined(K_FLS)||defined(K_FLA)
+// relative sector move: links in direction m < 3 on the plane x_m = 0 of the second half in time, times e^(i al). al = pi for SU(2); random for U(1). The same al in both kernels.
+float ang(uint pair,int m){
+#if GRP==0
+  return PI;
+#else
+  rs=pair; vec4 pr=par[NP*2u*pair]; float sc=min(PI,sqrt(3.0/max(pr.x*pr.y*2.0*float(S1*S1),1e-9))); return sc*(2.0*rnd(uint(m),0x4000u).x-1.0);
+#endif
+}
+#endif
+#ifdef K_FLS
+void main(){ uint g=gid(); uint s=g*64u+gl_LocalInvocationIndex; uint rep=s/V; s-=rep*V; base=rep*V; vec4 pr=par[NP*rep]; TM=(pr.z>0.5?HT-1u:S1-1u)*TU; vec4 r=vec4(0);
+  if(pr.z<0.5&&((s/TU)&(HT-1u))==HT-1u){ uint y=up(s,3); bool fst=(s/TU)==HT-1u; [[unroll]] for(int m=0;m<3;m++){ if((s&MK(m))!=0u) continue;
+#if PLN
+    if(m>0) continue;
+#endif
+    G p=mul(mul(U(m,s),U(3,up(s,m))),mul(cj(U(m,y)),cj(U(3,s)))); float al=ang(rep/2u,m); float q=p.x;
+#if GRP==0
+    float w=-q;
+#else
+    float w=cos(al)*p.x-(fst?-1.0:1.0)*sin(al)*p.y; // the moved link enters with +al in the slice 2L-1 and with -al in the slice L-1
+#endif
+    float P=0.0,Q=0.0,A=0.0,B=0.0; [[unroll]] for(int k=11;k>0;k--){ float c=par[NP*rep+1u+uint(k)].x; float t=2.0*q*P-Q+c; Q=P; P=t; t=2.0*w*A-B+c; B=A; A=t; } r[m]=pr.y*((w*A-B)-(q*P-Q)+pr.x*(w-q)); } }
+  r=redu(r); if(gl_LocalInvocationIndex==0u) [[unroll]] for(uint i=0u;i<4u;i++) acc[off+4u*g+i]=double(r[i]); }
+#endif
+#ifdef K_FLA
+void main(){ uint g=gid(); uint s=g*64u+gl_LocalInvocationIndex; uint rep=s/V; s-=rep*V; TM=(S1-1u)*TU; if((s/TU)<HT) return;
+  [[unroll]] for(int m=0;m<3;m++) if((s&MK(m))==0u&&fl[4u*rep+uint(m)]>0.5){ uint k=uint(m)*NTT+rep*V+s;
+#if GRP==0
+    u[k]=-u[k];
+#else
+    float al=ang(rep/2u,m); u[k]=mul(u[k],vec2(cos(al),sin(al)));
+#endif
+  } }
+#endif
+
+#ifdef K_HIG
+void main(){
+  uint g=gid(); uint h=g*64u+gl_LocalInvocationIndex; uint rep=h/(V/2u); h-=rep*(V/2u); base=rep*V; vec4 pr=par[NP*rep]; TM=(pr.z>0.5?HT-1u:S1-1u)*TU;
+  uint hi=h>>(LL-1), lo=h&((1u<<(LL-1))-1u); uint c1=hi&(S1-1u),c2=(hi>>LL)&(S1-1u),c3=hi>>(2*LL); uint s=(hi<<LL)|(2u*lo+((c1+c2+c3+parity)&1u));
+#if CPL
+  rs=(rep/2u)*V+s;
+#else
+  rs=base+s;
+#endif
+#if GRP==0
+  uint tag=0x1000u|parity; vec4 f=vec4(0); [[unroll]] for(int m=0;m<4;m++){ uint y=dn(s,m); float w1=(m==3&&(c3&(HT-1u))==HT-1u)?pr.y:1.0, w0=(m==3&&((y/TU)&(HT-1u))==HT-1u)?pr.y:1.0;
+    vec4 a=U(m,s), b=U(m,y); f+=w1*mul(mul(a,hf[base+up(s,m)]),cj(a))+w0*mul(mul(cj(b),hf[base+y]),b); }
+  float k=max(pr.w*length(f.yzw),1e-6); vec3 e=f.yzw*pr.w/k; vec4 r=rnd(0u,tag); float zz=clamp(1.0+log(r.x*(1.0-exp(-2.0*k))+exp(-2.0*k))/k,-1.0,1.0);
+  // fixed axes for the azimuth, so that two nearly equal systems get nearly equal fields
+  vec3 q=abs(e.x)<0.6?vec3(1,0,0):vec3(0,1,0); vec3 p1=normalize(cross(e,q)),p2=cross(e,p1); float sn=sqrt(max(0.0,1.0-zz*zz));
+  hf[base+s]=vec4(0,normalize(zz*e+sn*(cos(2.0*PI*r.y)*p1+sin(2.0*PI*r.y)*p2)));
+#endif
+}
+#endif

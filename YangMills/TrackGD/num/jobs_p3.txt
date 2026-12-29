@@ -1,0 +1,7 @@
+tag=T8 grp=su2 L=8 k=1.7,1.8,1.9,2.1 reps=4 th0=300 therm=300 blocks=20 sweeps=150
+tag=T4 grp=su2 L=4 k=1.4,1.5,1.6,1.7,1.8,1.9,2 reps=12 th0=300 therm=300 blocks=20 sweeps=150
+tag=U4 grp=u1 L=4 k=0.45,0.5,0.55,0.6,0.63,0.66,0.7,0.85 reps=12 th0=300 therm=300 blocks=20 sweeps=150 start=cold
+tag=U8 grp=u1 L=8 k=0.55,0.6,0.63,0.66,0.7,0.85 reps=3 th0=300 therm=300 blocks=20 sweeps=100 start=cold
+tag=U16 grp=u1 L=16 k=0.7,0.76,0.9 reps=1 th0=200 therm=250 blocks=20 sweeps=60 start=cold
+tag=H4 grp=su2 L=4 k=wil2.7 hop=0.68 a=0.945263,0.758116,0.548812,0.397293,0.318635,0.276806,0.198816,0.122456,0.0754246,0.0541736,0.0432512,0.0249147,0.011109,0.00495329,0.00285333,0.00191506,0.000696663,0.000158461,3.60433e-05,1.31118e-05 reps=4 th0=300 therm=300 blocks=20 sweeps=60
+tag=H8 grp=su2 L=8 k=wil2.7 hop=0.68 a=0.758116,0.548812,0.397293,0.318635,0.198671 reps=2 th0=300 therm=300 blocks=20 sweeps=60

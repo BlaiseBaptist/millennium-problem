@@ -1,0 +1,20 @@
+Mon Dec 28 2026. TRACK BX: PLAN AND CRITERIA. Written before any code of this track was run.
+Object: D(beta,2) = 2 ln Z(2x4^3) - ln Z(4^4), 4D SU(2) Wilson, threshold 0.0105. Strong coupling, fixed spacing, nothing about the continuum.
+
+Design. Upper bound of Z(2x4^3): sector doubling chain from tr_e T_m^2 on the 2^3 slice (e electric sector, m magnetic twist).
+  tr_e T_m^2 = sum k_s k_s' |<s|M_m|s'>|^2, all terms >= 0. Kept pairs: by the product k_s k_s'. Tail: Cauchy-Schwarz and a diamagnetic bound (to be proved in BX.md).
+  Elements <s|M|s'> = <A|B>: A = half of the plaquettes on s, B = the other half on s'. Error = |dA||B| + |A||dB| + |dA||dB|.
+Lower bound of Z(4^4): trial states in four directions, open tesseract against 3D pieces.
+Arithmetic: every amplitude carries a radius (ball arithmetic in f64, outward factors). Everything dropped is added to an error in l2 norm.
+
+TESTS (a failure stops the track)
+  C1. Engine: plaquette operators commute, closed sheet and closed 3-cube have the exact values.
+  C2. <0|M|0> on 2^3 from the element code and from the independent 2x2 sheet code: enclosures intersect, at 0.7 and at the top beta, with and without twist.
+  C3. A random sample of elements recomputed in exact rational or independent arithmetic lies in the enclosures.
+  C4. 3D: the same chain gives an upper bound of ln Z(2x4^2) not below the direct value.
+  C5. ln Z(2^4): its beta-derivative (finite difference) agrees with the Monte Carlo plaquette on 2^4 within 3 sigma plus the enclosure width.
+  C6. The certified upper end of D is not below the leading series value 480 q (1 - 20%).
+PASS for a beta: certified upper end of D <= 0.0105. STOP and report if the proved constants put the end below 0.70.
+ORDER: C1-C6 at 0.70, then the best beta, then the grid with convexity from 16/25.
+LIMITS: 3 threads, nice 10, 12 GB, long runs in the background with a checkpoint.
+OUTCOME (28 Dec). Stopped on request during the first pilot (t1.rs). None of C1-C6 was carried out. Bound of one element stalls near 0.05 at beta 0.7; cause not found. No production run.

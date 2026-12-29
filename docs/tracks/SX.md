@@ -1,5 +1,7 @@
 # Track SX: a certified side-2 box near `β = 1`
 
+**Correction (Track BX).** The chain also needs lower bounds for the twisted traces, which are missing below. BX's pilot at `β = 0.70` did not reach the accuracy the forecast assumes.
+
 **Verdict. No certificate; production was not started.** A new design, the doubling chain, removes the obstacle that Track CB saw. It passes its 3D pilot. At `β = 0.94` it misses the
 stop rule: forecast width 0.0105 (allowed 0.005) and about 15 days (allowed 1). The forecast puts its end near `β = 0.84` in one day of this Mac, and near 0.92 with two weeks.
 The proved range stays `β ≤ 16/25`. All of this is strong coupling at fixed spacing, not the continuum.
