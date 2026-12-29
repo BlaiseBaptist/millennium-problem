@@ -876,3 +876,5 @@ Standing order from Blaise: commit each finished, audited track and push it (`ya
 - **NM, Test B finished**: `TunedStep` at `M = 5` on larger boxes supported at width 2.75, undecided at 4.5; scale factor 3 supported; nothing refuted. The direct test (side 4 to 8) is still running and is the last thing that can trigger the stop rule.
 - **NM finished: not refuted, so the stop rule does not apply** (MR failed, NM did not). Work goes on with 4 agents.
 - Started: **VW** (`ValleyLaw`, Lean), **GD** (defect at sides 8 and 16 on the graphics card), **HK** (one-coupling chain with heat-kernel weights; GS found the orbit equal to it within 0.3%), **MS** (two-scale rules that reproduce themselves). All Opus, high.
+- **MS finished: dead as a route.** With SB and CL this leaves only proofs that use numbers of the SU(2) weight or of its weak-coupling expansion. New filter: an argument from finitely many scales must name the step that fails for `Z + λ^V` and for `2 Z`.
+- **BX** started (Opus, high): carry out SX's certified side-2 box near `β = 0.83`. It uses idle machine time for a definite result at strong coupling; it is not on the main line.

@@ -177,10 +177,13 @@ abelian layer does order, but thermal noise on the face stops one cell from stee
 - **NM** (an attempt to refute the step on larger boxes, `docs/tracks/NM.md`): not refuted (computed). `TunedStep` with `M = 5`: supported at width 2.75 and undecided at 4.5 by the flow coupling (sides 12 and 24). By the defect itself (sides 4 and 8) supported at 2.25, after an extension chosen when the first data were undecided, and undecided at 2.75, where U(1) would pass too. Scale factor 3 (12 and 36) supported.
   The fits behind the large-box limits are poor, so their errors are too small. A direct test at sides 8 and 16, where U(1) has to fail, is missing.
 
+- **MS** (rules over two or more scales, `docs/tracks/MS.md`): dead as a route. Adding one state with energy proportional to the volume hardly changes the defects at any finite number of scales and stops the descent later. So no rule over finitely many scales follows from the spectral form and the symmetry of the box alone (`no_rule`, `YangMills/TrackMS/Shadow.lean`, Lean; that SU(2) itself meets its hypothesis is not proved).
+  Concavity of the defect in the scale, as a statement about SU(2), is not refuted (computed; one break at `β = 3.0`, probably a lattice effect).
+
 ## 6. Running or next (end of `docs/PLAN.md`)
 
 - **VW**: prove `ValleyLaw`, so that the step inequality holds on boxes up to a power of `β` (Lean).
 - **GD**: the defect itself along the tuned orbit at sides 8 and 16, on littlearch's graphics card, with U(1) as a control that must fail.
 - **HK**: the chain with heat-kernel weights in place of the decimated ones, so that every step compares one coupling with another.
-- **MS**: rules that use two neighbouring scales and carry themselves to the next one; one-scale rules are ruled out by SB.
+- **BX**: a computed certificate for the box of side 2 at `β` about 0.83, with SX's design. It would widen the range of the lattice gap at strong coupling; it says nothing about the continuum.
 - `nanoda`, unchanged, accepts the main theorem and three others at 4cac0b8 (`translation/independent/OWN.md`). No proof idea reaches the infrared part yet.

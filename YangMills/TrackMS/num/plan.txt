@@ -1,0 +1,28 @@
+Track MS. Criteria, written 2026-12-28 BEFORE any test was computed. NOT blind: the tables of SB (u3 and D at all scales) and the rows of RS had been printed
+and read, and a few triples worked out by head (SU(2) beta 2.7, 2.8, 3.0; hopping 0.66, 0.68, 0.70). So "held out" below means "not used to set constants", not "unseen".
+
+NOTATION  S = side of the full box. p = a quantity turned so that it grows when the theory descends. d0 = p(2S)-p(S), d1 = p(4S)-p(2S).
+END POINT  u3 = 12.2 (SU(2) Wilson, beta 2.4, S = 16, D = 0.05). p_end = p there. A triple counts only if the theory has not ended at 2S (u3(2S) < 12.2; for spin models D(2L) > 0.05).
+RULE A(rho)  if d0 >= dmin > 0 then p(4S) >= min(p(2S) + rho d0, p_end). Closed: with rho >= 1 the conclusion is the hypothesis one scale up. rho = 1 is concavity cut off at the end.
+RULE C(c,e)  h(S,2S) = d0 - c - e p(S) >= 0 implies h(2S,4S) >= 0 or p(4S) >= p_end.
+
+PART 1 (concavity). Triples: D plain and log; -log u3. Data: SU(2) Wilson, heat kernel; U(1), three photons, Higgs (kappa 2 and scan); O(2), O(3), O(4) (D at L = 4..32, length ratio R = xi/N at N = 8..128).
+ m = d1 - d0 (with the cut at the end). HOLDS: m > -2 sigma. BROKEN: m < -2 sigma. "Holds with power": m > +2 sigma.
+ Lattice effects: at S = 4, 8, 16 they dominate (tree value of D changes by 3.3 for SU(2) from 8 to 16). So SU(2) is also tested on MATCHED sequences: D at S = 16 only, as a function of u3; the step u -> sigma(u)
+ from the measured pairs (u3(16), u3(32)); sequence u, sigma(u), sigma(sigma(u)). The verdict for SU(2) in D is taken from the matched form; the raw one is reported.
+ The Higgs scan has no D. It is read from u3 only; for D two readings (SU(2) curve, photon formula) are given and the answer is "not determined" if they differ.
+
+PART 2 (search). Quantities u2,u3,u4,X,Y,L,B,D. Coordinates (v^l - 1)/l, l in {-2,-1,-.5,0,.5,1,2}. Pairs: a log v + b log w, a,b in {+-1,+-2}, not both 2.
+ rho in {.5,.7,.8,.9,1,1.1,1.25}; C with e in {0,.25,.5,1}, c = tightest on the training set minus 10% of the spread.
+ Orientation: sign that makes d0 > 0 on every training triple; otherwise the rule is dropped. dmin = half the smallest d0 of the training set.
+ TRAIN  SU(2) Wilson beta 2.3, 2.5, 2.7, 3.0, triple (8,16,32). HELD OUT  Wilson 2.4, 2.6, 2.8; heat kernel, all; Higgs scan hopping 0.6, 0.64, 0.66 (confined).
+ PASS  (1) no violation beyond 2 sigma on train and held out; (2) bounded doublings: rho >= 1, or d0/(1-rho) >= p_end - p(8) on all training triples; for C: c + e p > 0 from p(8) to p_end;
+   (3) every control curve is stopped at a named scale: hypothesis false by 2 sigma or conclusion false by 2 sigma. Controls: U(1) all beta, three photons, hopping 2, 0.68, 0.7, 0.8, 0.9.
+   If a quantity is missing for a control the rule is "not tested" there; it is counted apart.
+ PLACEBO  Wilson as good, heat kernel as control: should give about none. CHANCE  labels permuted over curves, 20 times.
+ STACKS   for D: SU(2) at two couplings added; SU(2) plus a constant (a theory with a plateau).
+
+PART 3 (filter). Is any rule of this kind a consequence of the spectral form and the symmetry of the sides? To decide by explicit models if possible (no program needed then), else by a linear program over the box shapes.
+ DEAD if a model with all of the structure has the same window as SU(2) and stops above 0.05.
+
+ADDENDUM, written after the run. No criterion was changed and nothing was rerun. Part 3 needed no linear program: explicit models decide it (Shadow.lean). Twist cost (extra.py) was added afterwards: SU(2) only, no control has it at three scales.
